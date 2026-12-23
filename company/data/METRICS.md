@@ -1,0 +1,217 @@
+# Dados e Métricas - Meqe Cine
+
+Dono: Head de Dados/Analytics (`dados`) - área `company/data/` e `docs/data/`.
+Atualizado: 2026-12-23 19:13 (America/Sao_Paulo)
+Status: auditoria inicial da camada de dados. A instalação de produção começa vazia (`database/migrations/0002_initial_screenings.sql`); não há baseline histórico ainda. As consultas foram validadas no banco local de desenvolvimento/QA (dados sintéticos - seção 7.3).
+
+## 1. Entidades e grão
+
+| Entidade | Grão | Chave | Papel analítico |
+|---|---|---|---|
+| `cinema_screenings` | sessão | `id` (`DD-MM-AAAA-HHhMM`, horário de SP) | dimensão de sessão/filme/capacidade |
+| `cinema_orders` | pedido | `id` UUID | fato de pré-reserva/pagamento; `total_cents` é o valor cobrado |
+| `cinema_order_items` | assento por pedido | (`order_id`, `seat_code`) | fato de ingresso: tipo (inteira/meia) e preço |
+| `cinema_seats` | assento por sessão | (`screening_id`, `seat_code`) | estoque: `available`/`held`/`sold`, tipo e preço |
+| `cinema_users` | conta | `id` UUID | cliente ou equipe; `created_at` |
+| `cinema_user_sessions` | login | `nonce` | atividade de conta (sessão de 8h) |
+| `cinema_admin_sessions` | login do painel | `nonce` | sessão administrativa (1h) |
+| `cinema_account_audit` | ação da equipe | `id` bigserial | auditoria de contas (não cobre bilheteria) |
+| `cinema_reservation_rate_limits` / `cinema_admin_login_rate_limits` | janela de abuso | (`ip_hash`, `window_start`) | operacional/segurança, não KPI de negócio |
+
+Estados de pedido (`cinema_orders.status`): `held` → `paid` | `expired` | `cancelled`. Não existe `refunded` nem cancelamento de pedido pago.
+
+## 2. Convenções canônicas
+
+- **Moeda**: inteiro em centavos (`*_cents`/`*_centavos`). Inteira R$ 40,00 (4000); meia R$ 20,00 (2000).
+- **Fuso**: America/Sao_Paulo (-03:00). Dia = 00:00-24:00 SP; semana = segunda a domingo (ISO, `date_trunc('week')`).
+- **Receita** sem qualificador = **regime de caixa**: `SUM(total_cents)` de pedidos `paid` pela data `paid_at`. **Receita de sessão** = a mesma soma agrupada por `screening_id` (data em que o filme passa). As duas não são intercambiáveis.
+- **Pedido ≠ ingresso**: 1 pedido tem de 1 a 10 assentos (`cinema_order_items`). Todo número rotulado "ingressos" deve vir dos itens, nunca de `COUNT(orders)`.
+- **Pré-reserva ativa** = `status='held' AND expires_at > NOW()`. Nunca confiar só no status: a expiração é preguiçosa (R6).
+- Vendas online fecham 15 min antes do início da sessão (`HOLD_MINUTES` em `lib/server/booking.ts`).
+
+## 3. Definições canônicas de métricas
+
+| Métrica (id) | Fórmula | Fonte | Grão | Existe hoje? |
+|---|---|---|---|---|
+| `receita_realizada_centavos` | `SUM(total_cents) WHERE status='paid' AND paid_at IN janela` | `cinema_orders` | pedido → dia/semana/período | Sim (`getAdminSummary`, `getDailyReport`, `getReportSeries`) |
+| `pedidos_pagos` | `COUNT(*)` com o mesmo filtro | `cinema_orders` | pedido | Sim |
+| `ingressos_pagos` | `COUNT(items)` de pedidos `paid` | `cinema_order_items` | ingresso | Não (só assento vendido por sessão) |
+| `meias_pagas` / `mix_meia` | `COUNT(*) FILTER (ticket_type='half')` / `COUNT(*)` | itens de pedidos pagos | ingresso | Não (só cota por sessão) |
+| `ticket_medio_pedido_centavos` | `receita_realizada / pedidos_pagos` | derivada | pedido | Parcial (KPIs brutos na tela) |
+| `preco_medio_ingresso_centavos` | `receita_realizada / ingressos_pagos` | derivada | ingresso | Não |
+| `assentos_por_pedido` | `ingressos_pagos / pedidos_pagos` | derivada | pedido | Não |
+| `ocupacao_sessao` | `COUNT(seats sold) / screening.seat_capacity` | `cinema_seats` + `cinema_screenings` | sessão | Parcial (painel mostra por sessão futura) |
+| `ocupacao_agregada` | `SUM(vendidos) / SUM(capacidade)` das sessões da janela | idem | sessão agregada | Não |
+| `assentos_vendidos` | `COUNT(seats state='sold')` | `cinema_seats` | assento | Sim por sessão |
+| `pre_reservas_ativas` | `COUNT(orders held AND expires_at > NOW())` | `cinema_orders` | pedido | Sim (`waitingOrders`) |
+| `sessoes_vendas_abertas` | `COUNT(screenings sales_enabled AND starts_at > NOW())` | `cinema_screenings` | sessão | Sim (`sessionsOpen`) |
+| `convertidos` / `expirados` / `cancelados` | por coorte de `created_at`: `paid`; `expired` ou `held` vencido; `cancelled` | `cinema_orders` | pedido | Não consolidado |
+| `taxa_conversao_pre_reserva` | `convertidos / (convertidos + expirados + cancelados)` da coorte madura (≥ 1 dia) | `cinema_orders` | coorte | Não |
+| `taxa_expiracao` | `expirados / criados` | `cinema_orders` | coorte | Não |
+| `retiradas` | `COUNT(orders checked_in_at IN janela)` | `cinema_orders` | pedido | Sim (`checkedInTickets`, mas rotulado ingressos - R2) |
+| `taxa_retirada` | `retirados / pagos` de sessões já iniciadas | `cinema_orders` | pedido | Não |
+| `no_show` | pagos com sessão iniciada há > 2h e `checked_in_at IS NULL` | `cinema_orders` | pedido | Não |
+| `tempo_ate_pagamento` | `paid_at - created_at` (mediana) | `cinema_orders` | pedido | Não |
+| `recompra_conta_60d` | contas com ≥ 2 pedidos pagos em 60d / contas com ≥ 1 | `cinema_orders.user_id` | conta | Não |
+| `novas_contas` | `COUNT(cinema_users WHERE created_at IN janela)` | `cinema_users` | conta | Não |
+| `receita_por_sessao` | `SUM(total_cents) GROUP BY screening_id` | `cinema_orders` | sessão | Parcial (só sessões futuras no painel) |
+
+## 4. Métrica-norte
+
+**Ingressos pagos por semana (SP).** Contagem de assentos em pedidos `paid`, pela data de pagamento.
+
+Justificativa: o preço é fixo em duas faixas (R$ 40/R$ 20), então a receita oscila pelo mix de meia; ingresso pago mede demanda real e é a base de receita, ocupação e retenção. Alternativa considerada e rejeitada por ora: receita realizada como norte - o mix de meia distorce a comparação entre semanas, não há pagamento online e a bilheteria confirma manualmente.
+
+Guardrails: receita realizada; ocupação agregada; mix de meia dentro da cota por sessão (40% da capacidade); taxa de expiração; no-show; zero divergência de reconciliação (seção 7).
+
+Meta inicial: **não existe baseline** (instalação vazia). Definir baseline após as primeiras 4 semanas de operação - não inventar meta.
+
+## 5. KPIs por público
+
+- **Operação diária**: sessões abertas, pré-reservas ativas, pedidos pagos, ingressos pagos, receita, retiradas, no-show, meias a conferir na portaria.
+- **Produto semanal**: conversão pré-reserva → pago, assentos por pedido, mix de meia, ocupação média, tempo até pagamento, taxa de expiração.
+- **Negócio mensal**: receita, ticket médio, ocupação agregada, recompra 60d, novas contas, retenção por coorte.
+
+## 6. Riscos de integridade e viés (com evidência no código)
+
+- **R1 - O CSV de pedidos não é livro-caixa.** `getAdminOrders` (`lib/server/booking.ts`) filtra `orders.status IN ('held','paid')` e `screening.starts_at > NOW() - INTERVAL '24 hours'`; `app/api/admin/pedidos/route.ts` exporta exatamente isso, paginado. Pedidos pagos de sessões com mais de 24h desaparecem do CSV, e expirados/cancelados nunca entram - enquanto `/api/admin/resumo?periodo=all` conta todos os pagos. Reconciliação CSV × KPI não fecha por desenho.
+- **R2 - "Ingressos retirados" conta pedidos.** `getReportSeries`/`getDailyReport` fazem `COUNT(*) FROM cinema_orders WHERE checked_in_at ...`, e o CSV de `app/api/admin/relatorio/route.ts` rotula a coluna como `ingressos_retirados`. Um pedido tem até 10 assentos: o número subestima ingressos e impede no-show por ingresso.
+- **R3 - O resumo mistura dois relógios.** Em `getAdminSummary`, `sessionsOpen` e `waitingOrders` filtram `screening.starts_at`; `paidOrders` e `revenueCents` filtram `paid_at`. "Hoje" significa coisas diferentes em KPIs vizinhos.
+- **R4 - `waitingOrders` no período "tudo" não exige sessão futura.** A subconsulta só filtra status/`expires_at`; pré-reserva ativa de sessão já iniciada conta como "aguardando pagamento".
+- **R5 - `half_confirmed_at` não prova conferência de meia.** `createReservation` grava `half_confirmed_at = NOW()` no ato da pré-reserva, e `settleOrder` (mark-paid) valida `verifiedHalfSeats` em memória sem persistir a conferência. Métrica de "meia confirmada" por essa coluna é inválida; a evidência documental não fica auditável.
+- **R6 - Expiração é preguiçosa.** `expireReservations` roda só em `getUpcomingScreenings`, `getManagedScreenings`, `getPublicOrder`, `createReservation`, `cancelUserOrder`, `settleOrder`, `getAdminOrders` e `getUserOrders` - não em `getAdminSummary`, `getDailyReport` nem `getReportSeries`. `status='held'` pode estar vencido; sempre normalizar com `expires_at`.
+- **R7 - Retenção perde o vínculo na exclusão de conta.** `deleteOwnAccount` (`lib/server/accounts.ts`) faz `user_id = NULL` e anonimiza o comprador; a migration 0006 usa `ON DELETE SET NULL`. Correto por LGPD, mas recompra/retenção histórica subcontam contas excluídas. É limitação documentada, não bug.
+- **R8 - Não existe cancelamento/estorno de pedido pago.** `releaseHeldOrder` só aceita `held`; não há status `refunded`. A receita é bruta para sempre e devoluções operacionais não são representáveis.
+- **R9 - Total do pedido e itens são independentes.** `cinema_orders.total_cents`, `cinema_order_items.price_cents` e `cinema_seats.price_cents` não têm CHECK/trigger de igualdade entre si. Um bug de escrita pode divergir sem o banco reclamar.
+- **R10 - Capacidade é denormalizada.** `cinema_screenings.seat_capacity` × contagem real em `cinema_seats`: `createScreening`/`updateScreeningSeats` sincronizam, mas não há constraint. Ocupação usa a capacidade declarada como denominador.
+- **R11 - Sem índice de análise em `paid_at`/`checked_in_at`.** `cinema_orders` tem índices de sessão/status/expiração e `user_id`; relatórios por data varrem a tabela. Irrelevante hoje, risco de latência em escala.
+- **R12 - Identidade de cliente é fraca.** `buyer_email` é opcional e não há chave natural de cliente; telefone é texto de 13 dígitos. Deduplicação e retenção de convidado não são confiáveis sem conta.
+- **R13 - Ação de bilheteria não tem autor.** Pagamento, check-in e cancelamento gravam só timestamp; `cinema_account_audit` cobre contas, não caixa. Não há como investigar divergência de caixa por operador.
+- **R14 - A programação esconde o passado.** `getManagedScreenings` filtra `starts_at > NOW()`: receita/ocupação de sessões passadas não aparecem no painel, só no CSV limitado (R1).
+
+## 7. Consultas propostas e validação
+
+### 7.1 Reconciliação de integridade
+
+```sql
+-- 1) total do pedido difere da soma dos itens
+SELECT o.id, o.total_cents, COALESCE(i.items_sum, 0) AS items_sum
+FROM cinema_orders o
+LEFT JOIN (SELECT order_id, SUM(price_cents) AS items_sum
+           FROM cinema_order_items GROUP BY order_id) i ON i.order_id = o.id
+WHERE o.status = 'paid' AND o.total_cents <> COALESCE(i.items_sum, 0);
+
+-- 2) pedido pago sem assento vendido
+SELECT o.id, o.total_cents
+FROM cinema_orders o
+LEFT JOIN cinema_seats s ON s.reservation_order_id = o.id AND s.state = 'sold'
+WHERE o.status = 'paid'
+GROUP BY o.id
+HAVING COUNT(s.seat_code) = 0;
+
+-- 3) assento vendido vinculado a pedido não pago
+SELECT DISTINCT o.id, o.status
+FROM cinema_seats s JOIN cinema_orders o ON o.id = s.reservation_order_id
+WHERE s.state = 'sold' AND o.status <> 'paid';
+
+-- 4) consistência temporal
+SELECT id FROM cinema_orders WHERE status = 'paid' AND paid_at IS NULL;
+SELECT id FROM cinema_orders WHERE paid_at < created_at;
+SELECT COUNT(*) AS held_vencido FROM cinema_orders WHERE status = 'held' AND expires_at <= NOW();
+SELECT COUNT(*) AS assento_held_vencido FROM cinema_seats WHERE state = 'held' AND hold_expires_at <= NOW();
+
+-- 5) capacidade declarada x mapa real
+SELECT sc.id, sc.seat_capacity, COUNT(s.seat_code) AS assentos
+FROM cinema_screenings sc LEFT JOIN cinema_seats s ON s.screening_id = sc.id
+GROUP BY sc.id
+HAVING sc.seat_capacity <> COUNT(s.seat_code);
+
+-- 6) meia acima da cota (40% da capacidade)
+SELECT sc.id, sc.seat_capacity, FLOOR(sc.seat_capacity * 0.4) AS cota,
+  COUNT(*) FILTER (WHERE s.state IN ('held','sold') AND s.ticket_type = 'half') AS meias_usadas
+FROM cinema_screenings sc JOIN cinema_seats s ON s.screening_id = sc.id
+GROUP BY sc.id
+HAVING COUNT(*) FILTER (WHERE s.state IN ('held','sold') AND s.ticket_type = 'half') > FLOOR(sc.seat_capacity * 0.4);
+```
+
+### 7.2 Séries e funil canônicos (proposta de relatório)
+
+```sql
+-- Série diária por INGRESSO (substitui a série atual por pedido)
+SELECT to_char(d.dia AT TIME ZONE 'America/Sao_Paulo', 'YYYY-MM-DD') AS dia,
+  COUNT(DISTINCT o.id) AS pedidos,
+  COUNT(i.seat_code) AS ingressos,
+  COUNT(*) FILTER (WHERE i.ticket_type = 'half') AS meias,
+  COALESCE(SUM(i.price_cents), 0) AS receita_centavos
+FROM generate_series($1::timestamptz, $1::timestamptz + make_interval(days => $2::int) - INTERVAL '1 day', INTERVAL '1 day') AS d(dia)
+LEFT JOIN cinema_orders o
+  ON o.status = 'paid' AND o.paid_at >= d.dia AND o.paid_at < d.dia + INTERVAL '1 day'
+LEFT JOIN cinema_order_items i ON i.order_id = o.id
+GROUP BY d.dia ORDER BY d.dia;
+
+-- Funil por coorte de pré-reserva (desfecho normalizado)
+WITH coorte AS (
+  SELECT id,
+    CASE WHEN status = 'paid' THEN 'pago'
+         WHEN status = 'cancelled' THEN 'cancelado'
+         WHEN status = 'held' AND expires_at > NOW() THEN 'ativo'
+         ELSE 'expirado' END AS desfecho
+  FROM cinema_orders
+  WHERE created_at >= $1::timestamptz AND created_at < $2::timestamptz
+)
+SELECT desfecho, COUNT(*) FROM coorte GROUP BY desfecho ORDER BY desfecho;
+
+-- Ocupação e no-show de sessões passadas
+SELECT sc.id, sc.starts_at, sc.seat_capacity,
+  COUNT(*) FILTER (WHERE s.state = 'sold') AS vendidos,
+  ROUND(100.0 * COUNT(*) FILTER (WHERE s.state = 'sold') / NULLIF(sc.seat_capacity, 0), 1) AS ocupacao_pct
+FROM cinema_screenings sc LEFT JOIN cinema_seats s ON s.screening_id = sc.id
+WHERE sc.starts_at < NOW()
+GROUP BY sc.id ORDER BY sc.starts_at DESC;
+
+SELECT COUNT(*) FILTER (WHERE o.checked_in_at IS NULL) AS nao_retirados,
+       COUNT(*) AS pagos
+FROM cinema_orders o JOIN cinema_screenings sc ON sc.id = o.screening_id
+WHERE o.status = 'paid' AND sc.starts_at < NOW() - INTERVAL '2 hours';
+
+-- Recompra (somente contas)
+SELECT user_id, COUNT(*) AS pedidos_pagos,
+  COUNT(DISTINCT date_trunc('month', paid_at AT TIME ZONE 'America/Sao_Paulo')) AS meses_com_compra,
+  MIN(paid_at) AS primeiro, MAX(paid_at) AS ultimo
+FROM cinema_orders
+WHERE status = 'paid' AND user_id IS NOT NULL
+GROUP BY user_id;
+```
+
+### 7.3 Validação no banco local (dados sintéticos, 2026-12-23)
+
+Execução somente leitura via PGlite sobre `.local-db`: 395 sessões, 1.989 pedidos (431 pagos, 1.079 cancelados, 479 expirados), 2.746 itens, 3.532 assentos, 205 contas.
+
+- Integridade: **zero violações** nas checagens 1-6 (total × itens, pago × assento vendido, vendido × pago, datas, capacidade, cota de meia, held vencido).
+- R2 quantificado: 431 pedidos pagos = **861 ingressos** (2,00 por pedido); 375 pedidos retirados = **750 ingressos**. O relatório atual mostraria 375 no lugar de 750.
+- R1 quantificado: a janela de 24h esconderia **3 de 431** pedidos pagos e **R$ 180,00 de R$ 27.160,00** (2.698.000 × 2.716.000 centavos).
+- Mix de meia: 364 de 861 ingressos pagos (42,3%). A cota é por sessão, não global - não é violação por si só.
+- Recompra: apenas 1 pedido pago vinculado a conta; 0 contas recorrentes. Amostra sem valor de negócio.
+- Ressalva: o banco local contém dados de demonstração/e2e, não verdade de negócio. Serve para provar que as consultas rodam, não para conclusões de mercado.
+
+## 8. Lacunas de instrumentação
+
+- **G1** Sem série de KPIs por ingresso (o painel só conta pedidos).
+- **G2** Sem eventos de funil além do pedido (visita, seleção de assento, início de checkout) - não dá para medir abandono antes da pré-reserva.
+- **G3** Sem `cancelled_at`/`expired_at`: não há quando o pedido morreu, só `expires_at`.
+- **G4** Sem modelo de estorno/devolução (R8).
+- **G5** Check-in por pedido, não por assento: retirada parcial não é representável.
+- **G6** Sem autor da ação de bilheteria (R13).
+- **G7** Sem persistência da conferência documental de meia (R5).
+- **G8** Cliente convidado sem identidade; e-mail opcional e sem consentimento de marketing.
+- **G9** Sem snapshot histórico/warehouse. Mitigante: sessões com pedidos não podem ser excluídas e o mapa não muda com pedidos, então o passado é reconstruível das tabelas vivas.
+- **G10** Nenhuma checagem de qualidade de dados no `npm run verify`.
+- **G11** Sem exportação/relatório de ocupação por sessão (só a tela).
+- **G12** Sem definição de retenção de conta: `cinema_user_sessions` expira em 8h e não há `last_seen_at`.
+
+## 9. Ritual de dados
+
+1. Toda métrica nova é definida aqui **antes** de entrar em dashboard, relatório ou CSV.
+2. Antes de publicar número: rodar a reconciliação da seção 7.1. Divergência > 0 é incidente, não arredondamento.
+3. Cada ciclo registra em `company/reports/dados.md`; propostas de código vão ao CEO (`company/inbox/ceo.md`), nunca direto na área de outro cargo.
+4. Próxima revisão obrigatória: quando houver o primeiro dado real de bilheteria - definir baseline da métrica-norte e revisar as definições com números reais.

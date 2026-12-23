@@ -1,0 +1,15 @@
+node_modules
+.next
+.next-pglite
+out
+.local-db
+.env*.local
+.env
+.env.*
+!.env.example
+backups
+
+# artefatos de runtime locais
+.local-db*
+.qa-e2e-server.*
+tsconfig.tsbuildinfo
