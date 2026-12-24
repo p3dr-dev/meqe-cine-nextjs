@@ -4,7 +4,8 @@ Dono: Head de Dados/Analytics (`dados`) · Cadência: toda segunda · Fuso: Amer
 
 ## Regras
 
-- Nenhum número sem query e sem reconciliação (`METRICS.md` §7.1). Divergência > 0 é incidente, não arredondamento.
+- Nenhum número sem query e sem reconciliação (`METRICS.md` §7.1 e §11 - P0-3 pedidos x ingressos). Divergência painel/CSV x SQL > 0 em qualquer célula é incidente, não arredondamento.
+- Toda semana publica a janela exata (fuso America/Sao_Paulo, início/fim) junto de cada número; número sem janela não entra na pauta.
 - Definição de métrica só muda em `METRICS.md` e no relatório da semana.
 - Sem 2 semanas de baseline, o objetivo é achar baseline, não otimizar.
 - Meta não se inventa: baseline primeiro, meta depois, com hipótese explícita.
@@ -24,16 +25,22 @@ Dono: Head de Dados/Analytics (`dados`) · Cadência: toda segunda · Fuso: Amer
 
 | Campo | Valor |
 |---|---|
-| Semana | AAAA-MM-DD a AAAA-MM-DD |
+| Semana (seg-dom SP) | AAAA-MM-DD a AAAA-MM-DD |
+| Janela das queries (Q-CANON-1 $1/$2) | |
 | Norte: ingressos pagos | |
 | vs semana anterior | |
-| Receita realizada (R$) | |
-| Pedidos pagos / ingressos pagos | |
+| Receita realizada (centavos) | |
+| Pedidos pagos | |
+| Ingressos pagos | |
+| Pedidos retirados | |
+| Ingressos retirados | |
 | Conversão corrente / madura | |
 | Ocupação por capacidade / média por sessão | |
 | Mix de meia | |
 | No-show (pagos sem check-in) | |
-| Reconciliação (violações) | |
+| Reconciliação §7.1 (violações) | |
+| Reconciliação P0-3 §11 Q-CANON-4 (violações) | |
+| Divergência painel/CSV x SQL (por coluna) | |
 | Maior insight | |
 | Decisão da semana | |
 | Dono / prazo | |
@@ -42,8 +49,20 @@ Dono: Head de Dados/Analytics (`dados`) · Cadência: toda segunda · Fuso: Amer
 
 - Integridade: `METRICS.md` §7.1.
 - Série diária por ingresso, funil, ocupação, no-show, recompra e série por sessão: `METRICS.md` §7.2.
+- Reconciliação P0-3 (pedidos x ingressos, 6 colunas canônicas): `METRICS.md` §11 (Q-CANON-1 série, Q-CANON-2 agregado, Q-CANON-3 resumo, Q-CANON-4 integridade).
 - Resumo do painel: `/api/admin/resumo?periodo=today|week|all`; relatório: `/api/admin/relatorio?dias=7&format=csv`.
+
+## Checklist de publicação (antes de qualquer número sair)
+
+- [ ] Janela SP registrada (início/fim e $1/$2 da Q-CANON-1) e idêntica entre SQL, painel e CSV.
+- [ ] Q-CANON-4 e §7.1 rodadas: todas as violações = 0 (senão: incidente registrado, número não publicado).
+- [ ] Painel/CSV x SQL conferidos célula a célula nas 6 colunas canônicas: divergência = 0 por coluna (após entrega do Backend P0-3; antes, divergência esperada registrada em `METRICS.md` §11.7).
+- [ ] Pedidos de teste excluídos - só vale quando `source`/`is_test` existir no pedido (proposta na inbox do CEO); até lá, toda semana declara explicitamente se o banco é real ou sintético/e2e.
+- [ ] 1 página preenchida (norte, apoio, guardrails, insight, decisão, dono/prazo) e decisão levada ao CEO para o BOARD.
 
 ## Registro semanal (append-only, mais recente no topo)
 
-(preencher toda segunda)
+(preencher toda segunda. Primeira semana com dado real de bilheteria vira a baseline da métrica-norte - `METRICS.md` §4; semana sintética/e2e é ensaio do ritual, nunca baseline.)
+
+| Semana | Norte (ingressos pagos) | Divergência P0-3 | Decisão |
+|---|---|---|---|

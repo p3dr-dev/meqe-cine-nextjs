@@ -48,3 +48,51 @@ Evidência: `components/AdminDashboard.tsx:782`, `app/api/admin/relatorio/route.
 - **A - Backend:** campos nas APIs e CSV.
 - **B - Frontend:** cards, pills e ajuda.
 - **C - QA + Dados:** reconciliação no dataset local e teste de regressão.
+## 8. Quebra executável do ciclo 1 de Produto (2026-12-24)
+
+Fundamento: decisão do BOARD de 2026-12-24 - Backend primeiro (API canônica), Frontend em seguida (UI), QA cobre regressão (CA-6) e Dados reconcilia. Evidência de leitura em 2026-12-24; linhas podem derivar com edições das outras áreas.
+
+### 8.1 Contrato travado (não renomear sem nova decisão de Produto)
+
+| Campo | Significado canônico | Fonte |
+|---|---|---|
+| paidOrders | COUNT de pedidos pagos na janela de paid_at | cinema_orders |
+| paidTickets | COUNT de itens dos pedidos pagos na mesma janela | cinema_order_items via pedidos pagos |
+| checkedInOrders | COUNT de pedidos com checked_in_at na janela | cinema_orders |
+| checkedInTickets | COUNT de itens dos pedidos retirados na janela (hoje conta pedidos: é o bug) | cinema_order_items via pedidos retirados |
+
+Relatório (série e diário) expõe os quatro. Resumo do painel expõe os quatro por simetria, mesmo que o card de ingressos retirados no KPI fique para depois (ver F3). A mudança semântica de checkedInTickets é intencional e quebra quem lia o valor antigo como pedidos retirados: Backend e Frontend entram no mesmo checkpoint, sem período misto em produção.
+
+### 8.2 Backend (lib/server/booking.ts, app/api/admin/)
+
+- B1. getReportSeries (linhas 255-283 na leitura): acrescentar paidTickets e checkedInOrders e corrigir checkedInTickets para contar itens dos pedidos retirados, mantendo uma linha por dia e a janela de reportWindow (America/Sao_Paulo). Cuidado: contagem de pedidos e de itens em subconsultas/agregações separadas para não multiplicar pedido por item. Aceite: CA-1, CA-2, CA-5.
+- B2. getDailyReport (linhas 285-302): os mesmos quatro campos sobre a janela de dias, para o JSON de /api/admin/relatorio ficar idêntico à série agregada. Aceite: CA-1, CA-2, CA-5.
+- B3. getAdminSummary (linhas 304-348): acrescentar paidTickets, checkedInOrders e checkedInTickets ao AdminSummary, com o mesmo recorte de período hoje/semana/tudo já existente. Aceite: CA-1, CA-2, CA-5.
+- B4. app/api/admin/relatorio/route.ts (linhas 16-21): CSV com as 6 colunas canônicas data, receita_centavos, pedidos_pagos, ingressos_pagos, pedidos_retirados, ingressos_retirados, preservando BOM, separador ponto-e-vírgula e quebra CRLF atuais. Aceite: CA-3.
+- B5. app/api/admin/resumo/route.ts: já devolve o objeto de getAdminSummary (linha 13); confirmar por evidência que os campos novos passam sem filtro intermediário. Aceite: CA-1.
+- B6. Relatório do ciclo do Backend traz amostra real dos três payloads (série, diário, resumo) com os quatro campos e a conferência de que nenhum consumidor restante lê checkedInTickets como pedidos. Aceite: CA-4, CA-6.
+
+### 8.3 Frontend (components/AdminDashboard.tsx)
+
+- F1. Tipos: em DailyReport (linhas 44-52) tornar paidTickets e checkedInOrders obrigatórios (hoje opcionais porque o Backend ainda não entregou); no estado/função do resumo (linhas 153 e 354-358) tipar paidTickets, checkedInOrders e checkedInTickets. Aceite: CA-1, CA-2.
+- F2. Bloco Relatório (linhas 781-787): quatro rótulos lado a lado - pedidos pagos, ingressos pagos, pedidos retirados, ingressos retirados - substituindo a leitura atual em que ingressos retirados vinha do campo errado. Aceite: CA-1, CA-2, CA-4.
+- F3. KPIs (linhas 791-797): cards de pedidos pagos, ingressos pagos e pedidos retirados deixam de ser condicionais a typeof quando os campos forem obrigatórios. Não exibir card de ingressos retirados no KPI nesta entrega (o Relatório já o mostra); se o CEO quiser o KPI completo, o campo já virá de B3 e é uma linha a mais. Aceite: CA-1, CA-2.
+- F4. Bilheteria: a pill PEDIDO RETIRADO já existe (linha 1026) - manter. Falta o detalhe "(N ingressos)": usar o tamanho de items do pedido (tipo já expõe items) junto do texto de retirada (linha 1024). Renomear o botão de check-in (linha 1033) para "Retirar pedido (check-in)", deixando claro que a retirada é do pedido inteiro. Aceite: CA-4, CA-8.
+- F5. Ajuda no bloco Relatório com a definição curta: pedido é a compra de 1 a 10 assentos; ingresso é cada assento; retirado é o check-in do pedido. Sem link para arquivo .md (não é página do app). Aceite: CA-7.
+- F6. Estados de carregamento: manter o padrão de reticências atual enquanto dailyReport/resumo são null; nenhum número pode aparecer com rótulo errado antes da resposta. Aceite: CA-4.
+
+### 8.4 QA e Dados
+
+- Q1. Dataset determinístico de conferência: pedido pago de 1 assento, pedido pago de 3 assentos retirado, pedido pago de 2 assentos não retirado, e um held/cancelado fora das contagens de pago. Esperado: pedidos pagos 3, ingressos pagos 6, pedidos retirados 1, ingressos retirados 3. Aceite: CA-1, CA-2, CA-8.
+- Q2. API: assertivas sobre série, relatório diário e resumo com os quatro campos, em dia único e em 7 dias, cruzando com consulta SQL canônica de Dados. Aceite: CA-1, CA-2, CA-5.
+- Q3. CSV: baixar o relatório e conferir cabeçalho de 6 colunas e valores linha a linha contra Q2. Aceite: CA-3.
+- Q4. UI (scripts/ui-check.mjs): os quatro números visíveis no painel, o detalhe "(N ingressos)" na bilheteria e pedido de 1 assento mostrando 1 = 1. Aceite: CA-1, CA-2, CA-4, CA-8.
+- Q5. Auditoria por grep em booking.ts, nas rotas de relatório/resumo e no AdminDashboard: nenhum rótulo "ingressos" pode derivar de COUNT sobre cinema_orders. A saída vira evidência no relatório da QA. Aceite: CA-4, CA-6.
+- Q6. Suíte completa com evidência: npm.cmd run lint, types, npm.cmd test, test:e2e e test:ui. Runtime de teste da QA só em porta 3100+, encerrando o que abrir; porta 3000 é protegida. Aceite: CA-6.
+- D1. Dados: sobre o dataset local preservado, reconferir 431 pedidos pagos = 861 ingressos e 375 retirados = 750 ingressos já corrigidos; divergência painel/CSV contra a consulta canônica igual a zero. Se o dataset tiver sido resetado, vale o dataset determinístico de Q1. Aceite: CA-3, CA-6.
+- D2. Dados confirma que a definição canônica já está publicada em company/data/METRICS.md (linha 28 na leitura); nenhuma mudança de definição nesta entrega. Aceite: CA-7.
+
+### 8.5 Sequência e definição de pronto
+
+Ordem: B1-B5 e B6 devolvidos no relatório do Backend, depois F1-F6, em paralelo QA/Dados a partir da API pronta (Q2, Q3, D1 não esperam a UI). Pronto = CA-1 a CA-8 provados por Q1-Q6 e D1, com divergência zero (seção 6). Passos de git e checkpoint ficam com CTO/DevOps pela política do BOARD; esta spec não autoriza commit por outras áreas.
+

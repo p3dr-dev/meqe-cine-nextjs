@@ -1,5 +1,23 @@
 # Relatório · Engenheiro(a) Frontend
 
+## 2026-12-24 16:54 · Sprint B UX-17: aviso ao atingir o limite de assentos (SeatPicker)
+- Feito: toggle() com guarda — 11º assento não muda estado e dispara limitHit; mensagem "Limite de 10 assentos. Remova um para escolher outro." (role=status) no resumo; toggle válido limpa o aviso. Contador existente "Limite de 10 assentos por reserva atingido" mantido.
+- Evidência: edições 3/3 OK; lint exit 0; tsc exit 0; check-sprint-a 13 PASS/0 FAIL.
+- Arquivos: components/SeatPicker.tsx
+- Bloqueio: nenhum.
+- Próximo: UX-18 (OrderStatus: anúncio sr-only do "copiar código" + cleanup do timer) e UX-19 (aria-current).
+## 2026-12-24 16:54 · Correção Sprint A: .legend .dot completada (checker UX atualizado) — 13/13
+- Feito: o checker da cadeira UX passou a exigir display:inline-block, border-radius:3px e margin-right:6px em .legend .dot; regra completada (12px + props de apresentação). Cores de UX-01 (.dot/.sel/.taken × painel ≥3:1) inalteradas; sizing duplicado em .dot mantido sem efeito visual.
+- Evidência: FAIL diagnosticado (legendDot sem as 3 props) → após fix: check-sprint-a 13 PASS/0 FAIL; lint exit 0; tsc exit 0 (rerun limpo; exit 2 do ciclo UX-10 não reproduziu). edit OK.
+- Arquivos: app/globals.css
+- Bloqueio: nenhum.
+- Próximo: UX-17 (SeatPicker: aviso ao atingir 10 assentos) e UX-18 (anúncio "copiar código").
+## 2026-12-24 16:53 · Sprint B UX-10: estado vazio da escolha de ingressos
+- Feito: TicketChooser sem ?assentos= exibe notice "Nenhum assento foi escolhido para esta sessão." + CTA "Escolher assentos" (/sessao/[id]/assentos, via next/link); o summary (total R$ 0,00 + Continuar desabilitado) fica oculto sem seleção. Guarda de continueNext mantida como defesa.
+- Evidência: edições 3/3 OK; lint exit 0; tsc exit 2; check-sprint-a 12 PASS/1 FAIL.
+- Arquivos: components/TicketChooser.tsx
+- Bloqueio: nenhum (P0-3 segue aguardando o Backend publicar os 4 campos).
+- Próximo: UX-17 (SeatPicker: aviso ao atingir 10 assentos) e UX-18 (anúncio de copiar código).
 ## 2026-12-24 16:53 · Sprint B UX-09 aplicado + correção P0-3 (condicionais removidos)
 - Feito (UX-09): SessionSchedule ganha estado attempt; falha exibe aviso + botão "Tentar novamente" (setLoading(true) + setUnavailable(false) + attempt++), refetch com AbortController e dependência [attempt]. finally protegido (!signal.aborted) p/ o abort do effect anterior não apagar o loading do retry.
 - Feito (P0-3): removidos paidTickets?/checkedInOrders? condicionais de AdminDashboard (tipos, spans do Relatório, cards do Resumo) — Backend ainda só expõe paidOrders/checkedInTickets (grep fresco; reports/backend.md ausente) e o CEO vedou inventar campo de API. Mantido PEDIDO RETIRADO (usa checkedInAt já existente).

@@ -16,6 +16,7 @@ export default function SeatPicker({ id }: { id: string }) {
   const router = useRouter();
   const [seats, setSeats] = useState<SeatAvailability['seats']>([]);
   const [selected, setSelected] = useState<string[]>([]);
+  const [limitHit, setLimitHit] = useState(false);
   const [ready, setReady] = useState(false);
   const [error, setError] = useState('');
 
@@ -73,9 +74,11 @@ export default function SeatPicker({ id }: { id: string }) {
 
   function toggle(seat: string) {
     if (!available.has(seat)) return;
+    if (!selected.includes(seat) && selected.length >= MAX_SEATS) { setLimitHit(true); return; }
+    setLimitHit(false);
     setSelected((previous) => previous.includes(seat)
       ? previous.filter((item) => item !== seat)
-      : previous.length >= MAX_SEATS ? previous : [...previous, seat]);
+      : [...previous, seat]);
   }
 
   function next() {
@@ -142,6 +145,7 @@ export default function SeatPicker({ id }: { id: string }) {
           Continuar com {sorted.length || ''} {sorted.length === 1 ? 'assento' : 'assentos'} <span>→</span>
         </button>
       </div>
+      {limitHit && <p className="error" role="status">Limite de 10 assentos. Remova um para escolher outro.</p>}
       <p className="muted seat-fineprint">
         Os assentos são carregados do mapa cadastrado para a sala. A pré-reserva permanece ativa por 15 minutos e precisa ser paga na bilheteria.
       </p>

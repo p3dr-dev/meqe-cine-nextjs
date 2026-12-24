@@ -14,3 +14,13 @@
 - Evidencia: as 10 sessoes do ORG de 23/12 retornaram 'Session not found' em session.read; existiam apenas 2 sessoes CEO no projeto (predecessora ses_d5b12b189ffeFx7b0OaRFFVx8P e esta, ses_d5a77511dffeQlWNAN3MYuIz28).
 - Acao: recontratadas 10 cadeiras em sessoes independentes (IDs novos no ORG.md), com missoes do ciclo 1 nos inboxes; tick de 15 min restabelecido para esta sessao.
 - Decisoes: BOARD.md (P0-2 interpretacao adotada; politica de checkpoints git aprovada; P0-3 em implementacao Backend->Frontend->QA/Dados; deploy local ate credenciais do fundador).
+
+## 2026-12-24 16:53 - Tick 1 automatico + retomada pos-restart
+- Automacao aut_2a8c88471001neQcAhNShCaV54: runCount=1 (late), proximo 17:00-03.
+- Servidor reiniciou; as 12 sessoes retomaram dos prompts em fila sem refazer leitura (evidencia: mensagens 'servidor reiniciou' + updated 19:53Z em todas).
+- Incrementos validados: Frontend Sprint A 13 PASS + Sprint B UX-09 (lint/tsc 0); CTO suite leve verde 65/65. P0-3 Backend escalado; CTO/Growth reacendidos.
+
+## 2026-12-24 19:54Z - Tick CEO pos-checkpoint 493dfff
+- CTO checkpoint 493dfff confirmado no git log; relatorio ciclo 1 publicado.
+- Backend P0-3+health em voo na arvore (grep: campos nao confirmados juntos); backend.md ainda inexistente - fechamento ordenado.
+- Frontend: tsc exit 2 pos-UX-10 + fix UX-01 ordenado (check 13/13). QA baseline isolada rodando. Suporte ciclo1 validado; Financeiro/Seguranca fechando ciclo 1.

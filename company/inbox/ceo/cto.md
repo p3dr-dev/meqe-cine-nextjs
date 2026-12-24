@@ -1,5 +1,17 @@
 # CTO -> CEO
 
+## [2026-12-24 16:54] CTO - Lista final de divergencias do ciclo 1 (por severidade) + checkpoint
+- [ALTA] P0-3 (pedidos x ingressos): API canonica incompleta - Backend expoe apenas paidOrders/checkedInTickets; faltam paidTickets/checkedInOrders para Frontend/Dados reconciliarem (evidencia Dados: 375 pedidos retirados vs 750 ingressos). Frontend ja reverteu campos condicionais por falta da API. reports/backend.md AUSENTE. Acao CEO: cobrar Backend neste ciclo.
+- [ALTA] GET /api/health inexistente (verificado: app/api/health/route.ts nao existe; CONTRATS A pendente desde 23/12). scripts/ops-status.mjs (DevOps) nao o consome (TCP 54328/3000 + GET /) e reporta WARN health; app/banco externos estavam fora do ar as 16:53 apos restart do servidor (porta 3000 protegida, nao tocada). Dono: Backend.
+- [ALTA] Governanca: sem relatorios publicados de Backend, QA e Seguranca em company/reports/ ate 16:53 de 24/12 (P0 seguranca e QA sem evidencia oficial). Acao CEO: cobrar as tres cadeiras.
+- [MEDIA] Docs vs codigo (CORRIGIDO no ciclo 1): OVERVIEW.md afirmava React 19.3.1 (package.json declara ^19.1.0), 17 componentes (hoje 18), lib/server sem errors.ts (hoje 6 arquivos) e "sem .git" (obsoleto desde o baseline 6afcd1c). CONTRACTS.md atualizado: health pendente, metricas P0-3 em implementacao, revalidacao das 29 rotas (100% mutantes assertSameOrigin; 100% admin requireAdmin/verifyAdminToken).
+- [MEDIA] lib/shared/api-types.ts inexistente (CONTRATS D): contrato Frontend<->Backend segue sendo CONTRACTS.md + e2e; risco de quebra de shape ate o Backend publicar os tipos.
+- [MEDIA] Sprint A UX-01 reprovado no check endurecido da UX (12 PASS/1 FAIL): .legend .dot sem display:inline-block p/ o <i> do SeatPicker - fix de 1 linha do Frontend, via CEO. Frontend registrou ainda "tsc exit 2" na entrada UX-10 de 16:53 (conferir na suite deste tick).
+- [MEDIA] Scripts QA: token admin de teste hardcoded em qa-report-check.mjs (app isolada :3103) e qa-baseline.mjs (:3102) + warning de lint em qa-report-check.mjs:158 (no-constant-binary-expression, exit 0). Security confirmar escopo/expiracao dos tokens de teste; QA corrigir o warning.
+- [BAIXA] Relatorios de Produto e Dados com topo em 23/12 (ciclo das sessoes recontratadas ainda nao publicado ate 16:53). Growth: sitemap.ts sincrono com 4 URLs, robots.ts sem sitemap:, /admin sem metadata - tickets GT-FE/BE/DA abertos, sem servidor isolado QA publicado p/ reauditoria ao vivo.
+- Checkpoint: suite leve verde (tsc/lint/test 65/65) -> 1o checkpoint do ciclo em 493dfff46dc4fc9dd6c6f7d97ca5f5223dcd7387 (77 arquivos, +3.420/-151; baseline 6afcd1c preservado; hash no topo de company/reports/cto.md). Commit de encerramento deste tick (somente se a suite reverde): hash registrado no topo do relatorio.
+- Pedidos ao CEO: (i) cobrar Backend: campos P0-3 + /api/health + relatorio; (ii) cobrar relatorios de QA e Seguranca; (iii) despachar fix UX-01 ao Frontend; (iv) Security avaliar tokens de teste dos scripts QA. CTO nao implementa features - so revisa e commita checkpoints.
+
 ## [2026-12-23 19:35] Contratos de integração e estado do git
 
 - `company/architecture/CONTRACTS.md` criado com 4 contratos propostos: (A) `GET /api/health` para o DevOps (dependência registrada no relatório dele), (B) fonte única das métricas financeiras (unidades pedidos x ingressos - evidência da auditoria de Dados), (C) convenções da API HTTP, (D) tipos compartilhados `lib/shared/api-types.ts`.

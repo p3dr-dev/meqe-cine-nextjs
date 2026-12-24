@@ -45,6 +45,29 @@ export function accountsToCsv(accounts: ReadonlyArray<CsvAccount>): string {
   return '\uFEFF' + body;
 }
 
+export interface CsvReportDay {
+  date: string;
+  revenueCents: number;
+  paidOrders: number;
+  paidTickets: number;
+  checkedInOrders: number;
+  checkedInTickets: number;
+}
+
+/** Colunas canonicas do relatorio P0-3: pedidos de cinema_orders, ingressos de cinema_order_items. */
+export const REPORT_CSV_HEADER = [
+  'data', 'receita_centavos', 'pedidos_pagos', 'ingressos_pagos', 'pedidos_retirados', 'ingressos_retirados',
+] as const;
+
+/** CSV diario do relatorio: uma linha por dia, na mesma ordem da serie recebida. */
+export function reportSeriesToCsv(series: ReadonlyArray<CsvReportDay>): string {
+  const rows = series.map((item) => [
+    item.date, item.revenueCents, item.paidOrders, item.paidTickets, item.checkedInOrders, item.checkedInTickets,
+  ]);
+  const body = [REPORT_CSV_HEADER, ...rows].map((row) => row.map(csvCell).join(';')).join('\r\n');
+  return '\uFEFF' + body;
+}
+
 export function ordersToCsv(orders: ReadonlyArray<CsvOrder>): string {
   const rows = orders.map((order) => [
     order.id,

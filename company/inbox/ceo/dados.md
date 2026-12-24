@@ -8,3 +8,13 @@
 - Evidência (banco local sintético, 2026-12-23): 431 pedidos pagos = 861 ingressos; 375 retiradas = 750 ingressos; a janela do CSV esconderia 3 de 431 pedidos e R$ 180,00 de R$ 27.160,00.
 - Decisão necessária: autorizar os pedidos 1 e 2 para a fila do Backend; o 3 entra no roadmap de produto.
 - Bloqueio: nenhum; sigo auditando séries por sessão e qualidade dos dados.
+
+## [2026-12-24 16:54] Dados - Proposta ao Backend (via CEO): `source`/`is_test` em `cinema_orders`
+- Contexto: sem marcador de origem/teste, todo KPI local é contaminado por pedidos e2e/seed/demo (METRICS.md §7.3, §10, §11; WEEKLY-REVIEW depende disso para "pedidos de teste não entram"). Hoje `cinema_orders` (migrations 0001-0009) não tem coluna de origem.
+- Pedido (dono: Backend, `database/` + `lib/server/booking.ts` + `app/api/`): nova migration aditiva com `source TEXT NOT NULL DEFAULT 'unknown' CHECK (source IN ('web','box_office','e2e','seed','import','unknown'))` e `is_test BOOLEAN NOT NULL DEFAULT FALSE` em `cinema_orders`; índice parcial `(created_at) WHERE is_test` só se volume justificar (hoje não: R11).
+- Preenchimento (sempre server-side, nunca do payload do cliente - campo enviado pelo cliente é ignorado): `createReservation` grava `source='web'` e `is_test=false` no fluxo público; scripts e2e/seed/importam gravam explicitamente `source`/`is_test=true` por parâmetro interno; venda de bilheteria=`box_office`. Ambiente: default seguro por env do servidor (`MEQE_ORDER_SOURCE`/`MEQE_IS_TEST`, lido só no servidor) para o banco local/QA nascer marcado, sem depender de disciplina do script.
+- Backfill: pedidos existentes ficam `source='unknown'`, `is_test=false` (não inventar origem); no `.local-db` atual (1.989 pedidos sintéticos) declarar nas notas que tudo é demo - o backfill real só com critério do CEO (ex.: janela/seed conhecido), nunca retroativo silencioso.
+- Uso nos KPIs: `getAdminSummary`, `getReportSeries`, `getDailyReport` (e Q-CANON-1/2/3 do METRICS §11) excluem `is_test=true` por padrão; coluna/filtro explícito no painel/CSV de pedidos para auditoria (operador vê teste só sob demanda). Sem mudar contrato externo além de campos aditivos novos.
+- Critérios de aceite: (1) pedido público novo = `web`/`false`; pedido e2e novo = `e2e`/`true`; (2) KPIs dos dois relatorios batem com SQL filtrado `AND NOT is_test` (divergência zero); (3) cliente não consegue forjar origem/teste via payload; (4) testes do Backend cobrem os 3 caminhos. QA valida com o dataset local.
+- Decisão necessária do CEO: autorizar a fila do Backend (pode ir junto do P0-3 ou logo depois) e confirmar os valores de `source` acima ou ajustar. Bloqueio: nenhum para Dados - §11 já está publicada com a ressalva sintético/e2e até lá.
+

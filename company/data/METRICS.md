@@ -1,8 +1,8 @@
 # Dados e Métricas - Meqe Cine
 
 Dono: Head de Dados/Analytics (`dados`) - área `company/data/` e `docs/data/`.
-Atualizado: 2026-12-23 19:13 (America/Sao_Paulo)
-Status: auditoria inicial da camada de dados. A instalação de produção começa vazia (`database/migrations/0002_initial_screenings.sql`); não há baseline histórico ainda. As consultas foram validadas no banco local de desenvolvimento/QA (dados sintéticos - seção 7.3).
+Atualizado: 2026-12-24 16:54 (America/Sao_Paulo)
+Status: auditoria inicial da camada de dados; §11 (reconciliação canônica P0-3) publicada em 2026-12-24, aguardando entrega do Backend para reconciliação painel/CSV x SQL (meta zero). A instalação de produção começa vazia (`database/migrations/0002_initial_screenings.sql`); não há baseline histórico ainda. As consultas foram validadas no banco local de desenvolvimento/QA (dados sintéticos - seção 7.3).
 
 ## 1. Entidades e grão
 
@@ -223,3 +223,118 @@ Execução somente leitura via PGlite sobre `.local-db`: 395 sessões, 1.989 ped
 - **Divergência a resolver - ocupação**: Produto diz "assentos pagos / capacidade das sessões já realizadas, ponderado por sessão"; aqui uso `SUM(assentos vendidos) / SUM(capacidade)` (ponderada por capacidade). A ponderada por capacidade responde "quanto da sala encheu"; a média por sessão responde "quão cheia é a sessão típica". Publicar as duas com sufixos `_capacidade` e `_sessao_media`.
 - **Lacuna comum**: Produto pede excluir pedidos de teste/E2E, mas `cinema_orders` não tem marcador de origem/teste e o e2e compartilha o banco local com o desenvolvimento. Sem marcador, qualquer número local é contaminado. Proposta: coluna `source`/`is_test` no pedido (Backend), preenchida por ambiente.
 - **Dependência**: guardrails de Produto (409 por 100 reservas, 5xx, p95) só existem quando houver instrumentação de eventos - cobertos pelas lacunas G2/G10 deste documento.
+
+## 11. Reconciliação canônica P0-3 - pedidos x ingressos (2026-12-24)
+
+Dono: Dados/Analytics. Fonte normativa: spec `company/product/specs/P0-3-pedidos-x-ingressos.md` §2 (definição canônica) e CA-1..CA-8. Estado em 2026-12-24: **Backend ainda não entregou** - `getReportSeries`/`getDailyReport` (`lib/server/booking.ts`) seguem expondo só `paidOrders` e `checkedInTickets` (= `COUNT(orders)` com `checked_in_at` na janela, abrigando o bug R2); `/api/admin/relatorio` (CSV) tem 4 colunas (`data;receita_centavos;pedidos_pagos;ingressos_retirados`); `/api/admin/resumo` não expõe `paidTickets`. Até a entrega, painel/CSV x SQL divergem por desenho (ver protocolo).
+
+### 11.1 Definições (6 colunas canônicas)
+
+| Coluna | Definição | Relógio da janela |
+|---|---|---|
+| `data` | dia SP (`AAAA-MM-DD`) | série de dias SP (generate_series) |
+| `receita_centavos` | `SUM(orders.total_cents)` de pedidos `paid` | `paid_at` na janela |
+| `pedidos_pagos` | `COUNT(orders)` `status='paid'` | `paid_at` na janela |
+| `ingressos_pagos` | `COUNT(cinema_order_items)` dos pedidos pagos | `paid_at` do pedido na janela |
+| `pedidos_retirados` | `COUNT(orders)` com `checked_in_at` na janela (spec §2, sem filtro de status) | `checked_in_at` na janela |
+| `ingressos_retirados` | `COUNT(itens)` dos pedidos retirados | `checked_in_at` do pedido na janela |
+
+Regra de ouro (spec §2): todo número rotulado "ingressos" vem de `cinema_order_items`, nunca de `COUNT(orders)`. Receita vem de `orders.total_cents` (não somar itens, para não multiplicar por fan-out do JOIN); a igualdade `total_cents = SUM(items.price_cents)` é checada na Q-CANON-4.
+
+### 11.2 Janela (America/Sao_Paulo)
+
+- Série/CSV: `$1` = início do dia SP como timestamptz (`'AAAA-MM-DDT00:00:00-03:00'`, exatamente o `start` de `reportWindow` em `booking.ts`) e `$2` = nº de dias (1..31). Dia = `[dia, dia + 1 day)`.
+- Resumo (`today`/`week`/`all`): início = `date_trunc('day'|'week', NOW() AT TIME ZONE 'America/Sao_Paulo') AT TIME ZONE 'America/Sao_Paulo'`; `all` = sem limite inferior. Mesma semântica de `getAdminSummary`.
+
+### 11.3 Q-CANON-1 - série diária (fonte da verdade do CSV e do painel)
+
+```sql
+-- $1: início da janela (meia-noite SP, ex.: '2026-12-24T00:00:00-03:00'); $2: dias (1..31)
+SELECT to_char(d.dia AT TIME ZONE 'America/Sao_Paulo', 'YYYY-MM-DD') AS data,
+  (SELECT COUNT(*) FROM cinema_orders o
+    WHERE o.status = 'paid' AND o.paid_at >= d.dia AND o.paid_at < d.dia + INTERVAL '1 day') AS pedidos_pagos,
+  (SELECT COUNT(*) FROM cinema_orders o JOIN cinema_order_items i ON i.order_id = o.id
+    WHERE o.status = 'paid' AND o.paid_at >= d.dia AND o.paid_at < d.dia + INTERVAL '1 day') AS ingressos_pagos,
+  (SELECT COUNT(*) FROM cinema_orders o
+    WHERE o.checked_in_at >= d.dia AND o.checked_in_at < d.dia + INTERVAL '1 day') AS pedidos_retirados,
+  (SELECT COUNT(*) FROM cinema_orders o JOIN cinema_order_items i ON i.order_id = o.id
+    WHERE o.checked_in_at >= d.dia AND o.checked_in_at < d.dia + INTERVAL '1 day') AS ingressos_retirados,
+  (SELECT COALESCE(SUM(o.total_cents), 0) FROM cinema_orders o
+    WHERE o.status = 'paid' AND o.paid_at >= d.dia AND o.paid_at < d.dia + INTERVAL '1 day') AS receita_centavos
+FROM generate_series($1::timestamptz,
+                     $1::timestamptz + make_interval(days => $2::int) - INTERVAL '1 day',
+                     INTERVAL '1 day') AS d(dia)
+ORDER BY d.dia;
+```
+
+### 11.4 Q-CANON-2 - agregado da janela inteira (conferência de totais)
+
+```sql
+SELECT
+  (SELECT COUNT(*) FROM cinema_orders o
+    WHERE o.status='paid' AND o.paid_at >= $1::timestamptz
+      AND o.paid_at < $1::timestamptz + make_interval(days => $2::int)) AS pedidos_pagos,
+  (SELECT COUNT(*) FROM cinema_orders o JOIN cinema_order_items i ON i.order_id = o.id
+    WHERE o.status='paid' AND o.paid_at >= $1::timestamptz
+      AND o.paid_at < $1::timestamptz + make_interval(days => $2::int)) AS ingressos_pagos,
+  (SELECT COUNT(*) FROM cinema_orders o
+    WHERE o.checked_in_at >= $1::timestamptz
+      AND o.checked_in_at < $1::timestamptz + make_interval(days => $2::int)) AS pedidos_retirados,
+  (SELECT COUNT(*) FROM cinema_orders o JOIN cinema_order_items i ON i.order_id = o.id
+    WHERE o.checked_in_at >= $1::timestamptz
+      AND o.checked_in_at < $1::timestamptz + make_interval(days => $2::int)) AS ingressos_retirados,
+  (SELECT COALESCE(SUM(total_cents),0) FROM cinema_orders o
+    WHERE o.status='paid' AND o.paid_at >= $1::timestamptz
+      AND o.paid_at < $1::timestamptz + make_interval(days => $2::int)) AS receita_centavos;
+-- Variante "tudo" (resumo all): remover os limites de janela das 5 subconsultas.
+```
+
+### 11.5 Q-CANON-3 - resumo do painel (today/week/all) com paidTickets
+
+```sql
+WITH period AS (
+  SELECT CASE $1 WHEN 'today' THEN date_trunc('day', NOW() AT TIME ZONE 'America/Sao_Paulo') AT TIME ZONE 'America/Sao_Paulo'
+                 WHEN 'week'  THEN date_trunc('week', NOW() AT TIME ZONE 'America/Sao_Paulo') AT TIME ZONE 'America/Sao_Paulo'
+                 ELSE NULL END AS start)
+SELECT
+  (SELECT COUNT(*) FROM cinema_orders, period
+    WHERE status='paid' AND (period.start IS NULL OR paid_at >= period.start)) AS pedidos_pagos,
+  (SELECT COUNT(*) FROM cinema_orders o JOIN cinema_order_items i ON i.order_id=o.id, period
+    WHERE o.status='paid' AND (period.start IS NULL OR o.paid_at >= period.start)) AS ingressos_pagos,
+  (SELECT COALESCE(SUM(total_cents),0) FROM cinema_orders, period
+    WHERE status='paid' AND (period.start IS NULL OR paid_at >= period.start)) AS receita_centavos;
+```
+
+### 11.6 Q-CANON-4 - integridade específica do P0-3 (tudo zero)
+
+```sql
+SELECT
+  (SELECT COUNT(*) FROM cinema_orders o WHERE o.status='paid'
+     AND NOT EXISTS (SELECT 1 FROM cinema_order_items i WHERE i.order_id=o.id)) AS pagos_sem_itens,
+  (SELECT COUNT(*) FROM cinema_orders o
+     JOIN (SELECT order_id, SUM(price_cents) AS s FROM cinema_order_items GROUP BY order_id) x
+       ON x.order_id=o.id
+     WHERE o.status='paid' AND o.total_cents <> x.s) AS pagos_total_diverge_itens,
+  (SELECT COUNT(*) FROM cinema_orders
+     WHERE checked_in_at IS NOT NULL AND status <> 'paid') AS retirados_nao_pagos;
+```
+
+`retirados_nao_pagos > 0` invalida a leitura de `pedidos_retirados` sem status (spec §2) e é incidente: ou o check-in vazou para pedido não pago, ou a definição precisa de filtro `status='paid'` aprovado por CEO/Produto antes de publicar.
+
+### 11.7 Protocolo de reconciliação painel/CSV x SQL (meta: divergência zero)
+
+1. Rodar Q-CANON-1 para a mesma janela do CSV (`dia`/`dias` de `/api/admin/relatorio`) e Q-CANON-3 para o período do painel (`today`/`week`/`all`).
+2. Comparar célula a célula: 6 colunas x N dias (CSV) e `paidOrders`/`paidTickets`/`revenueCents` (resumo). Divergência = `valor_api - valor_sql` por célula; qualquer != 0 = incidente (§9), nunca arredondamento.
+3. Rodar Q-CANON-4 e §7.1: qualquer não-zero bloqueia a publicação do número.
+4. Registrar na revisão semanal: janela, valores SQL, valores API, divergência por coluna (template em `WEEKLY-REVIEW.md`).
+5. Cobertura mínima (CA-8): pedido de 1 assento => 1 pedido = 1 ingresso nas duas contagens.
+
+**Divergência esperada hoje (pré-entrega do Backend, banco local, janela completa):** `ingressos_retirados` do relatório = 375 (pedidos) vs 750 canônico (SQL) => divergência -375 (-50,0%); colunas `ingressos_pagos` e `pedidos_retirados` ausentes no CSV e `paidTickets` ausente no resumo = divergência estrutural. Meta zero só é exigível após o Backend expor os 4 campos (spec §3A).
+
+### 11.8 Validação executada (somente leitura, cópia local do `.local-db` via PGlite, 2026-12-24 ~16:53 SP)
+
+- Q-CANON-1 com `$1='2026-12-12T00:00:00-03:00'`, `$2=13`: 13 dias; somas = 431 pedidos pagos, 861 ingressos pagos, 375 pedidos retirados, 750 ingressos retirados, receita 2.716.000 centavos (R$ 27.160,00) - idênticas ao agregado direto (Q-CANON-2 sem janela) e ao §7.3.
+- Dias com movimento: 12/12 (92/184 pagos, 37/74 retirados), 13/12 (6/11, 5/10), 19/12 (21/42, 21/42), 20/12 (56/112, 56/112), 21/12 (152/304, 152/304), 22/12 (104/208, 104/208). Todo pedido pago tem exatamente 2,00 ingressos em média nesse dataset sintético - não usar como baseline de negócio (§7.3).
+- Q-CANON-4: `pagos_sem_itens=0`, `pagos_total_diverge_itens=0`, `retirados_nao_pagos=0`.
+- Q-CANON-3 (`today` em 24/12 = 0/0; `week` desde 21/12): 256 pedidos pagos = 512 ingressos pagos na semana corrente do dataset local.
+- Ressalva: banco local sintético (e2e/demo), não verdade de negócio; valida as consultas e o protocolo, não o mercado.

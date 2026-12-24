@@ -20,3 +20,11 @@ Detalhes: company/design/AUDIT.md · relatório da cadeira em company/reports/ux
 - Revalidação do snapshot: `--panel` atual `#171112` (spec `#152119`; razões sobem, script conservador ok) · `.seat.taken #8d5149`=3,03:1 marginal (ponto da legenda `#a06b62` aceito como clareamento; mexer no assento = sua decisão, fora do Sprint A) · cartaz `#ffffffc9→#fff` pelo Frontend aprovado (medição 8,24:1 assume opaco).
 - Checklist completo de medição 360/768/1280 + teclado + navegadores: company/design/sprint-a-review.md. Revisão visual final só fecha com essas medições (Frontend/QA, servidor deles — não toquei na 3000).
 - Ciclo 2 em seguida: check endurecido (exige o fix) + errata na SPECS.md.
+
+## UX · 24/12 16:53 · Continuação CEO: patch corrigido publicado — 1 delta obrigatório p/ despachar
+- Publicado: company/design/sprint-a-patch-corrigido.md (patch exato corrigido + deltas vs. globals.css aplicado às 13:01 + checklist visual 360/768/1280 na seção final do arquivo).
+- ÚNICO delta obrigatório (despachar ao Frontend): UX-01 — `.legend .dot{width:12px;height:12px;border:1px solid transparent}` → `.legend .dot{width:12px;height:12px;display:inline-block;border-radius:3px;margin-right:6px;border:1px solid transparent}`. Motivo: <i> inline no SeatPicker; sem inline-block o ponto 12px não renderiza.
+- Delta condicional (só com seu OK, não despachar antes): `.seat.taken` border `#8d5149`→`#a06b62` (3,03→4,24:1) — divergência 2, fora do Sprint A.
+- Sem delta: divergência 1 (--panel #171112, só recálculo: 3,64/4,24/10,89:1) e 3 (cartaz já #fff aplicado); UX-02..06 já no texto corrigido.
+- Evidência: check endurecido hoje → 12 PASS/1 FAIL (só UX-01), exit 1; com o script original o Frontend reporta (e eu conferi) 13/13. Após o delta nº 1, espero 13/13 no endurecido.
+- Checklist de medição 360/768/1280 + teclado + navegadores está no patch corrigido (execução Frontend/QA; reviso as evidências). Não editei código nem acessei a porta 3000.

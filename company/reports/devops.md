@@ -1,5 +1,12 @@
 # Relatório - Head de DevOps/SRE
 
+## [2026-12-24 16:53] DevOps/SRE - ciclo 2: lint verde, zero tarefa agendada, dump 23/12 restaurável
+- Feito: auditoria read-only de tarefas agendadas; `npm.cmd run lint` da suíte; inventário git dos arquivos DevOps p/ checkpoint do CTO (sem commit); drill isolado também sobre o dump anterior (23/12); re-sondagem ops/health.
+- Evidência: schtasks filtrado por meqe/db-backup/ops-status = vazio (nada criado); lint exit 0 (oxlint app/components/lib/scripts); drill dump 23/12 PASS 11 tabelas/12.033 linhas contagens idênticas; git status DevOps = AM/A/MM (staging de terceiros, log topo `6afcd1c`); ops 19:53Z inalterado: 3 FAIL externos, health WARN, `app/api/` sem `health`.
+- Arquivos: nenhum novo neste ciclo além deste relatório (company/reports/devops.md); scripts/docs do ciclo 1 já inventariados pelo git.
+- Bloqueio: idem ciclo 1 - :3000 externa fora do ar (protegida), rota health pendente do Backend, credenciais Vercel do Pedro; checkpoint git exige suíte verde + validação do CTO (não executado por mim).
+- Próximo: ciclo 3 - assim que o Backend entregar `/api/health`, testar o contrato em app efêmero próprio na porta 3101 com cópia isolada do banco (sem tocar a :3000) e fechar o consumo no ops-status ao vivo; se a :3000 externa voltar, re-sondar antes.
+
 ## [2026-12-24 16:53] DevOps/SRE - ciclo 1 recontratação: backup fresco + restore isolado PASS
 - Feito: `ops-status` registrado; backup fresco do banco local via cópia isolada de `.local-db` (banco vivo fora do ar); drill de restore reutilizável criado e executado 2x em PGlite isolado vazio; contrato A cobrado do Backend via CEO; checklist Vercel mantido (deploy LOCAL).
 - Evidência: ops 19:53Z = 3 FAIL externos (:54328,:3000,GET /) + WARN health; dump `meqe-cine-2026-12-24T16-08-17.json` 11 tabelas/12.033 linhas (orders 1989, items 2746, audit 2926, users 205); drill PASS contagens idênticas nas 11 tabelas, portas 54329/54330 livres, 0 dirs `.local-db-restore-*` restantes; `app/api/health` ausente às 16:53.

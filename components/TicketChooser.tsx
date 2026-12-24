@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
+import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 
 type Kind = 'full' | 'half';
@@ -134,6 +135,12 @@ export default function TicketChooser({ id }: { id: string }) {
           Escolha o tipo de ingresso de cada assento. A meia-entrada depende de comprovação presencial e da cota disponível.
         </p>
         {loading ? <p className="muted" role="status">Conferindo a disponibilidade…</p> : null}
+        {!seats.length && (
+          <div className="notice">
+            <p className="mt-0">Nenhum assento foi escolhido para esta sessão.</p>
+            <Link className="btn" href={`/sessao/${id}/assentos`}>Escolher assentos</Link>
+          </div>
+        )}
         <div className="ticket-list">
           {seats.map((seat) => {
             // Sem escolha explícita o pedido usa inteira; a tela mostra o mesmo padrão.
@@ -194,16 +201,18 @@ export default function TicketChooser({ id }: { id: string }) {
         <div className="notice mt-18">
           A cota federal de meia-entrada é limitada a 40% dos ingressos disponíveis por evento. A documentação será conferida na bilheteria antes da confirmação do pagamento.
         </div>
-        <div className="summary">
-          <div>
-            <span className="muted">Total estimado</span>
-            <div className="price-line">{total.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}</div>
-            <small className="muted">Meias disponíveis: {loading ? '…' : halfRemaining}</small>
+        {seats.length > 0 && (
+          <div className="summary">
+            <div>
+              <span className="muted">Total estimado</span>
+              <div className="price-line">{total.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}</div>
+              <small className="muted">Meias disponíveis: {loading ? '…' : halfRemaining}</small>
+            </div>
+            <button className="btn" onClick={continueNext} disabled={loading || !!error || !seats.length}>
+              Continuar <span>→</span>
+            </button>
           </div>
-          <button className="btn" onClick={continueNext} disabled={loading || !!error || !seats.length}>
-            Continuar <span>→</span>
-          </button>
-        </div>
+        )}
         {error && <p className="error" role="alert">{error}</p>}
       </div>
       {modal && (

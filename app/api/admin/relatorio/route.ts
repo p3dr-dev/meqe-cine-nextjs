@@ -1,5 +1,5 @@
 import { getDailyReport, getReportSeries } from '@/lib/server/booking';
-import { csvCell } from '@/lib/shared/csv';
+import { reportSeriesToCsv } from '@/lib/shared/csv';
 import { errorResponse, jsonResponse } from '@/lib/server/security';
 import { requireAdmin } from '@/lib/server/accounts';
 
@@ -15,11 +15,7 @@ export async function GET(request: Request) {
 
     if (params.get('format') === 'csv') {
       const series = await getReportSeries(day, days);
-      const lines = [
-        ['data', 'receita_centavos', 'pedidos_pagos', 'ingressos_retirados'],
-        ...series.map((item) => [item.date, item.revenueCents, item.paidOrders, item.checkedInTickets]),
-      ];
-      const csv = '\uFEFF' + lines.map((row) => row.map(csvCell).join(';')).join('\r\n');
+      const csv = reportSeriesToCsv(series);
       return new Response(csv, {
         headers: {
           'Content-Type': 'text/csv; charset=utf-8',

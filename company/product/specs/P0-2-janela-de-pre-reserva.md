@@ -10,7 +10,7 @@ A pré-reserva expira em 15 minutos fixos (`HOLD_MINUTES = 15`; `expires_at = NO
 ## 2. Decisão do CEO (23/12/2026)
 "Renovável enquanto o cliente estiver ativo, com teto de 2h antes da sessão" (`company/BOARD.md` e `company/inbox/produto.md`).
 
-## 3. Interpretação registrada (corrigir se não for a intenção)
+## 3. Interpretação adotada pelo CEO (2026-12-24, BOARD)
 - **Renovação:** permitida só enquanto o pedido estiver ativo (`held`, não expirado) e antes de `starts_at - 2h`; nenhuma renovação estende além de `starts_at - 2h`.
 - **Criação:** mantém a margem operacional atual de 15 min antes do início. Nas 2h finais o hold é curto (15 min) e **não renovável**.
 - **Por quê:** o admin não cria pedidos (só confirma, cancela e faz check-in). Se o teto de 2h valesse para toda pré-reserva, a bilheteria não conseguiria vender ingresso nas 2h finais, quando grande parte do público chega.
@@ -56,6 +56,6 @@ A pré-reserva expira em 15 minutos fixos (`HOLD_MINUTES = 15`; `expires_at = NO
 - **D - QA:** CA-1..CA-11 e concorrência.
 
 ## 9. Aberto
-- Confirmar a interpretação do teto (seção 3).
+- Interpretação do teto: decidida pelo CEO em 2026-12-24 (BOARD) - não reabrir sem nova decisão.
 - Quantidade de renovações e limite por origem (proposta: 2 e 6; Segurança revisa).
 - Aviso de expiração por e-mail/WhatsApp depende de P1-2.

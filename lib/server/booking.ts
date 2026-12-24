@@ -256,20 +256,33 @@ export interface ReportDay {
   date: string;
   revenueCents: number;
   paidOrders: number;
+  /** Ingressos = linhas de cinema_order_items dos pedidos pagos (nunca COUNT de pedidos). */
+  paidTickets: number;
+  checkedInOrders: number;
+  /** Ingressos retirados = itens dos pedidos com checked_in_at na janela. */
   checkedInTickets: number;
 }
 
 /** Uma linha por dia da janela, mesmo dias sem movimentação. */
 export async function getReportSeries(day?: string, days = 1): Promise<ReportDay[]> {
   const { start } = reportWindow(day, days);
-  const result = await query<{ dia: string; paid_count: string; revenue_cents: string; checked_count: string }>(
+  const result = await query<{
+    dia: string; paid_count: string; paid_tickets_count: string; revenue_cents: string;
+    checked_orders_count: string; checked_tickets_count: string;
+  }>(
     `SELECT to_char(dias.dia AT TIME ZONE 'America/Sao_Paulo', 'YYYY-MM-DD') AS dia,
        (SELECT COUNT(*) FROM cinema_orders AS orders
          WHERE orders.status = 'paid' AND orders.paid_at >= dias.dia AND orders.paid_at < dias.dia + INTERVAL '1 day') AS paid_count,
+       (SELECT COUNT(*) FROM cinema_orders AS orders
+         JOIN cinema_order_items AS item ON item.order_id = orders.id
+         WHERE orders.status = 'paid' AND orders.paid_at >= dias.dia AND orders.paid_at < dias.dia + INTERVAL '1 day') AS paid_tickets_count,
        (SELECT COALESCE(SUM(orders.total_cents), 0) FROM cinema_orders AS orders
          WHERE orders.status = 'paid' AND orders.paid_at >= dias.dia AND orders.paid_at < dias.dia + INTERVAL '1 day') AS revenue_cents,
        (SELECT COUNT(*) FROM cinema_orders AS orders
-         WHERE orders.checked_in_at >= dias.dia AND orders.checked_in_at < dias.dia + INTERVAL '1 day') AS checked_count
+         WHERE orders.checked_in_at >= dias.dia AND orders.checked_in_at < dias.dia + INTERVAL '1 day') AS checked_orders_count,
+       (SELECT COUNT(*) FROM cinema_orders AS orders
+         JOIN cinema_order_items AS item ON item.order_id = orders.id
+         WHERE orders.checked_in_at >= dias.dia AND orders.checked_in_at < dias.dia + INTERVAL '1 day') AS checked_tickets_count
      FROM generate_series($1::timestamptz, $1::timestamptz + make_interval(days => $2::int) - INTERVAL '1 day', INTERVAL '1 day') AS dias(dia)
      ORDER BY dias.dia`,
     [start, days],
@@ -278,17 +291,28 @@ export async function getReportSeries(day?: string, days = 1): Promise<ReportDay
     date: row.dia,
     revenueCents: Number(row.revenue_cents),
     paidOrders: Number(row.paid_count),
-    checkedInTickets: Number(row.checked_count),
+    paidTickets: Number(row.paid_tickets_count),
+    checkedInOrders: Number(row.checked_orders_count),
+    checkedInTickets: Number(row.checked_tickets_count),
   }));
 }
 
 export async function getDailyReport(day?: string, days = 1) {
   const { reference, start } = reportWindow(day, days);
-  const result = await query<{ paid_count: string; revenue_cents: string; checked_count: string }>(
+  const result = await query<{
+    paid_count: string; paid_tickets_count: string; revenue_cents: string;
+    checked_orders_count: string; checked_tickets_count: string;
+  }>(
     `SELECT
        COUNT(*) FILTER (WHERE status = 'paid' AND paid_at >= $1::timestamptz AND paid_at < $1::timestamptz + make_interval(days => $2::int)) AS paid_count,
+       (SELECT COUNT(*) FROM cinema_orders AS orders
+         JOIN cinema_order_items AS item ON item.order_id = orders.id
+         WHERE orders.status = 'paid' AND orders.paid_at >= $1::timestamptz AND orders.paid_at < $1::timestamptz + make_interval(days => $2::int)) AS paid_tickets_count,
        COALESCE(SUM(total_cents) FILTER (WHERE status = 'paid' AND paid_at >= $1::timestamptz AND paid_at < $1::timestamptz + make_interval(days => $2::int)), 0) AS revenue_cents,
-       COUNT(*) FILTER (WHERE checked_in_at >= $1::timestamptz AND checked_in_at < $1::timestamptz + make_interval(days => $2::int)) AS checked_count
+       COUNT(*) FILTER (WHERE checked_in_at >= $1::timestamptz AND checked_in_at < $1::timestamptz + make_interval(days => $2::int)) AS checked_orders_count,
+       (SELECT COUNT(*) FROM cinema_orders AS orders
+         JOIN cinema_order_items AS item ON item.order_id = orders.id
+         WHERE orders.checked_in_at >= $1::timestamptz AND orders.checked_in_at < $1::timestamptz + make_interval(days => $2::int)) AS checked_tickets_count
      FROM cinema_orders`,
     [start, days],
   );
@@ -297,7 +321,9 @@ export async function getDailyReport(day?: string, days = 1) {
     days,
     revenueCents: Number(result.rows[0].revenue_cents),
     paidOrders: Number(result.rows[0].paid_count),
-    checkedInTickets: Number(result.rows[0].checked_count),
+    paidTickets: Number(result.rows[0].paid_tickets_count),
+    checkedInOrders: Number(result.rows[0].checked_orders_count),
+    checkedInTickets: Number(result.rows[0].checked_tickets_count),
   };
 }
 
@@ -306,6 +332,8 @@ export interface AdminSummary {
   sessionsOpen: number;
   waitingOrders: number;
   paidOrders: number;
+  /** Ingressos dos pedidos pagos no periodo (itens), ao lado de paidOrders. */
+  paidTickets: number;
   revenueCents: number;
 }
 
@@ -315,6 +343,7 @@ export async function getAdminSummary(period: KpiPeriod = 'all'): Promise<AdminS
     sessions_open: string;
     waiting_orders: string;
     paid_orders: string;
+    paid_tickets: string;
     revenue_cents: string;
   }>(
     `WITH period AS (
@@ -333,6 +362,9 @@ export async function getAdminSummary(period: KpiPeriod = 'all'): Promise<AdminS
            AND (period.start IS NULL OR screening.starts_at >= period.start)) AS waiting_orders,
        (SELECT COUNT(*) FROM cinema_orders, period
          WHERE status = 'paid' AND (period.start IS NULL OR paid_at >= period.start)) AS paid_orders,
+       (SELECT COUNT(*) FROM cinema_order_items AS item
+         JOIN cinema_orders AS orders ON orders.id = item.order_id, period
+         WHERE orders.status = 'paid' AND (period.start IS NULL OR orders.paid_at >= period.start)) AS paid_tickets,
        (SELECT COALESCE(SUM(total_cents), 0) FROM cinema_orders, period
          WHERE status = 'paid' AND (period.start IS NULL OR paid_at >= period.start)) AS revenue_cents`,
     [period],
@@ -343,6 +375,7 @@ export async function getAdminSummary(period: KpiPeriod = 'all'): Promise<AdminS
     sessionsOpen: Number(row.sessions_open),
     waitingOrders: Number(row.waiting_orders),
     paidOrders: Number(row.paid_orders),
+    paidTickets: Number(row.paid_tickets),
     revenueCents: Number(row.revenue_cents),
   };
 }

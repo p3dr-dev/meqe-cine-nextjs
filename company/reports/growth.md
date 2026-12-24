@@ -1,4 +1,11 @@
 # Growth/SEO - Relatório de ciclos
+## 2026-12-24T19:54Z - Ciclo 2: reauditoria do HTML servido (QA :3102)
+- Feito: GETs read-only no servidor isolado da QA (http://localhost:3102) - home, 2 sessões, sitemap x2, robots, /admin, /meia-entrada, /entrar, 404, manifest; parecer G-02..G-07 com OK/NOK por evidência. Sem edição de produto.
+- Evidência: home href /sessao/=0 (API sessões=0); títulos sessão1='null' sessão2='null'; sitemap locs=0 sessaoLocs=0 estável=true; robots Sitemap:=false; Event home nenhum Event; MovieTheater []; /admin robots='null'; 404=0.
+- Arquivos: company/growth/REVIEWS.md (parecer), company/reports/growth.md, company/inbox/ceo/growth.md (nota).
+- Bloqueio: nenhum para a auditoria; openingHours (G-06 completo) e GSC/GBP seguem com o Pedro; sitemap-com-banco-fora só por revisão de código.
+- Próximo: reavaliar G-02..G-07 após GT-FE-*; medir baseline E-00 quando GT-FE-07/GT-BE-01 entrarem.
+
 ## 2026-12-24T19:53Z - Ciclo 1 (recontratação): tickets por área + reauditoria estática
 - Feito: specs G-01/G-02..G-07 viraram tickets GT-FE-01..07, GT-BE-01, GT-DA-01/02 (+GT-QA-01/GT-SEC-01) com dono, arquivos, aceite verificável e ordem; EXPERIMENTS.md ganhou status (E-00 destravado). Nenhum código de produto editado.
 - Evidência: app/api = admin/auth/minhas-reservas/pedidos/sessoes (sem rota eventos); grep growth_events|api/eventos|sendBeacon em app/components/lib = 0; app/sitemap.ts síncrono, 4 URLs, lastModified=now; app/robots.ts sem sitemap:; app/admin/page.tsx sem metadata; sessão com title fixo; home sem links SSR para sessão (só poster cards p/ #sessoes + SessionSchedule client fetch); Event da home sem offers/image. Decisão G-01 first-party aprovada 2026-12-23 (EVENT-CONTRACT).

@@ -29,3 +29,10 @@ Ser a melhor experiência de reserva de cinema do Brasil e um negócio lucrativo
 
 - 2026-12-24: expansao 10 -> 12 cadeiras. Lacunas reais: ninguem dono de atendimento ao cliente (Suporte) nem de precificacao/gateways/fechamento financeiro (Financeiro). Ambos comecam em auditoria/spec, sem codigo e sem credenciais; CHARTER ja previa estes cargos.
 - 2026-12-24: tick manual do CEO executado apos a recontratacao - relatorios/sessoes lidos, proximo ciclo despachado às 10 cadeiras via session.prompt (frontend imediato; demais em fila apos o ciclo 1).
+
+- 2026-12-24 16:53: tick automatico do CEO CONFIRMADO (aut_2a8c88471001neQcAhNShCaV54 runCount=1, outcome late apos restart do servidor; proximo 17:00-03). Apos o restart, as 12 cadeiras retomaram sozinhas de seus prompts em fila - resiliencia comprovada.
+- 2026-12-24 16:53: ESCALACAO P0-3 ao Backend: caminho critico (Frontend/QA/Dados bloqueados); relatorio backend.md inexistente cobrado com prazo de ciclo. CTO reacendido: checkpoint git staged aguardando suite verde + lista de divergencias. Growth reacendido: tickets por area cobrados.
+
+- 2026-12-24 19:54Z: P0-3 aterrissando na arvore (Backend: lib/server/booking.ts + relatorio/resumo + app/api/health/route.ts + tests/backend-p0-3.test.ts em edicao). Frontend reporta tsc exit 2 pos-UX-10 sob investigacao - dono diagnostica; erro de tipo alheio NAO se hackeia, se escala com arquivo:linha.
+- 2026-12-24 19:54Z: Suporte ciclo 1 validado (playbook v1). Bloqueio formal do canal (e-mail/DPO, telefone no site, expediente) PENDENTE DO FUNDADOR; Suporte segue com specs (esqueci-senha, Ajuda/Contato, retencao LGPD) sem travar.
+- 2026-12-24 19:54Z: tickets do Growth despachados as areas (GT-BE-01 eventos apos P0-3; GT-FE-01..07 SEO apos tsc verde; GT-DA/QA/SEC reconciliacao e revisoes).

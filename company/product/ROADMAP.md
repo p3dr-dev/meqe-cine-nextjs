@@ -1,6 +1,6 @@
 # Roadmap de Produto - Meqe Cine
 
-Dono: Head de Produto (CPO) · Atualizado: 2026-12-23 19:10 · Ciclo 1
+Dono: Head de Produto (CPO) · Atualizado: 2026-12-24 · Ciclo 1 (nova gestão)
 Norte (BOARD.md): ser a melhor experiência de reserva de cinema do Brasil e um negócio lucrativo.
 
 Este arquivo é a fila priorizada de produto. O BOARD define o norte, o CEO aprova e cada item vira uma spec que caiba em um ciclo de um especialista. Evidência de cada problema: README.md, docs/, app/, components/, lib/ e database/ reais deste diretório.
@@ -16,7 +16,7 @@ Este arquivo é a fila priorizada de produto. O BOARD define o norte, o CEO apro
 | Jornada | O que já existe | Lacuna principal |
 |---|---|---|
 | Cliente - descoberta (`/`) | Programação SSR de sessões futuras abertas, cartaz agrupado, dados estruturados (MovieTheater/ItemList), sitemap e robots | Sem página de filme (sinopse, duração, classificação, trailer), sem busca/filtro e sem estado "esgotado" |
-| Cliente - reserva (`/sessao/[id]/assentos` → `/ingressos` → `/checkout`) | Mapa por fileira com aria, limite de 10 assentos, inteira/meia com cota de 40%, consentimento de dados, idempotência e pré-reserva de 15 min | Hold de 15 min fixo e sem renovação; pagamento só presencial; sem pagamento online; após conflito de assento o cliente recomeça |
+| Cliente - reserva (`/sessao/[id]/assentos` → `/ingressos` → `/checkout`) | Mapa por fileira com aria, limite de 10 assentos, inteira/meia com cota de 40%, consentimento de dados, idempotência e pré-reserva de 15 min | Hold de 15 min fixo e sem renovação (P0-2 aprovada); pagamento só presencial; sem pagamento online; após conflito de assento o cliente recomeça (P1-8 detalhada) |
 | Cliente - pós-reserva (`/reserva`, `/reserva/[id]`) | Código UUID copiável, salvo no aparelho, status (ativa/paga/expirada/cancelada), cancelamento pela conta, exportação/exclusão LGPD | Sem ingresso digital/QR, sem lembrete de expiração e sem recuperação de senha autosserviço |
 | Conta (`/entrar`, `/conta`) | Cadastro/login, perfil, troca de senha, sessões revogáveis, exclusão de conta | Sem "esqueci minha senha" (a redefinição é só pelo admin) e e-mail nunca verificado |
 | Operação (`/admin`) | Login com cookie de 1h, programação, bilheteria (pagamento, cancelamento, check-in, CSV), contas e auditoria, KPIs e relatório diário/7 dias | Sem fechamento de caixa, sem previsão de ocupação, check-in por código em vez de QR e uma sala só |
@@ -28,6 +28,7 @@ Este arquivo é a fila priorizada de produto. O BOARD define o norte, o CEO apro
 |---|---|---|---|
 | P0-1 | Medir o funil de reserva | P0 | Produto, Backend, Frontend, Segurança, QA |
 | P0-2 | Janela de pré-reserva compatível com a bilheteria | P0 | Produto, Backend, Frontend, UX, Segurança, QA |
+| P0-3 | Pedidos x ingressos nos relatórios | P0 | Backend, Frontend, QA, Dados |
 | P1-1 | Pagamento online (Pix/cartão) | P1 | Produto, Backend, Segurança, Frontend, QA |
 | P1-2 | Comunicação transacional + recuperação de senha | P1 | Produto, Backend, Frontend, Segurança, QA |
 | P1-3 | Ingresso digital com QR e check-in por leitura | P1 | Produto, Backend, Frontend, UX, Segurança, QA |
@@ -60,13 +61,20 @@ Este arquivo é a fila priorizada de produto. O BOARD define o norte, o CEO apro
 **Problema:** a pré-reserva expira em 15 minutos fixos (`HOLD_MINUTES = 15`, `expires_at = NOW() + INTERVAL '15 minutes'`) e não há renovação. Quem reserva de casa precisa chegar ao cinema e pagar nesse prazo; ao expirar, perde os assentos e recomeça. A bilheteria também não confirma pagamento de pedido expirado.
 **Resultado esperado:** janela compatível com a compra presencial, transparente para o cliente e sem virar estacionamento de assento.
 **Critérios de aceite (mensuráveis):**
-- Janela configurável por sessão (padrão proposto: 120 min, faixa 15-240) com teto de 15 min antes do início da sessão; `company/product/specs/P0-2-janela-de-pre-reserva.md` detalha a decisão.
+- Janela configurável por sessão (padrão 120 min, faixa 15-240). Interpretação adotada pelo CEO em 2026-12-24: renovação só com pedido held não expirado e antes de starts_at-2h, nunca além disso; criação mantém a margem de 15 min antes do início (hold curto e não renovável nas 2h finais); o teto literal de 2h não se aplica à criação; `company/product/specs/P0-2-janela-de-pre-reserva.md` detalha a decisão.
 - Countdown visível na confirmação, em `/reserva/[id]` e em "minhas reservas"; aviso destacado com menos de 5 min.
-- Ação "Renovar pré-reserva" mantém os assentos se ainda livres, com a mesma chave de idempotência e os limites de taxa preservados.
+- Ação "Renovar pré-reserva" só para pedido held não expirado e antes de starts_at-2h; mantém os assentos sem liberá-los, com limites de renovação e de taxa preservados.
 - Tela de expirada oferece voltar à sessão com um toque e explica que os assentos foram liberados.
 - Política publicada no checkout e na ajuda; testes cobrindo expiração, renovação, concorrência e sessão já iniciada.
 **Métrica:** taxa de expiração (expiradas/criadas) −30% vs linha de base; conversão pré-reserva → pago ↑.
 **Áreas:** Produto, Backend, Frontend, UX, Segurança, QA.
+
+### P0-3 · Pedidos x ingressos nos relatórios
+**Problema:** o relatório diário e o CSV contam pedidos retirados como se fossem ingressos retirados (AdminDashboard.tsx:786, app/api/admin/relatorio/route.ts:19-20, lib/server/booking.ts em getDailyReport/getReportSeries). No dataset local são 431 pedidos pagos = 861 ingressos e 375 pedidos retirados = 750 ingressos, mas o painel mostra 375 como ingressos.
+**Resultado esperado:** pedidos e ingressos separados em pagos e retirados no painel, nas APIs e no CSV, com definição canônica única de Dados.
+**Critérios de aceite:** CA-1 a CA-8 da spec, executados pelas tarefas B/F/Q/D da seção 8 de company/product/specs/P0-3-pedidos-x-ingressos.md; divergência painel/CSV contra a consulta canônica igual a zero.
+**Métrica:** divergência entre painel/CSV e a consulta canônica = 0; 100% dos rótulos ingressos derivados dos itens.
+**Áreas:** Backend (primeiro), Frontend, QA, Dados. Status: em implementação por decisão do CEO em 2026-12-24.
 
 ## P1 - Conversão e operação
 
@@ -145,13 +153,13 @@ Este arquivo é a fila priorizada de produto. O BOARD define o norte, o CEO apro
 **Áreas:** Produto, Frontend, Backend, UX, Growth/SEO.
 
 ### P1-8 · Recuperação de conflito no checkout
-**Problema:** se o assento for tomado entre a escolha e o checkout (409), a mensagem manda "atualizar o mapa", mas o mapa só é buscado ao montar a tela; o cliente precisa recomeçar e perde a seleção.
-**Resultado esperado:** conflito resolvido na mesma tela, sem recomeçar.
+**Problema:** se o assento for tomado entre a escolha e o checkout (409 SEATS_UNAVAILABLE), não há recuperação: CheckoutForm.tsx só exibe a mensagem do servidor e ignora o código, os itens vêm da URL como constante, e o cliente precisa voltar e recomeçar, perdendo seleção e dados digitados. Spec detalhada em company/product/specs/P1-8-recuperacao-de-conflito-no-checkout.md.
+**Resultado esperado:** conflito resolvido na mesma tela, sem recomeçar: mapa atualizado buscado do GET canônico, perdidos marcados em texto, mantidos preservados com tipo e prova, substitutos de 1 para 1 escolhidos pelo cliente, nenhum pedido parcial criado em silêncio.
 **Critérios de aceite (mensuráveis):**
-- No 409, mostrar o mapa atualizado na própria tela, marcar os assentos perdidos e manter os demais selecionados; um toque para escolher substituto.
-- Nenhuma pré-reserva duplicada (idempotência preservada); 429 e 410 recebem orientação clara com ação.
-- Teste E2E simulando dois clientes disputando o mesmo assento.
-**Métrica:** abandono após 409; conflitos resolvidos sem nova visita à sessão.
+- CA-1 a CA-12 da spec: dois clientes no mesmo assento com recuperação na UI, payload de reenvio sem perdidos, segundo ciclo se o substituto for tomado, cota e prova de meia na recuperação, taxonomia 409/410/429/IDEMPOTENCY_CONFLICT por código.
+- Contrato Backend: unavailableSeats no 409 e garantia testada de rollback total (zero pedido/item/hold); chave de idempotência gira só após 409 definitivo com payload alterado, nunca após erro de rede.
+- Acessibilidade e responsivo da recuperação (foco no painel, aria-live, teclado, 360/768/1280) e regressão do caminho feliz.
+**Métrica:** conflitos 409 por tentativas de POST /api/pedidos; recuperação = conflitos que viram pedido na mesma sessão de checkout; abandono pós-409 é o complemento. Sem meta antes de 4 semanas de base.
 **Áreas:** Produto, Frontend, Backend, UX, QA.
 
 ## P2 - Crescimento e escala
@@ -182,7 +190,7 @@ Este arquivo é a fila priorizada de produto. O BOARD define o norte, o CEO apro
 **Critérios de aceite:** relatório de erros do front (sem PII) + Web Vitals no admin; feature flag para experimento; comparação A/B por métrica primária; testes. **Métrica:** p95 de LCP/INP; taxa de erro; ganho por experimento. **Áreas:** Produto, Frontend, Backend, QA.
 
 ## Ordem de ataque recomendada
-P0-1 → P0-2 → P1-1 (se o provedor de pagamento for decidido) → P1-2 → P1-8 → P1-3 → P1-4 → P1-5 → P1-6 → P1-7 → P2.
+P0-3 (em implementação: Backend → Frontend → QA/Dados) em paralelo às fatias de P0-1 e P0-2 já especificadas → P1-8 (spec detalhada) → P1-1 (se o provedor de pagamento for decidido) → P1-2 → P1-3 → P1-4 → P1-5 → P1-6 → P1-7 → P2.
 
 ## Fora de escopo agora
 - App nativo APK/IPA (o README já aponta Capacitor/Tauri como caminho quando fizer sentido).
@@ -191,3 +199,4 @@ P0-1 → P0-2 → P1-1 (se o provedor de pagamento for decidido) → P1-2 → P1
 
 ## Registro de priorização
 - 2026-12-23: ciclo 1. P0 definido como medir o funil e corrigir a janela de hold; pagamento online em P1 por depender de decisão de provedor.
+- 2026-12-24: ciclo 1 da nova gestão. CEO adota a interpretação de P0-2 (teto de starts_at-2h só para renovação; criação mantém margem de 15 min); P0-3 entra na fila como item de confiança dos relatórios, com tarefas Backend/Frontend/QA/Dados na seção 8 da spec; P1-8 ganha spec detalhada com CA-1 a CA-12.

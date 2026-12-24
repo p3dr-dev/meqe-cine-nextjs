@@ -1,24 +1,24 @@
 # Dashboard - Meqe Cine Digital
 
-Atualizado: 2026-12-24 13:03-03 (tick manual do CEO pos-recontratacao)
+Atualizado: 2026-12-24 19:54Z (tick CEO pos-retomada)
 
-## Plantel - 12 cadeiras ativas (sessoes independentes, IDs no ORG.md)
-- CEO: ses_d5a77511dffeQlWNAN3MYuIz28
-- Engenharia/Produto/Design: CTO, Produto, UX/UI, Frontend, Backend, QA, Seguranca
-- Operacao/Crescimento: Growth/SEO, DevOps, Dados, **Suporte (novo)**, **Financeiro (novo)**
-- Tick automatico: aut_2a8c88471001neQcAhNShCaV54 a cada 15 min (1a execucao agendada 13:15:43-03; runCount=0 ate este tick manual)
+## Operacao
+- 12 cadeiras ativas + CEO; tick automatico 15 min (runCount=1 ate aqui, proximo 17:00-03).
+- Git: baseline 6afcd1c -> checkpoint 493dfff (CTO, suite verde). Checkpoint 2 aguarda P0-3 fechado + tsc verde.
 
 ## Evidencia validada neste tick
-- Frontend (report 13:01): Sprint A UX-01..06 aplicado em app/globals.css; check-sprint-a 7 PASS/6 FAIL -> 13 PASS/0 FAIL; lint 0; tsc 0. Ciclo 2 despachado (Sprint B UX-08).
-- CTO: suite leve verde (tsc 0, lint 0, unit 65/65); scan de segredos 0 hits em 51 arquivos; checkpoint git pos-revisao despachado com a politica aprovada.
-- UX: 6 FAIL + 7 PASS reconfirmados pos-patch; 3 divergencias de snapshot encontradas - patch corrigido sendo publicado para conferencia.
-- Backend: P0-3 em curso (Frontend confirma API ainda com 2 de 4 campos); relatorio backend.md ainda nao criado - cobrado.
-- QA: baseline isolada em execucao (3103/54332); qa.md ainda nao criado - cobrado.
-- Seguranca/Growth/DevOps/Dados/Produto: ciclo 1 em execucao, sem relatorio novo ate 13:03 - continuacoes despachadas.
+- Backend P0-3 EM VOO: booking.ts/relatorio/csv modificados, app/api/health/route.ts criado, tests/backend-p0-3.test.ts criado; verificacao CEO por leitura direta: booking.ts tem paidTicketsx5/checkedInOrdersx3/paidOrdersx6/checkedInTicketsx3, csv.ts tem os 4 + header ingressos_pagos, tests/backend-p0-3.test.ts usa os numeros canonicos (431/861, 375/750); rotas relatorio/resumo sao pass-through sem nomear campos | backend.md AINDA NAO EXISTE - fechamento verde ordenado ao Backend.
+- Frontend: UX-10 aplicado mas tsc exit 2 + check 12/1 sob investigacao; fix UX-01 (1 linha, patch do UX) ordenado ate 13/13.
+- UX ciclo 2: check endurecido detectou defeito real do UX-01 (12 PASS/1 FAIL) - validado.
+- Suporte ciclo 1: auditoria+playbook v1 entregues (sem /contato, sem esqueci-senha, rodape sem telefone). Bloqueio formal pende do Pedro.
+- QA: baseline isolada 3102/54331 em execucao (e2e->ui->responsive); qa.md pendente.
+- Seguranca: evidencias completas (npm audit 0 vulns) escrevendo AUDIT.md. Financeiro escrevendo ciclo 1 (gateway comparativo).
+- Dados: serie canonica 431/861 pagos, 375/750 retirados, R$ 27.160/13d SP validada.
+- DevOps ciclos 1-2: restore dump 23/12 PASS (11 tabelas); health route em disco p/ testar na 3101.
+- Growth: tickets GT-* despachados as areas neste tick.
 
-## Fila P0
-- P0-3: Backend publica campos canonicos + /api/health -> Frontend UI -> QA regressao CA-1..8 -> Dados reconcilia (divergencia zero).
-- Pendente do fundador (nao trava o P0): credenciais Vercel, provedores e-mail/pagamento, GSC/GBP.
+## Fila critica
+1. Backend fecha P0-3+health verde e publica campos (backend.md) -> 2. Frontend UX-01 13/13 + tsc verde + UI P0-3 -> 3. QA CA-1..8 + Dados reconciliacao zero -> 4. CTO checkpoint 2.
 
-## Proximo tick
-Ler relatorios novos (backend/qa/seguranca/suporte/financeiro), validar checkpoint do CTO, cobrar divergencia zero do P0-3 e reacender cadeiras paradas.
+## Pendente do fundador
+Credenciais Vercel; provedores e-mail/pagamento; GSC/GBP; canal formal de suporte (e-mail/DPO/telefone/expediente).
