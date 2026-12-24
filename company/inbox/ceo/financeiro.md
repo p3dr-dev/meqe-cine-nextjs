@@ -43,3 +43,7 @@ F-17 Spec de automacao: ja entregue em company/financeiro/spec-automacao-fechame
 ## 2026-12-24 - Confirmacoes do tick + cenario de preco ao Pedro
 F-18 Fechamento semanal REAL (ritual): primeira instancia em company/financeiro/fechamento-001-2026-12-12-13dias.md - 431 pedidos/861 ingressos pagos, 375/750 retirados, R$ 27.160,00/13d, divergencia 0 (carimbo Dados 24/12 16:54). Marcacao honesta: banco_real_ou_sintetico=sintetico_qa (banco local QA do Dados, janela Q-CANON-1 de 13 dias) ate existir fonte real separada; nao e baseline de producao.
 F-19 Minuta MP/Stripe ao Pedro CONFIRMADA no registro: secao MINUTA DE COTACAO AO FUNDADOR PEDRO na linha 25 deste arquivo (MP Pix 0,99% na hora vs Stripe API/cartao 30d; decisao pendente do Pedro). Novo cenario de variacao de preco para ele em company/financeiro/variacoes-preco-cenario.md - preco vigente 40/20 NAO alterado, sem ordem dele.
+
+
+## 2026-12-24 - CENARIOS (tick CEO) confirmados
+F-20 Publicado em company/financeiro/variacoes-preco-cenario.md: atual 40/20 vs -10%, -12,5% semana, +10%, +20%, premium +25%, com impacto projetado por sessao e PREMISSAS EXPLICITAS do modelo (P1-P6: cap.60, meia 50%, cota 40%, cortes 50% occ/mix20% e 100%/mix40%, demanda inalterada na tabela + elasticidade separada, liquido so Pix MP 0,99%). Nenhuma mudanca de preco vigente sem ordem do Pedro. Semana do template ja fechada (fechamento-001, sintetico_qa); proximo ritual so com dados novos.

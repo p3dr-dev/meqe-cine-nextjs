@@ -7,9 +7,10 @@ import SiteHeader from '@/components/SiteHeader';
 import { getUpcomingScreenings } from '@/lib/server/booking';
 
 export const metadata: Metadata = {
+  title: 'Meqe Cine Tupã | Programação, ingressos e meia-entrada',
   alternates: { canonical: '/' },
   openGraph: {
-    title: 'Meqe Cine | Tupã',
+    title: 'Meqe Cine Tupã | Programação, ingressos e meia-entrada',
     description: 'Programação, mapa de assentos e pré-reservas do Meqe Cine em Tupã – SP.',
     url: '/',
     locale: 'pt_BR',
@@ -19,14 +20,15 @@ export const metadata: Metadata = {
 
 export default async function Home() {
   // ItemList SSR da programação; sem banco configurado a home continua funcionando.
-  let screenings: Awaited<ReturnType<typeof getUpcomingScreenings>> = [];
+  let screenings: Awaited<ReturnType<typeof getUpcomingScreenings>> | undefined;
   try {
     screenings = await getUpcomingScreenings();
   } catch {
-    screenings = [];
+    screenings = undefined;
   }
+  const available = screenings ?? [];
   const porTitulo = new Map<string, string[]>();
-  for (const screening of screenings) {
+  for (const screening of available) {
     porTitulo.set(screening.title, [...(porTitulo.get(screening.title) ?? []), screening.startsAt]);
   }
   const emCartaz = [...porTitulo.entries()].map(([title, times]) => ({
@@ -37,11 +39,11 @@ export default async function Home() {
   }));
   const nonce = (await headers()).get('x-nonce') ?? undefined;
   const baseUrl = process.env.APP_BASE_URL ?? 'http://localhost:3000';
-  const itemList = screenings.length
+  const itemList = available.length
     ? {
         '@context': 'https://schema.org',
         '@type': 'ItemList',
-        itemListElement: screenings.map((screening, index) => ({
+        itemListElement: available.map((screening, index) => ({
           '@type': 'ListItem',
           position: index + 1,
           item: {
@@ -86,7 +88,7 @@ export default async function Home() {
           <div className="eyebrow">Em cartaz</div>
           <h2>Programação de sessões</h2>
           <p className="muted">Sessões em Tupã · Sala única</p>
-          <SessionSchedule />
+          <SessionSchedule initialScreenings={screenings} />
         </section>
         {emCartaz.length > 0 && (
           <section className="section" aria-labelledby="cartaz-titulo">

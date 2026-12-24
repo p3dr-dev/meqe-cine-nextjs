@@ -4,11 +4,11 @@ import SiteFooter from '@/components/SiteFooter';
 import SiteHeader from '@/components/SiteHeader';
 
 export const metadata: Metadata = {
-  title: 'Meia-entrada | Meqe Cine',
+  title: 'Meia-entrada em Tupã | Meqe Cine',
   description: 'Quem tem direito à meia-entrada e quais documentos são aceitos no Meqe Cine em Tupã.',
   alternates: { canonical: '/meia-entrada' },
   openGraph: {
-    title: 'Meia-entrada | Meqe Cine',
+    title: 'Meia-entrada em Tupã | Meqe Cine',
     description: 'Quem tem direito à meia-entrada e quais documentos são aceitos no Meqe Cine em Tupã.',
     url: '/meia-entrada',
     locale: 'pt_BR',

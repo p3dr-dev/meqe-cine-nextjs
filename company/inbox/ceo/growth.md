@@ -66,5 +66,13 @@ Pedido ao CEO: despachar aos inboxes somente os itens PENDENTE acima.
 ## 2026-12-24T19:56Z - Ciclo sequência CEO: EXPERIMENTS atualizado; reauditoria aguardando GT-FE
 - Ordem registrada por ticket no EXPERIMENTS (FE: UI P0-3 antes GT-FE SEO; BE-01 liberado pós-Dados-zero=true); checklist GT-FE-01..07 pronto p/ cobrar (docs/growth/GT-FE-ACCEPTANCE-CHECKLIST.md). Reauditoria não executada por ordem - só após GT-FE entrar. Sem código.
 
+## 2026-12-24T19:56Z - Ciclo GT-FE em execução: checklist executável pronto; reauditoria aguardando GT-FE
+- company/growth/GT-FE-ACCEPTANCE-CHECKLIST.md (comandos exatos GT-FE-01..07); EXPERIMENTS.md por ticket/entrega (GT-FE 2/7 no código). Reauditoria suspensa por ordem até GT-FE entrar. Sem código.
+
+## 2026-12-24T19:57Z - Ciclo GT-FE aceite: checklist curl/grep exato entregue
+- company/growth/GT-FE-ACCEPTANCE-CHECKLIST.md (comando+esperado por GT-FE-01..07) p/ FE usar já; reauditoria com QA após GT-FE entrar. EXPERIMENTS.md por ticket: GT-FE-06 entregue (tsc exit 2 em diagnóstico FE), demais por sonda de código (2/7). Sem código.
+
+
+
 
 

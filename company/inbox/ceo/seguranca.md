@@ -30,3 +30,9 @@ P0-1/P0-2 ainda nao entregues (sem rota/track/migration/renovacao); pareceres AU
 - QA (executar apos baseline): company/security/ABUSE-TEST-PLAN.md RL-01..11, SR-01..12, ID-01..09 (gates RL-01/07/08, SR-01/02/08/09, ID-01/02/03/07; MEQE_DEV_LAN=1, porta 3100+).
 - SPEC-S3 (parecer tecnico, sem juridico): company/security/SPEC-S3-PARECER.md - aprova desenho sessao+90d->anonimizar, mas HOJE nao ha job (Backend cria antes de publicar numero em /privacidade); adicionar audit-snapshot 24m pseudonimizado + backups/eventos; bloco fiscal 5a depende Financeiro/fundador.
 - GT-SEC-01: company/security/GT-SEC-01-PARECER.md LIBERA GT-BE-01 com 10 condicoes (RF-2 rebuild allowlist/path template/sem PII; RF-5 purge 90d na insercao; RL 60/15min proprio). Decisao sua antes de codar: erro semantico 204-always (recomendado) x 400 literal do contrato §11.
+## 2026-12-24 - Ciclo 12: tarefas DevOps scripts de dev (AUDIT.md §17)
+- D1 MED: dev-app/serve-local padrao bind 127.0.0.1; LAN (0.0.0.0 + MEQE_DEV_LAN) so por flag explicita com aviso (hoje dev-app forca LAN e amplia allowed hosts).
+- D2 MED/BAIXO: nao imprimir token admin completo no console (fingerprint ou arquivo local ignorado).
+- D3 BAIXO: documentar serve-local production+HTTP LAN x cookie Secure.
+- D4 BAIXO: documentar precedencia loadEnvConfig do dev-app; nunca token prod em .env.local.
+Positivo registrado: segredo local aleatorio 256b nao persistido + recusa de DB nao-local. GT-BE-01/B1-B3 seguem pendentes de entrega.

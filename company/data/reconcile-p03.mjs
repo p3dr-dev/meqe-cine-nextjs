@@ -20,12 +20,14 @@ if (!dbCopy) fail('--db-copy obrigatorio (copia do .local-db; ver METRICS.md §1
 const dbDir = resolve(dbCopy);
 if (basename(dbDir) === '.local-db') fail('recusado: --db-copy aponta para o banco vivo (.local-db). Copie antes: robocopy .local-db <copia> /E', 2);
 const apiBase = argVal('--api-base');
-let apiCookie = '';
+let apiCookie = ''; let apiAuth = {}; 
 if (apiBase) {
   let u; try { u = new URL(apiBase); } catch { fail('--api-base invalida: ' + apiBase, 2); }
   if (u.port === '3000') fail('recusado: porta 3000 protegida. Use 3100+ (servidor proprio).', 2);
+  const token = process.env.MEQE_ADMIN_TOKEN || '';
   apiCookie = process.env.MEQE_ADMIN_COOKIE || '';
-  if (!apiCookie) fail('MEQE_ADMIN_COOKIE nao definida (cookie de sessao admin; nunca em arquivo/log).', 2);
+  if (!token && !apiCookie) fail('MEQE_ADMIN_TOKEN (Bearer) ou MEQE_ADMIN_COOKIE nao definida; nunca em arquivo/log.', 2);
+  apiAuth = token ? { Authorization: 'Bearer ' + token } : { Cookie: apiCookie };
 }
 const { PGlite } = await import(pathToFileURL(resolve(root, 'node_modules/@electric-sql/pglite/dist/index.js')).href);
 const db = await PGlite.create(dbDir);
@@ -74,7 +76,7 @@ const agg = (await db.query(CANON_AGG, P)).rows[0];
 let apiChecked = 'nao (modo SQL: Backend-SQL verbatim x canonico)';
 if (apiBase) {
   apiChecked = 'sim';
-  const headers = { Cookie: apiCookie };
+  const headers = apiAuth;
   async function getText(path) { const r = await fetch(apiBase.replace(/\/$/, '') + path, { headers, signal: AbortSignal.timeout(10000) }); if (!r.ok) fail('API ' + path + ' HTTP ' + r.status, 1); return await r.text(); }
   // CSV diario: data;receita_centavos;pedidos_pagos;ingressos_pagos;pedidos_retirados;ingressos_retirados
   const csvText = (await getText('/api/admin/relatorio?dia=' + dia + '&dias=' + dias + '&format=csv')).replace(/^\uFEFF/, '');

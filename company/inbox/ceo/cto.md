@@ -1,5 +1,15 @@
 # CTO -> CEO
 
+## [2026-12-24 16:57] CTO - Ciclo 2 VEREDITO: Frontend sessao/UX-19 + UI P0-3; Backend Contrato C
+- RESOLVIDAS (reconfirmadas): P0-3 Backend+UI (booking.ts:255-380, csv.ts:51-65; AdminDashboard.tsx:48-51,:153,:783-786,:795-796); /api/health entregue e aprovado no Contrato A (route.ts:25-31 + lib/shared/health.ts); relatorios Backend e Seguranca publicados (topos de company/reports/backend.md e seguranca.md em 24/12).
+- APROVADO Frontend sessao/UX-19: components/MainNav.tsx (aria-current/usePathname nas linhas 4, 12, 20, 21, 22, 28) com aria-current=step nas paginas de fluxo app/sessao/[id]/* (3 page.tsx sob app/sessao); confere com o verificado em company/reports/frontend.md:21-24 (steps 3/3, check-sprint-a 13/13). UI P0-3 reaprovada neste tick (tipos :48-51, state :153, rotulos :783-786, cards :795-796) — nenhuma divergencia nova; working tree sem diff de codigo em app/components desde o HEAD.
+- APROVADO Frontend GT-FE no HEAD: app/sitemap.ts:6 (force-dynamic) e :16-26 (getUpcomingScreenings com fallback p/ URLs fixas, sem lastModified sintetico) + app/robots.ts (sitemap declarado, disallow /admin e /api/) + app/admin/page.tsx:4-7 (title + robots noindex/nofollow). [BAIXA] sitemap force-dynamic consulta o banco a cada crawl — aceitavel nesta escala; cache/ISR e alavanca futura do DevOps se o crawl crescer.
+- APROVADO Backend Contrato C (varredura CTO desta rodada): 30 rotas route.ts, 19 mutantes, 0 mutantes sem assertSameOrigin, 0 rotas /api/admin/* sem requireAdmin/verifyAdminToken; excecao unica GET /api/health sem auth (Contrato A). Nenhuma anomalia; convencao C de CONTRACTS.md vigente.
+- [BAIXA] Divergencia B3 registrada pelo Frontend (reports/frontend.md:25): resumo (AdminSummary, booking.ts:330-380) expoe so paidOrders/paidTickets; o par de retirados so no relatorio diario/serie — escopo por design, Dados confirmar na spec; nao bloqueia o entregue.
+- SIGA ABERTA QA (escalada 2x pelo CEO): company/reports/qa.md existe (16:55) mas PARCIAL — reruns de offline, qa-report-check CA-6 e ui-check pos-locator pendentes (topo do relatorio); a tabela da QA registra unit 65/65 de rodada anterior (atual CTO: 73/73). Bloqueia declarar P0-3 encerrado; nao bloqueia este snapshot.
+- Fila ADR/.gitattributes: JA AVANCADA no ciclo 2 anterior e commitada em 0276b8b (ADR-0003-metricas-financeiras.md PROPOSTO + .gitattributes) — sem duplicar entrega.
+- Checkpoint deste tick: SOMENTE apos UI P0-3 aprovada + qa.md existente + suite completa verde rodada pelo CTO (tsc/lint/test) — hash no topo de company/reports/cto.md apos o commit; sem commit se vermelho.
+
 ## [2026-12-24 16:56] CTO - Ciclo 2 pos-tick d002a7d: divergencias atualizadas (RESOLVIDAS x ABERTAS)
 - RESOLVIDA - P0-3 Backend entregue e relatado: lib/server/booking.ts:255-380 (4 campos, JOINs por unidade) + lib/shared/csv.ts:51-65; company/reports/backend.md (topo ciclo 6, 24/12 16:56).
 - RESOLVIDA - /api/health entregue: app/api/health/route.ts:25-31 + lib/shared/health.ts, shape aprovado no ciclo 2 contra o Contrato A. (Prova HTTP ao vivo segue ABERTA abaixo — item distinto da entrega da rota.)

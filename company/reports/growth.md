@@ -1,4 +1,18 @@
 # Growth/SEO - Relatório de ciclos
+## 2026-12-24T19:57Z - Ciclo GT-FE aceite: checklist curl/grep exato (company/growth) + EXPERIMENTS por entrega (GT-FE-06 ok, tsc exit 2 em diagnóstico FE)
+- Feito: reescrito company/growth/GT-FE-ACCEPTANCE-CHECKLIST.md com comando exato por aceite (curl.exe + Select-String/grep + esperado literal: noindex FE-06, sitemap/robots/lastmod FE-03, metadata FE-02, hrefs SSR FE-01, offers/image FE-04, NAP FE-05, track/disparos FE-07 + regressões) p/ o FE usar já e Growth reauditar com a QA; EXPERIMENTS.md atualizado por ticket/entrega. Reauditoria não executada (só após GT-FE entrar). Zero código.
+- Evidência: sonda código GT-FE 2/7 {"GT-FE-01":false,"GT-FE-02":false,"GT-FE-03":true,"GT-FE-04":false,"GT-FE-05":false,"GT-FE-06":true,"GT-FE-07":false} grepEventos=0; GT-FE-06 FEITO no código com tsc exit 2 sob diagnóstico do FE (localizado nos arquivos dele=true; tick CEO); alegado FE=["GT-FE-01","GT-FE-02","GT-FE-03","GT-FE-06"]; QA responde=true (só disponibilidade, sem reauditar).
+- Arquivos: company/growth/GT-FE-ACCEPTANCE-CHECKLIST.md, company/growth/EXPERIMENTS.md, company/reports/growth.md, company/inbox/ceo/growth.md (nota).
+- Bloqueio: GT-FE restantes no FE (+gate tsc dele p/ FE-06); E2E FE-07 depende GT-BE-01; GSC/GBP/openingHours com Pedro (registrado).
+- Próximo: FE roda o checklist por ticket; ao GT-FE entrar, reaudito com a QA comando a comando (REVIEWS.md) e fecho baseline E-00 quando BE-01+FE-07 estiverem no ar.
+
+## 2026-12-24T19:56Z - Ciclo GT-FE em execução: checklist executável (company/growth) + EXPERIMENTS por entrega; reauditoria só após GT-FE
+- Feito: checklist de aceite executável GT-FE-01..07 gravado em company/growth/GT-FE-ACCEPTANCE-CHECKLIST.md (comandos PowerShell exatos por ticket, preparo $B/ids, passa/falha, regressões, registro de evidência); EXPERIMENTS.md atualizado por ticket/entrega do Frontend. Reauditoria NÃO executada (GT-FE 2/7 no código; ordem CEO). Zero código.
+- Evidência: sonda código {"GT-FE-01":false,"GT-FE-02":false,"GT-FE-03":true,"GT-FE-04":false,"GT-FE-05":false,"GT-FE-06":true,"GT-FE-07":false} grepEventos=0 hitsP03UI=0; alegado FE (relatório/inbox)=["GT-FE-01","GT-FE-02","GT-FE-03","GT-FE-06"]; QA 3102 responde=true (sem reauditar); checklist com comandos.
+- Arquivos: company/growth/GT-FE-ACCEPTANCE-CHECKLIST.md, company/growth/EXPERIMENTS.md, company/reports/growth.md, company/inbox/ceo/growth.md (nota).
+- Bloqueio: entregas restantes do Frontend (GT-FE 2/7); E2E GT-FE-07 depende GT-BE-01; GSC/GBP/openingHours com Pedro (registrado).
+- Próximo: cobrar ticket a ticket pelo checklist a cada entrega FE (atualizar EXPERIMENTS); reauditar no HTML servido somente após GT-FE entrar (QA 3102+ estável).
+
 ## 2026-12-24T19:56Z - Ciclo sequência CEO: EXPERIMENTS por ticket (FE pós-P0-3 UI; BE-01 pós-Dados-zero) + checklist conferido
 - Feito: EXPERIMENTS.md atualizado com a ordem do CEO (GT-FE* na fila do Frontend após UI P0-3; GT-BE-01 liberado após Dados zerar; reauditoria suspensa até GT-FE entrar); checklist GT-FE-01..07 conferido e com nota de sequência (comandos+critérios prontos p/ cobrar). Reauditoria NÃO executada neste ciclo, por ordem. Zero código.
 - Evidência: GT-FE no código 1/7 ({"fe06":true,"fe03":false,"fe01":false,"fe02titleFixo":true,"fe04":false,"fe05":false,"fe07":false,"be01":false,"da01":false}); grep eventos=0; UI P0-3 (paidTickets/RETIRADO) hits=0; Dados reconciliação zero=true; inboxes c/GT FE=false BE=false DA=false QA=false; checklist presente=true.

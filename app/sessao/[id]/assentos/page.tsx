@@ -6,7 +6,7 @@ import BreadcrumbJsonLd from '@/components/BreadcrumbJsonLd';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import SeatPicker from '@/components/SeatPicker';
-import { FULL_PRICE_CENTS, getScreeningSummary } from '@/lib/server/booking';
+import { FULL_PRICE_CENTS, HALF_PRICE_CENTS, getScreeningSummary } from '@/lib/server/booking';
 import { AppError } from '@/lib/server/errors';
 
 function localDateTime(value: string) {
@@ -20,7 +20,7 @@ function localDateTime(value: string) {
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params;
   const url = '/sessao/' + id + '/assentos';
-  return {
+  const fallback: Metadata = {
     title: 'Escolha seus assentos | Meqe Cine',
     alternates: { canonical: url },
     openGraph: {
@@ -31,6 +31,32 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
       type: 'website',
     },
   };
+  try {
+    const screening = await getScreeningSummary(id);
+    const startsAt = new Date(screening.startsAt);
+    const dateShort = new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', day: '2-digit', month: '2-digit' }).format(startsAt);
+    const timeShort = new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(startsAt);
+    const suffix = ` · ${dateShort} ${timeShort} | Meqe Cine`;
+    const filmTitle = screening.title.length + suffix.length > 60
+      ? screening.title.slice(0, Math.max(0, 60 - suffix.length)).trimEnd()
+      : screening.title;
+    const title = filmTitle + suffix;
+    const dateLong = new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', dateStyle: 'full' }).format(startsAt);
+    let filmDesc = screening.title;
+    let description = '';
+    do {
+      description = `Sessão de ${filmDesc} em Tupã – SP, ${dateLong}. Escolha assentos e garanta sua pré-reserva. Inteira R$ ${FULL_PRICE_CENTS / 100} · Meia R$ ${HALF_PRICE_CENTS / 100}.`;
+      if (description.length <= 155 || filmDesc.length <= 8) break;
+      filmDesc = filmDesc.slice(0, -1).trimEnd();
+    } while (true);
+    return {
+      title,
+      alternates: { canonical: url },
+      openGraph: { title, description, url, locale: 'pt_BR', type: 'website' },
+    };
+  } catch {
+    return fallback;
+  }
 }
 
 export default async function SeatsPage({ params }: { params: Promise<{ id: string }> }) {

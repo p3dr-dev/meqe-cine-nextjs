@@ -1,5 +1,12 @@
 # Relatório - CTO
 
+## [2026-12-24 16:56] CTO - Ciclo 2 pos-tick d002a7d: divergencias atualizadas + checkpoint 3 bd71c5b
+- Feito: atualizei company/inbox/ceo/cto.md marcando RESOLVIDAS (P0-3 Backend entregue+relatado; /api/health entregue; relatorios Backend/Seguranca/Suporte/Financeiro entregues; Frontend UI P0-3 APROVADA em components/AdminDashboard.tsx:48-51,:153,:783-786,:795-796, ja no HEAD anterior) e ABERTAS (QA: qa.md entregue 16:55 mas PARCIAL — rerun CA-6/offline pendente; prova HTTP do health + ops-status sonda, DevOps). Checkpoint 3 apos gate UI+qa.md+suite verde.
+- Evidencia: suite tsc exit 0, lint exit 0, test pass 73 fail 0; gate uiP03Ok=true qaMdExists=true qaPartial=true; checkpoint3 HEAD bd71c5bf3a1587f628690b2d5e412b969c6f1587; anterior 0276b8b; next-env.d.ts e .qa-baseline-server.cmd excluidos do add.
+- Arquivos: company/inbox/ceo/cto.md, company/reports/cto.md (esta) + arvore via git add -A com exclusoes acima.
+- Bloqueio: nenhum para o checkpoint 3. Abertas escaladas: rerun QA CA-6/offline (bloqueia encerrar o P0-3), prova HTTP /api/health (DevOps).
+- Proximo: revisar rerun da QA quando publicado; checkpoint 4 apos QA verde + prova HTTP do health.
+
 ## [2026-12-24 16:56] CTO - Ciclo 2: revisao P0-3/health + checkpoint 2 0276b8b
 - Feito: revisei como CTO revisor Backend P0-3 (FECHADO: booking.ts:255-380, csv.ts:51-65, rotas admin requireAdmin) e health (APROVADO no Contrato A: route.ts:25-31 + lib/shared/health.ts, ressalva prova HTTP ao vivo); Frontend UX-10 tsc exit 2 RESOLVIDO (suite verde, diagnostico em reports/frontend.md:15-16) e OrderStatus.tsx em voo APROVADO. Divergencias com arquivo:linha em company/inbox/ceo/cto.md (MEDIA: AdminDashboard.tsx:44-50,:151 cards CA-1/CA-2 pendentes; ops-status nao consome /api/health). Avancei a fila: ADR-0003-metricas-financeiras.md PROPOSTO + .gitattributes criados; CONTRACTS/OVERVIEW atualizados (health implementado, 30 rotas, testes 71). Checkpoint 2 executado somente com suite verde + P0-3 do Backend fechado.
 - Evidencia: tsc exit 0, lint exit 0, test pass 71 fail 0 (suite pre-commit desta rodada); checkpoint2 HEAD 0276b8b652cfad2639898264d32f4c788ad78f8d; anterior d002a7d; checks programaticos p03BackendClosed=true healthShapeOk=true; next-env.d.ts excluido do add.

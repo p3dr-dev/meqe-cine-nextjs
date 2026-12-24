@@ -36,13 +36,14 @@ function localTime(value: string): string {
   }).format(new Date(value));
 }
 
-export default function SessionSchedule() {
-  const [screenings, setScreenings] = useState<Screening[]>([]);
-  const [loading, setLoading] = useState(true);
+export default function SessionSchedule({ initialScreenings }: { initialScreenings?: Screening[] }) {
+  const [screenings, setScreenings] = useState<Screening[]>(initialScreenings ?? []);
+  const [loading, setLoading] = useState(initialScreenings === undefined);
   const [unavailable, setUnavailable] = useState(false);
   const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
+    if (attempt === 0 && initialScreenings !== undefined) return;
     const controller = new AbortController();
 
     fetch('/api/sessoes', { cache: 'no-store', signal: controller.signal })

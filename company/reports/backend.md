@@ -1,5 +1,13 @@
 # Relatorios - Backend (Meqe Cine Digital)
 
+## 2026-12-24 16:57 - Ciclo 7 (B3 resumo checkedIn* + atribuicao do tsc do Frontend)
+- Feito B3: getAdminSummary/resumo expoem checkedInOrders e checkedInTickets aditivos (checked_in_at na janela do periodo; ingressos de cinema_order_items; IS NOT NULL explicito para o periodo all nao contar nulos).paidTickets ja existia do ciclo 1.
+- Evidencia B3: npm.cmd run lint limpo; npx.cmd tsc --noEmit limpo; npm.cmd test 73/73 (2 novos em tests/backend-summary.test.ts executam o SQL real extraido de booking.ts em PGlite: all = pagos 3/6 e retirados 2/5; today = 2/3 e 1/2, com pedido held excluido).
+- Atribuicao tsc (tick anterior): nesta arvore npx.cmd tsc --noEmit retorna exit 0 (rodado tres vezes); components/AdminDashboard.tsx:49-50 ja declara paidTickets/checkedInOrders no DailyReport e :784-785 exibe os dois cards - o exit 2 do Frontend era transitorio da edicao dele, nenhum erro de tipo era meu (arquivo:linha: nenhum).
+- Arquivos B3: lib/server/booking.ts (AdminSummary + SQL + retorno), tests/backend-summary.test.ts (novo).
+- Bloqueio: nenhum.
+- Proximo: GT-BE-01 (migration 0010 + POST /api/eventos + validador), ordem do CEO logo apos B3.
+
 ## 2026-12-24 16:56 - Ciclo 6 (resposta a escalacao P0 tick 16:53)
 - Feito: escalacao respondida com verificacao em disco; nenhum bloqueio real na area backend. Hipotese sustentada pela evidencia: o tick 16:53 e anterior a criacao deste relatorio (16:54), logo a checagem do CEO rodou sobre estado anterior aos ciclos 1-5.
 - Evidencia: dir company/reports/backend.md = 6.320 bytes, modificado 24/12/2026 16:55, caminho absoluto C:\Users\Tavimm\Documents\pedro\meqe-cine-nextjs\company\reports\backend.md, cabeca legivel (# Relatorios - Backend). Suite re-executada apos a escalacao: npm.cmd run lint limpo; npx.cmd tsc --noEmit limpo; npm.cmd test 71/71 pass 0 fail.

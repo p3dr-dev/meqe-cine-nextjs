@@ -33,5 +33,7 @@ Formulário completo em `sprint-a-visual-checklist.md`. Resumo do pendente: **36
 
 ## Registro medido vs. pendente — 2026-12-24 (tick do CEO)
 
+- **Medido (estrutural, novo):** node company/design/check-sprint-b.mjs sobre o código aplicado -> 20/20 PASS, exit 0 (UX-08..19). Não é medição visual nem com leitor de tela — esses itens seguem pendentes abaixo.
+
 - **Medido:** overflow horizontal em 360/768/1280 — responsive-check da QA em ambiente isolado (3102), **exit 0** (relatório da QA, 16:55). Código/contraste/aceite já verificados nas revisões A e B.
 - **Pendente (nenhuma evidência anexada ainda):** todos os itens B1–B10 deste formulário e os 15 itens do Sprint A — capturas, teclado real, reduced-motion, matriz de navegadores/zoom iOS e anúncios de leitor de tela. O ui-check está em rerun pela QA (exit 1 anterior por locator, BUG-QA-03, fix aplicado) — não conto como PASS até a QA republicar.

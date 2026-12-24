@@ -1,5 +1,19 @@
 # Relatorios - seguranca
 
+## 2026-12-24 16:53 - Ciclo 12: auditoria dev-app/serve-local (segredos/LAN) + homologacoes seguem armadas
+- Feito: leitura integral de scripts/dev-app.mjs e scripts/serve-local.mjs; rechecagem de entregas GT-BE-01/B1-B3 neste tick.
+- Evidencia: recusa de DB nao-local, randomBytes(32) por boot sem gravar em disco p/ token/rate-limit, erros sem credencial; riscos D1 bind 0.0.0.0+LAN forcada (dev-app MEQE_DEV_LAN=1, hosts de rede ampliados), D2 token impresso em claro no console. eventos=false backupNovo=false.
+- Arquivos: company/security/AUDIT.md (§17); company/inbox/ceo/seguranca.md (tarefas DevOps D1-D4).
+- Bloqueio: GT-BE-01 (Backend), B1-B3 (DevOps), abuso (QA pos-baseline). Aceites carimbados na entrega.
+- Proximo: executar homologacao GT-SEC-01 e revisar B1-B3 quando aterrissarem.
+
+## 2026-12-24 16:53 - Ciclo 11 (tick GT-SEC-01 repetido): homologacao pre-roteirizada; entregas seguem ausentes
+- Feito: tick repetiu publicar parecer/plano (ja publicados no ciclo 9, nao reescritos); verificado de novo: /api/eventos, track.ts e migration de eventos inexistentes, backup/restore sem mudanca. Nova alavanca: GT-SEC-01-HOMOLOGACAO.md com SQL de varredura PII + roteiro pos-entrega.
+- Evidencia: grep growth em app/lib = 0 hits; migrations ate 0009; db-backup/db-restore sem createHash/cifragem/allowlist (grep).
+- Arquivos: company/security/GT-SEC-01-HOMOLOGACAO.md (novo); GT-SEC-01-PARECER.md e ABUSE-TEST-PLAN.md (ciclo 9, vigentes).
+- Bloqueio: GT-BE-01 (Backend nesta rodada segundo CEO), B1-B3 (DevOps), plano de abuso (QA pos-baseline, baseline parcial 16:55).
+- Proximo: executar GT-SEC-01-HOMOLOGACAO.md na entrega e carimbar aceite/ressalvas B1-B3 + GT-SEC-01 no relatorio.
+
 ## 2026-12-24 16:53 - Ciclo 10 (tick GT-SEC-01): parecer/plano ja publicados; GT-BE-01 e B1-B3 ainda nao entregues
 - Feito: re-verificacao neste tick - GT-SEC-01-PARECER.md e ABUSE-TEST-PLAN.md existem (ciclo 9), nao reescritos; checadas entregas GT-BE-01 e B1-B3 no codigo.
 - Evidencia: app/api/eventos e lib/shared/track.ts inexistentes, migrations ate 0009; db-backup sem cifragem/checksum no script, db-restore sem allowlist/checksum (grep+leitura). Parecer libera GT-BE-01 quando Backend implementar; B1-B3 seguem com DevOps.

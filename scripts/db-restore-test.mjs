@@ -12,6 +12,7 @@ import { existsSync } from 'node:fs';
 import { cp, readFile, rm } from 'node:fs/promises';
 import { connect, createServer } from 'node:net';
 import { basename, join, resolve } from 'node:path';
+import { verifyDumpChecksum } from './db-dump-integrity.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const isWin = process.platform === 'win32';
@@ -187,7 +188,9 @@ async function validateDump(file) {
   const counts = expectedCounts(dump);
   const total = Object.values(counts).reduce((sum, n) => sum + n, 0);
   if (!Object.keys(counts).length || total === 0) fail('Dump vazio (sem linhas): ' + file);
-  console.log('Dump valido: ' + basename(file) + ' criadoEm=' + dump.criadoEm + ' tabelas=' + Object.keys(counts).length + ' linhas=' + total);
+  const checksum = verifyDumpChecksum(dump);
+  if (checksum.present && !checksum.ok) fail('Checksum interno diverge do conteudo (' + checksum.reason + '): ' + file);
+  console.log('Dump valido: ' + basename(file) + ' criadoEm=' + dump.criadoEm + ' tabelas=' + Object.keys(counts).length + ' linhas=' + total + ' checksum=' + (checksum.present ? 'OK' : 'ausente-legado'));
   return { dump, counts, total };
 }
 

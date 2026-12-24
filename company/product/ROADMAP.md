@@ -74,7 +74,7 @@ Este arquivo é a fila priorizada de produto. O BOARD define o norte, o CEO apro
 **Resultado esperado:** pedidos e ingressos separados em pagos e retirados no painel, nas APIs e no CSV, com definição canônica única de Dados.
 **Critérios de aceite:** CA-1 a CA-8 da spec, executados pelas tarefas B/F/Q/D da seção 8 de company/product/specs/P0-3-pedidos-x-ingressos.md; divergência painel/CSV contra a consulta canônica igual a zero.
 **Métrica:** divergência entre painel/CSV e a consulta canônica = 0; 100% dos rótulos ingressos derivados dos itens.
-**Áreas:** Backend (primeiro), Frontend, QA, Dados. Status: em implementação por decisão do CEO em 2026-12-24.
+**Áreas:** Backend, Frontend, QA, Dados. Status/handoff atualizado no fechamento de ciclo: Backend entregue (quatro campos + CSV de 6 colunas; B3 do resumo com checkedInOrders/checkedInTickets no ciclo 7 do Backend); Frontend reporta F1-F6 implementada e verificada em disco; Dados reconciliou divergência zero SQL x API; QA com relatório parcial e baseline isolada executada, regressão P0-3/offline em rerun pendente. Não declarar fechado até o rerun da QA.
 
 ## P1 - Conversão e operação
 
@@ -99,7 +99,7 @@ Este arquivo é a fila priorizada de produto. O BOARD define o norte, o CEO apro
 - Base única de envio com template, registro de entrega/falha visível no admin e opt-out.
 - Nenhum token em log; teste com provedor fake do fluxo feliz e de abuso (reuso, expirado, e-mail inexistente).
 **Métrica:** entregas com sucesso; retorno ao site pelo link; taxa de expiração de pré-reservas.
-**Áreas:** Produto, Backend, Frontend, Segurança, QA, Suporte (SPEC-S1/playbook). Spec detalhada em company/product/specs/P1-2-comunicacao-transacional-e-recuperacao-de-senha.md. Dependência: provedor de e-mail do Fundador - bloqueia o envio real, não a spec (fake/testes andam antes).
+**Áreas:** Produto, Backend, Frontend, Segurança, QA, Suporte (SPEC-S1/playbook). Spec detalhada em company/product/specs/P1-2-comunicacao-transacional-e-recuperacao-de-senha.md. Dependência: provedor de e-mail do Fundador - bloqueia o envio real, não a spec (fake/testes andam antes). Escala do CEO no fechamento de ciclo: 'esqueci minha senha' (do playbook/SPEC-S1 do Suporte) é item P1 de Produto no próximo ciclo; a spec já está detalhada e o interino segue com o Suporte.
 
 ### P1-3 · Ingresso digital com QR e check-in por leitura
 **Problema:** a própria página diz "este pedido não contém um ingresso digital"; na portaria a equipe busca o pedido por código e marca o check-in manualmente.
@@ -190,7 +190,7 @@ Este arquivo é a fila priorizada de produto. O BOARD define o norte, o CEO apro
 **Critérios de aceite:** relatório de erros do front (sem PII) + Web Vitals no admin; feature flag para experimento; comparação A/B por métrica primária; testes. **Métrica:** p95 de LCP/INP; taxa de erro; ganho por experimento. **Áreas:** Produto, Frontend, Backend, QA.
 
 ## Ordem de ataque recomendada
-P0-3 (em implementação: Backend → Frontend → QA/Dados) em paralelo às fatias de P0-1 e P0-2 já especificadas → P1-8 (spec detalhada) → P1-1 (se o provedor de pagamento for decidido) → P1-2 → P1-3 → P1-4 → P1-5 → P1-6 → P1-7 → P2.
+P0-3 (Backend/Frontend/Dados entregues; rerun de regressão da QA pendente) em paralelo às fatias de P0-1 e P0-2 já especificadas → P1-8 (spec detalhada) → P1-1 (se o provedor de pagamento for decidido) → P1-2 → P1-3 → P1-4 → P1-5 → P1-6 → P1-7 → P2.
 
 ## Fora de escopo agora
 - App nativo APK/IPA (o README já aponta Capacitor/Tauri como caminho quando fizer sentido).
@@ -202,3 +202,4 @@ P0-3 (em implementação: Backend → Frontend → QA/Dados) em paralelo às fat
 - 2026-12-24: ciclo 1 da nova gestão. CEO adota a interpretação de P0-2 (teto de starts_at-2h só para renovação; criação mantém margem de 15 min); P0-3 entra na fila como item de confiança dos relatórios, com tarefas Backend/Frontend/QA/Dados na seção 8 da spec; P1-8 ganha spec detalhada com CA-1 a CA-12.
 - 2026-12-24 (continuação CEO): próxima spec da ordem de ataque detalhada - P1-1 pagamento online, com gates de decisão de provedor (Fundador/CEO), meia online (Financeiro/Segurança) e cancelamento/estorno (Financeiro). Backend já entregou a API de P0-3 e Dados reconciliou com divergência zero; faltam os cards do Frontend.
 - 2026-12-24 (tick CEO 16:53, reconciliação): o tick chegou depois dos ciclos 1-3 já registrados (o relatório não estava parado em 23/12); P0-2 e P1-8 foram reconferidos sem duplicação. Próxima spec P1 detalhada: P1-2 comunicação transacional + recuperação de senha, incorporando a SPEC-S1 do Suporte, com envio real gated pelo provedor de e-mail do Fundador.
+- 2026-12-24 (fechamento de ciclo CEO): P1-8 e P0-2 (interpretação ADOTADA) reconferidos em disco; handoff P0-3 atualizado (Backend/Frontend/Dados entregues, rerun da QA pendente, sem declarar fechado); 'esqueci minha senha' entra na fila como item P1 de Produto (origem SPEC-S1 do Suporte), com a spec P1-2 já detalhada.

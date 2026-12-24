@@ -1,5 +1,11 @@
 # Relatorio Financeiro - Meqe Cine Digital (append-only, novo no topo)
 
+## 2026-12-24 - CENARIOS (tick CEO): variacoes publicadas com premissas explicitas P1-P6
+- Confirmado: company/financeiro/variacoes-preco-cenario.md (atual 40/20 vs alternativas) ja publicado; adicionada secao Premissas explicitas do modelo (P1-P6) e corrigidos rotulo do corte A e typo de elasticidade.
+- Modelo: cap.60, meia 50%, cota 40%; Tabela 1 com demanda/mix inalterados (A 50%occ/mix20%: manter R$ 1.080, +20% R$ 1.296, premium R$ 1.350) + liquido Pix MP 0,99%; elasticidade a parte (secao 2).
+- Preco vigente INTOCADO sem ordem do Pedro; template semana ja fechada (fechamento-001 sintetico_qa) - proximo ritual so com dados novos.
+
+
 ## 2026-12-24 - Confirmacao tick: fechamento-001 e minuta; ciclo variacoes de preco ao Pedro
 - Verificado: fechamento-001 (431/861, 375/750, R$ 27.160,00/13d, divergencia 0 Dados) com banco_real_ou_sintetico=sintetico_qa; minuta MP/Stripe na linha 25 de company/inbox/ceo/financeiro.md.
 - Novo: company/financeiro/variacoes-preco-cenario.md - cenarios -10%/-12,5% semana/+10%/+20%/premium +25% com bruto/liquido Pix MP por sessao, tolerancia de elasticidade (+10% aguenta -9,1% demanda; +20% aguenta -16,7%; -10% precisa +11,1%).

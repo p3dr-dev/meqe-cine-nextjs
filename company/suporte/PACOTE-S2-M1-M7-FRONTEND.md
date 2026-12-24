@@ -1,5 +1,7 @@
 # PACOTE DESPACHAVEL — S2 /ajuda bloco A + microcopys M1-M7 (Suporte -> CEO -> Frontend)
 
+VERSAO FINAL (handoff CEO, 2026-12-24): este arquivo e o pacote unico. CHECKLIST-FRONTEND-POS-P0-3.md e SPEC-S2-AJUDA-CONTATO.md ficam como fontes/historico; em divergencia, vale este pacote + FAQ.md.
+
 Para: Frontend (via CEO). De: Suporte ao Cliente. Data: 2026-12-24. Posicao na fila: apos GT-FE (BOARD 19:55Z: UX-19 -> UI P0-3 -> GT-FE SEO -> S2 /ajuda bloco A). Nao furar a fila; nao depende do canal formal (pendente do Pedro).
 Fontes (nao reescrever): SPEC-S2-AJUDA-CONTATO.md, docs/suporte/FAQ.md, AUDIT-TEXTOS-ERRO-RESERVA-CONTA.md, CHECKLIST-FRONTEND-POS-P0-3.md. Retorno: relatorio do Frontend -> CEO -> Suporte atualiza playbook/FAQ/macros. S1 (Produto) e S3 (Seguranca) fora deste pacote; retorno deles tambem so via CEO.
 
@@ -29,3 +31,6 @@ Bloco B DESLIGADO ate Pedro aprovar: telefone (14) 3441-5632, e-mail formal, exp
 
 ## 4) Handoff de volta
 Frontend publica -> CEO avisa Suporte -> Suporte atualiza PLAYBOOK roteiros 4/7, FAQ e MACROS 4/7 e passa a medir no REGISTRO diario se os temas caem. Bloco B entra em pacote futuro separado, apos decisao do Pedro no BOARD.
+
+## 5) Ordem de execucao dentro do lote (do CHECKLIST, apos GT-FE)
+1 S2 /ajuda bloco A + links/ancoras -> 2 M1 -> 3 M2 -> 4 M5 -> 5 M3 -> 6 M4 -> 7 M6+M7. Motivo: S2 primeiro p/ ancoras existirem; M5 (cancelar) antes de M3/M4 por ser erro de /reserva com sessao no dia. Aceite = secao 3; qualquer desvio de texto volta ao CEO (Suporte nao edita codigo).

@@ -1,5 +1,13 @@
 # Relatórios · Head de Design (UX/UI) · Meqe Cine Digital
 
+## 2026-12-24 16:56 · Tick Sprint B: aceite executável via arquivo (20/20) + fechamento com evidência da QA
+- Feito: processo corrigido — publiquei company/design/check-sprint-b.mjs via arquivo (tools.write, sem inline com crase) e rodei sobre o código aplicado; fechei sprint-b-review.md item a item (UX-08..19) com o resultado do script e registrei medido-vs-pendente honesto. Sprint A aprovado intacto, não reaberto.
+- Evidência: node company/design/check-sprint-b.mjs -> 20/20 PASS, exit 0 (UX-08 4/4, UX-09 4/4, UX-10 3/3, UX-17 3/3, UX-18 3/3, UX-19 3/3). Tabela final da QA ainda não publicada (topo do relatório dela = PARCIAL 16:55): uso responsive exit 0 e demais números parciais como publicados; ui-check 6/7 exit 1 (locator, fix aplicado, rerun pendente) não é PASS; incorporo a final quando ela publicar.
+- Arquivos: company/design/check-sprint-b.mjs (novo); company/design/sprint-b-review.md (aceite executável); company/design/sprint-b-visual-checklist.md (medido estrutural); company/inbox/ceo/ux.md; company/reports/ux.md. Nenhum código de produto editado; porta 3000 não acessada.
+- Bloqueio: nenhum de design; defeitos novos: nenhum (nenhuma ordem nova ao Frontend). Pendente externo: tabela final + reruns da QA e evidências visuais/SR (Frontend/QA).
+- Próximo (sem parar): itens seguintes de AUDIT.md por severidade (revalidar snapshot) + incorporar a tabela final da QA e fechar as revisões visuais quando chegarem.
+
+
 ## 2026-12-24 16:56 · Tick fechamento: Sprint B fechado com evidência da QA; medido vs pendente registrado
 - Feito: lote corrigido (crase) reenviado e verificado; seção "Fechamento final" em company/design/sprint-b-review.md (item a item UX-08..19 contra o aplicado, com evidência da QA incorporada) e registro medido-vs-pendente em sprint-b-visual-checklist.md. Sprint A aprovado intacto — não reaberto neste tick.
 - Evidência: código aplicado reconferido (retry OrderStatus L88; SessionSchedule L46/L58/L68; TicketChooser L140/L204; SeatPicker L77/L148; sr-only/timer L112/L35/L80; MainNav aria-current L20-28). QA (relatório 16:55, isolado 3102/54331, porta 3000 intocada): responsive exit 0 sem overflow 360/768/1280; lint/unit 65/tsc/build exit 0; ui-check exit 1 6/7 por locator (BUG-QA-03, fix .first() aplicado, rerun pendente — não afirmo PASS); offline pendente de rerun.

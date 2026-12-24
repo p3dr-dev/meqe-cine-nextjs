@@ -3,7 +3,15 @@
 Status: CENARIO para decisao do fundador Pedro (24/12/2026) | Preco vigente MANTIDO: inteira R$ 40 / meia R$ 20 ate ordem dele
 Base: precificacao.md (CHECK 2000/4000 na 0001; cota meia FLOOR 40%; booking.ts:11-12) + cenarios-e-cotacao.md | Sem custos/baseline reais: isto e sensibilidade, nao otimizacao
 
-## 1. Cenarios por sessao (cap. 60; mixer: A)
+## Premissas explicitas do modelo (leia antes dos numeros)
+P1 Sessao de referencia: 60 lugares (default da 0001); meia = 50% da inteira em todos os cenarios; cota de meia FLOOR(40%)=24 maximo (cap. 60).
+P2 Corte A (comparavel): 50% de ocupacao (30 vendidos) com mix 20% de meia (24 inteiras + 6 meias). Corte B (teto): 100% ocupada com mix 40% (36+24) - pior receita por assento vendido.
+P3 Tabela 1 assume demanda e mix INALTERADOS pela mudanca de preco (receita varia na mesma % do preco); a reacao da demanda e modelada a parte na secao 2 (elasticidade/ponto de empate), nao embutida na tabela.
+P4 "Liquido" = bruto menos taxa Pix Mercado Pago 0,99% (site oficial, dez/2026); demais colunas sao BRUTAS (sem cartao, impostos, % distribuidor ou custos - nao informados pelo fundador).
+P5 Sem promocoes, sem preco por sessao/dia no vigente, sem mudanca de grade/horario/conversao/no-show nos cenarios; ocupacao e hipotetica (nao ha baseline real - so banco QA sintetico).
+P6 Qualquer cenario diferente de 40/20 e hipotetico: exige migration do CHECK + constantes/literais (secao 3) e ordem do Pedro; nada foi alterado.
+
+## 1. Cenarios por sessao (cap. 60; cortes A e B da premissa P2)
 
 | Cenario | Inteira / Meia | A: 50% occ, mix 20% meia (24F+6M=30 sold) bruto | liquido Pix MP 0,99% | B: 100% occ, mix 40% (cota cheia) bruto |
 |---|---:|---:|---:|---:|
@@ -19,7 +27,7 @@ Leitura: variacao de preco muda a receita na MESMA proporcao se demanda e mix na
 preco +10%: tolera queda de demanda ate 9.1% mantendo receita; preco +20%: tolera queda de demanda ate 16.7% mantendo receita; preco +25%: tolera queda de demanda ate 20.0% mantendo receita; preco -10%: precisa de +11.1% de demanda para empatar receita.
 Tabela de receita indice (base 100 no preco atual): preco +10% com demanda -5% = 104,5; -10% demanda = 99,0; -15% = 93,5. Preco +20% com demanda -10% = 108,0; -16,7% = 100,0; -20% = 96,0. Preco -10% com demanda +5% = 94,5 (perde); +11,1% = 100,0; +20% = 108,0.
 Break-even em ingressos: com preco +20% e mesma demanda, ingressos necessarios caem 16,7% ((custos fixos)/(preco medio liquido) - ver cenarios-e-cotacao.md secao 3, ainda sem custos reais).
-Semelasticidade medida (sem baseline real de 4 semanas) qualquer variacao e aposta: o numero acima diz o ponto de empate, nao a resposta do publico de Tupa.
+Sem elasticidade medida (sem baseline real de 4 semanas) qualquer variacao e aposta: o numero acima diz o ponto de empate, nao a resposta do publico de Tupa.
 
 ## 3. O que cada variacao EXIGE para existir (custo de mudanca - nao feito)
 Todo preco novo quebra o estado atual: CHECK price_cents IN (2000,4000) em cinema_seats e cinema_order_items (0001:40,59), constantes 4000/2000 (booking.ts:11-12) e literais em CheckoutForm/TicketChooser/textos. Variacao exige migration + codigo + textos juntos (Backend/Frontend via CEO).

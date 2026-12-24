@@ -254,3 +254,32 @@ scripts/db-backup (cifragem/retenção de backup) com DevOps; CA-3 pos P0-1.
 - B1 parcial operacional: DevOps registra SHA-256 do dump no relatorio dele
   (integridade), mas criptografia (B1) e allowlist/checksum no restore (B2)
   seguem pendentes no script.
+## 17. Ciclo 12 (2026-12-24) - Auditoria scripts/dev-app.mjs e scripts/serve-local.mjs
+Positivo (evidencia: leitura integral dos dois scripts):
+- Ambos recusam DATABASE_URL nao-local (hostname so localhost/127.0.0.1/[::1]):
+  script local nao aponta p/ banco de producao por engano. MIGRATION_DATABASE_URL
+  forcada p/ a mesma URL local; PGPOOL_MAX=1.
+- Segredo ausente ou placeholder (replace-with-) -> randomBytes(32) base64url
+  (256 bits) em memoria, por boot, nunca gravado em disco/.env: CINEMA_ADMIN_TOKEN
+  e RATE_LIMIT_SECRET nos dois scripts. Serve-local forca NODE_ENV=production e
+  mesmo assim gera segredo >=32 (fail-closed do app preservado, nao burlado).
+- Erros lancados nao incluem URL/credencial. Porta: varre ocupacao sem matar
+  processo (3000 ocupada -> proxima), respeitando o processo externo.
+Riscos (scripts sao do DevOps; correcao via CEO):
+- D1 MED: bind 0.0.0.0 sempre + URLs de LAN impressas; dev-app forca
+  MEQE_DEV_LAN=1 e amplia MEQE_DEV_ALLOWED_HOSTS p/ todos os IPv4 da rede.
+  Dev em HTTP na LAN: cookies/token trafegam em claro p/ quem estiver na rede.
+  Recomendacao: padrao 127.0.0.1; LAN so com flag explicita + aviso.
+- D2 MED/BAIXO: token admin gerado e impresso em claro no console (dev-app:136,
+  serve-local:116). Console/screenshot/log de terminal = segredo. Preferir
+  fingerprint (ultimos 4) ou arquivo local ignorado pelo git com aviso.
+- D3 BAIXO: serve-local em production + HTTP de LAN => cookie Secure nao vai
+  em http://<ip-lan> (login da LAN quebra; localhost ok). Documentar p/ nao
+  "corrigirem" desligando Secure.
+- D4 BAIXO/INFO: dev-app loadEnvConfig(cwd, true) pode sobrepor segredo
+  injetado por ambiente com valor de .env* local - precedencia deve ser
+  documentada; nunca colar token de producao em .env.local (vale p/ o app dev).
+- Nota: token gerado e o mesmo p/ bearer admin e assinatura de sessao de
+  cliente (A2) tambem no modo local.
+Homologacoes GT-SEC-01 (P0-1) e B1-B3 seguem nao entregues ate nova verificacao;
+roteiro GT-SEC-01-HOMOLOGACAO.md e criterios B1-B3 (§10/§15) armados.

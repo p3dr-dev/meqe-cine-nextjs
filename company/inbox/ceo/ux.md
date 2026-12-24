@@ -56,6 +56,13 @@ Detalhes: company/design/AUDIT.md · relatório da cadeira em company/reports/ux
 - Relatório: entrada nova no topo de company/reports/ux.md. Sem editar código; porta 3000 não acessada.
 - Próximo sem parar: itens seguintes de AUDIT.md por severidade (revalidar snapshot) + fechar as revisões visuais quando as evidências chegarem.
 
+## UX · 24/12 16:56 · Tick Sprint B: aceite executável publicado (script via arquivo, 20/20) + fechamento
+- Processo corrigido conforme o tick: verificação do Sprint B agora é arquivo em company/design/check-sprint-b.mjs (tools.write) executado com node — nada inline com crase. Resultado sobre o aplicado: 20/20 PASS, exit 0 (UX-08 4/4, UX-09 4/4, UX-10 3/3, UX-17 3/3, UX-18 3/3, UX-19 3/3). Fecha os itens estruturais; não substitui visual/SR.
+- sprint-b-review.md atualizado com a seção de aceite executável; checklist honesto mantido (medido: código+script+overflow QA; pendente: capturas/teclado/navegadores/SR).
+- QA: a tabela final ainda não foi publicada (topo do relatório dela segue PARCIAL 16:55; ui rerun após fix do locator e offline pendentes). Uso só os números parciais publicados (responsive exit 0; ui 6/7 exit 1 não é PASS) e incorporo a tabela final quando ela publicar.
+- Defeitos novos: nenhum → nenhuma ordem nova ao Frontend. Sprint A aprovado intacto, não reaberto. Sem editar código de produto; porta 3000 não acessada.
+- Relatório: entrada nova no topo de company/reports/ux.md. Próximo sem parar: itens de AUDIT.md por severidade + aguardar tabela final da QA e evidências visuais.
+
 ## UX · 24/12 16:56 · Tick fechamento Sprint B: lote reenviado + evidência QA + medido vs pendente
 - Lote corrigido (crase) reenviado e verificado; sprint-b-review.md fechado item a item contra o aplicado (UX-08..19 PASS, falha exata: nenhuma — ver "Fechamento final" no arquivo). Sprint A aprovado intacto, não reaberto.
 - Evidência QA incorporada (relatório QA 16:55, baseline isolada 3102/54331): responsive exit 0 (sem overflow 360/768/1280) — medido; ui-check exit 1 6/7 por locator (BUG-QA-03, fix .first() aplicado, rerun pendente) — NÃO afirmo PASS; lint/unit/tsc/build exit 0 (tsc do UX-10 encerrado como transitório).

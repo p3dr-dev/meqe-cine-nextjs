@@ -1,5 +1,17 @@
 # Relatório · Engenheiro(a) Frontend
 
+## 2026-12-24 16:57 · GT-FE-01 (G-02): programação SSR com links reais (GT-FE-02 já fechado em 16:57)
+- Feito: home busca screenings no servidor e passa initialScreenings ao SessionSchedule (undefined só quando o SSR falha — aí o cliente busca como antes); componente inicializa estado com a prop (loading=false) e não refaz fetch no primeiro render (guarda attempt===0); retry do UX-09 segue refazendo. Resultado: <a href="/sessao/<id>/assentos"> no HTML inicial, home utilizável sem JS. ItemList/cartaz SSR inalterados (consomem a mesma lista via available=screenings??[]).
+- Evidência: edições 6/6 OK; tsc isolado exit 0; lint exit 0; check-sprint-a 13 PASS/0 FAIL. Aceite HTTP (href por sessão aberta no HTML) via reauditoria QA/Growth — sem runtime meu.
+- Arquivos: app/page.tsx, components/SessionSchedule.tsx
+- Bloqueio: nenhum.
+- Próximo: GT-FE-04 (Event JSON-LD offers/image) e GT-FE-05 (MovieTheater parcial); GT-FE-07 após /api/eventos do Backend.
+## 2026-12-24 16:57 · GT-FE-02 (G-03): metadata por sessão + home/meia-entrada; diagnóstico TSC no inbox
+- Feito: generateMetadata da sessão busca getScreeningSummary e monta title '{filme} · {dd/mm HH:mm} | Meqe Cine' (≤60, trunca filme) e description 120-155 (data por extenso, preços das constantes FULL/HALF), openGraph espelhando; catch devolve o genérico atual. Home ganha title "Meqe Cine Tupã | Programação, ingressos e meia-entrada" (+og). Meia-entrada vira "Meia-entrada em Tupã | Meqe Cine" (+og). Layout sem template: títulos substituem sem sufixo duplicado.
+- Evidência: edições 5/5 OK; tsc isolado pré exit 0 / pós exit 0; lint exit 0; check-sprint-a 13 PASS/0 FAIL; inbox diagnostico OK. Aceite HTTP (titles distintos por sessão) via reauditoria QA/Growth, sem servidor meu.
+- Arquivos: app/sessao/[id]/assentos/page.tsx, app/page.tsx, app/meia-entrada/page.tsx, company/inbox/ceo/frontend.md
+- Bloqueio: nenhum.
+- Próximo: GT-FE-01 (links SSR da programação) conforme ordem do Growth.
 ## 2026-12-24 16:56 · GT-FE-03 (G-04): sitemap async + robots com Sitemap
 - Feito: app/sitemap.ts vira async force-dynamic — 4 URLs fixas + /sessao/<id>/assentos de cada sessão futura aberta via getUpcomingScreenings(), try/catch retornando só as fixas se o banco falhar, sem lastModified (remove o now fake instável). app/robots.ts declara sitemap: <base>/sitemap.xml mantendo disallow /admin e /api/. GT-FE-06 (rodada anterior): tsc isolado exit 0 confirma transiente de concorrência.
 - Evidência: getUpcomingScreenings em booking.ts:85 (mesmo padrão try/catch da home); edições 2/2 OK; lint exit 0; tsc exit 0 (isolado); check-sprint-a 13 PASS/0 FAIL. Aceite HTTP (200 c/ banco fora, lastmod estável) p/ reauditoria QA/Growth.

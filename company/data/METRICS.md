@@ -344,6 +344,23 @@ SELECT
 - Script: `company/data/reconcile-p03.mjs` (Node, sem dependência nova além do PGlite já no projeto). Compara célula a célula, na mesma janela SP: série diária (Q-CANON-1 x SQL do Backend em `getReportSeries`, embutido verbatim - se o Backend mudar o SQL, atualizar a constante `BACKEND_SERIES`/`BACKEND_RESUMO` no script, e a divergência encontrada é o alarme), agregado (Q-CANON-2), resumo `all`/`week`/`today` (Q-CANON-3) e Q-CANON-4. Sai com `RECON_ACEITE SIM` e exit 0 só com divergência zero em tudo; qualquer célula != 0 lista a divergência e sai 1.
 - Modo SQL (padrão, já executado): exige `--db-copy <copia>`; recusa a cópia apontando para o `.local-db` vivo com instrução de cópia. Rodar:
   `robocopy .local-db <temp>\dados-p03-copy /E && node company/data/reconcile-p03.mjs --db-copy <temp>\dados-p03-copy --dia AAAA-MM-DD --dias N` (sem `--dia`, usa do menor dia com movimento até hoje SP, teto 31 dias). Apagar a cópia ao fim.
-- Modo API (pronto para rodar quando houver ambiente): `--api-base http://127.0.0.1:3100` + cookie admin só via env `MEQE_ADMIN_COOKIE` (nunca em arquivo/log; porta 3000 recusada pelo script). Compara ainda o CSV de `/api/admin/relatorio` (header + linhas), o JSON agregado do relatório e `/api/admin/resumo` (3 períodos) contra o SQL canônico do mesmo snapshot. Não executado nesta sessão de Dados (sem servidor/cookie aqui); executar na janela da QA/DevOps com servidor próprio em 3100+.
+- Modo API (pronto para rodar quando houver ambiente): `--api-base http://127.0.0.1:3100` + cookie admin só via env `MEQE_ADMIN_COOKIE` (nunca em arquivo/log; porta 3000 recusada pelo script). Compara ainda o CSV de `/api/admin/relatorio` (header + linhas), o JSON agregado do relatório e `/api/admin/resumo` (3 períodos) contra o SQL canônico do mesmo snapshot. Autenticação aceita Bearer (`MEQE_ADMIN_TOKEN`) ou cookie (`MEQE_ADMIN_COOKIE`) apenas via env. **Executado em 2026-12-24** (ver §11.10) em servidor efêmero próprio 3105 sobre cópia do banco, com token Bearer efêmero não registrado em arquivo/log.
 - Estado: Backend declarou o P0-3 verde (ciclos 1-4, suíte verde, Contrato C; BOARD 2026-12-24 19:54Z). Modo SQL executado em 2026-12-24 sobre cópia do `.local-db`: `RECON_ACEITE SIM divergencia=0`, totais 431/861, 375/750, 2.716.000 centavos (13 dias) - aceite do GT-DA-01 na parte de reconciliação; a parte de funil/eventos segue o plano `G01-VALIDATION.md` e depende de GT-BE-01 (`POST /api/eventos`). GT-DA-02 (baseline 7d) depende de GT-FE-07 (`company/growth/EXPERIMENTS.md`).
 - Decisão do CEO (BOARD, 2026-12-24 19:55Z): `source`/`is_test` vira item P1 separado (Dados especifica - proposta já na inbox do CEO; Produto detalha), fora do P0-3 encerrado e do P0-1. Aprovado, aplicar `AND NOT is_test` a Q-CANON-1/2/3 e ao script.
+
+### 11.10 Resultado da reconciliação P0-3 (2026-12-24, tick CEO) - divergência zero por coluna
+
+Método: protocolo §11.7/§11.9 executado de ponta a ponta - `company/data/reconcile-p03.mjs --api-base http://127.0.0.1:3105` contra servidor efêmero próprio (app 3105 + PGlite 54333 sobre cópia do `.local-db`, token Bearer efêmero gerado na sessão e não registrado) e SQL canônico sobre cópia gêmea do mesmo snapshot; servidor encerrado ao fim (pré/pós-check: 3105/54333 livres; porta 3000 externa nunca ocupada nem tocada). Janela canônica: 2026-12-12 + 13 dias SP (cobre 431/861 e 375/750).
+
+| Coluna | SQL canônico (Q-CANON-1/2) | API nova (CSV + JSON) | Divergência |
+|---|---|---|---|
+| `data` | 13 dias (2026-12-12..2026-12-24) | 13 linhas, mesmas datas | 0 |
+| `receita_centavos` | 2.716.000 | 2.716.000 | 0 |
+| `pedidos_pagos` | 431 | 431 | 0 |
+| `ingressos_pagos` | 861 | 861 | 0 |
+| `pedidos_retirados` | 375 | 375 | 0 |
+| `ingressos_retirados` | 750 | 750 | 0 |
+
+- Resumo HTTP x Q-CANON-3: `all` 431/861/2.716.000, `week` 256/512/1.654.000, `today` 0/0/0 - divergência 0 nos 3 períodos e nas 3 métricas.
+- Q-CANON-4: `pagos_sem_itens=0`, `pagos_total_diverge_itens=0`, `retirados_nao_pagos=0`. Saída do script: `RECON_ACEITE SIM divergencia=0`, exit 0.
+- Conclusão: **meta zero atingida em todas as colunas** (CSV diário, JSON agregado e resumo). Nenhuma tarefa nomeada ao Backend foi aberta (a regra era só para divergência != 0). Rerun periódico: mesmo comando de §11.9 com servidor QA/DevOps no ar.

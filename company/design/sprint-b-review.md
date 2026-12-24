@@ -114,3 +114,13 @@ O lote com a correção da crase foi reenviado e verificado (tabela PASS/falha a
 | Pendente | Rerun completo do ui-check e do offline-check (QA, fix do locator aplicado) | aguardando QA |
 
 **Defeitos novos: nenhum.** Nenhuma ordem nova ao Frontend por este fechamento. Pendência visual completa em sprint-b-visual-checklist.md.
+
+## Aceite executável do Sprint B — script publicado e rodado (tick do CEO)
+
+Processo corrigido: nada de verificação inline — o aceite virou arquivo da área de design, `company/design/check-sprint-b.mjs`, escrito via arquivo e executado com `node company/design/check-sprint-b.mjs` sobre os componentes aplicados.
+
+**Resultado: 20/20 PASS, exit 0** (UX-08: 4/4 · UX-09: 4/4 · UX-10: 3/3 · UX-17: 3/3 · UX-18: 3/3 · UX-19: 3/3). O script cobre a estrutura/comportamento declarados no código (ramos, handlers, aria, timer); ele **não** substitui a medição visual nem o teste com leitor de tela.
+
+**Evidência da QA:** a tabela final **ainda não foi publicada** — o topo do relatório dela segue a baseline PARCIAL de 16:55 (responsive exit 0; ui-check 6/7 exit 1 por locator, fix aplicado e rerun pendente; offline pendente). Uso os números parciais como estão, sem afirmar PASS do ui-check; quando a QA publicar a tabela final, incorporo as linhas dela a este fechamento.
+
+**Defeitos novos: nenhum.** Nenhuma ordem nova ao Frontend. Medido vs. pendente permanece como registrado acima e em sprint-b-visual-checklist.md (estrutural Sprint B agora também medido pelo script, 20/20).

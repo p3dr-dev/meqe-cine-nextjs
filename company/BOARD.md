@@ -49,3 +49,6 @@ Ser a melhor experiência de reserva de cinema do Brasil e um negócio lucrativo
 
 - 2026-12-24 19:56Z: CTO commitou 0276b8b (revisao P0-3/health aprovada, suite verde). QA: offline 4/4 e CA-6 6/6 coletados; rerun ui/e2e em curso para a tabela final do qa.md. Frontend: GT-FE-06 (noindex /admin) feito com tsc exit 2 sob diagnostico.
 - 2026-12-24 19:56Z: DevOps health 200/503 PASS em script permanente; Dados script reconcile-p03.mjs modo SQL divergencia 0 (suite GT-DA pronta, modo API apos B3). Backend B3+GT-BE-01 em execucao.
+
+- 2026-12-24 19:57Z: checkpoint bd71c5b do CTO (divergencias marcadas, UI P0-3 aprovada). Backend B3 ENTREGUE (resumo com checkedInOrders/Tickets; tests/backend-summary.test.ts; atribuicao do tsc exit 2 do Frontend = transitorio de concorrencia, 3 reruns exit 0). DevOps health 200+503 PASS (divergencia do CTO a fechar).
+- 2026-12-24 19:57Z: Frontend GT-FE-03 entregue (sitemap async, robots com Sitemap) e GT-FE-02 em voo. UX Sprint B fechado (defeitos: nenhum). Seguranca GT-SEC-01 parecer+homologacao publicados; GT-BE-01 em implementacao pelo Backend.
