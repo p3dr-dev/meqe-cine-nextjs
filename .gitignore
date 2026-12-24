@@ -13,3 +13,7 @@ backups
 .local-db*
 .qa-e2e-server.*
 tsconfig.tsbuildinfo
+# Diretorios temporarios de scripts (copias de banco/wrappers efemeros)
+.noshow-copy-tmp/
+.qa-baseline-server.cmd
+.qa-report-server.cmd
