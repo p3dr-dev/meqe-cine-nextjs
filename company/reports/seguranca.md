@@ -1,5 +1,19 @@
 # Relatorios - seguranca
 
+## 2026-12-24 16:53 - Ciclo 20 (CA-3+TOKEN): CA-3 concluido carimbado; parecer token destrava Fatia 1
+- Feito: (1) CA-3/EV declarado concluido com a execucao do ciclo 18 em copia efemera propria (100 eventos+adversariais, scan 0/0, DNT ok; EV-RL anomalia ao Backend) - janela QA conferida fechada no ciclo 19; (2) parecer do token publicado em company/security/RESET-TOKEN-PARECER.md respondendo as 6 perguntas do Backend com RT-01..RT-12.
+- Evidencia: spec P1-2 SS14-15 (gate Fatia 1) + desenho Backend inbox/ceo/backend.md 19:10 lidos; decisoes: fragment (nao query), async+dummy anti-oraculo, 200 generico unico, RL 5/15 origem + 3/15 e-mail-HMAC, reset 30min verify 7d, sha256 at-rest, tx atomica uso-unico, fake proibido em producao.
+- Arquivos: company/security/RESET-TOKEN-PARECER.md (novo); company/security/AUDIT.md (§25); company/inbox/ceo/seguranca.md (despacho Fatia 1).
+- Bloqueio: nenhum p/ Fatia 1 (fake). Envio real gated D1 Fundador + aprovacao prod. EV-RL e repeticao EV na QA seguem com Backend/QA.
+- Proximo: homologar Fatia 1 (E1-E7/E9, CA-1..3/CA-11) quando o Backend entregar; EV cruzado na janela QA.
+
+## 2026-12-24 16:53 - Ciclo 19 (CA-3 tick): janela QA fechada/DB limpo conferidos; veredito CA-3 PASS mantido
+- Feito: verifiquei a janela da QA neste tick - baseline FINAL 17:01, 3102 livre, .local-db-qa-e2e ausente (a baseline limpa o DB dela) - sem repetir o runtime do ciclo 18.
+- Evidencia: qa.md 17:01 baseline completa + cobertura GT-BE-01 via suite 81/81; probe node existsSync(.local-db-qa-e2e)=false e tcp(3102)=livre; CA-3 runtime proprio ciclo 18: 104 eventos, PII=0/0.
+- Arquivos: company/security/AUDIT.md (§24); esta entrada.
+- Bloqueio: nenhum. Verificacao cruzada HTTP (EV-01..03) aguarda proxima janela 3102 da QA; EV-RL com Backend.
+- Proximo: repetir EV na janela QA quando abrir; CA-3 cruzado.
+
 ## 2026-12-24 16:53 - Ciclo 18 (CA-3 executado em runtime): PASS varredura 104 eventos; anomalia EV-RL registrada
 - Feito: runtime efemero proprio (copia .local-db, pglite 54330 + dev-app 3105, :3000 intocada): 100 eventos validos + 6 adversariais + oversize/malformado/DNT/burst70; scan SQL das linhas; limpeza total verificada.
 - Evidencia: 100 validos 204; total gravado 104; padraoPII=0 e chavesProibidas=0 (CA-3 PASS); paths so templates; DNT sem gravar (pwa_install=10); EV-RL burst 70 mesmo IP -> 0 gravados (esperado <=60) com soma contadores=178: anomalia fail-closed ao Backend.

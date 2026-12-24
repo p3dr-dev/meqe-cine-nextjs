@@ -1,0 +1,33 @@
+# Simulacao INC-1 — abertura de vendas (tabletop, 2026-12-24)
+
+Cenario FICTICIO antes do primeiro dia real, contra ROTEIRO-ABERTURA-VENDAS.md (escalas INC) + CARD-DIA-ABERTURA.md. Sem clientes/dados reais. FAQ conferida neste tick: /ajuda ao vivo, sem WhatsApp/e-mail formal afirmado (telefone do README segue fora da pagina publicada ate o Pedro aprovar o bloco B).
+
+## Cenario
+Dia de abertura, 40 min antes da 1a sessao: bilheteria relata fila crescendo; 5+ clientes em DM/balcao dizem que a reserva nao conclui (erro ao finalizar) e 2 dizem que o mapa nao abre. Sessao de hoje travada p/ muitos = gatilho INC-1 do roteiro.
+
+## Linha do tempo simulada x roteiro
+| Hora fict. | Evento | Passo esperado | Resultado/gap |
+|---|---|---|---|
+| T+0 | Bilheteria avisa Suporte (balcao) + DM repetindo erro | Classificar INC-1, avisar CEO na hora | PASSA no gatilho; GAP A: cadeia de contato nomeada (quem chama quem) nao existe no roteiro — depende do CEO montar no D-1 |
+| T+5 | CEO escalado (QA/Backend/DevOps); Suporte nao investiga causa | Suporte so registra tema/hora/canal, sem print com dados | PASSA; roteiro nao define dono do log INC separado do REGISTRO do dia (GAP B) |
+| T+10 | Clientes na fila perguntam se a sessao vai ter lugar/pagamento | Comunicacao factual + macro 11: o que se sabe, o que nao se sabe, proximo update em 30 min; bilheteria segue atendimento presencial SO se a equipe confirmar | GAP C: roteiro nao trazia template de status p/ DM/balcao nem frase de seguranca sobre vendas presenciais manuais (autoridade e da equipe, nao do Suporte) |
+| T+30 | Sem confirmacao de causa; fila continua | Update aos clientes no prazo prometido, mesmo sem novidade tecnica | PASSA na cadencia INC-1 (30/30) se houver alguem p/ enviar — GAP A de novo (quem cobre almoço/troca de turno) |
+| T+45 | Equipe confirma contorno operacional (decisao deles/CEO) | Suporte so repassa o contorno aprovado, sem prometer assento/pagamento | GAP D: roteiro nao distingue pre-reserva (site) de venda presencial no balcao p/ a fala ao cliente — macro 11 separa as duas coisas |
+| T+90 | Erro cessa p/ a equipe (confirmacao tecnica via CEO/QA) | Saida do INC-1: CEO encerra c/ a area; Suporte confirma fim so apos essa confirmacao | PASSA se respeitado; risco simulado: cliente anunciar 'voltou' antes = proibido no roteiro |
+| Fim do dia | Pos-incidente | Report ao CEO em 1 dia util: duracao, temas/contagens, gaps; sem dados pessoais | Roteiro preve fechamento; GAP E: sem modelo curto de pos-incidente (campos minimos) |
+
+## Gaps registrados ao CEO (decisao dele, nao contato direto)
+- A Cadeia de contato INC-1 nomeada + cobertura de turno: montar no D-1 (CEO/bilheteria/designados por nome/canal). Suporte nao inventa telefones.
+- B Log de incidente separado do REGISTRO diario: linhas hora/decisao/comunicacao, anexar ao report do dia.
+- C Template de status (macro 11, abaixo) a aprovar pelo CEO p/ DM e balcao; bilheteria usa a mesma frase factual.
+- D Fala de contorno: separar 'pre-reserva online' de 'venda na bilheteria'; so a equipe confirma disponibilidade/pagamento presencial.
+- E Modelo pos-incidente (1 dia util): hora inicio/fim, sessões afetadas, contagens por tema, comunicacoes feitas, gaps novos. Proposta de campos nesta simulacao.
+
+## Macro 11 (Suporte, INC-1) — texto de status
+"Oi, aqui e a equipe Meqe Cine. Estamos com uma instabilidade na reserva online agora e ja escalamos. [Bilheteria segue atendendo presencialmente SOMENTE se confirmado.] Proximo retorno em ate 30 min aqui neste canal. Sua pre-reserva feita antes continua sendo tratada pela equipe na bilheteria — guarde o codigo." Proibido: causa tecnica nao confirmada, promessa de assento/horario de volta, pedir senha/dados.
+
+## Saida do exercicio
+Escala INC-1 do roteiro esta correta no gatilho e na cadencia; os buracos sao organizacionais (A-E), nao de copy isolada. Antes do dia real: CEO fecha A+C+E com bilheteria; Suporte leva macro 11 + card. Canal formal segue pendente do Pedro — INC-1 nao depende dele.
+
+## CONCLUIDO (tick INC-1 CEO 4, 2026-12-24)
+Tabletop encerrado: gaps nomeados A-E despachados ao CEO (inbox/ceo/suporte.md). Evidencia: M1 (MyReservations.tsx), M2a/M2b (OrderStatus.tsx), M3 (AuthForm.tsx), M5 (MyReservations.tsx) localizadas no codigo; M4/M6/M7 nao localizadas verbatim nesta data.

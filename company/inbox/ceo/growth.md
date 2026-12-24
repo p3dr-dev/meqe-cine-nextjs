@@ -90,6 +90,18 @@ Pedido ao CEO: despachar aos inboxes somente os itens PENDENTE acima.
 ## 2026-12-24T22:09Z - Correcao de titulo: tentativa efemera sem RESULT_JSON descartada (sem veredito)
 - Titulo da tentativa falha superado por entrada de correcao no topo de company/reports/growth.md. Reauditoria refeita com saida completa (RESULT_JSON em company/growth/reaudit-output.json): FE-01=SEM VEREDITO (sem RESULT_JSON) FE-02=SEM VEREDITO (sem RESULT_JSON) FE-03=SEM VEREDITO (sem RESULT_JSON) FE-04=SEM VEREDITO (sem RESULT_JSON) FE-05=SEM VEREDITO (sem RESULT_JSON) FE-06=SEM VEREDITO (sem RESULT_JSON). Parecer em REVIEWS.md. Nada inventado.
 
+## 2026-12-24T22:09Z - Reauditoria GT-FE-01..06 refeita (RESULT_JSON): FE-01=OK FE-02=NOK FE-03=OK FE-04=OK FE-05=OK FE-06=OK
+- Saida completa em company/growth/reaudit-output.json; parecer em REVIEWS.md somente com RESULT_JSON. Efemera encerrada, 3000 intocada. Sem veredito inventado.
+
+## 2026-12-24T22:10Z - Ciclo fechamento GT-FE-01/FE-04 + FE-02 desc: 01=FECHADO OK 04=FECHADO OK FE-02=NOK (description mantem lens 100/100)
+- Parecer de fechamento em company/growth/REVIEWS.md (RESULT_JSON completo em company/growth/reaudit-output.json); EXPERIMENTS.md por ticket ao fim. Ambiente: copia efemera propria :3106 v4 (encerrada; portas livres={"app3106":true,"db54332":true}). Sem codigo; sem veredito inventado.
+
+## 2026-12-24T22:11Z - Ciclo parecer final GT-FE-01..06: 01=OK 02=OK 03=OK 04=OK 05=OK parcial (openingHours pendente do Pedro — nomeado) 06=OK
+- Parecer final por ticket em company/growth/REVIEWS.md (RESULT_JSON completo em company/growth/reaudit-output.json); EXPERIMENTS.md por ticket. FE-05 parcial nomeado: openingHours aguarda Pedro. Ambiente: copia efemera propria :3106 v4 (encerrada; portas livres={"app3106":true,"db54332":true}).
+
+
+
+
 
 
 

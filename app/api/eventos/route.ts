@@ -1,5 +1,5 @@
 import { validateGrowthEvent, GROWTH_EVENT_MAX_BODY_BYTES } from '@/lib/shared/growth-events';
-import { consumeGrowthEventQuota, storeGrowthEvent } from '@/lib/server/growth-events';
+import { storeGrowthEventWithQuota } from '@/lib/server/growth-events';
 import { assertSameOrigin, getRateLimitIdentity } from '@/lib/server/security';
 
 export const runtime = 'nodejs';
@@ -53,8 +53,6 @@ export async function POST(request: Request) {
   try {
     assertSameOrigin(request);
     if (request.headers.get('dnt') === '1') return noContent();
-    const identity = getRateLimitIdentity(request);
-    if (!(await consumeGrowthEventQuota(identity))) return noContent();
     const text = await readLimitedBody(request);
     if (text === null) return noContent();
     let parsed: unknown;
@@ -65,7 +63,9 @@ export async function POST(request: Request) {
     }
     const event = validateGrowthEvent(parsed);
     if (!event) return noContent();
-    await storeGrowthEvent(event);
+    // Quota so apos validar: invalidas/oversize nao queimam o balde; excedente descarta no 204.
+    const identity = getRateLimitIdentity(request);
+    await storeGrowthEventWithQuota(identity, event);
   } catch {
     console.error('[eventos] Falha interna ao registrar evento anonimo.');
   }

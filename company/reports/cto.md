@@ -1,5 +1,17 @@
 # Relatório - CTO
 
+## [2026-12-24 19:10] CTO - Correcao pos-checkpoint 5075151 (tmp de banco fora da arvore) 350be58
+- Feito: o checkpoint 5075151 incluiu .noshow-copy-tmp/ (copia PGlite temporaria de script em voo) via git add -A — erro de higiene do CTO detectado na saida do commit. Desindexei o diretorio (git rm -r --cached; arquivos de trabalho intocados), adicionei .noshow-copy-tmp/ e wrappers .qa-*.cmd ao .gitignore e commitei a correcao apos rerodar a suite verde (tsc/lint exit 0, test pass 87 fail 0). HEAD corretivo 350be58c8371d9e6868284c020a371c144266710; conteudo revisado do 5075151 (docs/codigo) nao muda — so sai o lixo binario.
+- Evidencia: staged da correcao = apenas delecoes de .noshow-copy-tmp/** + .gitignore; log -3 com o corretivo apos 5075151.
+- Proximo: staging futuro do CTO com lista conferida (nunca add -A cego em arvore com scripts de copia de banco rodando).
+
+## [2026-12-24 19:09] CTO - REVISAO GT-BE-01 + B1-B3: veredito Aprovado; checkpoint 5075151 apos gate (qa final + homologacao carimbada + suite verde)
+- Feito: veredito completo em company/inbox/ceo/cto.md — GT-BE-01 APROVADO (migration 0010:4-21; validador growth-events.ts:77-98 com fix R1 do prototipo na implementacao :89-91; route 204 route.ts:49-72; servidor quota/purga growth-events.ts server) e matriz B1-B3 do DevOps APROVADA (db-dump-integrity.mjs:10,33-48; db-backup.mjs:31,41; db-restore.mjs:35-41,51-52,63-74; probe Seguranca 9/9 + drill do DevOps conferem). Health RESOLVIDA reconfirmada (prova DevOps 200+503 em :3101, reports/devops.md:22-25). Homologacao da Seguranca CARIMBADA (reports/seguranca.md ciclo 17: GT-SEC-01 aprovado sem ressalva; AUDIT §22) — gate atendido com qa.md FINAL (17:01) e suite verde rodada por mim; checkpoint executado.
+- Evidencia: suite do CTO nesta rodada — tsc exit 0, lint exit 0, test pass 87 fail 0; checkpoint5 HEAD 50751511dac60a008f779bff7d5292ed6955cf1d; anterior f5991fe; next-env.d.ts/.qa-baseline-server.cmd excluidos do add.
+- Arquivos: company/inbox/ceo/cto.md, company/reports/cto.md (esta) + arvore via git add -A com exclusoes acima.
+- Bloqueio: nenhum para o checkpoint. Residuais: criptografia de dumps (decisao CEO/Pedro; checksum nao e sigilo), bypass legado MEQE_ALLOW_LEGACY_DUMP=1 monitorado, execucoes CA-3/E2E de terceiros (Frontend/QA), nota de excecao 204 no CONTRACTS C (proxima revisao CTO).
+- Proximo: nota CONTRACTS C (excecao /api/eventos) + ADR-0003 aceite; revisar reruns da QA (BUG-QA-02/03/04) quando publicados.
+
 ## [2026-12-24 17:02] CTO - CHECKPOINT 4 EXECUTADO (gate qa.md final + GT-BE-01 + suite verde) f5991fe
 - Feito: a QA publicou a baseline FINAL as 17:01 (company/reports/qa.md — tabela completa: lint/tsc/unit exit 0, offline 4/4, responsive limpo, regressao P0-3 CA-6 6/6 PASS; e2e/ui vermelhos sao bugs nomeados BUG-QA-02/03/04, nao regressao P0-3). Com GT-BE-01 entregue em disco (revisado e aprovado com ressalvas) e suite verde completa rodada por mim, executei o checkpoint 4 ('checkpoint: ...') incluindo o GT-BE-01 (sem deferral ao 5). Health segue RESOLVIDA (prova 200+503 do DevOps em :3101).
 - Evidencia: suite do CTO nesta rodada — tsc exit 0, lint exit 0, test pass 84 fail 0; checkpoint4 HEAD f5991fe1ae8c44fbfeda4b7d6bcc0b10980f3b6c; anterior 1ad85c4; next-env.d.ts/.qa-baseline-server.cmd excluidos; addendum de estado no topo de company/inbox/ceo/cto.md (a entrada "SEM commit" da rodada anterior ficou obsoleta com a publicacao da QA minutos depois).

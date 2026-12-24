@@ -90,7 +90,7 @@ export default function AccountPanel() {
       setSessionsMessage(result.sessionsRevoked + ' sessão(ões) encerrada(s).');
       await loadSessions();
     } catch {
-      setSessionsError('Falha de conexão. Tente novamente.');
+      setSessionsError('Falha de conexão. Confira sua internet e tente de novo; se persistir, tente mais tarde ou procure a bilheteria.');
     } finally {
       setBusy(false);
     }
@@ -111,7 +111,7 @@ export default function AccountPanel() {
       setSessionsMessage('Sessão encerrada.');
       await loadSessions();
     } catch {
-      setSessionsError('Falha de conexão. Tente novamente.');
+      setSessionsError('Falha de conexão. Confira sua internet e tente de novo; se persistir, tente mais tarde ou procure a bilheteria.');
     } finally {
       setBusy(false);
     }
@@ -150,7 +150,7 @@ export default function AccountPanel() {
       setProfilePhone(result.user.phone ?? '');
       setProfileMessage('Perfil atualizado.');
     } catch {
-      setProfileError('Falha de conexão. Tente novamente.');
+      setProfileError('Falha de conexão. Confira sua internet e tente de novo; se persistir, tente mais tarde ou procure a bilheteria.');
     } finally {
       setBusy(false);
     }
@@ -181,7 +181,7 @@ export default function AccountPanel() {
       setConfirmPassword('');
       setPasswordMessage('Senha alterada. As outras sessões foram encerradas.');
     } catch {
-      setPasswordError('Falha de conexão. Tente novamente.');
+      setPasswordError('Falha de conexão. Confira sua internet e tente de novo; se persistir, tente mais tarde ou procure a bilheteria.');
     } finally {
       setBusy(false);
     }
@@ -209,7 +209,7 @@ export default function AccountPanel() {
       router.push('/');
       router.refresh();
     } catch {
-      setDeleteError('Falha de conexão. Tente novamente.');
+      setDeleteError('Falha de conexão. Confira sua internet e tente de novo; se persistir, tente mais tarde ou procure a bilheteria.');
     } finally {
       setBusy(false);
     }

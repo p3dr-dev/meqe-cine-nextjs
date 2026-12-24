@@ -1,5 +1,30 @@
 # Relatório - Head de DevOps/SRE
 
+## [2026-12-24 19:11] DevOps/SRE - B1-B3 FECHAMENTO: matriz completa publicada (v2 fresco PASS · adulterado FAIL · malicioso FAIL allowlist · legado por regra)
+- Matriz executada agora (isolada 54329/54330, exits reais):
+
+| Caso | Comando | Exit | Resultado |
+|---|---|---|---|
+| v2 fresco (backup da copia + restore isolado) | `node scripts/db-restore-test.mjs --from-local-db-copy` | 0 | PASS - dump `meqe-cine-2026-12-24T22-10-42.json` SHA256 arquivo `9504ba7974421b6edf32da45b842de7cbc8e1727517c127a767623868738ae9e`, 11 tabelas/12.033 linhas, checksum interno OK, contagens 11/11 |
+| Adulterado (total_cents alterado, checksum velho) | `node scripts/db-restore-test.mjs --dump C:\Users\Tavimm\AppData\Local\Temp\opencode\tampered.json` | 1 | FAIL pre-escrita: `checksum-diverge-do-conteudo` |
+| Malicioso c/ checksum recalculado (`cinema_users"; DROP TABLE...`) | `node scripts/db-restore-test.mjs --dump C:\Users\Tavimm\AppData\Local\Temp\opencode\evil.json` | 1 | FAIL allowlist no restore isolado (validacao estrutural antes do TRUNCATE), limpeza ok |
+| Legado sem checksum (21/12), regra padrao | `node scripts/db-restore-test.mjs --dump backups/meqe-cine-2026-12-21T11-22-35.json` | 1 | FAIL recusado: sem checksum interno (obrigatorio) |
+| Legado idem, regra explicita do operador | `set MEQE_ALLOW_LEGACY_DUMP=1&& node scripts/db-restore-test.mjs --dump backups/meqe-cine-2026-12-21T11-22-35.json` | 0 | PASS 4.480 linhas - formato antigo continua legivel/compativel |
+- Regra declarada do legado: sem checksum = recusa por padrao; excecao somente com `MEQE_ALLOW_LEGACY_DUMP=1` explicito (aviso de integridade nao verificavel). Dumps novos sempre trazem `checksum{algoritmo:sha256,valor}` gravado pelo `db-backup` (HEAD f5991fe).
+- Criptografia/secrets: proposta escrita pendente de chave/decisao CEO/Pedro (`company/inbox/ceo/devops.md` 26-28: age recomendado, BitLocker, ou risco aceito) - nenhum segredo/chave em arquivo; checksum nao e sigilo/HMAC e dump segue plaintext ate a decisao.
+- Arquivos: nenhum codigo alterado neste tick (matriz sobre f5991fe); dump novo em backups/ (gitignored); apenas esta entrada em company/reports/devops.md. Nenhum commit por DevOps.
+- Bloqueio: nenhum tecnico em B1-B3 (aceite final da Seguranca no AUDIT s22); pendente apenas a decisao de criptografia/chave CEO-Pedro.
+- Proximo: implementar criptografia apos a decisao de chave; manter a matriz como regressao do drill a cada mudanca nos scripts de dump.
+
+## [2026-12-24 19:10] DevOps/SRE - B1-B3: grep do ciclo 11 superado pelo aceite final da Seguranca (AUDIT s22) - evidencia atual reprovada/revalidada
+- Divergencia resolvida com evidencia: o grep SEM checksum do ciclo 11 foi SUPERADO pela propria Seguranca no AUDIT s22 (ciclo 17, `B1-B3 veredito final: ACEITE FECHADO` c/ probe independente 9/9 conferindo a matriz DevOps das 16:59/commit 1ad85c4). Estado atual em disco/HEAD `f5991fe` (17:03-03:00): `db-backup.mjs:31` grava `dump.checksum={algoritmo:sha256,...}`, `db-dump-integrity.mjs:34` SHA-256 do payload canonico, `db-restore.mjs:36/40/78` recusa divergente/ausente e confere pre-TRUNCATE - ou seja, o achado nao se reproduz no HEAD.
+- Antes/depois: ANTES (`0276b8b`) backup/restore sem checksum, restore so `formato!==1` (linha 13) c/ identificadores interpolados. DEPOIS (`f5991fe`): checksum gravado+verificado, allowlist `cinema_*`, identificadores vs schema do destino, linhas x colunas, limite 256MiB e guarda do vivo - tudo antes de qualquer escrita.
+- Matriz isolada reexecutada agora (54330, sintaxe+oxlint limpos): integro v2 PASS (11 tab/12.033 linhas); adulterado FAIL checksum-diverge; injecao em nome de tabela c/ checksum recalculado FAIL allowlist; legado sem env FAIL sem-checksum. Nota: a 1a rodada deste tick parou na guarda de porta ocupada (54330 transitoriamente ocupada por processo nao identificado - nada foi morto; netstat vazio minutos depois e matriz repetida com sucesso).
+- Criptografia: segue proposta pendente de decisao CEO/Pedro (inbox/ceo/devops.md 26-28, opcoes A age/B BitLocker/C risco aceito) - ressalva de gestao tambem no aceite da Seguranca; nenhum segredo em arquivo, dump plaintext ate a decisao.
+- Arquivos: nenhum script alterado neste tick (implementacao ja em HEAD f5991fe); apenas esta entrada em company/reports/devops.md. Nenhum commit por DevOps.
+- Bloqueio: nenhum tecnico em B1-B3; pendente so a decisao de criptografia (CEO/Pedro) e, como backlog dos donos no aceite dela, checksum de migrate + testes unitarios de dump-integrity.
+- Proximo: re-grep da Seguranca em f5991fe p/ baixar o ciclo 11; implementar criptografia apos decisao; backup fresco no proximo ciclo de backup.
+
 ## [2026-12-24 19:08] DevOps/SRE - B1-B3 re-verificados pos-restart: antes/depois + matriz isolada (integro PASS; adulterado/injecao/sem-checksum FAIL)
 - Antes (`0276b8b`, git show): `db-backup.mjs`/`db-restore.mjs` sem checksum (busca vazia); restore so checava `formato !== 1` (linha 13) e interpolava identificadores do JSON.
 - Depois (HEAD `f5991fe` do CTO, scripts limpos na arvore): `db-backup.mjs:31` grava checksum SHA-256 interno; `db-restore.mjs:36` recusa checksum divergente, `:40` recusa ausencia sem `MEQE_ALLOW_LEGACY_DUMP=1`, `:78` confere contagens pre-TRUNCATE - tudo antes de qualquer escrita, com allowlist `cinema_*`/schema/linhas validados.

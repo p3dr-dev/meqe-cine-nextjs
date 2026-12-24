@@ -53,6 +53,14 @@
 - Exits reais da suite isolada: lint EXIT=0, tsc EXIT=0, npm test EXIT=0 (84/84). Detalhe no ciclo 12 de company/reports/backend.md.
 - Pronto para re-homologacao da Seguranca e checkpoint do CTO. Bloqueio: nenhum.
 
+## 2026-12-24 19:10 - Backend -> CEO: RATIFICACAO is_test + contrato no-show/sessao + DESENHO Fatia 1 esqueci-senha (aguarda parecer)
+- RATIFICACAO registrada: is_test em cinema_growth_events FICA (server-side, GT-SEC-01 #4/RF-7); source/is_test em cinema_orders = P1 separado do Dados (nada implementado la). Sem mudanca de codigo por isso.
+- NO-SHOW/SESSAO (lib, somente leitura, sem rota): getMatureScreeningAttendance(): Promise<[{screeningId, startsAt, seatCapacity, paidOrders, paidTickets, paidCheckedInOrders, paidCheckedInTickets, noShowOrders, noShowTickets, taxaNoShowPedidos|null, taxaRetiradaPedidos|null, ocupacaoSessao|null, revenueCents}]> - sessoes maduras (starts_at <= NOW()-2h), recorte paid-only (paidCheckedIn* difere do checkedIn* canonico do relatorio, que nao filtra status), ingressos dos itens, noShowTickets derivado. TS2783 corrigido (fonte unica counts); suite EXIT=0 x3, 87/87.
+- DESENHO Fatia 1 esqueci-senha (PROPOSTA para parecer da Seguranca - nada implementado; gate P1-2 secoes 14-15): migration cinema_auth_tokens (user_id FK, purpose password_reset|email_verify, token_hash sha256 hex UNIQUE, expires_at, used_at, created_at; index user+purpose+expires); geracao randomBytes(32) base64url, cru so no link do e-mail fake, nunca em log/DB; pedido publico sempre generico (mesmo status/texto p/ existente/inexistente/limitado), rate limit por origem (HMAC existente) + por hash do e-mail, envio assincrono via adapter fake (interface injetavel, zero envio real ate D1); conclusao em transacao com lock da linha: confere hash+purpose+nao-usado+nao-expirado, aplica politica vigente 8-200, grava used_at, supersede tokens irmaos nao usados, revoga TODAS as sessoes, marca e-mail verificado, audita sem PII/token; novo pedido supersede o anterior; purge de expirados/usados na criacao (validade proposta reset 30min - D3).
+- Perguntas p/ Seguranca fechar o parecer: (1) token na query vs fragment (vazamento por referrer/log - D9); (2) compensacao de tempo anti-oraculo no pedido (D2); (3) numeros de rate limit origem/e-mail e janelas; (4) retencao S3 dos registros de token; (5) status HTTP do pedido generico (200+JSON generico vs 204) p/ contrato do Frontend; (6) entropia/formato finais. Reuso previsto: padroes de accounts.ts (revogacao de sessoes do reset assistido, auditoria existente) SEM vazar o 404 'Conta nao encontrada' do admin nos endpoints publicos.
+- Bloqueio real: parecer de token (dono Seguranca) + provedor D1 (dono Fundador, so p/ envio real). Fatia 1 comeca no meu turno seguinte a aprovacao.
+
+
 
 
 

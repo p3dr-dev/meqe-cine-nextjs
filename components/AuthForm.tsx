@@ -34,7 +34,7 @@ export default function AuthForm() {
       router.push('/conta');
       router.refresh();
     } catch {
-      setError('Falha de conexão. Tente novamente.');
+      setError('Falha de conexão. Confira sua internet e tente de novo; se persistir, tente mais tarde ou procure a bilheteria.');
     } finally {
       setBusy(false);
     }
@@ -73,7 +73,12 @@ export default function AuthForm() {
         {mode === 'register' && <small className="muted">Mínimo de 8 caracteres.</small>}
       </div>
 
-      {error && <p className="error" role="alert">{error}</p>}
+      {error && (
+        <>
+          <p className="error" role="alert">{error}</p>
+          <p className="muted">Não consegue entrar? Nunca compartilhe sua senha. Se esqueceu, procure a bilheteria presencialmente; recuperação online está em tratativa.</p>
+        </>
+      )}
       <button className="btn" type="submit" disabled={busy}>
         {busy ? 'Enviando…' : mode === 'login' ? 'Entrar' : 'Criar conta e entrar'}
       </button>

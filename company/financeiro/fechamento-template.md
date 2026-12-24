@@ -58,7 +58,7 @@ Banco local QA/sintetico, janela completa (METRICS secao 11.7, reconciliacao do 
 Historico pre-P0-3: relatorio mostrava 375 onde o canonico era 750 (-375, -50,0%). Hoje o template certo reproduz os totais do Dados com divergencia zero; divergencia != 0 em semana real e incidente.
 Exemplo carimbado completo (pos-B3, nomes finais da API): ver fechamento-001-2026-12-12-13dias.md - paidOrders=431, paidTickets=861, checkedInOrders=375, checkedInTickets=750, revenueCents=2716000 (divergencia 0 do Dados; base QA sintetica rotulada, janela 13 dias - referencia de preenchimento, nao semana ISO real).
 
-## Anexo no-show por sessao (definicao fechada no template; dados por sessao pendentes de extracao)
+## Anexo no-show por sessao (preenchido na extracao do snapshot em 24/12/2026; proximas semanas rerodar a extracao)
 Definicao: company/financeiro/no-show-por-sessao.md (alinhada ao Dados: no_show por pedido, sessao madura = iniciada ha >2h). O check-in hoje grava no PEDIDO (checked_in_at); retirados/no-show por ingresso derivam dos itens daquele pedido.
 Regras do anexo:
 - 1 linha por sessao madura da semana; sessao nao madura entra como pendente (fora das taxas).
@@ -66,11 +66,16 @@ Regras do anexo:
 - Ingressos por sessao (derivados do check-in por pedido): ingressos_pagos_sessao = itens dos pedidos paid da sessao; ingressos_retirados_sessao = itens dos pedidos retirados (pagos) da sessao; no_show_ingressos_derivado = ingressos_pagos_sessao - ingressos_retirados_sessao; taxa_no_show_ingressos_derivada = essa diferenca / ingressos_pagos_sessao (DERIVADO ate o Dados carimbar tambem em ingressos).
 - Identidade por sessao madura: pedidos_pagos = pedidos_retirados_pagos + no_show_pedidos. Agregado semanal = soma das sessoes maduras - NUNCA paid_at menos checked_in_at de agregados (431-375 nao e no-show).
 - Snapshot carimbado de referencia (fechamento-001, QA sintetico 13 dias): pedidos 431 pagos x 375 retirados e ingressos 861 pagos x 750 retirados sao TOTAIS reconciliados (divergencia 0 do Dados) - NAO sao taxa de nenhuma sessao e nao preenchem o anexo.
-- Sem extracao por screening_id, o anexo fica NAO APURADO (celulas vazias abaixo) - nenhum numero de sessao sai do snapshot agregado reconciliado.
+- PREENCHIDO em 24/12/2026 pela extracao do Backend (getMatureScreeningAttendance, booking.ts:418-464; taxas lib/shared/attendance.ts) executada somente-leitura sobre COPIA do snapshot .local-db (QA sintetico rotulado) as 2026-12-24T22:09:52Z. So sessoes maduras (starts_at ha >2h): 4 de 395 cadastradas - o restante e futuro na base, por isso as somas maduras abaixo NAO comparatem com os totais-calendario 431/861 (relogios/coortes diferentes). pedidos_retirados aqui e o recorte PAID-ONLY do no-show (booking.ts:403-404), diferente do checkedInOrders canonico sem filtro de status.
 
 | screening_id | starts_at | capacidade | pedidos_pagos | ingressos_pagos | pedidos_retirados | ingressos_retirados | no_show_pedidos | no_show_ingressos_derivado | taxa_no_show_pedidos | taxa_no_show_ingressos_derivada | taxa_retirada_pedidos | ocupacao_sessao | receita_sessao_centavos |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| _(preencher por sessao madura)_ | | | | | | | | | | | | | |
+| 11-12-2026-20h00 | 2026-12-11T23:00:00.000Z | 60 | 0 | 0 | 0 | 0 | 0 | 0 | n/a | n/a | n/a | 0,0% | 0 |
+| 20-12-2026-19h30 | 2026-12-20T22:30:00.000Z | 62 | 1 | 1 | 0 | 0 | 1 | 1 | 100% | 100% | 0% | 1,6% | 4000 |
+| 20-12-2026-20h00 | 2026-12-20T23:00:00.000Z | 5 | 0 | 0 | 0 | 0 | 0 | 0 | n/a | n/a | n/a | 0,0% | 0 |
+| 21-12-2026-19h30 | 2026-12-21T22:30:00.000Z | 5 | 2 | 4 | 1 | 2 | 1 | 2 | 50% | 50% | 50% | 80,0% | 14000 |
+
+Somas das 4 sessoes maduras (conferencia): pedidos pagos 3, ingressos pagos 5, retirados pagos 1 pedido/2 ingressos, no-show 2 pedidos/3 ingressos (derivado), receita 18000 centavos. Identidade pagos=retirados+no-show confere linha a linha. Taxas com denominador 0 = n/a (nunca 0%).
 
 ## Assinaturas
 Financeiro (preencheu e reconciliou): ____ Data: ____

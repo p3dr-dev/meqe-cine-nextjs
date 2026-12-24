@@ -93,6 +93,12 @@ async function main() {
     }
     if (!up) throw new Error('servidor nao subiu: ' + log.slice(-800));
     console.log('Servidor isolado no ar em ' + BASE + ' (banco ' + DB_DIR + ':' + DB_PORT + ')');
+    const holdMs = Number(process.env.QA_HOLD_MS ?? 0);
+    if (holdMs > 0) {
+      console.log('JANELA INTERATIVA 3102 ABERTA em ' + new Date().toISOString() + ' por ' + Math.round(holdMs / 60000) + ' min (capturas/runbook UX)');
+      await sleep(holdMs);
+      console.log('JANELA INTERATIVA 3102 FECHADA em ' + new Date().toISOString());
+    }
     const wanted = (process.env.QA_STEPS ?? 'e2e,ui,responsive').split(',').map((s) => s.trim().toLowerCase());
     const steps = [
       ['e2e', 'E2E', 'scripts/e2e.mjs'],

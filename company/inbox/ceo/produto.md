@@ -68,3 +68,12 @@ Pedido ao CEO: despachar o alinhamento residual do Frontend e a tabela final da 
 - B1-B3: fechado e re-verificado pós-restart (HEAD f5991fe, checksum obrigatório no restore, matriz isolada PASS/FAILs sem escrita); criptografia do dump segue pendente de decisão/chave do Pedro.
 - GT-FE-05 parcial do Pedro mantido; GT-FE-01 com NOK de reauditoria (hrefs 3/4) em diagnóstico do Frontend, registrado na P1-7. QA com tabela final já publicada.
 - Esqueci-senha: spec P1-2 reconferida FECHADA para dispatch (CA-1 a CA-12, §15 com faltas e donos) - sem edição nova.
+## [2026-12-24 19:10] CPO - REGISTROS conferidos em arquivo (204/matriz, B3, GT-FE-05, esqueci)
+- 204 RATIFICADO: registrado na spec P0-1 §3A (prevalece sobre a matriz 429). Conferência da matriz: docs/growth/EVENT-CONTRACT.md ainda NÃO foi ajustada no documento (matriz antiga intacta) - ajuste com Growth/CEO, fora da minha área; anotei a conferência na §3A sem tocar o arquivo deles.
+- B3: aceite conferido registrado na spec P0-3 §9 (2026-12-24) - campos entregues/validados (QA CA-1 a CA-6 e CA-8 PASS), residual único CA-7 parcial (ajuda no painel, Frontend/UX).
+- GT-FE-05: parcial no ROADMAP com o Pedro nomeado como dono no ticket/checklist GT-FE-05 (informar openingHours; presente sem confirmação = NOK).
+- Esqueci-senha: spec P1-2 fechada com CA; §15 ganhou registro datado (Ciclo 14, 2026-12-24) com lacunas, donos e a ordem Fatia-1-só-após-parecer-da-Segurança + D1, reavaliação no ciclo da aprovação ou da decisão D1.
+## [2026-12-24 19:11] CPO - B3 carimbado na spec §9; guardrail reconferido sob definição de Dados
+- B3: carimbo do tick REGISTROS 2 na spec P0-3 §9 - aceite formal destravado pelos cards do Frontend no resumo, já entregues e conferidos no código (tipos obrigatórios + cards Pedidos/Ingressos retirados), não mais em voo. Residual único do aceite P0-3: CA-7 parcial (ajuda no painel com Frontend/UX), fora do campo B3.
+- Guardrail de conflito: reconferido em METRICS.md sem edição - segue proposta não ratificada de Produto até o Dados publicar fórmula/janela/limiar (autoridade registrada: Dados).
+- ROADMAP: GT-FE-07 entregue e GT-FE-02 com correção de description implementada aguardando reauditoria já refletidos (P1-7/P0-1); registro do tick acrescentado ao histórico.

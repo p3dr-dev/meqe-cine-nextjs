@@ -24,3 +24,8 @@
 - Semana: WEEKLY-REVIEW fechada com bloco do Financeiro (dono Financeiro, definições Dados) e semana atual registrada como ensaio sintético.
 - Decisão necessária: nenhuma em Dados; aguardando detalhamento do Produto (P1) e entrega do GT-BE-01 (Backend) para executar a reconciliação do funil.
 
+## [2026-12-24 19:11] Dados - RF-6 coorte no METRICS §12 + no-show por sessão §13 definidos
+- Funil: coorte canônica publicada no METRICS §12 (created_at dos dois lados, is_test de eventos fora, alerta >5%, vigência pós-go-live); script validado com fixture descartável (match 750x750 aceite; metade removida => 50% alerta). Execução real aguarda janela da QA com eventos via HTTP+E2E (Nivel A); GT-DA-02 baseline segue gated em 7d reais - nada fabricado.
+- No-show por sessão: definição carimbada no METRICS §13 nos nomes do schema do Financeiro (sessão madura >2h, identidade pagos=retirados+no-show, derivado rotulado) - pronta para o Backend implementar a extração; Financeiro preenche o anexo ao recebê-la.
+- Semana: carimbo Dados confirmado no WEEKLY-REVIEW (divergência 0 pós-B3; fechamento-001 do Financeiro sobre os mesmos números sintéticos).
+

@@ -85,3 +85,5 @@ Ritual dono: Financeiro (`company/financeiro/fechamento-semanal.md`, seg 10h SP,
 | Semana | Norte (ingressos pagos) | Divergência P0-3 | Decisão |
 |---|---|---|---|
 | 2026-12-21 a 2026-12-27 (parcial ate 24/12, SINTETICO) | 512 (256 pedidos pagos; receita 1.654.000 centavos) | 0 | Ensaio do ritual - Financeiro fecha a semana real seg 10h; semana anterior (14-20/12, sintetica): 154 ingressos, 77 pedidos, 474.000 centavos |
+
+**Carimbo Dados (2026-12-24):** semana reconciliada com divergência P0-3 = 0 (SQL x API pós-B3, ciclo 10) e fechamento-001 do Financeiro assinado sobre os mesmos números (13d sintetico_qa; assinatura_dados no fechamentos-preenchidos.csv). Anexo de no-show por sessão: definição carimbada em METRICS §13; números pendentes da extração do Backend (Financeiro preenche ao receber).

@@ -83,3 +83,13 @@
 - Automacao runCount=4 outcome=fired proximo 2026-12-24T19:15:43.120-03:00.
 - Checkpoint f5991fe no git log. Spot-check CEO: lint 0 tsc 2 test 0 sprint 0.
 - Reacendidas cadeiras paradas pelo restart (produto/frontend/backend/devops/suporte/financeiro) com instrucao de verificar disco.
+
+## 2026-12-24 22:09Z - Tick automatico 4
+- Automacao runCount=4 outcome=fired proximo 2026-12-24T19:15:43.120-03:00.
+- Spot-check CEO: lint 0 tsc 2 test 0 sprint 0 (tsc: booking.ts:458 duplicado, fix ordenado).
+- Reacendidas cadeiras paradas pelo restart 2; reinicios nao repetiram entregas (verificacao em disco ordenada a todas).
+
+## 2026-12-24 22:10Z - Tick automatico 4
+- Automacao runCount=4 proximo 2026-12-24T19:15:43.120-03:00.
+- Spot-check CEO: lint 0 tsc 0 test 0 sprint 0.
+- Checkpoint 5075151 com .noshow-copy-tmp varrido por engano - corretivo ordenado ao CTO. CA-3 PASS com EV-RL aberta ao Backend.

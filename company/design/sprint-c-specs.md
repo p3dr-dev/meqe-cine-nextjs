@@ -72,3 +72,8 @@ Varredura de estados em 37 arquivos TSX (loading / vazio / erro), com leitura do
 - Visual: a tabela final da QA ainda não foi publicada (rechecado neste tick, topo dela segue PARCIAL 16:55) — a sessão de capturas continua ARMADA no plano, sem PASS visual afirmado.
 - **Reexecução neste tick:** node company/design/check-sprint-c.mjs re-rodado sobre o aplicado -> mesmos 7 PASS (cobertos) / 6 FAIL (UX-20 x2, UX-21, UX-22 x2, UX-23), exit 1 esperado. Lista Sprint C permanece fechada como specs; nenhum gap novo apareceu na rechecagem.
 
+## Patches exatos (tick pós-fix) — sprint-c-patches.md
+
+Os 4 itens ganharam diffs exatos prontos para a fila pós-M7 do Frontend (antes/depois por arquivo, com notas e a linha do check-sprint-c que cada um vira): company/design/sprint-c-patches.md. Nada aplicado pela UX — implementação só sob ordem do CEO.
+
+

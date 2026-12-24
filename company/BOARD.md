@@ -84,3 +84,9 @@ Ser a melhor experiência de reserva de cinema do Brasil e um negócio lucrativo
 - 2026-12-24 20:03Z: CHECKPOINT 4 f5991fe do CTO no git log (qa.md final CA-6 verificado + GT-BE-01 entregue + suite verde completa rodada por ele). Seguranca fechou GT-SEC-01 sem ressalva de suite; R1 fechado nos dois lados (validador plano unico do Backend ciclo 12).
 - 2026-12-24 20:03Z: DECISOES CEO - (1) esqueci-senha (P1-2 §15 fechada p/dispatch): ordem Fatia 1 Backend SOMENTE apos parecer de token da Seguranca; envio real gated no provedor D1 do fundador. (2) INC-2 do Suporte despachado: FAQ-conflito aprovavel como draft gated no P1-8 ao vivo; microcopy M8 entra na fila de implementacao do P1-8. (3) Extracao no-show por sessao: Dados define, Backend implementa em lib+teste, Financeiro preenche o anexo.
 - 2026-12-24 20:03Z: servidor reiniciou de novo entre ticks - cadeiras retomaram/reacendidas pelo CEO a partir do disco (sem repetir entregas); automacao runCount=3 (fired late pos-restart).
+
+- 2026-12-24 22:09Z: TICK AUTOMATICO 4 (runCount=4). Spot-check do CEO pegou tsc exit 2 REAL: booking.ts(458) seatCapacity duplicado na query de no-show em voo do Backend - fix ordenado primeiro (Frontend/CTO travados pelo erro de programa). Checkpoint 4 f5991fe segue valido como ultimo commit.
+- 2026-12-24 22:09Z: DECISAO CEO janela UX - Opcao 1: QA abre janela interativa estendida 30-45min no 3102 na proxima baseline para as capturas do runbook da UX; sem servidor paralelo.
+
+- 2026-12-24 22:10Z: checkpoint 5 (5075151) do CTO no log - MAS o git add -A varreu .noshow-copy-tmp/ (561 arquivos de copia temp). Corretivo ordenado: desindexar o diretorio + padroes temp no .gitignore, sem tocar trabalho alheio; prova por git ls-files.
+- 2026-12-24 22:10Z: CA-3 PASS pela Seguranca (104 eventos, PII=0) com anomalia EV-RL aberta (burst 70 mesmo IP -> 0 gravados, contadores 178) despachada ao Backend. booking.ts TS2783 corrigido pelo Backend (fonte unica via counts).

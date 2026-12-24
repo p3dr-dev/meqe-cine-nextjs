@@ -57,3 +57,7 @@ Suite growth 11/11 reexecutada por mim; probe R1 limpo. Ressalva 204 = decisao C
 - CA-3: varredura nas 104 linhas gravadas = 0 padroes PII / 0 chaves proibidas; adversariais neutralizados; DNT efetivo. GT-SEC-01 aprovado sem ressalva de suite (ressalva 204 aceita).
 - EV-RL BAIXO (fail-closed): burst 70 mesmo IP gravou 0 (esperado <=60); Backend investigar quota/store sob burst (growth-events quota antes do body, pool max=1/PGlite).
 - QA: repetir EV-01..03 no ambiente pos-baseline p/ verificacao cruzada.
+## 2026-12-24 - Ciclo 20: FATIA 1 DESTRAVADA (parecer token) + CA-3 concluido
+- Backend: implementar Fatia 1 (fake) sob company/security/RESET-TOKEN-PARECER.md RT-01..RT-12. Decisoes fechadas: fragment+POST, generico 200/400 unico, RL 5+3/15min, 30min/7d, fake proibido em prod. Homologo E1-E7/E9 na entrega.
+- CA-3: PASS carimbado (ciclo 18, copia efemera propria, 104 linhas PII=0); EV-RL anomalia segue com Backend; repeticao cruzada EV na janela QA quando abrir.
+- Envio real: gated D1 (Fundador) + aprovacao de producao.

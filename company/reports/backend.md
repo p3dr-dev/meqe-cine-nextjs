@@ -1,5 +1,15 @@
 # Relatorios - Backend (Meqe Cine Digital)
 
+## 2026-12-24 19:10 - Ciclo 13 (TS2783 corrigido + no-show por sessao fechado + is_test ratificado + desenho esqueci-senha)
+- TS2783: booking.ts(458) seatCapacity duplicado (literal + ...counts) removido; fonte unica = counts, que alimenta summarizeScreeningAttendance(counts) e o spread do retorno. tsc isolado EXIT=0 na arvore viva (CTO/Frontend destravados).
+- No-show por sessao entregue (somente leitura, sem rota nova): getMatureScreeningAttendance() em lib/server/booking.ts + summarizeScreeningAttendance() puro em lib/shared/attendance.ts; recorte paid-only, sessao madura starts_at <= NOW()-2h, pagos x retirados(pagos) por screening, ingressos dos itens, identidade pagos=retirados+no-show, taxa com denominador 0 = null (n/a).
+- RATIFICACAO CEO registrada: coluna is_test em cinema_growth_events FICA (derivacao server-side, GT-SEC-01 #4/RF-7); source/is_test em cinema_orders segue P1 separado do Dados. Nenhum codigo tocado por essa ratificacao.
+- Esqueci-senha Fatia 1: parecer de token da Seguranca INEXISTENTE em company/security (verificado por grep - so token admin/reset assistido); desenho proposto publicado em company/inbox/ceo/backend.md para revisao dela, SEM implementar (gate spec P1-2 secoes 14-15).
+- Evidencia (exits reais): npx.cmd tsc --noEmit EXIT=0; npm.cmd run lint EXIT=0; npm.cmd test EXIT=0, 87/87 (3 novos em tests/backend-screening-attendance.test.ts: taxas puras + denominador n/a + SQL real em PGlite com sessao imatura e held excluidos, receita sem duplicar por item).
+- Arquivos: lib/server/booking.ts (fix TS2783 + getMatureScreeningAttendance), lib/shared/attendance.ts (novo), tests/backend-screening-attendance.test.ts (novo), company/inbox/ceo/backend.md (desenho + contrato).
+- Bloqueio: nenhum na area backend; Fatia 1 aguarda parecer GT-SEC token (dono: Seguranca) e provedor D1 do Fundador para envio real.
+- Proximo: implemento a Fatia 1 apos o parecer; divergencias de homologacao voltam via CEO.
+
 ## 2026-12-24 17:03 - Ciclo 12 (fix R1 formal: objeto plano unico + suite isolada EXIT=0)
 - Caminho unico alinhado (CEO/CTO): o VALIDADOR retorna props como objeto plano montado chave-a-chave somente pelas constantes da allowlist (lib/shared/growth-events.ts, props={} preenchido no loop das regras; a chave crua do cliente nunca e escrita) - sem Object.create(null) no retorno, logo deepStrictEqual contra literal passa por construcao. Membership por Set (10 nomes) e rejeicao DANGEROUS_PROP_KEYS (__proto__/constructor/prototype/toString como nome e como prop) mantidos; asserts por spread nos testes ficam redundantes mas inofensivos.
 - Evidencia (suite isolada re-executada ate exit 0): npm.cmd run lint EXIT=0; npx.cmd tsc --noEmit EXIT=0; npm.cmd test EXIT=0 com 84/84 pass. O spot-check anterior do CEO (exit 1 em referrer_group organic) era o mismatch null-proto x literal da rodada do create(null), eliminado por este desenho; Seguranca ja fechou R1 no probe dela (suite dela 11/11, conforme tick do CEO).

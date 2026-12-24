@@ -66,3 +66,9 @@ Posicao do CEO confirmada por leitura: textos integrais INC-2 estao neste inbox 
 
 ## 2026-12-24 — Reacendido: estado em disco conferido, sem repetir entregas
 Tudo integro: /ajuda ao vivo (ancoras conferidas c/ macros), FAQ VERIFICADO AO VIVO, roteiro FINAL pronto p/ uso + novo CARD-DIA-ABERTURA.md, INC-2 despachado conf. BOARD 20:03Z (FAQ gated P1-8; M8 na fila P1-8). S1 anotada como P1-2 §15 (Fatia1 apos parecer token Seguranca; envio gated D1). Canal formal pendente do Pedro.
+
+## 2026-12-24 — Tabletop INC-1 abertura: gaps A-E p/ fechar no D-1 (via CEO)
+Arquivo: company/suporte/SIMULACAO-INC1-ABERTURA.md. Gatilho/cadencia INC-1 do roteiro passaram; gaps: A cadeia de contato nomeada+cobertura de turno, B log de incidente separado, C template de status (macro11), D fala separando pre-reserva online de venda presencial (so equipe confirma), E modelo pos-incidente 1 dia util. Decisoes A/C/E sao do CEO c/ bilheteria. FAQ reconferida: /ajuda ao vivo, sem canal formal afirmado.
+
+## 2026-12-24 — INC-1 tabletop CONCLUIDO + evidencia M1-M7 no codigo
+Tabletop de abertura encerrado (SIMULACAO-INC1-ABERTURA.md CONCLUIDO): gaps nomeados A-E despachados acima p/ CEO+bilheteria fecharem no D-1. Verificacao de microcopys (busca normalizada): M1/M2/M3/M5 aplicadas (MyReservations/OrderStatus/AuthForm); M4/M6/M7 nao localizadas verbatim ate aqui — confirmar se houve redacao equivalente. /ajuda ao vivo ja conferida; FAQ sem canal formal afirmado.

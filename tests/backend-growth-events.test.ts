@@ -177,3 +177,38 @@ test('GT-BE-01/CA-5: migration 0010 aplicada e retencao >90d roda na insercao', 
     assert.equal(rows.rows[0].is_test, false);
   } finally { await db.close(); }
 });
+test('EV-RL burst: 70 validos na mesma janela gravam exatamente 60 (excedente rollback sem incrementar)', async () => {
+  const db = new PGlite();
+  try {
+    const migration = readFileSync(new URL('../database/migrations/0010_growth_events.sql', import.meta.url), 'utf8');
+    await db.exec(migration);
+    const quotaSql = growthSql('CONSUME_GROWTH_EVENT_QUOTA_SQL');
+    const insertSql = growthSql('INSERT_GROWTH_EVENT_SQL');
+    const deleteOldSql = growthSql('DELETE_OLD_GROWTH_EVENTS_SQL');
+    const event = validateGrowthEvent({ name: 'page_view', path: '/', props: { referrer_group: 'direct' } });
+    assert.ok(event);
+    const windowStart = '2026-12-24T12:00:00.000Z';
+    let accepted = 0;
+    for (let i = 0; i < 70; i++) {
+      try {
+        await db.transaction(async (tx) => {
+          const quota = await tx.query<{ event_count: number }>(quotaSql, ['hash-burst-ev-rl', windowStart]);
+          if (Number(quota.rows[0].event_count) > 60) throw new Error('quota excedida');
+          await tx.query(insertSql, [event.name, event.path, JSON.stringify(event.props), false]);
+          await tx.query(deleteOldSql);
+        });
+        accepted++;
+      } catch {
+        // Excedente: rollback total - nem incremento nem evento persistem.
+      }
+    }
+    assert.equal(accepted, 60);
+    const events = await db.query<{ n: string }>('SELECT COUNT(*) AS n FROM cinema_growth_events');
+    assert.equal(Number(events.rows[0].n), 60);
+    const bucket = await db.query<{ event_count: number }>(
+      'SELECT event_count FROM cinema_growth_event_rate_limits WHERE ip_hash = $1', ['hash-burst-ev-rl'],
+    );
+    assert.equal(Number(bucket.rows[0].event_count), 60);
+  } finally { await db.close(); }
+});
+

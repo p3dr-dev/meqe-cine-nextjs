@@ -1,5 +1,17 @@
 # Relatorios — Suporte ao Cliente
 
+## 2026-12-24 — INC-1 tick4 concluido: M1/M2/M3/M5 no codigo, M4/M6/M7 pendentes
+Feito: fechei o tabletop INC-1 c/stamp CONCLUIDO e despacho A-E ao CEO; verifiquei microcopys no codigo (normalizado): M1 MyReservations, M2 OrderStatus, M3 AuthForm, M5 MyReservations aplicadas; M4/M6/M7 nao localizadas verbatim.
+Evidencia: SIMULACAO-INC1-ABERTURA.md; busca por fragmentos nas arvores app/components; inbox CEO.
+Bloqueio: A/C/E do D-1 (CEO+bilheteria); canal formal do Pedro; M8 gated P1-8.
+Proximo: no D-1 real, fechar gaps A/C/E e usar macro11/card.
+
+## 2026-12-24 — Tabletop INC-1 (abertura) registrado antes do dia real
+Feito: simulei falha ampla 40min pre-sessao contra roteiro/card/escalas; gatilho INC-1 e cadencia 30min passaram, gaps organizacionais A-E identificados (contato nomeado, log INC, template status, fala pre-reserva x venda presencial, pos-incidente).
+Evidencia: company/suporte/SIMULACAO-INC1-ABERTURA.md; macro11 em MACROS.md; /ajuda live reconferida (sem bloco B/canal formal na pagina).
+Bloqueio: A/C/E dependem de CEO+bilheteria no D-1; canal formal do Pedro.
+Proximo: fechar A/C/E no D-1 real; repetir tabletop INC-1 apos ajustes.
+
 ## 2026-12-24 — Reacendido pos-restart: auditoria de disco + card do dia
 Feito: conferi tudo em disco antes de agir (sem repetir entregas): /ajuda ao vivo c/ ancoras batendo nas macros, FAQ ja VERIFICADO AO VIVO, roteiro FINAL+mapa+escalas, inbox D-INC2 integro. BOARD 20:03Z confirma INC-2 despachado (FAQ gated P1-8; M8 na fila P1-8) e esqueci-senha como P1-2 §15.
 Evidencia: app/ajuda/page.tsx ids conteudo..contato + blocoB ausente; BOARD 20:03Z; git scoped so meus 4 arquivos modificados.

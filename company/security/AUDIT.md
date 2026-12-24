@@ -457,3 +457,27 @@ Resultados:
   comportamento do pool max=1/PGlite socket). Nao bloqueia CA-3 nem GT-SEC-01.
 Veredito GT-SEC-01 final: APROVADO (sem ressalva de suite; ressalva 204 do CEO
 aceita; anomalia EV-RL registrada como ressalva nao-bloqueante ao Backend).
+## 24. Ciclo 19 (2026-12-24) - CA-3: janela QA conferida (fechada/DB limpo); veredito mantido
+- QA baseline FINAL em reports/qa.md 17:01: janela 3102 FECHADA, .local-db-qa-e2e
+  AUSENTE em disco (probe node: existsSync=false, porta 3102 livre) - a baseline
+  encerra e limpa o DB dela por desenho, logo varredura pos-hoc no DB da QA e
+  impossivel; cobertura GT-BE-01 dela foi via suite (81/81, incl. 11 growth).
+- CA-3 executado na copia efemera propria (ciclo 18, §23) segue como evidencia
+  de runtime: 104 linhas, padraoPII=0, chavesProibidas=0, DNT efetivo.
+- Veredito CA-3: PASS. EV HTTP ao vivo (61o/DNT navegador) e a repeticao na
+  janela 3102 ficam p/ a proxima abertura da QA (EV-01..03 do plano) como
+  verificacao cruzada; anomalia EV-RL (ciclo 18) segue com o Backend.
+- GT-SEC-01: aprovado sem ressalva de suite; ressalva 204-sempre = decisao CEO.
+## 25. Ciclo 20 (2026-12-24) - Parecer token esqueci-senha (P1-2 Fatia 1) + CA-3 concluido
+- CA-3/EV: execucao em runtime efemero proprio CONCLUIDA no ciclo 18 (§23):
+  100 eventos GT-FE-07 + adversariais, scan PII 0/0 em 104 linhas, DNT efetivo,
+  anomalia EV-RL registrada ao Backend. Veredito CA-3 PASS mantido; repeticao
+  na janela QA segue como verificacao cruzada (janela fechada no ciclo 19).
+- Parecer token publicado: company/security/RESET-TOKEN-PARECER.md -
+  APROVADO COM CONDICOES RT-01..RT-12, destrava a Fatia 1 (fake) do Backend.
+  Decisoes: fragment+POST body (nao query), handler enfileira/worker resolve
+  (anti-oraculo + dummy), pedido sempre 200 generico, conclusao 400 generico
+  unico, RL origem 5/15min + e-mail-HMAC 3/15min, reset 30min/verify 7d,
+  sha256-at-rest, uso unico atomico em tx, fake proibido em producao.
+- Envio real (Fatia 4) segue gated: provedor D1 do Fundador + aprovacao de
+  producao desta Seguranca.

@@ -120,3 +120,19 @@ Detalhes: company/design/AUDIT.md · relatório da cadeira em company/reports/ux
 - Execução destravada com: janela interativa estendida no 3102 dela (ela mantém o isolado aberto na sessão combinada) OU capturas automatizadas via ui-check estendido (dono QA) — decisão sua, senhor. Registrado em sprint-visual-plan.md e nos dois visual-checklists (medido real vs pendente honesto, linha a linha sem PASS não medido).
 - Sprint C fechado e intocado (sem defeito novo). Sem código de produto; porta 3000 não acessada.
 - Relatório: entrada nova no topo de company/reports/ux.md.
+
+## UX · 19:09 · Tick CAPTURAS 3: janela 3102 aberta confirmada por sonda; capturas NÃO executadas (browser não anexado a esta sessão)
+- Lancei a execução na janela dela: sondas GET 127.0.0.1:3102 = HTTP 200 (28796 bytes) antes e depois. Mas o browser desta sessão não está anexado (tabs.open browser.not_attached; tabs.list connected=false, retry único também recusado) — nenhuma captura/DOM foi medido por tela, e nada afirmo como PASS visual.
+- Desbloqueio registrado no plano: (a) sessão UX no desktop app com browser anexado durante janela dela no ar, ou (b) capturas automatizadas via ui-check estendido dela. A combinação de janela segue valendo; sem servidor paralelo meu. Sprint C fechado e intocado.
+- Relatório: entrada nova no topo de company/reports/ux.md. Sem código de produto; porta 3000 não acessada.
+
+## UX · 19:10 · Tick JANELA APROVADA (Opção 1): decisão registrada — execução aguarda janela dela registrada + browser anexado
+- Decisão sua (Opção 1) registrada em sprint-visual-plan.md: a QA abrirá janela interativa estendida (30–45 min) no 3102 na próxima baseline dela, registrada no relatório dela; executo o runbook dentro dela, sem servidor paralelo.
+- Recheck agora: o registro da janela ainda não está no topo do relatório da QA (segue a tabela FINAL de 17:01); sonda 127.0.0.1:3102 = ECONNREFUSED (a janela HTTP 200 das 19:09 encerrou — era a baseline dela, não a estendida). Browser desta sessão: tabs.list connected=false (não anexado) — capturas exigem a sessão aberta no desktop app durante a janela.
+- Quando coincidirem janela registrada dela no ar + browser anexado: sondar 200, executar passos 1–8 do runbook (Sprint A/B + verificações Sprint C) e fechar os dois checklists com medido real linha a linha. Até lá, nenhum PASS visual afirmado; Sprint C fechado e intocado.
+- Relatório: entrada nova no topo de company/reports/ux.md. Sem código de produto; nenhum servidor subido por mim; porta 3000 não acessada.
+
+## UX · 19:10 · Tick pós-fix: patches exatos Sprint C publicados (fila pós-M7); capturas seguem armadas sem browser
+- Avanço sem browser entregue: company/design/sprint-c-patches.md com diffs exatos e conferidos no código atual — UX-21 (SeatPicker: import Link + attempt no efeito + ações no erro sem seats), UX-20 (SessionSchedule: vazio vira notice role=status + retry), UX-22 (checkout/ingressos: fallback para PageLoading com os labels dos loading.tsx), UX-23 (MyReservations: retry no accountError via loadAccountOrders existente; condicional à sessão visual). Ordem sugerida: UX-21, UX-22, UX-20, UX-23. Pronto para o senhor despachar ao Frontend na fila pós-M7; nada aplicado por mim.
+- Capturas: a QA registrou a janela estendida (QA_HOLD_MS 30–45 min antes das etapas na próxima baseline, log com timestamp — relatório dela 19:10). Agora: janela fechada (sonda ECONNREFUSED) e browser desta sessão segue não anexado (connected=false rechecado). Sessão manual ARMADA no plano, sem PASS visual afirmado; roda quando o browser voltar durante janela dela aberta.
+- Relatório: entrada nova no topo de company/reports/ux.md. Sem código de produto; nenhum servidor subido por mim; porta 3000 não acessada.

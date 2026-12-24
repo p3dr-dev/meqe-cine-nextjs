@@ -43,3 +43,13 @@ Valores do resumo (periodo all na base QA desta janela de 13 dias) - mesmos nume
 | checkedInTickets | 750 | ingressos_retirados (canonico=API pos-B3) |
 | revenueCents | 2716000 | receita_realizada_centavos |
 Divergencia zero carimbada pelo Dados (24/12 16:54, diffs=0 celula a celula). Uso: este bloco e o EXEMPLO DE REFERENCIA para preencher o template direto do painel - proximas semanas reais copiam os 5 campos do resumo/serie diaria (7d seg-dom somados) sem SQL manual. Banco segue sintetico_qa (base QA do Dados); nao e semana seg-dom nem baseline.
+
+## Anexo no-show preenchido pos-extracao (24/12/2026)
+Extracao somente-leitura (copia do .local-db QA sintetico) via getMatureScreeningAttendance do Backend (booking.ts:418-464) em 2026-12-24T22:09:52Z: 4 sessoes maduras de 395 cadastradas (demais futuras). Arquivo completo do anexo: fechamento-template.md secao Anexo no-show por sessao.
+| screening_id | cap. | pedidos pagos | ingressos pagos | retirados (paid) | no-show pedidos | no-show ingressos (deriv.) | taxa no-show ped. | ocupacao |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 11-12-2026-20h00 | 60 | 0 | 0 | 0/0 | 0 | 0 | n/a | 0,0% |
+| 20-12-2026-19h30 | 62 | 1 | 1 | 0/0 | 1 | 1 | 100% | 1,6% |
+| 20-12-2026-20h00 | 5 | 0 | 0 | 0/0 | 0 | 0 | n/a | 0,0% |
+| 21-12-2026-19h30 | 5 | 2 | 4 | 1/2 | 1 | 2 | 50% | 80,0% |
+Somas maduras: 3 pedidos / 5 ingressos pagos, 1/2 retirados pagos, 2/3 no-show, receita 18000 centavos. NAO comparavel aos totais-calendario 431/861 e 375/750 (coortes/relogios distintos; base majoritariamente futura). Identidade por sessao confere.

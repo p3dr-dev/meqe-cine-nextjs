@@ -1,5 +1,13 @@
 # Relatorio Financeiro - Meqe Cine Digital (append-only, novo no topo)
 
+## 2026-12-24 - NO-SHOW por sessao: anexo PREENCHIDO com extracao real do snapshot (Backend implementou)
+- Entrega Backend conferida em disco: getMatureScreeningAttendance (booking.ts:397-464, sessoes maduras >2h, recorte paid-only documentado:403-404), taxas puras em lib/shared/attendance.ts (denominador 0 = n/a), teste tests/backend-screening-attendance.test.ts (s1: pagos2/3, retirados1/2, no-show1/1, receita12000).
+- Extracao executada pelo Financeiro em COPIA somente-leitura do .local-db (metodo do reconcile do Dados; banco vivo nao aberto, copia e script temporarios removidos) em 2026-12-24T22:09:52Z: 4 sessoes maduras de 395.
+- Numeros por sessao (cap/pagos/retirados-paid/no-show): 11-12-2026-20h00 (60/0/0/0), 20-12-2026-19h30 (62/1ped/0/1ped, taxa 100%, ocup.1,6%), 20-12-2026-20h00 (5/0/0/0), 21-12-2026-19h30 (5/2ped-4ing/1ped-2ing/1ped-2ing, taxa 50%, ocup.80%). Somas maduras 3/5 pagos, 1/2 retirados, 2/3 no-show, 18000 centavos - identidade confere linha a linha.
+- Rotulo honesto: snapshot QA sintetico; somas maduras NAO comparaveis aos totais-calendario 431/861 e 375/750 (maioria das sessoes da base e futura; relogios distintos). Anexo preenchido em fechamento-template.md e fechamento-001.
+- Proximo ritual: rerodar a mesma extracao a cada fechamento; taxa por ingresso segue derivada ate carimbo do Dados.
+
+
 ## 2026-12-24 - NO-SHOW por sessao: extracao ainda nao recebida (pos-restart) - anexo segue NAO APURADO
 - Verificacao pos-restart: BOARD 20:03Z despachou (Dados define, Backend implementa, Financeiro preenche), mas NAO ha entrega rotulada no repo: METRICS sem numeros/definicao por sessao (no_show segue por pedido l.53), codigo com 0 hits noShow/no_show, relatorio Dados ultimo = ciclo 10 reconciliacao B3 (sem extracao), Backend ciclos 11-12 = growth events.
 - Anexo no template permanece NAO APURADO (celulas vazias, nenhuma taxa derivada dos totais 431/861 ou 375/750); schema por sessao madura ja pronto em fechamento-template.md/no-show-por-sessao.md para preencher assim que os numeros rotulados chegarem.

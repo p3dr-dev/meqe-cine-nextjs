@@ -21,6 +21,7 @@ Medir a jornada de reserva de ponta a ponta, sem PII e sem cookies de rastreamen
 - Decisão registrada no BOARD e ratificada pelo CEO: para POST /api/eventos vale o 204 sempre do RF-1 (inclusive corpo inválido, rate limit e falha interna, com descarte silencioso e sem log de corpo), prevalecendo sobre a matriz de transporte 400/403/413/429/503 do parecer GT-SEC-01 (itens 6-7). A quota própria por HMAC continua existindo como proteção, sem trocar o status público.
 - Estado conferido na implementação: Backend entregou a rota nestes termos (migration 0010 + validador, suíte própria verde após o fix R1) e a Segurança homologou com a ressalva registrada desta decisão; a prova HTTP de runtime do 204-always fica para a próxima janela da QA, sem reabrir o contrato.
 - Esta ratificação não altera RF-2 a RF-10 nem a exclusão de testes por is_test server-side dos eventos; o marcador source/is_test em cinema_orders é o item separado P1-9, fora do GT-BE-01.
+- Matriz do contrato conferida em 2026-12-24: docs/growth/EVENT-CONTRACT.md ainda traz a matriz de transporte antiga (respostas por código nas linhas 20-29 e tabela de cenários ao final) - ou seja, o documento do contrato NÃO está ajustado ainda. O ajuste é de Growth/CEO (área docs/growth, fora de Produto) e não altera nem a prevalência desta decisão nem a implementação entregue (204-always).
 
 ## 4. Não-objetivos
 - Heatmap, gravação de sessão, teste A/B, atribuição de marketing, pixels de terceiros.

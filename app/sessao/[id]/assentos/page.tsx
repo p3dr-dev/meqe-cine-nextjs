@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
     alternates: { canonical: url },
     openGraph: {
       title: 'Escolha seus assentos | Meqe Cine',
-      description: 'Mapa de assentos e pré-reserva do Meqe Cine em Tupã.',
+      description: 'Mapa de assentos e pré-reserva do Meqe Cine em Tupã – SP. Inteira R$ 40 · Meia R$ 20; pagamento presencial na bilheteria. Escolha seus lugares.',
       url,
       locale: 'pt_BR',
       type: 'website',
@@ -54,6 +54,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
     if (description.length < 120) description += ' Bilheteria em Tupã – SP.';
     return {
       title,
+      description,
       alternates: { canonical: url },
       openGraph: { title, description, url, locale: 'pt_BR', type: 'website' },
     };

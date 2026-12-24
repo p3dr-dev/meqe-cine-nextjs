@@ -85,3 +85,34 @@ Código (sonda): {"fe06":true,"fe03":true,"fe01":false,"fe02":false,"fe04":true,
 
 ## Reauditoria GT-FE-01..06 (RESULT_JSON completo) 2026-12-24T22:09Z — SEM VEREDITO
 - Run sem RESULT_JSON capturável (exit=0, stage=dev-app, err=dev-app nao respondeu, portsFree={"app3106":true,"db54332":true}). Por regra: sem RESULT_JSON não há parecer OK/NOK. Último veredito válido permanece o do rerun com RESULT_JSON de 2026-12-24T20:01Z/20:02Z.
+
+## Reauditoria GT-FE-01..06 (RESULT_JSON) 2026-12-24T22:09Z
+- Ambiente: copia efemera propria :3106 v4 (encerrada; portas livres={"app3106":true,"db54332":true}; readyVia=http://127.0.0.1:3106; 3000 busy=false). Saída completa: company/growth/reaudit-output.json. Esta seção supersede o registro sem-veredito imediatamente anterior (mesma data, efêmera v3 sem resposta do dev-app).
+| Ticket | Parecer | Evidência |
+|---|---|---|
+| GT-FE-01 | OK | hrefs=4 únicos=4 futuras=undefined faltantes=[] itens=[] amostra=200 |
+| GT-FE-02 | NOK | t1='Sessão E2E 1797124694421 · 21/01 22:18 | Meqe Cine' t2='Sessão E2E editada · 04/02 08:54 | Meqe Cine' distinct=true le60=true time=true filme=true; desc 100/100 ok=false d1='Programação, mapa de assentos e pré-reservas do Meqe Cine em Tupã – SP. Rua Caingangs, 326 – Centro.' d2='Programação, mapa de assentos e pré-reservas do Meqe Cine em Tupã – SP. Rua Caingangs, 326 – Centro.'; homeOk=true meiaOk=true |
+| GT-FE-03 | OK | locs=8 uniq=8 sessaoLocs=4 ids=4/4 lastmodN=0 lastmodOk=true robotsSitemap=true |
+| GT-FE-04 | OK | home 2/2: Sessão E2E 1797124694421 img:true(200) offers:true status:true org:true | Sessão E2E editada img:true(200) offers:true status:true org:true | Sessão E2E editada img:true(200) offers:true status:true org:true | UI Programação 1797817843970 img:true(200) offers:true status:true org:true; sessão 3/3: Sessão de Sessão E2E 1797124694421 img:true(200) offers:true status:true org:true |
+| GT-FE-05 | OK | theaters=[{"telephone":"+55-14-3441-5632","priceRange":"R$ 20–40","hasImage":true,"hasOpeningHours":false}] footerPhone=true |
+| GT-FE-06 | OK | robots='noindex, nofollow' title='Área da equipe | Meqe Cine' |
+
+## Fechamento GT-FE-01/FE-04 + FE-02 desc 2026-12-24T22:10Z
+- Ambiente: copia efemera propria :3106 v4 (encerrada; portas livres={"app3106":true,"db54332":true}). Saída completa: company/growth/reaudit-output.json. Porta 3000 intocada (busy=false).
+| Ticket | Parecer | Evidência |
+|---|---|---|
+| GT-FE-01 SSR href/sessão aberta | FECHADO OK | hrefs=4 únicos=4 futuras=undefined faltantes=[] itens=[] amostra=200 |
+| GT-FE-04 JSON-LD offers/image | FECHADO OK | home 2/2: Sessão E2E 1797124694421 img:true(200) offers:true status:true org:true | Sessão E2E editada img:true(200) offers:true status:true org:true | Sessão E2E editada img:true(200) offers:true status:true org:true | UI Programação 1797817843970 img:true(200) offers:true status:true org:true; sessão 3/3: Sessão de Sessão E2E 1797124694421 img:true(200) offers:true status:true org:true |
+| GT-FE-02 description | NOK (description mantem lens 100/100) | desc lens=100/100 descOk=false d1='Programação, mapa de assentos e pré-reservas do Meqe Cine em Tupã – SP. Rua Caingangs, 326 – Centro.' d2='Programação, mapa de assentos e pré-reservas do Meqe Cine em Tupã – SP. Rua Caingangs, 326 – Centro.'; títulos distinct=true time=true filme=true; código: verificar no servido |
+| GT-FE-03/05/06 (reconfirmação) | 03=OK 05=OK 06=OK | mesmo RESULT_JSON (detalhes na seção anterior com RESULT_JSON completo) |
+
+## Parecer final GT-FE-01..06 2026-12-24T22:11Z
+- Ambiente: copia efemera propria :3106 v4 (encerrada; portas livres={"app3106":true,"db54332":true}). Saída completa: company/growth/reaudit-output.json (RESULT_JSON). Porta 3000 intocada (busy=false). Meta CEO: FE-01..06 OK, FE-05 parcial por openingHours do Pedro (nomeado abaixo).
+| Ticket | Parecer final | Evidência |
+|---|---|---|
+| GT-FE-01 SSR hrefs | OK | hrefs=4 únicos=4 futuras=undefined faltantes=[] itens=[] amostra=200 (diagnóstico anterior 3/4 era sessão lotada sem link; critério: href por sessão aberta) |
+| GT-FE-02 metadata/description | OK | t1='Sessão E2E 1797124694421 · 21/01 22:18 | Meqe Cine' t2='Sessão E2E editada · 04/02 08:54 | Meqe Cine' distinct=true le60=true time=true filme=true; desc lens=155/152 descOk(120-155,Tupã,40,distintas)=true d1='Sessão de Sessão E2E 17971246944 em Tupã – SP, quinta-feira, 21 de janeiro de 2027. Escolha assentos e garanta sua pré-reserva. Inteira R$ 40 · Meia R$ 20.' d2='Sessão de Sessão E2E editada em Tupã – SP, quinta-feira, 4 de fevereiro de 2027. Escolha assentos e garanta sua pré-reserva. Inteira R$ 40 · Meia R$ 20.'; homeOk=true meiaOk=true |
+| GT-FE-03 sitemap+robots | OK | locs=8 uniq=8 sessaoLocs=4 ids=4/4 lastmodN=0 lastmodOk=true robotsSitemap=true |
+| GT-FE-04 JSON-LD | OK | home 2/2: Sessão E2E 1797124694421 img:true(200) offers:true status:true org:true | Sessão E2E editada img:true(200) offers:true status:true org:true | Sessão E2E editada img:true(200) offers:true status:true org:true | UI Programação 1797817843970 img:true(200) offers:true status:true org:true; sessão 3/3: Sessão de Sessão E2E 1797124694421 img:true(200) offers:true status:true org:true |
+| GT-FE-05 MovieTheater/NAP | OK parcial (openingHours pendente do Pedro — nomeado) | theaters=[{"telephone":"+55-14-3441-5632","priceRange":"R$ 20–40","hasImage":true,"hasOpeningHours":false}] footerPhone=true — parcial SO por openingHoursSpecification, que aguarda horário oficial do Pedro (nomeado; ausência atual está correta pela spec) |
+| GT-FE-06 noindex | OK | robots='noindex, nofollow' title='Área da equipe | Meqe Cine' |

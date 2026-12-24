@@ -85,3 +85,18 @@ Estimativa: 4 blocos de ~40 min (2–4) + estados/SR (5–7) conforme a disponib
 - **Desbloqueio (um dos dois):** (a) esta sessão UX aberta no desktop app com o browser anexado **durante** uma janela dela no ar; ou (b) a QA estende o ui-check dela com screenshots automatizados na janela dela. Com (a) ou (b), o runbook (passos 1–8) executa sem retrabalho.
 - **Sprint C:** fechado e intocado neste tick (sem defeito novo).
 
+## Atualização pós-fix (tick CAPTURAS pós-fix, 19:10)
+
+- A QA registrou a combinação no relatório dela (ciclo 2, 19:10): na próxima baseline, o 3102 abre com QA_HOLD_MS de 30–45 min **antes** das etapas (log JANELA ABERTA/FECHADA com timestamp), propósito capturas/runbook da UX; encerra e limpa ao fim como sempre. Janela **fechada agora** (sonda ECONNREFUSED neste tick).
+- Browser desta sessão segue não anexado (tabs.list connected=false rechecado neste tick): capturas manuais continuam **armadas, não executadas** — rodam quando o browser voltar durante uma janela dela aberta.
+- Enquanto isso, o executável sem browser avançou: patches exatos do Sprint C (UX-20..23) em sprint-c-patches.md, para a fila pós-M7 do Frontend sob ordem do CEO.
+
+
+## Janela aprovada (Opção 1, decisão do CEO) — pré-execução registrada
+
+- **Decisão:** Opção 1 aprovada pelo CEO neste tick — a QA abrirá janela interativa estendida (30–45 min) no 3102 dela na próxima baseline, registrada no relatório dela; a UX executa o runbook **dentro** dessa janela. Nenhum servidor paralelo.
+- **Recheck 2026-12-24 19:10:** o registro da janela ainda **não** está no topo do relatório da QA (topo segue a tabela FINAL de 17:01, sem agendamento novo); sonda somente-leitura em 127.0.0.1:3102 = **ECONNREFUSED** (a janela que respondia HTTP 200 às 19:09 encerrou — execução da baseline dela, ~135s, não é a janela estendida de capturas).
+- **Browser desta sessão:** tabs.list = connected=false (não anexado). Pela skill de browser, capturas só ocorrem com a sessão aberta no app desktop durante a janela.
+- **Pronto para executar quando os dois sinais coincidirem:** (1) QA publica a janela estendida no relatório dela e sobe o 3102; (2) browser anexado nesta sessão. Aí, sem retrabalho: sonda 200 → passos 1–8 do runbook → marcação linha a linha dos dois visual-checklists com medido real → defeito exato ao CEO ou assinaturas.
+- **Até lá:** nenhuma captura afirmada; medido permanece o da tabela final da QA + scripts estruturais. Sprint C fechado, intocado.
+

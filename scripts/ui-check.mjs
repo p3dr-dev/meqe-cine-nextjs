@@ -304,7 +304,7 @@ try {
   check(
     'CSV do relatório respeita o período',
     reportDownload.url().includes('dias=7') &&
-      reportCsvLines[0] === 'data;receita_centavos;pedidos_pagos;ingressos_retirados' &&
+      reportCsvLines[0] === 'data;receita_centavos;pedidos_pagos;ingressos_pagos;pedidos_retirados;ingressos_retirados' &&
       reportCsvLines.length === 8,
     'url=' + reportDownload.url().replace(BASE, '') + ', linhas=' + (reportCsvLines.length - 1),
   );
@@ -320,7 +320,7 @@ try {
   check(
     'CSV do relatório com o dia atual',
     todayReportDownload.url().includes('dias=1') && todayReportLines.length === 2 &&
-      todayReportLines[0] === 'data;receita_centavos;pedidos_pagos;ingressos_retirados',
+      todayReportLines[0] === 'data;receita_centavos;pedidos_pagos;ingressos_pagos;pedidos_retirados;ingressos_retirados',
     'url=' + todayReportDownload.url().replace(BASE, '') + ', linhas=' + (todayReportLines.length - 1),
   );
 

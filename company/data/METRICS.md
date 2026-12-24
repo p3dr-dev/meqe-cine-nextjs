@@ -387,3 +387,40 @@ Método: protocolo §11.7/§11.9 executado de ponta a ponta - `company/data/reco
 - Resumo HTTP x Q-CANON-3: `all` 431/861/2.716.000, `week` 256/512/1.654.000, `today` 0/0/0 - divergência 0 nos 3 períodos e nas 3 métricas.
 - Q-CANON-4: `pagos_sem_itens=0`, `pagos_total_diverge_itens=0`, `retirados_nao_pagos=0`. Saída do script: `RECON_ACEITE SIM divergencia=0`, exit 0.
 - Conclusão: **meta zero atingida em todas as colunas** (CSV diário, JSON agregado e resumo). Nenhuma tarefa nomeada ao Backend foi aberta (a regra era só para divergência != 0). Rerun periódico: mesmo comando de §11.9 com servidor QA/DevOps no ar.
+## 12. Reconciliação do funil P0-1 (RF-6) - coorte canônica
+
+Dono: Dados · Definição completa e diagnóstico: `company/data/FUNNEL-RECONCILIATION.md` · Automação: `company/data/reconcile-funnel.mjs` (GT-DA-01).
+
+- **Coorte:** janela SP `[início, início+intervalo)` (dia, 7 dias ou semana seg-dom) aplicada aos dois lados pelo mesmo relógio `created_at`: pedidos = `COUNT(cinema_orders)` criados na janela (qualquer status); eventos = `COUNT(cinema_growth_events)` com `name='reservation_created'` na janela, **excluindo `is_test=true`** (coluna server-side da migration 0010; excluídos contados à parte). O evento dispara no sucesso do hold (pedido criado), não no pagamento - `paid_at` nunca entra nesta reconciliação.
+- **diff = eventos - pedidos; diffPct = |diff| / pedidos × 100.** P=0/E=0 => 0%; P=0/E>0 => alerta. P<20: publicar E, P e diffPct com marca `volume_baixo` (percentual volátil; não suprime alerta).
+- **Aceite RF-6:** diffPct <= 5%. Acima disso: alerta no painel + incidente (regime §9); métrica oficial do funil só vale com reconciliação aceita na mesma janela.
+- **Vigência:** só janelas posteriores à ativação da instrumentação (go-live). Janela pré-go-live ou tabela zerada retornam exit 2 do script (`FUNNEL_JANELA_PRE_GO_LIVE`/`FUNNEL_SEM_EVENTOS`), nunca falso alerta sobre histórico sem eventos.
+- **Assimetria conhecida:** até o P1 source/is_test aterrissar, o lado pedidos não tem como excluir pedidos de teste (coluna inexistente em cinema_orders) - em ambiente real de produção isso não deveria existir; em QA/e2e a janela é de validação técnica, não baseline.
+- **Validação do script (2026-12-24, fixture descartável sobre cópia):** com 750 eventos `reservation_created` não-teste casados aos 750 pedidos criados em 2026-12-21 (+3 is_test à parte) => diff 0, aceite SIM; removidos 375 eventos => diffPct 50,00, `ALERTA_RF6`. Fixture de teste do script - não é E2E da QA nem baseline.
+- **GT-DA-02 (baseline):** Nível A = E2E da QA com eventos no ar (compra gera eventos + reconciliação <=5%); Nível B = 7 dias seguidos de tráfego real pós-deploy. Baseline NÃO fabricada sobre dado sintético/e2e (gate E-00).
+
+## 13. No-show por sessão (definição carimbada por Dados - despacho BOARD 2026-12-24 20:03Z)
+
+Donos: Dados define (esta seção); Backend implementa a extração (endpoint/campo/consulta + teste); Financeiro preenche o anexo (`company/financeiro/no-show-por-sessao.md`, mesmos nomes de campo).
+
+- **Sessão madura:** `starts_at <= NOW() - 2h` (mesma régua do `no_show` canônico de §3). Só sessões maduras entram nas taxas; as demais são pendentes, nunca denominador.
+- Por `screening_id`, só pedidos `paid` da sessão (itens via `cinema_order_items`): `pedidos_pagos_sessao`, `ingressos_pagos_sessao`, `pedidos_retirados_sessao` (paid com `checked_in_at` não nulo), `ingressos_retirados_sessao` (itens dos retirados), `no_show_pedidos_sessao` (paid sem check-in), `no_show_ingressos_sessao` (**derivado carimbado**: itens dos pedidos no-show; o check-in é por pedido, então ingresso retirado/no-show deriva dos itens - publicar sempre rotulado derivado), `taxa_no_show_pedidos` = no_show_pedidos/pedidos_pagos (denominador 0 => `n/a`, nunca 0%), `taxa_retirada_pedidos`, `ocupacao_sessao` = ingressos_pagos_sessao/seat_capacity, `receita_sessao_centavos` = SUM(total_cents) paid da sessão.
+- **Identidade de conferência (sessão madura):** pedidos_pagos = pedidos_retirados_pagos + no_show_pedidos. Não fechou => incidente (retirada sem pagamento/Q-CANON-4, check-in tardio ou sessão não madura misturada) - investigar, nunca ajustar.
+- A leitura canônica de retirados do relatório (§11, sem filtro de status) e o recorte no-show (só paid) vão lado a lado rotuladas; nunca derivar no-show de agregados de relógios diferentes (paid_at × checked_in_at).
+- SQL canônica por sessão (janela por starts_at):
+```sql
+SELECT sc.id, sc.starts_at, sc.seat_capacity,
+  COUNT(DISTINCT o.id) FILTER (WHERE o.status='paid') AS pedidos_pagos_sessao,
+  COUNT(i.seat_code) FILTER (WHERE o.status='paid') AS ingressos_pagos_sessao,
+  COUNT(DISTINCT o.id) FILTER (WHERE o.status='paid' AND o.checked_in_at IS NOT NULL) AS pedidos_retirados_sessao,
+  COUNT(i.seat_code) FILTER (WHERE o.status='paid' AND o.checked_in_at IS NOT NULL) AS ingressos_retirados_sessao,
+  COUNT(DISTINCT o.id) FILTER (WHERE o.status='paid' AND o.checked_in_at IS NULL) AS no_show_pedidos_sessao,
+  COUNT(i.seat_code) FILTER (WHERE o.status='paid' AND o.checked_in_at IS NULL) AS no_show_ingressos_sessao,
+  COALESCE(SUM(o.total_cents) FILTER (WHERE o.status='paid'),0) AS receita_sessao_centavos
+FROM cinema_screenings sc
+LEFT JOIN cinema_orders o ON o.screening_id=sc.id
+LEFT JOIN cinema_order_items i ON i.order_id=o.id
+WHERE sc.starts_at <= NOW() - INTERVAL '2 hours' AND sc.starts_at >= $1::timestamptz AND sc.starts_at < $2::timestamptz
+GROUP BY sc.id ORDER BY sc.starts_at;
+```
+- Estado: definição carimbada; extração do Backend e preenchimento do anexo pelo Financeiro pendentes (anexo segue NAO APURADO até números rotulados chegarem - banco/janela/screening_id). Sem números por sessão fabricados a partir dos agregados 431/861 ou 375/750.

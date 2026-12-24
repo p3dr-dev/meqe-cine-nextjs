@@ -174,3 +174,5 @@ A spec está FECHADA para dispatch (status no cabeçalho); o que falta é implem
 | Fatia 3: adapter/fila e matriz transacional com fake | Backend | Fatias 1-2 em fake |
 | QA dos cenários E1-E10 com fake | QA | Fatias 1-3 em fake |
 | Envio real e rollout (playbook/FAQ/macro 4, medição no REGISTRO) | Suporte (rollout) + Backend (provedor) | D1 provedor de e-mail do Fundador/Pedro + aprovação de Segurança para produção |
+
+Registro de ciclo (2026-12-24, Ciclo 14 de Produto): lacunas acima nomeadas com dono e entrada; decisão do CEO (BOARD 20:03Z) reafirma a ordem dos portões - Fatia 1 do Backend somente após parecer de token da Segurança, envio real gated no provedor D1 do Fundador. Reavaliação deste registro no ciclo em que a Segurança aprovar o desenho ou o Fundador decidir o D1, o que ocorrer primeiro; nenhuma lacuna de desenho de Produto em aberto.

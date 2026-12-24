@@ -1,5 +1,35 @@
 # Relatório · Engenheiro(a) Frontend
 
+## 2026-12-24 19:11 · FE-02 profundo: description top-level faltava no caminho DINÂMICO (causa real dos 100ch)
+- Diagnóstico em disco: o retorno de sucesso do generateMetadata tinha description SÓ dentro de openGraph — sem campo top-level, o meta description herdava o layout (100ch medidos). O fallback já tinha sido corrigido; o caminho dinâmico não. Fix: campo description top-level nos dois retornos e og do fallback espelhando o top-level (143ch). Ambos os caminhos agora emitem 120-155 (matriz dinâmica 131-155 da rodada 17:02 + fallback 143ch).
+- Evidência: edições 2 OK; tsc isolado exit 0; lint exit 0 (0 warnings); check-sprint-a 13 PASS/0 FAIL. Growth revalida no HTML (build novo).
+- Arquivos: app/sessao/[id]/assentos/page.tsx
+- Bloqueio: nenhum.
+- Próximo: M4 (falha de conexão genérica) na ordem do pacote.
+## 2026-12-24 19:10 · M3 aplicada (dica pós-erro no AuthForm)
+- Feito: abaixo do erro de login/cadastro, dica discreta do pacote: "Não consegue entrar? Nunca compartilhe sua senha. Se esqueceu, procure a bilheteria presencialmente; recuperação online está em tratativa." — sem data nem link de S1 (aceite M3). Não depende da msg de rate-limit do Backend (texto próprio, não altera mensagens da API).
+- Evidência: edição OK; tsc isolado exit 0; lint exit 0 (0 warnings); check-sprint-a 13 PASS/0 FAIL.
+- Arquivos: components/AuthForm.tsx
+- Bloqueio: nenhum.
+- Próximo: M4 (falha de conexão genérica — AuthForm/AccountPanel) na ordem do pacote.
+## 2026-12-24 19:10 · M5 aplicada (cancelar falhou — MyReservations)
+- Feito: os dois fallbacks de erro de cancelamento (resposta não-ok e catch) passam ao texto do pacote: "Não foi possível cancelar agora. Confira o status em Minhas reservas antes de tentar de novo." Mensagem retornada pela API, quando houver, segue prevalecendo (dono Backend).
+- Evidência: alvos=2 edições OK; tsc isolado exit 0; lint exit 0 (0 warnings); check-sprint-a 13 PASS/0 FAIL.
+- Arquivos: components/MyReservations.tsx
+- Bloqueio: nenhum.
+- Próximo: M3 (pós-erro de login — AuthForm; Backend confirma msg de rate-limit antes, texto não promete S1).
+## 2026-12-24 19:10 · Tick 4: Ajuda no header conferida em disco + M2 aplicada
+- Feito: (1) MainNav linha 23: <Link href="/ajuda" aria-current={current('/ajuda')}>Ajuda</Link>. (2) M2 no OrderStatus: painel de erro (!order) ganha "Confira se copiou o código inteiro (ele fica no topo da reserva)."; mensagem de expirada acrescida de "Se a sessão é hoje, passe na bilheteria — não garantimos os mesmos assentos." (sem prometer assentos). FE-01 diagnóstico aceito pelo CEO — reauditoria é da Growth.
+- Evidência: edições OK conforme log da rodada; tsc isolado exit 0 (exit 2 do booking.ts não reproduziu nesta rodada isolada); lint exit 0 (0 warnings); check-sprint-a 13 PASS/0 FAIL.
+- Arquivos: components/MainNav.tsx (se faltava), components/OrderStatus.tsx
+- Bloqueio: nenhum.
+- Próximo: M5 (cancelar falhou — MyReservations) na ordem do pacote.
+## 2026-12-24 19:09 · M1 aplicado (FE) + disco revalidado pos-restart (FE-01/FE-02/S2 sem repeticao)
+- Feito: verificado em disco FE-01 (lotada com href), FE-02 (description) e S2 /ajuda — entregues, sem reedição. M1 (parte Frontend): card "Reserva não encontrada" do MyReservations passa a usar o texto do pacote (código/link completo; logado→Minhas reservas; sessão hoje→bilheteria presencial), com acentuação correta (mesmas palavras). Parte Backend da M1 (mensagem da API em pedidos/[id]) é do Backend — registrada aqui p/ o CEO cobrar lá.
+- Evidência: edição M1 OK; tsc isolado exit 0; lint exit 0 (0 warnings); check-sprint-a 13 PASS/0 FAIL.
+- Arquivos: components/MyReservations.tsx
+- Bloqueio: nenhum (M1-API é do Backend).
+- Próximo: M2 (OrderStatus erro/expirada) na ordem do pacote.
 ## 2026-12-24 19:09 · FE-01 diagnóstico refeito por comparação de strings (corrige a contagem 18:59)
 - Feito: a rodada 18:59 zerou por Date.parse rejeitar o formato do sandbox; refeita a contagem na cópia somente-leitura com comparação lexicográfica ISO (dbNow=2026-12-24 22:08:55.408+00). Números: total=336 passadas=4 futuras=332 abertas=2 desligadas=330 lotadasAbertas=1. Detalhe: abertas: 21-01-2027-22h18, 04-02-2027-22h11 | desligadas(futuras): 21-01-2027-19h07, 21-01-2027-19h38, 21-01-2027-19h40, 21-01-2027-19h41, 21-01-2027-19h42, 21-01-2027-19h43, 21-01-2027-19h44, 21-01-2027-19h45 ...(+322) | lotadas entre abertas: 21-01-2027-22h18. Leitura: hoje não há sessão futura aberta na cópia (todas as futuras estão desligadas — massa E2E posterior à reauditoria), logo o 3/4 da Growth não se reproduz no estado atual; no código, o único descarte de href era o ramo availableSeats===0 (corrigido); sales_enabled/datas/dedupe conferidos sem descarte (SQL filtra abertas; agrupamento não remove itens; chave=id).
 - Evidência: contagem acima; tsc isolado exit 2; lint exit 0 (0 warnings); check-sprint-a 13 PASS/0 FAIL.
