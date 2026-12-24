@@ -1,5 +1,17 @@
 # Relatorios — Suporte ao Cliente
 
+## 2026-12-24 — Correcao tick5: M8 staged gated (constantes, sem render)
+Feito: ao reconferir M8, achei CONFLICT_RECOVERY_* em CheckoutForm.tsx:13-15 (comentario gated Fatia 2, 3 ocorrencias/so definicoes) — corrijo 'nao localizada' da entrada anterior. Nao ao vivo; FAQ-conflito segue gated.
+Evidencia: CheckoutForm.tsx:11-15 + contagem 3; ajudaLive true; esqueci so em app/ajuda.
+Bloqueio: inalterado (Pedro canal; P1-8/Fatia2 donos via CEO).
+Proximo: quando renderizar, conferir tela+FAQ e atualizar macros.
+
+## 2026-12-24 — INC-1 tick5 fechado (Produto guardrail/token; Frontend M8/Fatia2)
+Feito: fechei o tabletop c/ secao tick5 nomeando donos via CEO; corrigi residuo defasado do FAQ (M1-M7 localizadas; Fatia2 nao afirmada ao vivo) e nota Fatia2 nas macros. Fatia1 liberada pos-parecer RT (BOARD 22:11Z), envio gated D1.
+Evidencia: SIMULACAO-INC1-ABERTURA.md Fechamento tick5; FAQ.md/MACROS.md atualizados; busca esqueci/M8 registrada no mesmo ciclo.
+Bloqueio: canal formal do Pedro; M8 gated P1-8; textos Fatia2 so apos telas conferidas via CEO.
+Proximo: quando Fatia2 ao vivo, atualizar macro4/FAQ-senha e linkar fluxo real.
+
 ## 2026-12-24 — INC-1 reconferido (tick repetido): tudo ja despachado/atualizado
 Feito: reconferi sem retrabalho — tabletop CONCLUIDO c/ gaps A-E no inbox, FAQ VERIFICADO AO VIVO pos-S2 sem canal formal (sem whatsapp/mailto), MACROS c/ nota /ajuda+macro10+macro11, roteiro publicado em docs/suporte, M8 gated P1-8 (ausente no codigo, conf. despachos CEO).
 Evidencia: SIMULACAO-INC1 idx CONCLUIDO + GAP A/E; FAQ/MACROS marcadores pos-S2; app/ajuda exists=true.

@@ -1,5 +1,13 @@
 # Relatórios · Head de Design (UX/UI) · Meqe Cine Digital
 
+## 2026-12-24 19:17 · Tick checker: janela do check-sprint-c corrigida — Sprint C 13/13 estrutural (UX-23 aplicado); capturas armadas
+- Feito: corrigi a janela/âncora do meu checker (arquivo company/design/check-sprint-c.mjs): a âncora do UX-23 era o alerta genérico do formulário com janela de 900 chars, e o retry aplicado está a 1447 chars dali (medição do Frontend reconferida no código: botão em MyReservations L201, onClick loadAccountOrders()). Nova âncora: o alerta da conta ({accountError &&}), retry a +263 chars — dentro da janela. Re-rodei até 13/13 estrutural sobre o código atual.
+- Evidência: check-sprint-c 13 PASS / 0 FAIL exit 0 (UX-23 aplicado verificado); check-sprint-b 20/20 PASS exit 0 (re-rodado). Sondas deste ciclo: 3102 HTTP 200 (janela dela aberta); browser desta sessão connected=false rechecado — capturas manuais seguem ARMADAS, sem PASS visual afirmado (13/13 é estrutural, não confirmação visual).
+- Medido vs pendente real: medido = estruturais A 13/13 (aprovado, não reaberto) / B 20/20 / C 13/13 + tabela final automatizada dela (responsive/offline/CA-6/gates exit 0; ui/e2e com falhas nomeadas dela). Pendente = capturas manuais A1–A15/B1–B10 (incl. confirmação visual de UX-20/21/22/23 aplicados), teclado real, reduced-motion, navegadores/zoom iOS, SR.
+- Arquivos: company/design/check-sprint-c.mjs (âncora UX-23); company/design/sprint-c-specs.md (correção do checker); company/design/sprint-visual-plan.md (sonda + estrutural); company/inbox/ceo/ux.md; company/reports/ux.md. Nenhum código de produto editado; nenhum servidor subido por mim; porta 3000 não acessada.
+- Próximo (sem parar): re-sondar browser a cada ciclo — anexado + janela aberta = executo o runbook na hora e fecho os checklists com medido real; enquanto isso, fila de AUDIT.md por severidade.
+
+
 ## 2026-12-24 19:16 · Tick CAPTURAS: re-sonda — janela aberta 200, browser não anexado; estrutural B 20/20, C 12/13
 - Feito: re-sondei janela 3102 + anexo do browser neste ciclo e re-rodei os aceites B/C sobre o aplicado. Janela dela aberta (HTTP 200), browser desta sessão não anexado (connected=false) — runbook NÃO executado, sem PASS visual afirmado; sonda datada registrada no plano.
 - Evidência: probe 3102 HTTP 200 às 19:16; tabs.list connected=false. check-sprint-b 20/20 PASS exit 0; check-sprint-c 12 PASS / 1 FAIL (só UX-23 · erro de reservas com retry no entorno do alerta) exit 1 — UX-20/21/22 já aplicados pelo Frontend (verificado por script), UX-23 pendente na fila pós-M7.

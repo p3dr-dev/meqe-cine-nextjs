@@ -1,7 +1,7 @@
 # FAQ Meqe Cine — texto pronto p/ Frontend publicar (rascunho do Suporte)
 
 > Spec: criar link "Ajuda" no header/rodapé -> /ajuda (Frontend via CEO). Respostas abaixo conferem com README, /privacidade e /meia-entrada em 2026-12-24.
-> STATUS VERIFICADO AO VIVO (2026-12-24): app/ajuda/page.tsx existe (title 'Ajuda | Meqe Cine', BOARD 20:03Z 'Frontend S2 /ajuda publicado'); link no rodape (SiteFooter.tsx:28); bloco B ausente — sem telefone/e-mail/horario (correto ate o Pedro aprovar). Residuos: link no header nao localizado; M1/M2/M4-M7 nao localizados no codigo ate esta data (ver PACOTE). Este arquivo segue como fonte viva do Suporte.
+> STATUS VERIFICADO AO VIVO (2026-12-24): app/ajuda/page.tsx existe (title 'Ajuda | Meqe Cine', BOARD 20:03Z 'Frontend S2 /ajuda publicado'); link no rodape (SiteFooter.tsx:28); bloco B ausente — sem telefone/e-mail/horario (correto ate o Pedro aprovar). Microcopys M1-M7 localizadas no codigo (reconferencia tick5); M8 gated na P1-8. Esqueci-senha: Fatia 2 (telas) em implementacao despachada ao Frontend — NAO afirmar fluxo ao vivo ate conferencia; ate la vale o item honesto abaixo. Este arquivo segue como fonte viva do Suporte.
 
 **Quanto custa?** Inteira R$ 40 · Meia R$ 20 (conferir programação, sujeita a alterações).
 **Como reservo?** Escolha a sessão na Programação, marque as poltronas, confirme seus dados. Você tem 15 minutos para pagar na bilheteria. Pré-reserva não é ingresso.

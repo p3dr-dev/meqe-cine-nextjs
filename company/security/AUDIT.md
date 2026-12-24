@@ -541,3 +541,11 @@ repetir na janela da QA pos-baseline. Nao afirmo PASS de runtime pos-fix.
   meu probe, ciclo 21). CA-3 PASS (ciclo 18). B1-B3 aceite fechado (ciclo 17).
 - Gatilhos de re-homologacao: F1-1 do Backend; Fatia 2 (telas) do Frontend;
   repeticao EV cruzada na janela da QA (opcional, nao bloqueia).
+## 29. Ciclo 25 (2026-12-24) - F1-1 aplicado e homologado; Fatia 1 limpa de ressalvas acionaveis
+- Backend aplicou o purge F1-1: PURGE_OLD_AUTH_TOKEN_EVENTS_SQL apaga eventos
+  com created_at < now()-12 months a cada emissao (auth-tokens.ts:6,24).
+- Suite de reset reexecutada pela Seguranca: 9/9 PASS exit 0 apos o purge.
+- F1-1 FECHADO. Restam so INFO: F1-2 (ruido fake-em-prod ate Fatia 3) e
+  F1-3 (E2E HTTP com telas = Fatia 2/QA). Veredito Fatia 1 permanece
+  APROVADO (ciclo 23) sem item acionavel aberto para Backend/Frontend alem disso.
+- EV-RL encerrado dos dois lados; CA-3 PASS; repeticao EV cruzada na QA opcional.

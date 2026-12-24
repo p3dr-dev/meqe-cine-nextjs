@@ -87,3 +87,9 @@ Roteiro VERSAO FINAL publicado em docs/suporte/ROTEIRO-ABERTURA-OPERACAO.md (can
 
 ## 2026-12-24 — INC-1 reconferido: sem item novo (tabletop/FAQ/macros ja no disco)
 Reconferencia: gaps A-E e D-INC2 ja despachados acima; FAQ/macros pos-S2 atualizados sem canal formal; M8 gated P1-8 registrada. Apenas ack p/ nao duplicar despacho.
+
+## 2026-12-24 — INC-1 tick5: despacho Produto guardrail/token + Frontend M8/Fatia2
+Conclusao do tabletop registrada em SIMULACAO-INC1-ABERTURA.md (Fechamento tick5). Despacho via CEO: PRODUTO — guardrail/token: sem texto de recuperacao ao vivo ate Fatia 2 conferida (parecer RT ok/Fatia1 liberada BOARD 22:11Z; envio gated D1 Pedro); FRONTEND — M8 gated P1-8 (ausente no codigo) e Fatia 2 telas em implementacao, textos de apoio voltam ao Suporte depois via seus relatorios. FAQ ops-S2: status corrigido (M1-M7 localizadas; Fatia2 nao afirmada ao vivo), sem canal formal. Sem contato direto meu c/ as cadeiras.
+
+## 2026-12-24 — Correcao M8 tick5: constantes gated no codigo, sem render ao vivo
+Supera 'ausente' do despacho anterior: CheckoutForm.tsx:13-15 define CONFLICT_RECOVERY_TITLE/BODY/CTA (comentario gated Fatia 2), 3 ocorrencias = so definicoes. M8 segue gated P1-8/Fatia2 ate renderizar; nao afirmar ao vivo. Fatia2 telas: busca esqueci so em /ajuda ate aqui.

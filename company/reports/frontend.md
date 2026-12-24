@@ -1,5 +1,11 @@
 # Relatório · Engenheiro(a) Frontend
 
+## 2026-12-24 19:17 · M8 staged gated no P1-8 (CheckoutForm, nao publicado)
+- Feito: texto M8 da spec P1-8 §12 (título/corpo/botão aprovados como draft) staged como constantes exportadas CONFLICT_RECOVERY_* no topo do CheckoutForm, com comentário gated — nada renderizado nem publicado antes da Fatia 2 do P1-8 (integração ajusta concordância 1/N com UX). UX-23 reverificado com gates frescos na rodada anterior.
+- Evidência: edição OK; tsc isolado exit 0; lint exit 0 (0 warnings); sprintA 13 PASS/0 FAIL; sprintC 12 PASS/1 FAIL (janela do checker com a UX).
+- Arquivos: components/CheckoutForm.tsx
+- Bloqueio: nenhum do FE (publicação depende da Fatia 2/P1-8 do Produto).
+- Próximo: fila do CEO conforme ticks (M8 publica com a Fatia 2; openingHours GT-FE-05 aguarda Pedro).
 ## 2026-12-24 19:16 · UX-23 reverificado com gates frescos + M8 localizado (staging na próxima rodada)
 - Feito: UX-23 conferido em disco (retry sob accountError, loadAccountOrders) — patch já aplicado na rodada anterior, sem reedição; janela do checker C segue com a UX (medido: retry a 263ch do accountError, 1447ch do 1º {error&&). M8/INC-2 localizado nas specs do Suporte/Produto (ver saída da rodada) — texto será staged no ponto do conflito sem publicar, gated no P1-8. CA-7 linkado registrado.
 - Evidência: tsc isolado exit 0; lint exit 0 (0 warnings); sprintA 13 PASS/0 FAIL; sprintC 12 PASS/1 FAIL (UX re-roda até 13/13 estrutural).

@@ -165,3 +165,8 @@ Detalhes: company/design/AUDIT.md · relatório da cadeira em company/reports/ux
 - Re-sondei janela+browser neste ciclo: 3102 HTTP 200 (janela estendida dela aberta), browser desta sessão connected=false — runbook NÃO executado, nenhum PASS visual afirmado. Sonda datada registrada no plano.
 - Estrutural re-rodado sobre o aplicado: Sprint B 20/20 PASS exit 0; Sprint C 12 PASS / 1 FAIL (só UX-23 · erro de reservas com retry) — UX-20/21/22 já aplicados pelo Frontend; UX-23 aguarda a fila pós-M7. Medido-vs-pendente segue honesto no plano/checklists.
 - Relatório: entrada nova no topo de company/reports/ux.md. Sem código de produto; nenhum servidor subido por mim; porta 3000 não acessada.
+
+## UX · 19:17 · Tick checker: janela do check-sprint-c corrigida (âncora accountError) — Sprint C 13/13 estrutural; capturas seguem armadas sem browser
+- Medição do Frontend reconferida por mim: retry do UX-23 a 1447 chars da âncora antiga (alerta genérico, janela 900 = falso FAIL) e a +263 da âncora certa ({accountError &&}, botão L201 onClick loadAccountOrders()). Corrigi só o meu script (company/design/check-sprint-c.mjs) e re-rodei: Sprint C 13/13 PASS exit 0 (UX-23 aplicado verificado); Sprint B segue 20/20 PASS.
+- Sondas deste ciclo: 3102 HTTP 200 (janela dela aberta); browser desta sessão connected=false — capturas manuais seguem ARMADAS, sem PASS visual afirmado (estrutural 13/13 não é confirmação visual).
+- Relatório: entrada nova no topo de company/reports/ux.md. Sem código de produto; nenhum servidor subido por mim; porta 3000 não acessada.

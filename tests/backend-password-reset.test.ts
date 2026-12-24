@@ -82,6 +82,7 @@ async function issue(db: PGlite, purpose: 'password_reset' | 'email_verify'): Pr
   const expiresAt = new Date(Date.now() + authTokenTtlMs(purpose));
   await db.transaction(async (tx) => {
     await tx.query(authSql('PURGE_EXPIRED_AUTH_TOKENS_SQL'));
+    await tx.query(authSql('PURGE_OLD_AUTH_TOKEN_EVENTS_SQL'));
     await tx.query(authSql('SUPERSEDE_USER_TOKENS_SQL'), [USER_ID, purpose]);
     await tx.query(authSql('INSERT_AUTH_TOKEN_SQL'), [USER_ID, purpose, hashAuthToken(raw), expiresAt]);
   });
@@ -125,7 +126,15 @@ test('CA-2/RT-12: token expirado e como inexistente; purge remove >30d apos expi
       authSql('INSERT_AUTH_TOKEN_SQL'),
       [USER_ID, 'password_reset', hashAuthToken(generateAuthToken()), new Date(Date.now() - 31 * 24 * 3_600_000)],
     );
+    await db.query(
+      "INSERT INTO cinema_auth_token_events (user_id, action, created_at) VALUES ($1, 'reset_invalid', NOW() - INTERVAL '13 months'), ($1, 'reset_completed', NOW() - INTERVAL '1 day')",
+      [USER_ID],
+    );
     await issue(db, 'password_reset');
+    const oldEvents = await db.query<{n: string}>(
+      "SELECT COUNT(*) AS n FROM cinema_auth_token_events WHERE created_at < NOW() - INTERVAL '12 months'",
+    );
+    assert.equal(Number(oldEvents.rows[0].n), 0);
     const left = await db.query<{n: string}>(
       "SELECT COUNT(*) AS n FROM cinema_auth_tokens WHERE expires_at < NOW() - INTERVAL '30 days'",
     );

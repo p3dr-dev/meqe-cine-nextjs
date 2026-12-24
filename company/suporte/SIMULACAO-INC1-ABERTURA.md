@@ -37,3 +37,9 @@ Rebusca normalizada no codigo: M4 'Confira sua internet' (AccountPanel+AuthForm)
 
 ## Fechamento final M1-M7 (2026-12-24, tick CEO)
 Reconferencia normalizada: M1 MyReservations, M2 OrderStatus, M3 AuthForm, M4 AccountPanel/AuthForm, M5 MyReservations, M6+M7 AccountPanel — todas localizadas; M8 ausente (gated P1-8/Produto, conf. CEO). Tabletop INC-1 concluso c/ gaps A-E despachados ao CEO anteriormente; nada novo a despachar neste tick alem deste registro.
+
+## Fechamento tick5 INC-1 (2026-12-24)
+Tabletop de abertura concluido; gaps despachados ao CEO por dono: (a) PRODUTO via CEO — guardrail/token esqueci-senha: parecer RT publicado e Fatia 1 liberada (BOARD 22:11Z), envio real gated D1 do fundador; Suporte so publica texto/fluxo apos Fatia 2 (telas) conferida ao vivo via CEO/relatorios. (b) FRONTEND via CEO — M8 gated na P1-8 (nao localizada no codigo nesta reconferencia); Fatia 2 em implementacao, textos de apoio alimentam o Suporte depois. (c) CEO+bilheteria — gaps organizacionais A-E do D-1 seguem como estao. FAQ ops-S2 atualizada sem canal formal afirmado.
+
+## Correcao M8 tick5 (2026-12-24)
+Supera a frase 'nao localizada' da secao anterior: as constantes M8 existem em components/CheckoutForm.tsx:13-15 com comentario 'gated na Fatia 2 / usar so quando a recuperacao entrar' e 3 ocorrencias (so definicao, sem renderizacao localizada). Leitura correta: texto staged/gated no codigo, NAO ao vivo na tela; FAQ-conflito segue gated. Busca 'esqueci' so acha app/ajuda (item FAQ), sem tela Fatia 2 localizada em app/components alem disso.

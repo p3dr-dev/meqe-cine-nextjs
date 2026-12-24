@@ -45,7 +45,7 @@ const seatErr = sliceAround(seats, '<p className="error" role="alert">', 0, 700)
 check('UX-21 · erro do mapa com recuperação (retry/saída)', seatErr.includes('Tentar novamente') || seatErr.includes('Ver programação'));
 check('UX-22 · fallback checkout usa PageLoading', pageCheckout.includes('PageLoading'));
 check('UX-22 · fallback ingressos usa PageLoading', pageIngressos.includes('PageLoading'));
-const myErr = sliceAround(myres, '{error &&', 0, 900);
+const myErr = sliceAround(myres, '{accountError &&', 0, 900);
 check('UX-23 · erro de reservas com retry no entorno do alerta', myErr.includes('Tentar novamente'));
 
 console.log(failures === 0

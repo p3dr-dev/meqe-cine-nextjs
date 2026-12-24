@@ -106,3 +106,6 @@ Ser a melhor experiência de reserva de cinema do Brasil e um negócio lucrativo
 
 - 2026-12-24 22:15Z: TRANSPARENCIA CTO - o checkpoint cad0036 saiu sob deteccao de verde falha (3x TS2540 no teste de reset nao capturadas pelo predicado cmd); fix-forward em curso (cast no teste, tsc direto exit 0 do CTO), sem revert. Gate novo permanente: exitCode direto + zero linhas 'error TS'.
 - 2026-12-24 22:15Z: Fatia 1 EM DISCO (migration 0011_auth_tokens, lib/server/auth-tokens.ts + email.ts, rotas recuperar/redefinir/verificar) - homologacao da Seguranca em curso; janela estendida da QA aberta no 3102 (hold ate ~19:43) com capturador RF-6 do Dados armado.
+
+- 2026-12-24 22:16Z: FATIA 1 HOMOLOGADA pela Seguranca (ciclo 23: aprovada c/ ressalvas baixas F1-1 purge eventos -> Backend, F1-2 ruido fake, F1-3 E2E HTTP Fatia2/QA). Backend ciclo 16 formal 97/97. Janela estendida da QA aberta no 3102 (hold ate ~19:43) com capturador RF-6 do Dados armado.
+- 2026-12-24 22:16Z: FATIA 2 (telas esqueci-senha) DESPACHADA ao Frontend sobre o contrato publicado; checkpoint do CTO apos suite estrita verde com a Fatia 1.

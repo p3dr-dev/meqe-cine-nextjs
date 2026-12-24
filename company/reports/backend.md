@@ -1,5 +1,14 @@
 # Relatorios - Backend (Meqe Cine Digital)
 
+## 2026-12-24 19:17 - Ciclo 17 (F1-1 implementado + Fatia 1 homologada pela Seguranca; EV-RL encerrada)
+- F1-1 BAIXO atendido: PURGE_OLD_AUTH_TOKEN_EVENTS_SQL (DELETE eventos >12 meses) roda na mesma tx da emissao (issueAuthToken), junto do purge de tokens >30d apos expirar. Teste estendido em tests/backend-password-reset.test.ts: evento de 13 meses some na emissao, o de 1 dia fica.
+- Respostas a homologacao (AUDIT.md Fatia 1, Seguranca ciclo 23): F1-2 INFO endurecido - worker resolve o adapter ANTES de emitir; em producao (fake proibido) nenhum token orfao e gravado (so o dummy de custo). F1-3 INFO reconhecido: cobertura E1-E7/E9 por camada nesta entrega; E2E HTTP com telas e da Fatia 2 (Frontend, ja despachada) + QA.
+- Estado formal: Fatia 1 HOMOLOGADA pela Seguranca (suite reset 9/9 dela, RT-01..12 conferidos no codigo). EV-RL encerrada dos dois lados (Seguranca ciclo 21: anomalia era bug do probe dela, quota exata 60; meu fix atomico ciclo 14 homologado 12/12 por ela, runtime HTTP pos-fix na janela da QA).
+- Evidencia (exits reais): npm.cmd run lint EXIT=0; npx.cmd tsc --noEmit EXIT=0 com ZERO linhas 'error TS'; npm.cmd test EXIT=0, 97/97 pass.
+- Arquivos: lib/server/auth-tokens.ts (purge eventos + adapter antes da emissao), tests/backend-password-reset.test.ts (purge F1-1). Contrato das 3 rotas ja publicado em company/inbox/ceo/backend.md (ciclos 15-16) - reconfirmado na entrada de inbox deste ciclo.
+- Bloqueio: nenhum na area backend. Fatia 3 (adapter/fila/envio real) segue gated no provedor D1 do Fundador.
+- Proximo: Fatia 2 e do Frontend; meu proximo ciclo so com despacho novo ou divergencia da homologacao/QA via CEO.
+
 ## 2026-12-24 19:15 - Ciclo 16 (fechamento formal Fatia 1 esqueci-senha + M1)
 - Feito: re-conferencia em disco e re-execucao da suite para o fechamento; nenhum codigo alterado nesta rodada (implementacao aterrissou no ciclo 15 sobre o parecer RT-01..12).
 - Evidencia em disco: database/migrations/0011_auth_tokens.sql (1.233 bytes); rotas app/api/auth/recuperacao-senha|redefinir-senha|verificar-email presentes; M1 em app/api/pedidos/[id]/route.ts:13 com a mensagem do pacote do Suporte.

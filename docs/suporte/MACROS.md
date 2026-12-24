@@ -1,6 +1,7 @@
 # Macros de resposta — Suporte v1 (copiar/adaptar; trocar [colchetes])
 
 Nota (2026-12-24): /ajuda ao vivo (app/ajuda/page.tsx verificado) — pode linkar as ancoras #codigo, #cancelo, #meia, #senha, #dados nas respostas.
+Nota Fatia 2 (tick5 CEO, 2026-12-24): telas de esqueci-senha em implementacao pelo Frontend; textos de apoio alimentam o Suporte depois via CEO. Ate conferencia ao vivo, macro 4 segue interim honesto — nao linkar recuperacao como se ja estivesse publicada.
 Base curta (qualquer canal): "Oi! Aqui é a equipe Meqe Cine. [resposta em 1-2 frases]. [próximo passo]. Se precisar, chama aqui de novo no horário da bilheteria (Ter–Dom)."
 
 1. **Expirada:** "Sua pré-reserva de 15 min expirou e os assentos foram liberados — não consigo reativar por aqui. Quer tentar de novo na Programação ou direto na bilheteria p/ [sessão]?"

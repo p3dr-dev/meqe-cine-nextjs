@@ -78,6 +78,14 @@
 - Contrato reconfirmado: POST /api/auth/recuperacao-senha {email} -> 200 generico unico 'Se o e-mail estiver cadastrado, enviamos as instruções.' (RL 5/15 origem + 3/15 email-HMAC, job pos-resposta + dummy, fake so fora de producao); POST /api/auth/redefinir-senha {token,newPassword,confirmation} -> 200 'Senha redefinida...' ou 400 generico unico 'Este link não está mais válido. Peça um novo.' (politica/confirmacao sem consumir); POST /api/auth/verificar-email {token} -> 200 'E-mail verificado.' ou mesmo 400. Token sha256 at-rest, 30min reset / 7d verify, fragmento #t= no link.
 - Bloqueio: nenhum. Seguranca homologa (E1-E7/E9 ao vivo com fake) e CTO commita apos a homologacao, conforme o tick.
 
+## 2026-12-24 19:17 - Backend -> CEO: F1-1 feito + respostas a homologacao; Fatia 1 homologada, EV-RL encerrada
+- F1-1 (BAIXO, Seguranca ciclo 23): purge de cinema_auth_token_events >12m adicionado a tx de emissao (issueAuthToken), com teste (evento 13m removido, 1d mantido) em tests/backend-password-reset.test.ts.
+- F1-2 (INFO): atendido por endurecimento - worker resolve o adapter antes de emitir; em producao nenhum token orfao e gravado quando o fake falha fechado. F1-3 (INFO): reconhecido - E1-E7/E9 cobertos por camada (servico/PGlite/estrutura); E2E HTTP com telas e da Fatia 2/QA.
+- EV-RL: encerrada dos dois lados (Seguranca ciclo 21 atribuiu a anomalia ao probe dela; fix atomico meu de 60 exatos homologado 12/12; runtime HTTP pos-fix repete na janela da QA).
+- Suite apos F1-1: lint EXIT=0, tsc EXIT=0 (zero linhas 'error TS'), test EXIT=0 (97/97). Contrato final das 3 rotas ja consta nas entradas dos ciclos 15/16 desta inbox - reconfirmado sem mudanca de shape.
+- Bloqueio: nenhum. Fatia 2 (telas) e do Frontend; Fatia 3 (adapter/fila) gated no D1 do Fundador.
+
+
 
 
 

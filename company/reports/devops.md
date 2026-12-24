@@ -1,5 +1,14 @@
 # Relatório - Head de DevOps/SRE
 
+## [2026-12-24 19:17] DevOps/SRE - spec retencao confirmada em company/devops/ + loop de saude executado (ops --json + efemero, cadencia documentada)
+- Spec confirmada sem duplicar: `company/devops/RESTORE-AUTOMATION-SPEC.md` (129 linhas antes do anexo, publicada no tick anterior) - retencao 7+4/min30d mover-sem-apagar + restore assistido isolado; simulacao: manter 10/mover 0/apagar 0; agendamento so como texto, ordem separada do CEO.
+- Loop novo executado: `node scripts/health-loop.mjs` exit 0 - OPS_JSON failures=3 checks=7 failed=[banco :54328; app :3000; GET /] warned=[GET /api/health]; health efemero exit 0 (200+503 degraded, no-store); `RESULT_JSON {ok:true, externalDown:true, healthStatus:200, degradedStatus:503}`. Standalone `ops-status --json` exit 1 esperado (failures>0 da externa). Semantica: loop reprova so se o contrato falhar; externa fora e registrada, nunca tocada.
+- Cadencia documentada (anexo na spec): loop manual no inicio de cada ciclo DevOps + drill semanal + from-copy mensal; nenhuma tarefa do Windows criada/alterada.
+- Criptografia A/B/C: segue pendente do Pedro no BOARD (proposta em company/inbox/ceo/devops.md 26-28) - sem chave nao se implementa; nenhum segredo em arquivo.
+- Arquivos: scripts/health-loop.mjs (novo), company/devops/RESTORE-AUTOMATION-SPEC.md (anexo de cadencia), company/devops/STATUS.md, company/reports/devops.md. Pronto p/ checkpoint do CTO; nenhum commit por DevOps.
+- Bloqueio: agendamento aguarda ordem expressa do CEO; sondagem viva na :3000 aguarda a externa voltar; criptografia aguarda decisao/chave do Pedro.
+- Proximo: repetir o loop a cada ciclo; Fase 1 da spec (ops-maintenance dry-run/drill) apos aprovacao; suite verde do CTO p/ checkpoint do loop.
+
 ## [2026-12-24 19:16] DevOps/SRE - spec de automacao de restore+retencao publicada p/ aprovacao do CEO (sem tarefa agendada)
 - Feito: spec completa em `company/devops/RESTORE-AUTOMATION-SPEC.md` - desenho do script `ops-maintenance.mjs` (dry-run/drill/apply+json), algoritmo de retencao (manter 7+4semanas e minimo 30d; mover-sem-apagar v1 + manifest reversivel), cadencias, esboco de agendamento em TEXTO, riscos/rollback e checklist de aprovacao do CEO em 5 itens.
 - Evidencia estado atual (ops 22:16:18Z): externos fora/intocados; 10 dumps (mais novo ha 0,1h; disco 51,8GB). Inventario: 2 com checksum (19:57Z, 22:10Z; 11tab/12.033l) + 8 legados (12/12 x4 schema antigo 552l ate 19:54Z) - contagens por arquivo no corpo da spec.

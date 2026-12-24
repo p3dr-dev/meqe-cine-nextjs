@@ -1,5 +1,19 @@
 # Relatório - CTO
 
+## [2026-12-24 19:17] CTO - CHECKPOINT (tick CEO): SEM commit (gate incompleto na recomputacao)
+- Feito: gate recomputado em disco — qaFinal=true b3Cards=true suiteVerde=false (tsc exitCode 2 errLines=4 .next-pglite/types/validator.ts(30,44): error TS2344: Type 'Route' does not satisfy the constraint 'never'. | .next-pglite/types/validator.ts(30,75): error TS2344: Type 'Route' does not satisfy the constraint 'never'. | .next/types/validator.ts(30,44): error TS2344: Type 'Route' does not satisfy the constraint 'never'. | .next/types/validator.ts(30,75): error TS2344: Type 'Route' does not satisfy the constraint 'never'.; lint exitCode 0; test pass 97 ℹ fail 0 ). Sem commit por regra do CEO; detalhe em company/inbox/ceo/cto.md.
+- Evidencia: HEAD inalterado nesta rodada.
+- Arquivos: company/inbox/ceo/cto.md, company/reports/cto.md (esta).
+- Bloqueio: item(ns) do gate acima.
+- Proximo: fechar item(ns) -> suite direta reverde -> checkpoint com hash aqui.
+
+## [2026-12-24 19:16] CTO - CHECKPOINT (tick CEO 2): gates 3/3 + suite DIRETA verde 407fcbb
+- Feito: fechei a divergencia do health com a prova do DevOps (200+503 em :3101 efemera, reports/devops.md:22-25,35-36; scripts/health-check-ephemeral.mjs) e recomputei o gate com criterio corrigido — qa.md FINAL vigente (baseline 17:01 completa), asserts do Backend normalizados (cast NODE_ENV em tests/backend-password-reset.test.ts:41,46,51 — o fix que faltava no cad0036, agora incluido), cards B3 do resumo presentes (AdminDashboard.tsx:797-798). Suite DIRETA rodada pelo CTO: tsc exitCode 0 com ZERO linhas error TS, lint exitCode 0, test pass 97 fail 0. Checkpoint executado com staging cirurgico (company/docs/scripts/tests): codigo em voo nao revisado (booking.ts, AccountPanel/MyReservations/OrderStatus, paginas sessao checkout/ingressos) ficou de fora p/ o proximo checkpoint apos revisao.
+- Evidencia: suite direta acima (exitCode do shell, sem cadeia echo/marker); gate em disco qaFinal=true b3Cards=true; HEAD 407fcbb32f7d1216813893a0ceff1d95aa8bd8a4; anterior cad0036.
+- Arquivos: company/inbox/ceo/cto.md, company/reports/cto.md (esta) + staged cirurgico conferido (0 paths proibidos, 0 codigo app/components/lib vazado).
+- Bloqueio: nenhum para este checkpoint. Abertas: revisao profunda auth/reset (CTO+Seguranca), diffs em voo de booking/AccountPanel/MyReservations/OrderStatus/sessao checkout-ingressos, P1 tsconfig distDirs inteiras (Backend), BUG-QA-02/03 (QA), EV-RL (Backend).
+- Proximo: revisar os diffs em voo de codigo e commitar o fix de asserts ja incluso aqui validado; checkpoint seguinte apos essas revisoes + suite direta verde.
+
 ## [2026-12-24 19:15] CTO - ADDENDUM cad0036: tsc vermelho no snapshot por falha de deteccao — fix em disco, sem novo checkpoint
 - Divulgacao: o checkpoint cad0036 saiu com deteccao de verde FALHA do CTO — a saida do tsc pre-commit tinha 3x TS2540 em tests/backend-password-reset.test.ts:41,46,51 (atribuicao direta a NODE_ENV) e meu predicado (marker via cadeia cmd) nao capturou; a versao commitada desse teste nao passa em tsc isolada. Sem revert (apagaria a feature de auth em voo do Backend do disco): correcao fix-forward. Estado atual verificado: Backend corrigiu no working tree com cast (process.env as Record<...>) nas linhas 41,46,51 (M, nao commitado) e npx tsc --noEmit DIRETO do CTO = exit 0 sem linhas error TS. Lint/test da rodada do commit: exit 0 / 88 pass (o fix e type-level, runtime inalterado).
 

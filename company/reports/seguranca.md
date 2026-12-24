@@ -1,5 +1,12 @@
 # Relatorios - seguranca
 
+## 2026-12-24 16:53 - Ciclo 25 (HOMOLOGACAO FATIA 1 tick): F1-1 aplicado+homologado; suite 9/9 reexecutada
+- Feito: detectei mudanca em disco desde o ciclo 24 (purge de eventos F1-1 em lib/server/auth-tokens.ts:6,24); li a linha e reexecutei a suite de reset.
+- Evidencia: PURGE_OLD_AUTH_TOKEN_EVENTS_SQL DELETE >12 months na emissao; tests/backend-password-reset.test.ts 9/9 PASS exit 0 reexecutado por mim; sem telas Fatia 2 ainda.
+- Arquivos: company/security/AUDIT.md (§29 F1-1 fechado); esta entrada.
+- Bloqueio: nenhum. Fatia 1 aprovado (ciclo 23) sem acionaveis; restam INFO F1-2/F1-3 (Fatia 3 adapter real / Fatia 2 telas+QA E2E).
+- Proximo: homologar Fatia 2 quando aterrissar (fragmento/DNT-link/telas); EV cruzado QA opcional.
+
 ## 2026-12-24 16:53 - Ciclo 24 (tick repetido): vereditos reconfirmados, nada mudou em disco
 - Feito: re-verificacao - Fatia 1 inalterada desde o ciclo 23 (purge F1-1 nao aplicado, sem telas Fatia 2), Backend ciclo 16 = fechamento formal sem codigo novo.
 - Evidencia: grep purge em auth-tokens.ts so PURGE_EXPIRED_AUTH_TOKENS (tokens); app/redefinir|recuperar inexistentes; migrations ate 0011.

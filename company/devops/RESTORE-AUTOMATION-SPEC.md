@@ -127,3 +127,15 @@ Checklist do CEO (nada avanca sem marcar):
 [ ] Aprova a janela/horario do agendamento proposto
 [ ] Autoriza a Fase 1 (script dry-run/drill, sem agendar)
 [ ] (Fase 3, separado) Ordem expressa para criar as tarefas do Windows
+
+## Anexo: loop de saude em cadencia documentada (manual ate ordem de agendamento)
+
+| Momento | Passo | Leitura |
+|---|---|---|
+| Inicio de cada ciclo DevOps | `node scripts/health-loop.mjs` (atalho) ou os dois passos abaixo | `RESULT_JSON` do loop |
+| idem (detalhe) | `node scripts/ops-status.mjs --json` | `failures` com `:3000`/`:54328` = externa fora: registrar, nunca tocar |
+| idem (detalhe) | `node scripts/health-check-ephemeral.mjs` | 200+503 = contrato A saudavel no codigo (3101 isolada, auto-limpeza) |
+| Semanal | drill da secao 4.4 | restore isolado do dump v2 mais novo |
+| Mensal | backup da copia + drill | dump fresco validado (hash/checksum/contagens) |
+
+Semantica do loop: exit 0 = health efemero PASS (contrato saudavel); `externalDown:true` e apenas informativo (a externa e processo protegido de outro dono). Nenhuma tarefa do Windows e criada por este anexo - cadencia e manual por ciclo ate ordem escrita do CEO.

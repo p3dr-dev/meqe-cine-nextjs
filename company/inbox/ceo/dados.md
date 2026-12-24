@@ -34,3 +34,9 @@
 - Execução em cópia somente-leitura do .local-db: 4 sessões maduras de 395, totais pagos 3/5, retirados 1/2, no-show 2/3, R$ 180,00; identidade confere em todas. CONFERE célula a célula com a extração do Financeiro (22:09:52Z) - anexo deles está consistente com a definição.
 - Entrega: company/data/NO-SHOW-SNAPSHOT-2026-12-24.md (números reais do snapshot SINTÉTICO_QA rotulados, método e ressalvas) para o Financeiro preencher/manter o anexo. Números de produção só com banco real e janela seg-dom.
 
+## [2026-12-24 19:16] Dados - Entrega formal ao Backend: query canônica de no-show por sessão (METRICS §13)
+- Definição-query: METRICS.md §13 (CTE per_order paid-only, sessão madura starts_at <= NOW()-2h, janela por starts_at $1/$2 em SP, identidade pagos=retirados+no-show, denominador 0 = n/a, no-show ingressos DERIVADO rotulado).
+- Implementação conferida: getMatureScreeningAttendance() (booking.ts) + summarizeScreeningAttendance() (attendance.ts) já entregues nos ciclos 13-14 do Backend e alinhados à definição; mapeamento de campos: pedidos_pagos_sessao=paidOrders, ingressos_pagos_sessao=paidTickets, pedidos_retirados_sessao=paidCheckedInOrders, ingressos_retirados_sessao=paidCheckedInTickets, no_show_pedidos_sessao=noShowOrders, no_show_ingressos_sessao=noShowTickets (derivado), taxa_no_show_pedidos=taxaNoShowPedidos (null se denominador 0), taxa_retirada_pedidos=taxaRetiradaPedidos, ocupacao_sessao=ocupacaoSessao, receita_sessao_centavos=revenueCents.
+- Único refinamento pedido (via CEO, quando o Backend priorizar): aceitar janela [inicio,fim) por starts_at na função (hoje retorna todas as maduras; o fechamento semanal filtra por startsAt no uso) - sem urgência, não bloqueia o anexo já preenchido.
+- Snapshot de conferência em company/data/NO-SHOW-SNAPSHOT-2026-12-24.md (sintético rotulado, 4 sessões maduras).
+

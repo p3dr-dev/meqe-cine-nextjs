@@ -76,4 +76,11 @@ Varredura de estados em 37 arquivos TSX (loading / vazio / erro), com leitura do
 
 Os 4 itens ganharam diffs exatos prontos para a fila pós-M7 do Frontend (antes/depois por arquivo, com notas e a linha do check-sprint-c que cada um vira): company/design/sprint-c-patches.md. Nada aplicado pela UX — implementação só sob ordem do CEO.
 
+## Correção do checker (tick 5) — UX-23 aplicado, 13/13 estrutural
+
+- O FAIL restante era da **janela do meu script**, não do produto: a âncora era o alerta genérico do formulário ({error &&...}) com janela de 900 chars, e o botão de retry do UX-23 está a **1447 chars** dali (medição do Frontend, reconferida: retry em MyReservations L201, onClick loadAccountOrders()).
+- Correção no arquivo company/design/check-sprint-c.mjs: âncora do check UX-23 trocada para o alerta da conta ({accountError &&...}), janela de 900 mantida — o retry está a **+263 chars** dessa âncora, dentro da janela com folga.
+- Reexecução: check-sprint-c = **13/13 PASS, exit 0** sobre o código atual (UX-23 aplicado pelo Frontend verificado). Isso é estrutural: a confirmação visual do UX-23 (e dos demais) segue pendente da sessão de capturas com browser — nenhum PASS visual afirmado.
+
+
 
