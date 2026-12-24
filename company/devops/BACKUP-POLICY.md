@@ -27,7 +27,7 @@ Garantir que qualquer perda de dados do Meqe Cine seja recuperável com perda m�
 - **Frescor**: checado a cada ciclo - `node scripts/ops-status.mjs` (WARN acima de 24 h, FAIL acima de 72 h).
 - **Integridade**: todo dump novo deve abrir como JSON com `formato = 1` e conter as tabelas `cinema_*` esperadas.
 - **Restore testado**: 1x por mês num banco descartável (`.local-db-restore-test-*`, porta de teste), seguindo o runbook; registrar data e resultado no relatório. Comando local: `node scripts/db-restore-test.mjs --from-local-db-copy` (backup da cópia + migrate/restore isolados + conferência de contagens; nunca no banco vivo).
-- **Último teste**: 24/12/2026 13:08 (-03:00) PASS 2x - dump `meqe-cine-2026-12-24T16-08-17.json` (11 tabelas, 12.033 linhas) restaurado em PGlite isolado vazio com contagens idênticas por tabela; diretórios de teste removidos.
+- **Último teste**: 24/12/2026 16:54 (-03:00) PASS - dump fresco `meqe-cine-2026-12-24T19-54-28.json` (11 tabelas, 12.033 linhas) restaurado em PGlite isolado vazio com contagens idênticas por tabela (hash SHA256 no relatório DevOps); ensaios anteriores 13:08 PASS 2x + dump de 23/12 PASS; diretórios de teste sempre removidos.
 - Um backup que nunca foi restaurado é considerado **não verificado**.
 
 ### Responsabilidade

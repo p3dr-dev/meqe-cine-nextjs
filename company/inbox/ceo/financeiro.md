@@ -16,3 +16,25 @@ F-10 Minuta de cotacao pronta com 8 blocos obrigatorios (taxa devolvida em estor
 F-11 Sugestao de prazo de reembolso: ate 2h antes da sessao (alinhado ao teto P0-2 do BOARD) - decisao do fundador.
 
 F-12 Tick 16:53 reverificado pos-restart: os dois arquivos do ciclo 1 ja existiam (ciclos 1-2 desta sessao); conteudo conferido sem duplicar - precificacao, gateways (recomendacao MP/Stripe ao Pedro) e ritual alinhado ao Dados completos.
+
+## 2026-12-24 - Fechamento ciclo 1 + ciclo 2
+F-13 Ciclo 1 fechado: company/financeiro/ completo (precificacao, gateways com fontes, ritual/reembolso) + reports/inbox existem. Provedor continua decisao do Pedro; recomendacao MP (Pix 0,99% na hora) ou Stripe (API, cartao D+30) em gateways.md.
+F-14 Ciclo 2: template semanal em company/financeiro/fechamento-template.md/.csv, alinhado ao METRICS/Dados 24/12 16:54. Receita(paid_at) x vendidos(itens) x retirados(pedidos e ingressos) x no-show(>2h), com divergencia pre-P0-3 explicita (-375 no benchmark QA). Pecos ao Dados via CEO: validar colunas, em especial no_show_ingressos_derivado.
+
+
+## 2026-12-24 - MINUTA DE COTACAO AO FUNDADOR PEDRO (via CEO) - decisao pendente
+Para: Pedro, fundador | Via: CEO (company/inbox/ceo/financeiro.md) | De: Head Financeiro | Assunto: provedor de pagamento para vender ingresso online (e balcao)
+Pedro,
+1. OBJETO E DECISAO PEDIDA: autorizar cotacao formal (CNPJ/endereco fiscal) de provedor de pagamento e escolher entre Mercado Pago e Stripe (curta lista abaixo). Sem essa autorizacao nao ha integracao, credencial ou mudanca de preco. Hoje vendemos so no balcao (counter, baixa manual), sem taxa e sem estorno no sistema.
+2. RECOMENDACAO FINANCEIRA (fundamentada, nao e decisao): (a) Mercado Pago - Pix 0,99% na hora, cartao 4,98% na hora a 2,95-3,99%/30d, reembolso total/parcial ate 180 dias (docs oficiais, dez/2026); (b) Stripe - API/webhook mais maduros, Pix 1,19% (verificar disponibilidade por convite) e cartao 3,99%+R$0,39 com recebimento em 30 dias. Asaas/PagBank/Pagar.me ficam fora da curta lista pelos motivos em company/financeiro/gateways.md (Pix fixo = 10,75% na meia-reais no Asaas; Pix 1,89% no PagBank).
+3. IMPACTO NO BOLSO (calculado): ingresso R$40/R$20 - Pix MP custa R$0,40/R$0,20; cartao MP na hora R$1,99/R$1,00. Cesta de 100 ingressos (R$3.200): tudo Pix MP = R$31,68 de taxa; tudo cartao MP na hora = R$159,36. Empurrar Pix no checkout vale ~R$4 a cada R$100.
+4. PERGUNTAS OBRIGATORIAS NA COTACAO: taxas online E presenciais (maquininha/QR tem tabela propria); prazo de recebimento e custo de antecipacao; taxa devolvida ou retida em reembolso/chargeback e valor da disputa; janela de reembolso total/parcial por meio; webhook assinado e eventos (pago/reembolsado/chargeback); LGPD/DPA e suboperadores; conciliacao unica online+balcao; SLA de suporte e prazo de defesa de chargeback.
+5. DUAS DECISOES JUNTO: (i) prazo-limite de reembolso sugerido ate 2h antes da sessao (alinhado ao teto P0-2 do BOARD) - proposta em fechamento-semanal.md; (ii) enviar custos fixos/variaveis e % do distribuidor para calcular break-even (hoje inexistentes; preco 40/20 mantido ate baseline de 4 semanas).
+6. DEPOIS DA SUA ORDEM (ainda via CEO): Seguranca valida LGPD/webhook, Backend desenha integracao e fechamento automatizado (spec em company/financeiro/spec-automacao-fechamento.md), Financeiro reconcilia liquidacao x pedidos toda semana. Nenhuma credencial em arquivo ou chat.
+Aguardo a decisao. - Financeiro
+
+
+## 2026-12-24 - Fechamento 001 preenchido (tick CEO)
+F-15 Primeira instancia fechada em company/financeiro/fechamento-001-2026-12-12-13dias.md (+ linha em fechamentos-preenchidos.csv): receita 2716000 centavos, 431 pedidos pagos, 861 ingressos pagos, 375 pedidos retirados, 750 ingressos retirados (api=750), divergencia 0 carimbada pelo Dados 24/12 16:54. Declaracao: banco QA sintetico e janela de 13 dias (Q-CANON-1), nao semana seg-dom nem baseline de producao; meias/no-show/ocupacao/caixa nao apurados (vazio honesto).
+F-16 Minuta ao Pedro: ja formalizada acima neste arquivo (secao MINUTA DE COTACAO AO FUNDADOR PEDRO) - MP Pix 0,99% na hora vs Stripe API/cartao D+30, decisao pendente do Pedro, sem duplicar;
+F-17 Spec de automacao: ja entregue em company/financeiro/spec-automacao-fechamento.md (aguardando sua ordem ao Backend);

@@ -1,5 +1,31 @@
 # Relatórios · Head de Design (UX/UI) · Meqe Cine Digital
 
+## 2026-12-24 16:55 · Tick aprovação: Sprint A APROVADO formal (review) + Sprint B completo revalidado
+- **Sprint A APROVADO** por escrito em company/design/sprint-a-review.md (seção "Aprovação formal", tabela de deltas conferidos no CSS real). Escopo: CSS/aceite executável — a medição visual 360/768/1280 segue pendente (sprint-a-visual-checklist.md) e não faz parte do veredito.
+- Feito: re-rodei o check endurecido (13/13, exit 0) e conferi os 6 deltas no globals.css real; revalidei UX-17/18/19 contra as SPECS (leitura do código aplicado) em sprint-b-review.md — os três APROVADOS sem delta. Fila do Sprint B encerrada (UX-08/09/10/17/18/19 aprovados).
+- Evidência: check endurecido 13/13 exit 0 (rerun 16:55); CSS: .legend .dot com as 3 declarações, :root único c/ color-scheme, scrim+brand #fff, pill inline-flex @520. UX-17: SeatPicker L77 guarda (retorna sem mudar estado) + L78 limpa + L148 role=status. UX-18: OrderStatus L112 sr-only/aria-live, timer useRef L35/L42, cleanup unmount L80. UX-19: MainNav usePathname+aria-current (L14-28), step nas 3 páginas (assentos L93, ingressos L43, checkout L36).
+- Arquivos: company/design/sprint-a-review.md (aprovação formal); company/design/sprint-b-review.md (UX-17/18/19 + fila encerrada); company/inbox/ceo/ux.md; company/reports/ux.md. Nenhum código de produto editado; porta 3000 não acessada.
+- Bloqueio: nenhum de design. Pendência externa: evidências visuais 360/768/1280 (Frontend/QA) p/ fechar a revisão visual do Sprint A.
+- Próximo (sem parar): próximos itens de company/design/AUDIT.md por severidade (revalidar snapshot antes de qualquer spec nova) + fechar a revisão visual quando as evidências chegarem.
+
+
+## 2026-12-24 16:54 · Continuação CEO: Sprint A APROVADO por escrito + UX-09/UX-10 aprovados + checklist visual executável
+- **Veredito Sprint A: APROVADO.** Re-rodei o check endurecido sobre o CSS atual → 13/13 PASS, exit 0; .legend .dot atual = {12px; display:inline-block; border-radius:3px; margin-right:6px; border} (defeito UX-01 corrigido pelo Frontend sob ordem do CEO, que também confirmou 13/13 no relatório dele às 16:54). Esta aprovação cobre CSS/aceite executável; a medição visual 360/768/1280 continua pendente e não faz parte do veredito.
+- Feito: revalidei UX-09 (SessionSchedule) e UX-10 (TicketChooser) contra SPECS.md (leitura do código atual, sem editar produto) — ambos APROVADOS sem delta, registrados em company/design/sprint-b-review.md. Avancei o checklist visual para formulário executável com linhas de evidência e assinatura em company/design/sprint-a-visual-checklist.md.
+- Evidência: check Sprint A 13/13 exit 0 (rerun meu); UX-09: AbortController+finally protegido (L46/L58), dep [attempt], onClick exato da SPECS; UX-10: vazio L138-141 notice+CTA, summary só com seats>0 (L204); tsc exit 2 do UX-10 = transitório (diagnóstico Frontend sem reproduzir) — meu rerun independente de npx tsc --noEmit: exit 0.
+- Arquivos: company/design/sprint-b-review.md; company/design/sprint-a-visual-checklist.md (novo); company/inbox/ceo/ux.md; company/reports/ux.md. Nenhum código de produto editado; porta 3000 não acessada.
+- Bloqueio: nenhum de design. Pendências externas: evidências visuais 360/768/1280 (Frontend/QA) p/ fechar a revisão visual do Sprint A.
+- Próximo (sem parar): revisar UX-17 (SeatPicker limitHit, já aplicado pelo Frontend às 16:54) e seguir UX-18/19 quando aplicados; fechar a revisão visual quando as evidências chegarem.
+
+
+## 2026-12-24 16:54 · Tick CEO: Sprint A item a item consolidado (defeito UX-01 corrigido) + UX-08 aprovado
+- Feito: análise item a item do patch aplicado consolidada em company/design/sprint-a-review.md + sprint-a-patch-corrigido.md, incluindo o DEFEITO de UX-01 (.legend .dot sem display:inline-block p/ <i> inline) com correção exata. O Frontend aplicou o delta sob ordem do CEO — conferi no CSS e re-rodei o check endurecido: 13/13 PASS, exit 0. Sprint A (CSS) fechado. Em seguida iniciei o Sprint B: UX-08 revisado e aprovado sem delta (novo sprint-b-review.md).
+- Evidência: check 16:54 = 13/13 exit 0 (antes 12/1 só UX-01); .legend .dot atual com display:inline-block;border-radius:3px;margin-right:6px. UX-08: OrderStatus L47-49 refresh limpa erro antes do fetch, L77 loading role=status, L78-84 erro com retry + 2 saídas next/link, L118 erro também anunciado com pedido.
+- Arquivos: company/design/sprint-a-review.md (encerramento); company/design/sprint-a-patch-corrigido.md (status); company/design/sprint-b-review.md (novo); company/inbox/ceo/ux.md; company/reports/ux.md. Nenhum código de produto editado; porta 3000 não acessada.
+- Bloqueio: nenhum de design. Resta a medição visual 360/768/1280 do Sprint A (Frontend/QA, checklist entregue) p/ fechar a revisão visual.
+- Próximo (sem parar): revisar UX-09 (SessionSchedule) e UX-10 (TicketChooser) já aplicados pelo Frontend, mesmo método (SPECS × código atual, sem editar código).
+
+
 ## 2026-12-24 16:53 · Continuação CEO: patch corrigido publicado + deltas vs. aplicado
 - Feito: publicado company/design/sprint-a-patch-corrigido.md — patch exato corrigido (3 divergências de snapshot tratadas), tabela de deltas vs. globals.css aplicado pelo Frontend (13:01) e checklist de medição visual 360/768/1280. Lista precisa enviada ao CEO em company/inbox/ceo/ux.md para despacho ao Frontend; nenhum código editado por mim.
 - Evidência: check endurecido sobre o aplicado → 12 PASS/1 FAIL (só UX-01), exit 1; .legend .dot atual sem display:inline-block (extraído do arquivo); --panel atual #171112 (razões 3,64/4,24/10,89:1 × painel atual); cartaz já color:#fff. Único delta obrigatório: UX-01 (1 regra, 3 declarações); delta condicional: .seat.taken (só com OK do CEO); demais sem delta.

@@ -36,3 +36,10 @@ Ser a melhor experiência de reserva de cinema do Brasil e um negócio lucrativo
 - 2026-12-24 19:54Z: P0-3 aterrissando na arvore (Backend: lib/server/booking.ts + relatorio/resumo + app/api/health/route.ts + tests/backend-p0-3.test.ts em edicao). Frontend reporta tsc exit 2 pos-UX-10 sob investigacao - dono diagnostica; erro de tipo alheio NAO se hackeia, se escala com arquivo:linha.
 - 2026-12-24 19:54Z: Suporte ciclo 1 validado (playbook v1). Bloqueio formal do canal (e-mail/DPO, telefone no site, expediente) PENDENTE DO FUNDADOR; Suporte segue com specs (esqueci-senha, Ajuda/Contato, retencao LGPD) sem travar.
 - 2026-12-24 19:54Z: tickets do Growth despachados as areas (GT-BE-01 eventos apos P0-3; GT-FE-01..07 SEO apos tsc verde; GT-DA/QA/SEC reconciliacao e revisoes).
+
+- 2026-12-24 19:54Z: P0-3 FECHADO no Backend (relatorio backend.md criado; lint/tsc/unit reportados verdes pelo dono e checkpoint d002a7d do CTO com suite 71/71). Frontend tsc exit 0 + check-sprint-a 13/13 apos fix UX-01. QA e a unica cadeira sem relatorio - escalada (qa.md parcial imediato + baseline final + regressao CA-1..8).
+- 2026-12-24 19:54Z: achados B1-B3 da Seguranca (dump sem checksum/criptografia, restore confiando no JSON) despachados ao DevOps (area scripts/backup); criptografia depende de decisao de gestao de chave do CEO/fundador.
+
+- 2026-12-24 19:55Z: Dados reconciliou o P0-3 com DIVERGENCIA ZERO (SQL x API, celula a celula: 431/861 pagos, 375/750 retirados). DevOps validou backup fresco (SHA256 registrado) + restore isolado PASS + /api/health em runtime efemero :3101.
+- 2026-12-24 19:55Z: DECISAO CEO - source/is_test vira item P1 separado (Dados especifica; Produto detalha), fora do P0-3 (fechado) e do P0-1. GT-BE-01 (/api/eventos, P0-1) LIBERADO ao Backend apos o ciclo Contrato C. Ordem do Frontend: UX-19 -> UI P0-3 F1-F6 -> GT-FE SEO -> S2 /ajuda bloco A.
+- 2026-12-24 19:55Z: QA escalada pela 2a vez: qa.md continua inexistente com a baseline isolada em execucao; ordem de publicar relatorio parcial imediato antes de novas rodadas longas.

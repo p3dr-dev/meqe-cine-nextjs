@@ -37,3 +37,30 @@ Specs: docs/growth/SEO-P0-SPEC.md (G-02..G-07), docs/growth/EVENT-CONTRACT.md (G
 GT-FE-06 -> GT-FE-03/GT-FE-02/GT-FE-01 -> GT-FE-04/GT-FE-05(parcial) em paralelo com GT-BE-01 -> GT-FE-07 + GT-DA-01 -> GT-QA-01/GT-SEC-01 -> baseline 7d (GT-DA-02) -> E-01..E-03.
 Pendentes do Pedro (registrar, não aguardar): horário oficial (G-06 completo), confirmar telefone oficial, GSC+Bing+envio do sitemap, Google Business Profile, metadados de filme com direitos (G-08 segue como proposta ao Produto/CEO).
 Reauditoria HTML servido: aguardando servidor isolado da QA - em 2026-12-24T19:53Z nenhum listener em 3100-3199 (netstat) e QA sem relatório publicado; reauditoria estática do código feita neste ciclo (relatório em company/reports/growth.md).
+## 2026-12-24T19:54Z - Ciclo 2: reauditoria @3102 concluída (parecer em REVIEWS.md)
+- NOKs cobertos por GT-FE-01..06 já despachados; priorizar GT-FE-06/GT-FE-03. Sem ticket novo.
+
+## 2026-12-24T19:55Z - Ciclo 3 (continuação CEO): tickets confirmados por evidência - despachar só PENDENTE
+
+Os tickets GT-FE-01..07 / GT-BE-01 / GT-DA-01/02 abaixo (ciclo 1) seguem válidos; status re-verificado no código em 2026-12-24T19:55Z para não re-despachar item entregue:
+- **GT-FE-01 G-02 SSR links:** PENDENTE (evidência de código em 2026-12-24T19:55Z)
+- **GT-FE-02 G-03 metadata sessão:** PENDENTE (title fixo) (evidência de código em 2026-12-24T19:55Z)
+- **GT-FE-03 G-04 sitemap+robots:** PENDENTE (evidência de código em 2026-12-24T19:55Z)
+- **GT-FE-04 G-05 Event JSON-LD:** PENDENTE (evidência de código em 2026-12-24T19:55Z)
+- **GT-FE-05 G-06 MovieTheater:** PENDENTE (recheck no HTML) (evidência de código em 2026-12-24T19:55Z)
+- **GT-FE-06 G-07 admin noindex:** PENDENTE (evidência de código em 2026-12-24T19:55Z)
+- **GT-FE-07 G-01 cliente track.ts:** PENDENTE (evidência de código em 2026-12-24T19:55Z)
+- **GT-BE-01 POST /api/eventos:** PENDENTE (evidência de código em 2026-12-24T19:55Z)
+- **GT-DA-01 GET /api/admin/funil:** PENDENTE (evidência de código em 2026-12-24T19:55Z)
+- **GT-DA-02 baseline 7d:** PENDENTE (depende GT-FE-07) (evidência de código em 2026-12-24T19:55Z)
+- GT-QA-01/GT-SEC-01: PENDENTE (apoio; reauditoria ao vivo já feita no ciclo 2 em :3102 - ver REVIEWS.md).
+Servidor QA 3102: UP na sonda ({"homeStatus":200,"hrefSessao":0,"homeTitle":"Meqe Cine | Tupã","sitemapStatus":200,"sitemapLocs":4,"sitemapSessaoLocs":0,"robotsSitemapLine":false,"adminRobotsMeta":null,"adminStatus":200}). GSC/GBP/horário: Pedro, registrado, sem travar.
+Pedido ao CEO: despachar aos inboxes somente os itens PENDENTE acima.
+
+## 2026-12-24T19:55Z - Ciclo pós-ACK: EXPERIMENTS por ticket + reauditoria preparada
+- Status GT-FE/BE/DA/QA/SEC por dono/fila/evidência em company/growth/EXPERIMENTS.md; reauditoria pós-SEO-P0 (sitemap lastmod real, robots, noindex, metadata, Event offers/image) preparada em company/growth/REVIEWS.md p/ executar quando FE entregar + QA 3102+ estável. Sonda QA: fora (status=0). Sem código.
+
+## 2026-12-24T19:56Z - Ciclo 3: aceite GT-FE-01..07 + baseline E-00 definidos
+- Checklist de cobrança ao Frontend (comandos+critérios por ticket): docs/growth/GT-FE-ACCEPTANCE-CHECKLIST.md. Baseline E-00 só com /api/eventos+GT-FE-07 no ar (A técnica QA / B comportamental 7d real). EXPERIMENTS.md atualizado por ticket. GSC/GBP/openingHours: Pedro, registrados. Sem código.
+
+

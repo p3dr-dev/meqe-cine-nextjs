@@ -1,5 +1,35 @@
 # Relatório · Engenheiro(a) Frontend
 
+## 2026-12-24 16:56 · Fila CEO fechada: UX-19 + P0-3 F1-F6 verificados em disco (gates frescos)
+- Feito: (1) UX-19 conferido — MainNav client com usePathname/aria-current e aria-current=step nas 3 páginas de fluxo. (2) P0-3 F1-F6 conferido item a item no AdminDashboard atual: tipos obrigatórios paidTickets/checkedInOrders (sem opcionais), Relatório 4 rótulos, KPI Ingressos pagos, ajuda com definição, PEDIDO RETIRADO + "(N ingressos)" + "Retirar pedido (check-in)". Sem nova edição: a entrega da rodada anterior confere com o mapa do Backend.
+- Evidência: verificações=TODAS OK (steps=3/3); lint exit 0; tsc exit 0; check-sprint-a 13 PASS/0 FAIL.
+- Arquivos: components/MainNav.tsx, components/AdminDashboard.tsx, app/sessao/[id]/*/page.tsx (verificação); GT-FE localizados: company\growth\AUDIT.md, company\growth\EXPERIMENTS.md, company\growth\REVIEWS.md
+- Bloqueio: nenhum novo. Divergência B3 (resumo sem checkedIn*) já registrada ao CEO; não bloqueia o entregue.
+- Próximo: GT-FE-01..07 SEO P0 (Growth), depois S2 bloco A /ajuda (Suporte).
+## 2026-12-24 16:55 · P0-3 UI F1-F6 implementada (AdminDashboard) + divergência B3 registrada
+- Feito: F1 tipos DailyReport com paidTickets/checkedInOrders obrigatórios; resumo+paidTickets obrigatório. F2 Relatório com 4 rótulos (pedidos/ingressos pagos e retirados). F3 KPI "Ingressos pagos" incondicional ('…' enquanto carrega); sem card ingressos retirados no KPI (spec). F4 pill PEDIDO RETIRADO mantida + detalhe "(N ingressos)" via items.length + botão "Retirar pedido (check-in)". F5 ajuda com definição no Relatório. F6 reticências mantidas. UX-18/19 já validados em ciclos anteriores (sem reexecução).
+- Evidência: edições 7/7 OK; lint exit 0; tsc exit 0; check-sprint-a 13 PASS/0 FAIL. Sem runtime (QA dona).
+- Arquivos: components/AdminDashboard.tsx; company/inbox/ceo/frontend.md (divergência)
+- Bloqueio/divergência: spec B3/F1 previa checkedInOrders/checkedInTickets também no resumo, mas o Backend publicou no resumo só paidOrders/paidTickets (booking.ts AdminSummary) — UI tipa o contrato real; card "Pedidos retirados" no KPI só entra se Backend/Produto completarem B3. Não bloqueia F2/F4/F5.
+- Próximo: GT-FE-01..07 (SEO Growth) com tsc verde; QA cobre CA-6/Q1-Q6.
+## 2026-12-24 16:55 · Sprint B UX-19: aria-current na navegação e nos passos
+- Feito: novo MainNav client (usePathname) com aria-current=page em Programação (/), Minhas reservas (/reserva e subrotas), Equipe (/admin e subrotas) e conta (/conta ou /entrar); SiteHeader server segue dono de cookies/usuário e só passa props. aria-current=step nos passos ativos de assentos(1), ingressos(2) e checkout(3). Visual inalterado.
+- Evidência: edições 6/6 OK; lint exit 0; tsc exit 0; check-sprint-a 13 PASS/0 FAIL.
+- Arquivos: components/MainNav.tsx (novo), components/SiteHeader.tsx, app/sessao/[id]/assentos/page.tsx, app/sessao/[id]/ingressos/page.tsx, app/sessao/[id]/checkout/page.tsx
+- Bloqueio: nenhum. Sprint B (UX-08/09/10/17/18/19) concluído; Sprint A 13/13.
+- Próximo: tickets GT-FE-01..07 do Growth (tsc verde) — ler company/growth/ e executar na fila.
+## 2026-12-24 16:55 · Sprint B UX-18: anúncio do "copiar código" (OrderStatus)
+- Feito: span sr-only role=status aria-live=polite anuncia "Código da reserva copiado"; timer do copyCode guardado em useRef (limpa anterior a cada cópia) e limpo no unmount. .sr-only já existia em globals.css (presente em globals.css).
+- Evidência: edições 5/5 OK; lint exit 0; tsc exit 0; check-sprint-a 13 PASS/0 FAIL.
+- Arquivos: components/OrderStatus.tsx
+- Bloqueio: nenhum.
+- Próximo: UX-19 (aria-current na navegação e nos passos); depois GT-FE-01..07 (tsc verde).
+## 2026-12-24 16:54 · Tick CEO: UX-01 verificado (13/13) + diagnóstico tsc exit 2 transitório
+- Feito: (1) .legend .dot confere as 3 props do checker endurecido — fix já estava aplicado (16:54); check-sprint-a fresco 13 PASS/0 FAIL. (2) Diagnóstico do tsc exit 2 pós-UX-10 registrado em company/inbox/ceo/frontend.md: transitório de concorrência, sem reproduzir em 3+ reruns; TicketChooser e tipos do Backend sem erro.
+- Evidência: lint exit 0; tsc exit 0 (isolado); check-sprint-a 13 PASS/0 FAIL. inbox append OK.
+- Arquivos: company/inbox/ceo/frontend.md, company/reports/frontend.md (nenhum código alterado neste tick)
+- Bloqueio: nenhum. P0-3 segue aguardando Backend publicar os 4 campos.
+- Próximo: UX-18 (OrderStatus copiar código) → UX-19 (aria-current) → GT-FE-01..07 (tsc verde).
 ## 2026-12-24 16:54 · Sprint B UX-17: aviso ao atingir o limite de assentos (SeatPicker)
 - Feito: toggle() com guarda — 11º assento não muda estado e dispara limitHit; mensagem "Limite de 10 assentos. Remova um para escolher outro." (role=status) no resumo; toggle válido limpa o aviso. Contador existente "Limite de 10 assentos por reserva atingido" mantido.
 - Evidência: edições 3/3 OK; lint exit 0; tsc exit 0; check-sprint-a 13 PASS/0 FAIL.

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { cookies } from 'next/headers';
 import { getUserFromCookieValue } from '@/lib/server/accounts';
+import MainNav from './MainNav';
 
 interface SiteHeaderProps {
   back?: { href: string; label: string };
@@ -17,19 +18,7 @@ export default async function SiteHeader({ back }: SiteHeaderProps) {
             <span className="logo brand-logo"><img src="/brand/logo-meqe.png" alt="" width={46} height={46} /></span>
             <span>MEQE CINE<small>TUPÃ · SP</small></span>
           </Link>
-          <nav className="main-nav" aria-label="Navegação principal">
-            <a href="/#sessoes">Programação</a>
-            <Link href="/reserva">Minhas reservas</Link>
-            <Link href="/admin">Equipe</Link>
-            {back && (
-              <Link className="nav-back" href={back.href}>
-                <span aria-hidden="true">← </span>{back.label}
-              </Link>
-            )}
-            <Link className="nav-account" href={user ? '/conta' : '/entrar'}>
-              {user ? user.name.split(' ')[0] : 'Entrar'}
-            </Link>
-          </nav>
+          <MainNav back={back} userFirstName={user ? user.name.split(' ')[0] : null} />
         </div>
       </header>
     </>

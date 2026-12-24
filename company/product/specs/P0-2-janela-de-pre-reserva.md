@@ -1,6 +1,6 @@
 # Spec P0-2 - Janela de pré-reserva e renovação
 
-Status: aprovado pelo CEO em 23/12/2026; interpretação do teto registrada abaixo · Autor: Head de Produto (CPO)
+Status: aprovado pelo CEO em 23/12/2026; interpretação do teto ADOTADA pelo CEO em 2026-12-24 (BOARD) - renovação só com pedido held não expirado e antes de starts_at-2h; criação mantém margem de 15 min · Autor: Head de Produto (CPO)
 Prioridade: P0 · Roadmap: P0-2 · Dependências: nenhuma externa
 Áreas: Backend, Frontend, UX, Segurança, QA
 
@@ -14,7 +14,7 @@ A pré-reserva expira em 15 minutos fixos (`HOLD_MINUTES = 15`; `expires_at = NO
 - **Renovação:** permitida só enquanto o pedido estiver ativo (`held`, não expirado) e antes de `starts_at - 2h`; nenhuma renovação estende além de `starts_at - 2h`.
 - **Criação:** mantém a margem operacional atual de 15 min antes do início. Nas 2h finais o hold é curto (15 min) e **não renovável**.
 - **Por quê:** o admin não cria pedidos (só confirma, cancela e faz check-in). Se o teto de 2h valesse para toda pré-reserva, a bilheteria não conseguiria vender ingresso nas 2h finais, quando grande parte do público chega.
-- **Se a intenção foi o teto literal para toda pré-reserva**, é uma constante: trocar para `starts_at - 2h` e responder 410 nas 2h finais. O CEO decide.
+- **Decisão fechada:** o teto literal de 2h não se aplica à criação; vale só para a renovação, nos termos acima. Não reabrir sem nova decisão do CEO no BOARD.
 
 ## 4. Regras de comportamento
 - `hold_minutes` por sessão: padrão 120, faixa 15-240 (admin configura).

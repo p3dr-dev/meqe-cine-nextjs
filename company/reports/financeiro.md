@@ -1,5 +1,31 @@
 # Relatorio Financeiro - Meqe Cine Digital (append-only, novo no topo)
 
+## 2026-12-24 - Fechamento 001 preenchido: numeros reconciliados do Dados (divergencia zero)
+- Feito: company/financeiro/fechamento-001-2026-12-12-13dias.md + linha em fechamentos-preenchidos.csv (template limpo preservado).
+- Numeros: receita 2716000 centavos (R$ 27.160,00), 431 pedidos pagos, 861 ingressos pagos, 375 pedidos retirados, 750 ingressos retirados canonico e API, divergencia 0.
+- Evidencia: Dados 24/12 16:54 (reports/dados.md + METRICS 11.7): SQL x API diffs=0 em 13 dias; ticket medio R$ 63.02, preco medio R$ 31.54, assentos/pedido 1.998.
+- Rotulo honesto: banco QA sintetico + janela 13 dias Q-CANON-1 (nao semana seg-dom, nao baseline producao); meias/no-show/ocupacao/caixa nao apurados - vazios marcados, derivacao algebrica de meias rotulada como nao contada.
+- Minuta Pedro e spec automacao: ja existiam (inbox MINUTA + spec-automacao-fechamento.md aguardando ordem do CEO) - referenciados sem duplicar em F-15..F-17.
+- Proximo: extracao por sessao com meias/no-show/ocupacao na proxima janela; automacao so sob ordem do CEO.
+
+
+## 2026-12-24 - Ciclo 3: template pronto pos-P0-3, spec de automacao e minuta ao Pedro
+- Template: fechamento-template.md/.csv atualizados para pronto-uso pos-P0-3 (validado pelo Dados 16:54: API/SQL diffs=0; benchmark 431/861, 375/750, R$ 27.160,00) e ligados ao WEEKLY-REVIEW.md do Dados; coluna banco_real_ou_sintetico ate source/is_test existir.
+- Spec Backend: company/financeiro/spec-automacao-fechamento.md (contrato json/csv = template, 3 relogios, portoes Q-CANON-4/7.1/APIxSQL/caixa, AC-F01..F06, fase gateway fora de escopo) - implementacao somente sob ordem do CEO.
+- Minuta: enviada formalmente ao Pedro via company/inbox/ceo/financeiro.md (objeto, recomendacao MP/Stripe, impacto R$0,40 Pix x R$1,99 cartao na inteira, 8 perguntas de cotacao, decisoes de reembolso/custos).
+- Provedor segue pendente do fundador; sem integracao, sem credenciais, sem codigo nesta cadeira.
+- Proximo: CEO decide spec (snapshot x sob demanda, caixa fase 1, source/is_test, no-show por ingresso); Dados valida no_show_ingressos_derivado.
+
+## 2026-12-24 - FECHAMENTO CICLO 1 + CICLO 2: template semanal compartilhado com Dados
+- Ciclo 1 fechado: company/financeiro/ publicado (precificacao.md com evidencia, gateways.md Pix/cartao/presencial com fontes dez/2026, fechamento-semanal.md ritual+reembolso); reports/financeiro.md e inbox/ceo/financeiro.md existem (verificado pos-restart 16:53).
+- Provedor: recomendacao fundamentada segue em gateways.md (MP Pix 0,99% na hora ou Stripe API/D+30); a escolha e do Pedro - nada integrado, sem credenciais.
+- Ciclo 2 entregue: fechamento-template.md + fechamento-template.csv (receita x vendidos x retirados x no-show) alinhados ao Dados atualizado 24/12 16:54 (METRICS secao 11/Q-CANON).
+- Evidencia nova: benchmark QA do Dados 431 pedidos=861 ingressos, 375 pedidos retirados vs 750 canonico (-50% pre-P0-3); booking.ts paidTickets em aterrissagem (linhas 259-260,294; BOARD 19:54Z) - template cobre pre/pos-P0-3 com coluna *_relatorio_api e divergencia.
+- Assinatura: Financeiro preenche, Dados confere definicoes; no_show por ingresso marcado como derivado/proposta ate o Dados validar.
+- Arquivos: company/financeiro/fechamento-template.md/.csv, fechamento-semanal.md (pointer), este relatorio, inbox/ceo/financeiro.md F-13/F-14.
+- Proximo: Dados valida colunas do template; primeira semana real preenche a linha (semana comeca vazia - zero honesto, sem inventar numero).
+
+
 ## 2026-12-24 - Ciclo 1 (tick CEO 16:53) reverificado: arquivos existem
 - Verificacao pos-restart: company/reports/financeiro.md e company/inbox/ceo/financeiro.md EXISTEM (criados nos ciclos 1-2 desta sessao) - premissa "nenhum existe" do tick estava desatualizada, nao recriei/dupliquei.
 - Conteudo ciclo 1 conferido: precificacao.md (R$40/20, cota 40%, CHECK 0001:40,59), gateways.md (Pix/cartao/presencial, recomendacao MP/Stripe ao Pedro), fechamento-semanal.md (ritual alinhado ao Dados).

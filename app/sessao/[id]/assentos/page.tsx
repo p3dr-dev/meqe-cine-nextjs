@@ -90,7 +90,7 @@ export default async function SeatsPage({ params }: { params: Promise<{ id: stri
           <h1 className="flow-title">Escolha seus assentos</h1>
           <p className="muted">{localDateTime(screening.startsAt)} · Sala única</p>
           <div className="steps">
-            <span className="step active">1 · Assentos</span>
+            <span className="step active" aria-current="step">1 · Assentos</span>
             <span className="step">2 · Tipo de ingresso</span>
             <span className="step">3 · Bilheteria</span>
           </div>

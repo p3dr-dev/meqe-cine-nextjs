@@ -1,24 +1,21 @@
 # Dashboard - Meqe Cine Digital
 
-Atualizado: 2026-12-24 19:54Z (tick CEO pos-retomada)
+Atualizado: 2026-12-24 19:55Z (tick CEO)
+Spot-check CEO agora: lint 0 | tsc 0 | test 0 | sprint-a 0. Automacao 15min: runCount=1, proximo 2026-12-24T17:00:43.120-03:00.
 
-## Operacao
-- 12 cadeiras ativas + CEO; tick automatico 15 min (runCount=1 ate aqui, proximo 17:00-03).
-- Git: baseline 6afcd1c -> checkpoint 493dfff (CTO, suite verde). Checkpoint 2 aguarda P0-3 fechado + tsc verde.
+## Validado neste tick
+- Dados: reconciliacao P0-3 DIVERGENCIA ZERO (431/861 pagos; 375/750 retirados; R$ 2.716.000 centavos/13d; resumo EQUAL).
+- DevOps: backup 2026-12-24T19-54-28.json SHA256 8e4872d8... (11 tabelas/12.033 linhas), restore isolado PASS, /api/health runtime :3101 verificado.
+- Backend ciclos 2-3: build+health runtime, mapa de consumidores; AdminDashboard:153 ja declara paidTickets opcional.
+- Frontend: UX-17/UX-18 aplicados (tsc 0 reportado); UI P0-3 NAO entregue ainda (paidTickets=0 no AdminDashboard) - fila: UX-19 -> F1-F6.
+- UX: Sprint A aprovado item a item; Sprint B revalidacao em curso. Seguranca ciclos 1-5; B1-B3 com DevOps. Growth tickets confirmados. Suporte specs S1/S2/S3. Financeiro template semanal. Produto metricas P1-8/P0-3.
+- QA: baseline isolada rodando (3102 UP sondada pelo Growth); qa.md INEXISTENTE - escalacao 2 (parcial imediato ordenado).
 
-## Evidencia validada neste tick
-- Backend P0-3 EM VOO: booking.ts/relatorio/csv modificados, app/api/health/route.ts criado, tests/backend-p0-3.test.ts criado; verificacao CEO por leitura direta: booking.ts tem paidTicketsx5/checkedInOrdersx3/paidOrdersx6/checkedInTicketsx3, csv.ts tem os 4 + header ingressos_pagos, tests/backend-p0-3.test.ts usa os numeros canonicos (431/861, 375/750); rotas relatorio/resumo sao pass-through sem nomear campos | backend.md AINDA NAO EXISTE - fechamento verde ordenado ao Backend.
-- Frontend: UX-10 aplicado mas tsc exit 2 + check 12/1 sob investigacao; fix UX-01 (1 linha, patch do UX) ordenado ate 13/13.
-- UX ciclo 2: check endurecido detectou defeito real do UX-01 (12 PASS/1 FAIL) - validado.
-- Suporte ciclo 1: auditoria+playbook v1 entregues (sem /contato, sem esqueci-senha, rodape sem telefone). Bloqueio formal pende do Pedro.
-- QA: baseline isolada 3102/54331 em execucao (e2e->ui->responsive); qa.md pendente.
-- Seguranca: evidencias completas (npm audit 0 vulns) escrevendo AUDIT.md. Financeiro escrevendo ciclo 1 (gateway comparativo).
-- Dados: serie canonica 431/861 pagos, 375/750 retirados, R$ 27.160/13d SP validada.
-- DevOps ciclos 1-2: restore dump 23/12 PASS (11 tabelas); health route em disco p/ testar na 3101.
-- Growth: tickets GT-* despachados as areas neste tick.
+## Decisoes CEO (BOARD)
+- source/is_test = P1 separado. GT-BE-01 (/api/eventos P0-1) liberado ao Backend apos Contrato C. Ordem Frontend registrada.
 
 ## Fila critica
-1. Backend fecha P0-3+health verde e publica campos (backend.md) -> 2. Frontend UX-01 13/13 + tsc verde + UI P0-3 -> 3. QA CA-1..8 + Dados reconciliacao zero -> 4. CTO checkpoint 2.
+Frontend UI P0-3 -> QA qa.md+baseline+CA -> CTO checkpoint 3 -> Backend GT-BE-01 -> SEO GT-FE.
 
 ## Pendente do fundador
-Credenciais Vercel; provedores e-mail/pagamento; GSC/GBP; canal formal de suporte (e-mail/DPO/telefone/expediente).
+Vercel; e-mail/pagamento (MP/Stripe recomendado); GSC/GBP; canal suporte/DPO; chave de criptografia de backup.

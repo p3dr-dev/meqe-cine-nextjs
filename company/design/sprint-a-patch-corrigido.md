@@ -2,6 +2,8 @@
 
 **Autora:** Head de Design (UX/UI) · **Data:** 2026-12-24 16:53 · **Base:** `app/globals.css` já aplicado pelo Frontend (relatório 2026-12-24 13:01; 13 PASS no script original) · **Revisão completa:** `sprint-a-review.md` · **Implementação:** Frontend (via CEO) — a UX não edita código.
 
+> **Status 2026-12-24 16:54:** delta obrigatório nº 1 **APLICADO** pelo Frontend (`.legend .dot` atual com `display:inline-block;border-radius:3px;margin-right:6px`); check endurecido re-rodado → **13/13 PASS, exit 0**. Sprint A (CSS) fechado — resta a medição visual 360/768/1280.
+
 ## As 3 divergências de snapshot e o tratamento no patch corrigido
 
 1. **`--panel`:** SPECS/check assumem `#152119`; o CSS atual tem `#171112` (`:root{color-scheme:dark;--bg:#0b0808;--panel:#171112;…}`). Recalculado × painel atual: borda livre `#52765b` **3,64:1**, ocupado `#a06b62` **4,24:1**, foco `#ffb3a7` **10,89:1** (mínimos 3:1/3:1/4,5:1 ✓). **Delta no CSS: nenhum.** O script mantém `#152119` como critério conservador.

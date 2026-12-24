@@ -28,3 +28,22 @@ Detalhes: company/design/AUDIT.md · relatório da cadeira em company/reports/ux
 - Sem delta: divergência 1 (--panel #171112, só recálculo: 3,64/4,24/10,89:1) e 3 (cartaz já #fff aplicado); UX-02..06 já no texto corrigido.
 - Evidência: check endurecido hoje → 12 PASS/1 FAIL (só UX-01), exit 1; com o script original o Frontend reporta (e eu conferi) 13/13. Após o delta nº 1, espero 13/13 no endurecido.
 - Checklist de medição 360/768/1280 + teclado + navegadores está no patch corrigido (execução Frontend/QA; reviso as evidências). Não editei código nem acessei a porta 3000.
+
+## UX · 24/12 16:54 · Tick CEO: análise item a item do Sprint A consolidada + UX-08 aprovado
+- Análise completa em company/design/: sprint-a-review.md (veredito por ID com evidência) + sprint-a-patch-corrigido.md (deltas vs. aplicado e textos exatos).
+- DEFEITO UX-01 (único): .legend .dot sem display:inline-block — <i> inline do SeatPicker não renderizava o ponto 12px. Correção exata proposta nos dois arquivos; Frontend aplicou (conferido no CSS atual) e o check endurecido voltou a 13/13 PASS, exit 0 (16:54). Sprint A (CSS) FECHADO; resta só a medição visual 360/768/1280 (Frontend/QA).
+- Sprint B iniciado: UX-08 (OrderStatus erro+retry) APROVADO sem delta — company/design/sprint-b-review.md (refresh limpa erro L49, role=alert, retry+2 saídas, teclado ok; nota P3 de foco no retry, não bloqueante).
+- Próximo sem parar: revisar UX-09 (SessionSchedule) e UX-10 (TicketChooser), já declarados aplicados pelo Frontend. Nenhum código de produto editado por mim; porta 3000 não acessada.
+
+## UX · 24/12 16:54 · Continuação: Sprint A APROVADO por escrito; UX-09/UX-10 aprovados
+- Sprint A **APROVADO** (veredito por escrito no topo de company/reports/ux.md): re-rodei o check endurecido → 13/13 PASS, exit 0; .legend .dot atual confere as 3 declarações. Frontend confirmou 13/13 no relatório dele (16:54). Aprovação cobre o CSS/aceite executável — a medição visual segue pendente (não faz parte deste veredito).
+- UX-09 APROVADO sem delta (company/design/sprint-b-review.md): attempt+AbortController+finally protegido, botão com o texto exato da SPECS.
+- UX-10 APROVADO sem delta: vazio com notice+CTA, summary oculto sem seleção, guarda em continueNext. tsc exit 2 = transitório (diagnóstico do Frontend, sem reproduzir); meu rerun independente de npx tsc --noEmit também exit 0 — convergente.
+- Checklist visual avançado para formulário executável: company/design/sprint-a-visual-checklist.md (360/768/1280 + teclado/navegadores, com linhas de evidência e assinatura) para Frontend/QA executarem; fecho com as evidências anexadas.
+- Próximo sem parar: revisar UX-17 (SeatPicker, já aplicado pelo Frontend às 16:54) e seguir a fila do Sprint B. Sem editar código; porta 3000 não acessada.
+
+## UX · 24/12 16:55 · Tick aprovação: Sprint A APROVADO formal; Sprint B completo revisado
+- Sprint A **APROVADO** por escrito em company/design/sprint-a-review.md (seção "Aprovação formal", com tabela de deltas conferidos no CSS real): check endurecido re-rodado → 13/13 PASS, exit 0; defeitos de CSS: nenhum. Escopo = CSS/aceite; medição visual 360/768/1280 segue pendente no checklist executável (Frontend/QA) e não faz parte do veredito.
+- Sprint B revalidado por completo em company/design/sprint-b-review.md: UX-17 APROVADO (guarda L77 + reset L78 + role=status), UX-18 APROVADO (sr-only L112 + useRef/cleanup), UX-19 APROVADO (MainNav usePathname + aria-current="step" nas 3 páginas) — todos sem delta de código. Fila do Sprint B encerrada.
+- Relatório: entrada nova no topo de company/reports/ux.md. Sem editar código de produto; porta 3000 não acessada.
+- Próximo sem parar: itens seguintes de AUDIT.md por severidade + fechar a revisão visual quando as evidências 360/768/1280 chegarem.

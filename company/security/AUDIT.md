@@ -182,3 +182,75 @@ scripts/db-backup (cifragem/retenção de backup) com DevOps; CA-3 pos P0-1.
   sem checksum de migration aplicada (editar SQL aplicado passa despercebido).
 - Positivo: snapshot REPEATABLE READ READ ONLY no backup; restore em transacao
   com rollback; restore testado 24/12 PASS 2x conforme BACKUP-POLICY.md.
+
+## 11. Ciclo 3 (2026-12-24) - Reauditoria P0-1/P0-2 + scripts operacionais
+- P0-1 segue NAO implementado: sem app/api/eventos/route.ts, sem
+  lib/shared/track.ts, migrations param em 0009 (sem cinema_growth_events).
+  Parecer §8 permanece; CA-3 aguarda entrega do Backend.
+- P0-2 segue NAO implementado: booking.ts so tem HOLD_MINUTES=15 (linhas
+  13,221,510), sem hold_minutes/renovacao. Parecer §9 permanece.
+- Positivo p/ P0-2: settleOrder ja trava screening+pedido FOR UPDATE
+  (booking.ts:936,944) antes de expirar/conferir status - padrao de lock que
+  a renovacao deve reusar (mesma ordem de locks, sem deadlock).
+- scripts/db-helper.mjs: retry so em ECONNRESET (5x, backoff), pool max=1,
+  erro sem connection string. BAIXO: pool sem timeouts de query (backup pode
+  travar pendurado); retry de work() nao deve ser reusado em escrita nao
+  idempotente fora do restore (restore e recarga total, idempotente).
+- scripts/ops-status.mjs: somente leitura (TCP+GET limitados, corpo cap 4KB);
+  imprime nome de dumps (data/hora - baixa sensibilidade). GET em :3000 e
+  leitura, nao altera o processo protegido. Sem segredos no codigo.
+- Dependencias re-check: npm.cmd audit --json = 0 vulnerabilidades (exit 0).
+
+## 12. Ciclo 4 (2026-12-24) - GET /api/health
+- Rota existe (app/api/health/route.ts): sem auth, no-store, payload generico, erro interno nunca exposto, timeout 2s via Promise.race. Aprovado.
+- BAIXO: Promise.race nao cancela a query (segue no pool ate statement_timeout); endpoint sem rate limit pode ser martelado com SELECT 1 (barato, pool max 5 mitiga). Aceitar ou limitar no proxy futuro.
+
+## 13. Ciclo 5 (2026-12-24) - Superficie cliente: env e armazenamento local
+- NEXT_PUBLIC_* : ZERO ocorrencias em app/lib/components (grep 2026-12-24) - nenhum segredo/URL interna vaza ao bundle cliente por essa via.
+- localStorage: so UUIDs de pedidos (max 20, lib/shared/saved-orders.ts) e flag de PWA dispensado. Sem nome/telefone/e-mail no aparelho alem do que a propria pessoa digitou. Consistente com /privacidade.
+- Ressalva (modelo atual): UUID de pedido em localStorage e acessivel a qualquer XSS futuro; CSP nonce+strict-dynamic (proxy.ts) e a mitigacao. Se P0-2 renovacao usar capability UUID, este vetor vale igual.
+
+## 14. Fechamento (2026-12-24) - GT-SEC-01 (G-01 sem PII), P0-2 e plano de abuso
+- GT-SEC-01 (Growth, company/inbox/ceo/growth.md:34): "revisar tabela/endpoint/
+  painel e varredura de PII (EVENT-CONTRACT §11-12) antes de qualquer deploy
+  com G-01". Status SEGURANCA: **PENDENTE - bloqueado por entrega**.
+- Achado confirmado por grep em 2026-12-24: **/api/eventos inexistente**
+  (sem rota, sem lib/shared/track.ts, sem cinema_growth_events; migrations
+  ate 0009). Logo nao ha o que homologar em GT-SEC-01 ainda - parecer §8
+  (aprovar com condicoes) e o checklist de aceite abaixo.
+- Checklist GT-SEC-01 (bloqueia deploy G-01 ate OK): (a) validador servidor
+  allowlist+rewrite de path (EVENT-CONTRACT §4/§5) cobrindo matriz §11;
+  (b) retencao 90d+RL 60/15min proprios (§7) testados; (c) varredura PII §11
+  (0 linhas com UUID/@/10+ digitos em path/props) + CA-3 (100 eventos);
+  (d) painel so agregado min 5/celula (§12); (e) /privacidade atualizada (§12);
+  (f) ambiguidades G01-VALIDATION §7 itens 1-3 decididas pelo CEO
+  (204-always recomendado; balde proprio 60/15min; path normalizado).
+- P0-2 (resumo §9): limites 2 renovacoes/pedido + 6/origem/hora, teto
+  starts_at-2h so na renovacao, FOR UPDATE + monotonicidade + idempotency;
+  padrao de lock ja existe em settleOrder (booking.ts:936,944).
+- Plano de abuso especificado para QA: company/security/ABUSE-TEST-PLAN.md
+  (RL-01..11, SR-01..12; gates RL-01/07/08, SR-01/02/08/09; exige
+  MEQE_DEV_LAN=1 e porta 3100+). Execucao e da QA (tests/); reauditoria minha.
+- npm audit: 0 vulnerabilidades (checks ciclicos 1 e 3, exit 0).
+## 15. Ciclo 7 (2026-12-24) - Re-verificacao pos-despacho B1-B3 / P0-1 / P0-2 / GT-SEC-01
+- B1-B3 DESPACHADOS ao DevOps pelo CEO; nao aplicados ate esta verificacao:
+  db-backup segue JSON plaintext, script sem checksum (scripts/db-backup.mjs) - mitigacao parcial operacional: DevOps registra SHA-256 do dump no seu relatorio (certutil, 2026-12-24),
+  db-restore segue TRUNCATE com identificadores do JSON (db-restore.mjs).
+  Revisao do resultado quando DevOps entregar (seguranca revisa, nao executa).
+- db-helper.mjs reconfirmado: retry ECONNRESET 5x, pool max=1, sem
+  statement/query timeout (BAIXO §11 permanece). ops-status.mjs reconfirmado:
+  somente leitura, sem nomes de segredos no codigo.
+- P0-1: /api/eventos e track.ts continuam inexistentes; migrations ate 0009.
+- P0-2: sem renovacao/hold_minutes em booking.ts (grep vazio).
+- GT-SEC-01: segue PENDENTE (checklist §14); pareceres §8/§9 inalterados.
+## 16. Ciclo 8 (2026-12-24) - scripts/health-check-ephemeral.mjs (DevOps) revisado
+- APROVADO com notas BAIXO. Positivo: valida portas >=3100 (!=3000/54328),
+  precheck da :3000, mata a arvore se dev-app ocupar a 3000, copia isolada do
+  banco removida no finally (guarda de basename), sanitize() mascara credencial
+  de URL e linhas TOKEN/SECRET antes de logar saida de filhos.
+- Notas: copia .local-db-healthtest-* contem PII em claro enquanto existe
+  (coberta por .local-db* no .gitignore; crash entre cp e finally a deixa -
+  limpar em incidente); --keep mantem a copia por escolha do operador.
+- B1 parcial operacional: DevOps registra SHA-256 do dump no relatorio dele
+  (integridade), mas criptografia (B1) e allowlist/checksum no restore (B2)
+  seguem pendentes no script.

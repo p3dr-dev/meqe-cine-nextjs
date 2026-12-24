@@ -40,7 +40,7 @@ export default async function TicketsPage({ params }: { params: Promise<{ id: st
           <p className="muted">{localDateTime(screening.startsAt)} · Escolha inteira ou meia para cada assento.</p>
           <div className="steps">
             <span className="step">1 · Assentos ✓</span>
-            <span className="step active">2 · Tipo de ingresso</span>
+            <span className="step active" aria-current="step">2 · Tipo de ingresso</span>
             <span className="step">3 · Bilheteria</span>
           </div>
         </div>

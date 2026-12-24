@@ -35,6 +35,13 @@ Ritual: leitura semanal toda segunda; se uma métrica mudar de prioridade, a dec
 | Cancelamentos | canceladas / criadas | < 10% |
 | No-show | pagos sem check-in após a sessão | a medir no primeiro trimestre |
 
+### Métricas de entrega das specs P1-8 e P0-3 (2026-12-24)
+
+- **Conflito no checkout (P1-8):** tentativas de POST /api/pedidos com 409 SEATS_UNAVAILABLE divididas por todas as tentativas de POST /api/pedidos na semana. Interino: contagem agregada de status no servidor, sem PII. Definitivo: evento de P0-1 na allowlist, só categoria e contagens, nunca código de assento.
+- **Recuperação de conflito:** conflitos SEATS_UNAVAILABLE que terminam em pedido criado após reenvio na mesma sessão de checkout, divididos pelos conflitos SEATS. **Abandono pós-409** é o complemento (conflito sem pedido criado na sessão). Diagnóstico: tempo mediano entre o primeiro 409 e o pedido criado, quando P0-1 fornecer os eventos.
+- **Sem meta absoluta antes de 4 semanas de linha de base.** O guardrail atual "Conflito de assento < 2 por 100 pré-reservas" não muda de valor nesta edição, mas o denominador é enviesado (tentativa que falha com 409 não cria pré-reserva). Proposta a Dados/CEO: trocar o denominador para tentativas de POST /api/pedidos ao adotar a definição acima.
+- **Divergência de relatório (P0-3):** diferença absoluta entre painel/CSV e a consulta canônica de Dados igual a zero por dia e no período de 7 dias; cobertura de rótulos "ingressos" derivados dos itens igual a 100% (spec P0-3, seção 6).
+
 ## Regras de dados
 - Fuso America/Sao_Paulo; semana de segunda a domingo.
 - Excluir pedidos de teste/E2E (precisam ser marcados — aceite de P0-1).

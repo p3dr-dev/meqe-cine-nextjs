@@ -1,11 +1,31 @@
 # Growth/SEO - Relatório de ciclos
-## 2026-12-24T19:54Z - Ciclo 2: reauditoria do HTML servido (QA :3102)
-- Feito: GETs read-only no servidor isolado da QA (http://localhost:3102) - home, 2 sessões, sitemap x2, robots, /admin, /meia-entrada, /entrar, 404, manifest; parecer G-02..G-07 com OK/NOK por evidência. Sem edição de produto.
-- Evidência: home href /sessao/=0 (API sessões=0); títulos sessão1='null' sessão2='null'; sitemap locs=0 sessaoLocs=0 estável=true; robots Sitemap:=false; Event home nenhum Event; MovieTheater []; /admin robots='null'; 404=0.
-- Arquivos: company/growth/REVIEWS.md (parecer), company/reports/growth.md, company/inbox/ceo/growth.md (nota).
-- Bloqueio: nenhum para a auditoria; openingHours (G-06 completo) e GSC/GBP seguem com o Pedro; sitemap-com-banco-fora só por revisão de código.
-- Próximo: reavaliar G-02..G-07 após GT-FE-*; medir baseline E-00 quando GT-FE-07/GT-BE-01 entrarem.
+## 2026-12-24T19:56Z - Ciclo 3 (CEO): checklist de aceite GT-FE-01..07 + baseline E-00 definida + EXPERIMENTS por ticket
+- Feito: criado docs/growth/GT-FE-ACCEPTANCE-CHECKLIST.md (comando de verificação, critério passa/falha e evidência exigida por ticket FE, ordem FE-06->03->02->01->04->05->07 + regressões); baseline E-00 definida em 2 níveis (A validação técnica QA / B comportamental 7d real - só medir com /api/eventos+GT-FE-07 no ar); EXPERIMENTS.md atualizado por ticket. Zero código.
+- Evidência: código FE-06=PENDENTE FE-03=PENDENTE FE-01=PENDENTE FE-02fixo=true FE-07=PENDENTE BE-01=PENDENTE DA-01=PENDENTE grepEventos=0; inboxes c/GT FE=false BE=false DA=false QA=false; sonda QA: fora (status=0).
+- Arquivos: docs/growth/GT-FE-ACCEPTANCE-CHECKLIST.md, company/growth/EXPERIMENTS.md, company/reports/growth.md, company/inbox/ceo/growth.md (nota).
+- Bloqueio: filas FE (pós-tsc) e BE (pós-P0-3); E2E do GT-FE-07 depende do GT-BE-01; GSC/GBP/openingHours com Pedro (registrado, não trava).
+- Próximo: cobrar o FE ticket a ticket pelo checklist; executar reauditoria preparada (REVIEWS.md) a cada entrega; abrir baseline Nível B só com evento+cliente no ar.
 
+## 2026-12-24T19:55Z - Ciclo pós-ACK: EXPERIMENTS por ticket + preparo da reauditoria pós-SEO-P0
+- Feito: status por ticket mantido em EXPERIMENTS.md (dono, estado de despacho/fila, sonda de código, quem precisa) conforme ACK do CEO (BE após P0-3; FE após tsc verde; DA/QA reconciliação); reauditoria pós-SEO-P0 preparada em REVIEWS.md (sitemap lastmod real, robots Sitemap:, /admin noindex, metadata sessão, Event offers/image + regressões), pronta p/ executar com evidência quando FE entregar e QA publicar 3102+ estável. Zero código.
+- Evidência: inboxes dos donos c/ GT: FE=false BE=false DA=false QA=false; ACKs no inbox/ceo: FE=true BE=false DA=false QA=false; código: PENDENTE FE-06, PENDENTE FE-03, PENDENTE BE-01, PENDENTE FE-07, PENDENTE DA-01; QA sonda: fora (status=0).
+- Arquivos: company/growth/EXPERIMENTS.md, company/growth/REVIEWS.md, company/reports/growth.md, company/inbox/ceo/growth.md (nota).
+- Bloqueio: filas das áreas (BE pós-P0-3, FE pós-tsc) e ambiente estável da QA p/ reauditoria final; GSC/GBP/horário com Pedro (registrado).
+- Próximo: executar reauditoria preparada ao sinal de entrega FE + QA 3102+; atualizar status por ticket a cada ACK/entrega.
+
+## 2026-12-24T19:55Z - Ciclo 3 (continuação CEO): tickets por área confirmados/atualizados + sonda QA
+- Feito: tickets GT-FE-01..07 (Frontend SEO P0), GT-BE-01 (Backend POST /api/eventos G-01), GT-DA-01/02 (Dados funil) confirmados em company/inbox/ceo/growth.md com status por evidência de código (só PENDENTE vai a despacho); reauditoria ao vivo só com QA 3102+ (sonda em 2026-12-24T19:55Z: UP - hrefs=0 sitemapSessaoLocs=0 adminRobots='null').
+- Evidência: grep growth_events|api/eventos|sendBeacon = 0 hits; app/api=["admin\\","auth\\","health\\","minhas-reservas\\","pedidos\\","sessoes\\"] adminApi=["auditoria\\","auth\\","contas\\","pedidos\\","relatorio\\","resumo\\","sessoes\\"] track.ts=MISSING; sitemap c/ sessões=false robots c/ sitemap=false admin noindex=false titleSessãoFixo=true; status: {"GT-FE-01 G-02 SSR links":"PENDENTE","GT-FE-02 G-03 metadata sessão":"PENDENTE (title fixo)","GT-FE-03 G-04 sitemap+robots":"PENDENTE","GT-FE-04 G-05 Event JSON-LD":"PENDENTE","GT-FE-05 G-06 MovieTheater":"PENDENTE (recheck no HTML)","GT-FE-06 G-07 admin noindex":"PENDENTE","GT-FE-07 G-01 cliente track.ts":"PENDENTE","GT-BE-01 POST /api/eventos":"PENDENTE","GT-DA-01 GET /api/admin/funil":"PENDENTE","GT-DA-02 baseline 7d":"PENDENTE (depende GT-FE-07)"}.
+- Arquivos: company/inbox/ceo/growth.md (addendum ciclo 3 ou bloco completo), company/reports/growth.md, company/growth/REVIEWS.md (recheck note appended).
+- Bloqueio: GSC/Bing/GBP e horário oficial pendem do Pedro (registrado, não trava); reauditoria completa depende da QA republicar 3102+ estável.
+- Próximo: CEO despacha PENDENTE; ao entregar, reauditar G-02..G-07 no HTML servido e fechar baseline E-00 (GT-DA-02).
+
+## 2026-12-24T19:54Z - Ciclo 2: reauditoria do HTML servido (QA :3102)
+- Feito: GETs read-only no servidor isolado da QA (fetch) - home, sessões, sitemap x2, robots, /admin, /meia-entrada, /entrar, 404, manifest; parecer por evidência em REVIEWS.md. A coleta anterior via curl falhou (status 0) e foi descartada/corrigida nesta entrada.
+- Evidência: href /sessao/=0 (sessões API=2); s1='Escolha seus assentos | Meqe Cine' s2='Escolha seus assentos | Meqe Cine'; sitemap locs=4 sessaoLocs=0 estável=true; robots Sitemap:=false; Event home image:false offers:false status:false organizer:false | image:false offers:false status:false organizer:false; MovieTheater=[{"telephone":null,"priceRange":null,"hasImage":false,"hasOpeningHours":false}]; /admin robots='null'; 404=404.
+- Arquivos: company/growth/REVIEWS.md, company/reports/growth.md, company/inbox/ceo/growth.md.
+- Bloqueio: nenhum para auditoria; openingHours/GSC/GBP seguem com Pedro.
+- Próximo: reavaliar após GT-FE-*; baseline E-00 com GT-FE-07/GT-BE-01.
 ## 2026-12-24T19:53Z - Ciclo 1 (recontratação): tickets por área + reauditoria estática
 - Feito: specs G-01/G-02..G-07 viraram tickets GT-FE-01..07, GT-BE-01, GT-DA-01/02 (+GT-QA-01/GT-SEC-01) com dono, arquivos, aceite verificável e ordem; EXPERIMENTS.md ganhou status (E-00 destravado). Nenhum código de produto editado.
 - Evidência: app/api = admin/auth/minhas-reservas/pedidos/sessoes (sem rota eventos); grep growth_events|api/eventos|sendBeacon em app/components/lib = 0; app/sitemap.ts síncrono, 4 URLs, lastModified=now; app/robots.ts sem sitemap:; app/admin/page.tsx sem metadata; sessão com title fixo; home sem links SSR para sessão (só poster cards p/ #sessoes + SessionSchedule client fetch); Event da home sem offers/image. Decisão G-01 first-party aprovada 2026-12-23 (EVENT-CONTRACT).

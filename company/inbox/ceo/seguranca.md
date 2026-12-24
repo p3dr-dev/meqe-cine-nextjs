@@ -19,3 +19,10 @@ Evidencia: npm audit 0 vulns; detalhes arquivo:linha no AUDIT.md. Sem bloqueio.
 - B2 MED: restore com allowlist cinema_*, checksum/contagens antes do TRUNCATE, backup pre-restore.
 - B3 BAIXO: limite de tamanho no restore; checksum de migrations aplicadas.
 Detalhes: AUDIT.md §10. Sem bloqueio.
+## 2026-12-24 - Ciclo 3: ciclo 1 ja existia em disco (verificado)
+P0-1/P0-2 ainda nao entregues (sem rota/track/migration/renovacao); pareceres AUDIT.md S8/S9 valem. settleOrder ja usa FOR UPDATE screening->pedido (booking.ts:936,944): renovacao deve reusar. Sem bloqueio da Seguranca.
+## 2026-12-24 - Fechamento: despacho CEO (AUDIT.md §14 + plano de abuso)
+- GT-SEC-01 (G-01 sem PII): PENDENTE/bloqueado - /api/eventos, track.ts e cinema_growth_events INEXISTENTES em 2026-12-24 (grep+migrations ate 0009). Checklist de aceite e parecer (aprovar com condicoes) no AUDIT.md §8/§14. Decisoes p/ CEO: 204-always x 400, balde 60/15min, path normalizado (G01-VALIDATION §7).
+- P0-2: parecer AUDIT.md §9 (2 renovacoes/pedido, 6/origem/h, teto starts_at-2h, FOR UPDATE+idempotency) - aguardando Backend.
+- QA: executar company/security/ABUSE-TEST-PLAN.md (RL/SR; gates RL-01/07/08, SR-01/02/08/09; MEQE_DEV_LAN=1, porta 3100+).
+- Backend: backlog A1-A8 (AUDIT.md §1-7); DevOps: B1-B3 backup (AUDIT.md §10). npm audit = 0 vulns.

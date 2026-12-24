@@ -26,7 +26,7 @@ app/                  páginas (RSC) + app/api/ (rotas HTTP)
   reserva/, conta/, entrar/, admin/, meia-entrada/, privacidade/
 components/           18 componentes (AdminDashboard 56.130 bytes é o maior; RouteAnnouncer.tsx adicionado em 23/12)
 lib/server/           accounts.ts (29.862 B), booking.ts (40.229 B), security.ts, db.ts, validation.ts, errors.ts (6 arquivos)
-lib/shared/           lógica pura testável (rules, reservation, pagination, csv, audit, kpi, day-range, order-counts, order-status, buyer-prefill, saved-orders, search, admin-filters — 14 arquivos)
+lib/shared/           lógica pura testável (rules, reservation, pagination, csv, audit, kpi, day-range, order-counts, order-status, buyer-prefill, saved-orders, search, admin-filters, health — 15 arquivos)
 database/migrations/  9 migrações SQL numeradas (0001..0009)
 tests/                12 arquivos node:test
 scripts/              dev/serve local, migrate, backup/restore, e2e (103.298 B), ui-check (123.230 B), offline, responsive; novos: db-counts.mjs, ops-status.mjs (DevOps), qa-report-check.mjs (QA, app isolada :3103/banco 54332)
@@ -82,11 +82,11 @@ next.config.ts        headers de segurança e distDir condicional
 5. `backups/*.json` contêm dados pessoais de compradores (LGPD): fora do repo (.gitignore), mas exigem política de retenção e proteção.
 6. Parâmetros de scrypt (defaults do Node) e política de senha precisam de decisão explícita.
 
-**Revisão da superfície de API (CTO, 2026-12-23; revalidada 24/12/2026 por varredura estática dos `route.ts`):** matriz de 29 rotas verificada - **100% das rotas mutantes chamam `assertSameOrigin`**, **100% das rotas `/api/admin/*` (incl. GETs) chamam `requireAdmin`/`verifyAdminToken`**, e todos os endpoints consumidos pela UI existem. GETs públicos sem same-origin são leitura (esperado). Nenhuma rota mutante sem proteção encontrada. Convenções e contratos em `company/architecture/CONTRACTS.md`.
+**Revisão da superfície de API (CTO, 2026-12-23; revalidada 24/12/2026 por varredura estática dos `route.ts`):** matriz de 30 rotas verificada (incl. GET /api/health sem auth — Contrato A) - **100% das rotas mutantes chamam `assertSameOrigin`**, **100% das rotas `/api/admin/*` (incl. GETs) chamam `requireAdmin`/`verifyAdminToken`**, e todos os endpoints consumidos pela UI existem. GETs públicos sem same-origin são leitura (esperado). Nenhuma rota mutante sem proteção encontrada. Convenções e contratos em `company/architecture/CONTRACTS.md`.
 
 ## 6. Qualidade e verificação
 
-- **Unitários**: 65 testes em 12 arquivos, cobrindo `lib/shared/` (regras, validação, paginação, CSV, auditoria, contagens, dia SP) + `restore-sequences`. **Nenhum teste unitário direto de `lib/server/`** (booking, accounts, security, db) - esses módulos dependem apenas de e2e. Revalidado 24/12/2026 (CTO ciclo 1): `npm.cmd test` 65/65 pass, exit 0 (~3,4 s).
+- **Unitários**: 65 testes em 12 arquivos, cobrindo `lib/shared/` (regras, validação, paginação, CSV, auditoria, contagens, dia SP) + `restore-sequences`. **Nenhum teste unitário direto de `lib/server/`** (booking, accounts, security, db) - esses módulos dependem apenas de e2e. Revalidado 24/12/2026: ciclo 1 CTO 65/65; ciclo 2 CTO 71/71 pass, exit 0 (~4 s; inclui tests/backend-p0-3.test.ts).
 - **e2e.mjs (103 KB)**: jornada HTTP completa contra servidor real (site, CSP nonce, PWA, auth, admin, sessões, reserva, idempotência, meia, pagamento, check-in...).
 - **ui-check.mjs (123 KB)** e **responsive-check.mjs**: Playwright contra UI real. **offline-check.mjs**: build de produção isolado + Edge + corte de rede.
 - `npm run verify` = lint + unit + e2e + offline (não inclui ui/responsive). Não há CI configurado (sem `.github`), nem medição de cobertura.

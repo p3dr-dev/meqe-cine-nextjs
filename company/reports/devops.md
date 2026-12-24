@@ -1,5 +1,24 @@
 # Relatório - Head de DevOps/SRE
 
+## [2026-12-24 16:55] DevOps/SRE - tick CEO: ciclo 1 fechado no relatório + alavanca observabilidade/loops de saúde
+- Feito: evidência atual re-coletada (ops, hash, restore isolado no dump vigente, health); alavanca seguinte executada - sonda efêmera de health promovida a script permanente e `ops-status` ganhou modo `--json` para loops consumirem.
+- Evidência ops 19:55:28Z (texto = JSON): FAIL externos :54328/:3000/GET / (3) + WARN health app-fora; OK backups 8 dumps (mais novo 0,0 h), build 0,0 dia, disco 50,8 GB. `--json`: failures=3, checks=7.
+- Evidência backup: `meqe-cine-2026-12-24T19-54-28.json` SHA256 reconfirmado `8e4872d8…a90b` (certutil), 3.062.555 bytes, 11 tabelas/12.033 linhas; drill `--dump` isolado PASS 11/11 contagens (audit 2926, orders 1989, items 2746, seats 3532, users 205).
+- Evidência health: rota existe desde 16:53; :3000/:54328 fora do ar e intocados (netstat/curl vazios). Novo `node scripts/health-check-ephemeral.mjs` PASS: 200 {ok,ok,time 19:55:36Z} + no-store, `RESULT_JSON ok:true`; limpeza total (portas livres, cópia removida). 1ª execução falhou por bug próprio (helper fora de escopo) - corrigido, sintaxe+oxlint limpos, reexecução verde; lint da suíte exit 0.
+- Arquivos: scripts/health-check-ephemeral.mjs, scripts/ops-status.mjs (--json), docs/DEPLOY.md, company/devops/STATUS.md, company/reports/devops.md.
+- Bloqueio: loop agendado no Windows e sondagem ao vivo na :3000 dependem, respectivamente, de ordem escrita do CEO e do processo externo voltar; deploy segue LOCAL (credenciais do Pedro pendentes).
+- Próximo: loop de saúde por ciclo (`ops-status --json` + health efêmero) até a externa subir; depois sondagem ao vivo na :3000; propor cadência de agendamento ao CEO (só executar com ordem escrita).
+
+## [2026-12-24 16:54] DevOps/SRE - fechamento p/ CEO: backup+hash, restore isolado PASS, /api/health entregue e verificado
+- Feito: ops-status reexecutado; backup fresco novo (de cópia isolada de `.local-db`) validado por hash+contagens; ensaio de restore SOMENTE em PGlite isolado vazio; dependência /api/health testada em runtime efêmero próprio (:3101 + cópia isolada do banco), sem tocar a :3000 externa.
+- Evidência ops 19:54:45Z: FAIL externos :54328, :3000, GET / (3 verificações) + WARN GET /api/health (app fora); OK backups (8 dumps, mais novo há 0,0 h), build há 0,0 dia, disco 50,8 GB.
+- Evidência backup: `backups/meqe-cine-2026-12-24T19-54-28.json` (16:54 -03:00, 3.062.555 bytes) SHA256 `8e4872d826ff2b5e2b5cbf3350f3f213423ceef9b07e41d03fe1525c4907a90b`; formato 1, 11 tabelas, 12.033 linhas (audit 2926, orders 1989, items 2746, seats 3532, users 205, screenings 395, admin_sessions 109, user_sessions 122, migrations 9, rate_limits 0+0).
+- Evidência restore: `node scripts/db-restore-test.mjs --from-local-db-copy` PASS no dump acima - migrate+restore na 54330 isolada, contagens dump x banco idênticas nas 11 tabelas; pós-teste portas 54329/54330/3101 livres e 0 diretórios `.local-db-restore-*`/`.local-db-healthtest-*` restantes.
+- Evidência health: Backend entregou 16:53 `app/api/health/route.ts` + `lib/shared/health.ts` (payload = contrato A; SELECT 1 race 2s; no-store). Efêmero :3101: 1ª sondagem 200 `{"status":"ok","db":"ok","time":"2026-12-24T19:54:44.166Z"}` + `Cache-Control: no-store`; precheck :3000 livre e ops pós-teste confirma externa ainda fora (nunca ocupada por mim).
+- Arquivos: docs/DEPLOY.md, company/devops/{BACKUP-POLICY,STATUS}.md, company/inbox/ceo/devops.md, company/reports/devops.md (scripts já existentes dos ciclos 1-2).
+- Bloqueio: sondagem ao vivo do health na :3000 depende do processo externo voltar; deploy segue LOCAL (credenciais Vercel do Pedro pendentes); retenção dos dumps de 12/12 e tarefa agendada de backup aguardam ordem escrita do CEO - nenhuma tarefa criada.
+- Próximo: re-sondar :3000/health quando a externa subir (ops-status já cobre o contrato); manter drill de restore por ciclo; nada de deploy/tarefa agendada sem liberação.
+
 ## [2026-12-24 16:53] DevOps/SRE - ciclo 2: lint verde, zero tarefa agendada, dump 23/12 restaurável
 - Feito: auditoria read-only de tarefas agendadas; `npm.cmd run lint` da suíte; inventário git dos arquivos DevOps p/ checkpoint do CTO (sem commit); drill isolado também sobre o dump anterior (23/12); re-sondagem ops/health.
 - Evidência: schtasks filtrado por meqe/db-backup/ops-status = vazio (nada criado); lint exit 0 (oxlint app/components/lib/scripts); drill dump 23/12 PASS 11 tabelas/12.033 linhas contagens idênticas; git status DevOps = AM/A/MM (staging de terceiros, log topo `6afcd1c`); ops 19:53Z inalterado: 3 FAIL externos, health WARN, `app/api/` sem `health`.

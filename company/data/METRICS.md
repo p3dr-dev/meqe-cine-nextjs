@@ -2,7 +2,7 @@
 
 Dono: Head de Dados/Analytics (`dados`) - área `company/data/` e `docs/data/`.
 Atualizado: 2026-12-24 16:54 (America/Sao_Paulo)
-Status: auditoria inicial da camada de dados; §11 (reconciliação canônica P0-3) publicada em 2026-12-24, aguardando entrega do Backend para reconciliação painel/CSV x SQL (meta zero). A instalação de produção começa vazia (`database/migrations/0002_initial_screenings.sql`); não há baseline histórico ainda. As consultas foram validadas no banco local de desenvolvimento/QA (dados sintéticos - seção 7.3).
+Status: auditoria inicial da camada de dados; §11 (reconciliação canônica P0-3) publicada e reconciliada em 2026-12-24 - Backend entregou, divergência API(SQL) x canônica = 0; restam os cards do Frontend (spec §3B). A instalação de produção começa vazia (`database/migrations/0002_initial_screenings.sql`); não há baseline histórico ainda. As consultas foram validadas no banco local de desenvolvimento/QA (dados sintéticos - seção 7.3).
 
 ## 1. Entidades e grão
 
@@ -226,7 +226,7 @@ Execução somente leitura via PGlite sobre `.local-db`: 395 sessões, 1.989 ped
 
 ## 11. Reconciliação canônica P0-3 - pedidos x ingressos (2026-12-24)
 
-Dono: Dados/Analytics. Fonte normativa: spec `company/product/specs/P0-3-pedidos-x-ingressos.md` §2 (definição canônica) e CA-1..CA-8. Estado em 2026-12-24: **Backend ainda não entregou** - `getReportSeries`/`getDailyReport` (`lib/server/booking.ts`) seguem expondo só `paidOrders` e `checkedInTickets` (= `COUNT(orders)` com `checked_in_at` na janela, abrigando o bug R2); `/api/admin/relatorio` (CSV) tem 4 colunas (`data;receita_centavos;pedidos_pagos;ingressos_retirados`); `/api/admin/resumo` não expõe `paidTickets`. Até a entrega, painel/CSV x SQL divergem por desenho (ver protocolo).
+Dono: Dados/Analytics. Fonte normativa: spec `company/product/specs/P0-3-pedidos-x-ingressos.md` §2 (definição canônica) e CA-1..CA-8. Estado em 2026-12-24: **Backend entregou** (relatório `company/reports/backend.md`, 16:54) - `getReportSeries`/`getDailyReport` expõem `paidOrders`, `paidTickets`, `checkedInOrders`, `checkedInTickets` (ingressos sempre de `cinema_order_items`); CSV de `/api/admin/relatorio` com as 6 colunas canônicas via `reportSeriesToCsv` (`lib/shared/csv.ts`); `/api/admin/resumo` mantém `paidOrders` e ganha `paidTickets`. Reconciliação executada em §11.7: divergência zero na camada API/SQL; pendente só a UI do Frontend (spec §3B, fora da área de Dados).
 
 ### 11.1 Definições (6 colunas canônicas)
 
@@ -329,7 +329,7 @@ SELECT
 4. Registrar na revisão semanal: janela, valores SQL, valores API, divergência por coluna (template em `WEEKLY-REVIEW.md`).
 5. Cobertura mínima (CA-8): pedido de 1 assento => 1 pedido = 1 ingresso nas duas contagens.
 
-**Divergência esperada hoje (pré-entrega do Backend, banco local, janela completa):** `ingressos_retirados` do relatório = 375 (pedidos) vs 750 canônico (SQL) => divergência -375 (-50,0%); colunas `ingressos_pagos` e `pedidos_retirados` ausentes no CSV e `paidTickets` ausente no resumo = divergência estrutural. Meta zero só é exigível após o Backend expor os 4 campos (spec §3A).
+**Divergência pré-entrega (histórica, até 2026-12-24 16:54):** `ingressos_retirados` do relatório = 375 (pedidos) vs 750 canônico (SQL) => -375 (-50,0%), mais ausência de `ingressos_pagos`/`pedidos_retirados` no CSV e de `paidTickets` no resumo. **Pós-entrega (2026-12-24, cópia somente-leitura do `.local-db` via PGlite): divergência = 0** - SQL do Backend (`getReportSeries`) x Q-CANON-1 célula a célula em 13 dias (2026-12-12 +13d) x 6 colunas (totais 431/861 pagos, 375/750 retirados, 2.716.000 centavos) e resumo x Q-CANON-3 em `all` (431/861), `week` (256/512, R$ 16.540,00) e `today` (0/0); CSV conferido por código: header canônico e ordem `data,receita,paidOrders,paidTickets,checkedInOrders,checkedInTickets` = header. Limite: painel autenticado via HTTP não foi exercitado (exige sessão admin/servidor); a UI final depende dos cards do Frontend (§3B) - reconciliar a tela quando ela entregar.
 
 ### 11.8 Validação executada (somente leitura, cópia local do `.local-db` via PGlite, 2026-12-24 ~16:53 SP)
 

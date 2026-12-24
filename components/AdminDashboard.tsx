@@ -46,6 +46,8 @@ interface DailyReport {
   days: number;
   revenueCents: number;
   paidOrders: number;
+  paidTickets: number;
+  checkedInOrders: number;
   checkedInTickets: number;
 }
 
@@ -148,7 +150,7 @@ export default function AdminDashboard() {
   const [seatCols, setSeatCols] = useState(10);
   const [includePcd, setIncludePcd] = useState(true);
   const [kpiPeriod, setKpiPeriod] = useState<KpiPeriod>('all');
-  const [kpiSummary, setKpiSummary] = useState<{ sessionsOpen: number; waitingOrders: number; paidOrders: number; revenueCents: number } | null>(null);
+  const [kpiSummary, setKpiSummary] = useState<{ sessionsOpen: number; waitingOrders: number; paidOrders: number; paidTickets: number; revenueCents: number } | null>(null);
   const [dailyReport, setDailyReport] = useState<DailyReport | null>(null);
   const [reportDays, setReportDays] = useState(1);
   const [resetEmail, setResetEmail] = useState('');
@@ -351,7 +353,7 @@ export default function AdminDashboard() {
 
   const loadSummary = useCallback(async () => {
     try {
-      setKpiSummary(await apiJson<{ sessionsOpen: number; waitingOrders: number; paidOrders: number; revenueCents: number }>(
+      setKpiSummary(await apiJson<{ sessionsOpen: number; waitingOrders: number; paidOrders: number; paidTickets: number; revenueCents: number }>(
         '/api/admin/resumo?periodo=' + kpiPeriod,
       ));
     } catch (reason) {
@@ -779,7 +781,10 @@ export default function AdminDashboard() {
           <strong>{dailyReport.days === 1 ? 'Hoje' : 'Últimos ' + dailyReport.days + ' dias'} · {dailyReport.date}</strong>
           <span>{dailyReport.revenueCents.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })} em receita</span>
           <span>{dailyReport.paidOrders} pedidos pagos</span>
+          <span>{dailyReport.paidTickets} ingressos pagos</span>
+          <span>{dailyReport.checkedInOrders} pedidos retirados</span>
           <span>{dailyReport.checkedInTickets} ingressos retirados</span>
+          <p className="muted">Pedido = compra de 1 a 10 assentos; ingresso = cada assento; retirado = check-in do pedido inteiro.</p>
           <a className="link-button" href={'/api/admin/relatorio?format=csv&dias=' + reportDays}>Exportar CSV</a>
         </div>
       )}
@@ -788,6 +793,7 @@ export default function AdminDashboard() {
         <div className="kpi"><strong>{kpiSummary?.sessionsOpen ?? '…'}</strong><span>Sessões com vendas abertas</span></div>
         <div className="kpi"><strong>{kpiSummary?.waitingOrders ?? '…'}</strong><span>Pedidos aguardando pagamento</span></div>
         <div className="kpi"><strong>{kpiSummary?.paidOrders ?? '…'}</strong><span>Pedidos pagos</span></div>
+        <div className="kpi"><strong>{kpiSummary?.paidTickets ?? '…'}</strong><span>Ingressos pagos</span></div>
         <div className="kpi"><strong>{kpiSummary ? money(kpiSummary.revenueCents) : '…'}</strong><span>Recebido na bilheteria</span></div>
       </div>
 
@@ -1015,7 +1021,7 @@ export default function AdminDashboard() {
                     <p>{order.title} · {localDateTime(order.startsAt)}</p>
                     <p>Código {order.id} · Expira {localDateTime(order.expiresAt)}</p>
                     {order.paidAt && <p>Pago em {localDateTime(order.paidAt)}</p>}
-                    {order.checkedInAt && <p>Pedido retirado em {localDateTime(order.checkedInAt)}</p>}
+                    {order.checkedInAt && <p>Pedido retirado em {localDateTime(order.checkedInAt)} ({order.items.length} {order.items.length === 1 ? 'ingresso' : 'ingressos'})</p>}
                   </div>
                   <span className="pill">{order.checkedInAt ? 'PEDIDO RETIRADO' : order.status === 'paid' ? 'PAGO' : 'AGUARDANDO'}</span>
                 </div>
@@ -1024,7 +1030,7 @@ export default function AdminDashboard() {
                 {order.status === 'paid' && !order.checkedInAt && (
                   <div className="admin-actions">
                     <button className="btn" onClick={() => void settle(order, 'check-in')} disabled={busy}>
-                      Retirar ingresso (check-in)
+                      Retirar pedido (check-in)
                     </button>
                   </div>
                 )}

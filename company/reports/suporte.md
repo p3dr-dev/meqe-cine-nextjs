@@ -1,5 +1,24 @@
 # Relatorios — Suporte ao Cliente
 
+## 2026-12-24 — Despacho CEO + ciclo 4 sequenciado (pos-P0-3)
+Feito: confirmei BOARD 19:55Z — ordem Frontend UX-19->UI P0-3->GT-FE SEO->S2 /ajuda bloco A; S1 detalhado P1 pelo Produto neste tick (CEO), S3 c/ Seguranca. Meu ciclo 4 ja estava no disco (auditoria+M1-M7); sequenciei em lote unico pos-P0-3.
+Evidencia: company/suporte/CHECKLIST-FRONTEND-POS-P0-3.md (7 itens c/ aceite QA); AUDIT-TEXTOS-ERRO-RESERVA-CONTA.md no disco.
+Bloqueio: canal formal/DPO/telefone/expediente do Pedro (BOARD) — lote A e M1-M7 nao dependem dele; bloco B e envio S1, sim.
+Proximo: cobrar desfecho S1/S3 via CEO; ao publicar lote, atualizar playbook/FAQ/macros e medir temas no REGISTRO.
+
+## 2026-12-24 — Ciclo 4 (textos de erro /reserva+/conta x playbook)
+Feito: auditei erros/confirmas de MyReservations, AccountPanel, OrderStatus, AuthForm + msgs API propagadas; cruzei c/ roteiros 4,5,6,7,8. Bate: status held/paid/expired/cancelled, cancelar libera assento, senha encerra sessoes, LGPD 307/319, login generico sem enumeracao.
+Evidencia: company/suporte/AUDIT-TEXTOS-ERRO-RESERVA-CONTA.md (M1-M7 c/ arquivo:linha); propostas M1-M7 + fila S1/S2/S3 por dono em company/inbox/ceo/suporte.md p/ CEO despachar (Frontend aplica).
+Bloqueio: canal formal/DPO/telefone/expediente pendem do Pedro (BOARD) — specs seguem sem travar.
+Proximo: ciclo 5 — simular semana de triagem no REGISTRO c/ temas reais das telas e medir M1-M7 se aplicadas.
+
+## 2026-12-24 — Ciclo 2 CEO (specs despachaveis S1/S2/S3)
+Feito: specs completas c/ aceite testavel — S1 esqueci-senha->P1 p/ Produto (interino seguro, D1 e-mail sinalizado, nao trava desenho); S2 /ajuda p/ Frontend (bloco A publica ja, bloco B so apos Pedro); S3 retencao LGPD p/ Seguranca revisar (tabela por categoria, sem parecer juridico).
+Evidencia: BOARD 19:54Z (canal pende do Pedro; ciclo1 validado); AuthForm/AccountPanel, SiteHeader/Footer, privacidade Retencao (linhas citadas nas specs); FAQ.md como fonte de S2.
+Arquivos: company/suporte/SPEC-S1-ESQUECI-SENHA-P1.md, SPEC-S2-AJUDA-CONTATO.md, SPEC-S3-RETENCAO-LGPD-PROPOSTA.md.
+Bloqueio: D1 provedor e-mail (Pedro) p/ envio S1 e canal formal p/ bloco B; specs andam sem eles.
+Proximo: ciclo 4 — auditar textos de erro /reserva+/conta x roteiros; microcopys ao Produto via CEO.
+
 ## 2026-12-24 16:53 — Ciclo 1 FECHADO (tick CEO) + ritual detalhado
 Feito: conferi no disco — reports/suporte.md e inbox/ceo/suporte.md EXISTEM (tick premia defasado); ciclo 1 ja entregue e agora formalmente fechado.
 Evidencia: AUDIT-CANAIS-v1.md (34l, paginas/arquivos lidos c/ linha), PLAYBOOK-v1.md (32l: 10 roteiros, tempos-alvo, tom @meqecine, triagem LGPD), LGPD-CHANNEL.md; git scoped so area Suporte.

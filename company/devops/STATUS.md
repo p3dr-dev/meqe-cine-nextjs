@@ -11,6 +11,8 @@ Evidência: leitura direta do ambiente (Get-NetTCPConnection, Get-CimInstance, I
 - Health: contrato A do CTO (`company/architecture/CONTRACTS.md`) segue **pendente do Backend** - `app/api/` sem rota `health` em 24/12; `ops-status.mjs` já consome o contrato (200/503/404). Cobrança formal em `company/inbox/ceo/devops.md`.
 - Git: §1 de 23/12 está superado - existe baseline `6afcd1c` (BOARD 23/12); nenhum checkpoint novo sem suíte verde + validação do CTO.
 - Deploy segue **LOCAL** (credenciais Vercel pendentes do fundador Pedro); checklist em `docs/DEPLOY.md` atualizado.
+- Health (24/12 16:54, superando o item acima): rota do contrato A **entregue pelo Backend** às 16:53 e verificada por DevOps em app efêmero na :3101 com cópia isolada do banco - `200 {status ok, db ok, time}` + `Cache-Control: no-store` na 1ª sondagem; :3000 externa segue fora (sondagem ao vivo pendente dela; `ops-status` já cobre). Backup mais novo: `meqe-cine-2026-12-24T19-54-28.json` (3.062.555 bytes, SHA256 no relatório).
+- Observabilidade/loops de saúde (24/12 16:55): `scripts/ops-status.mjs --json` (mesmos checks em JSON para loops/alertas; modo texto inalterado) e `scripts/health-check-ephemeral.mjs` permanente (contrato A em :3101 com cópia isolada, auto-limpeza, `RESULT_JSON`) - ambos verificados nos ciclos; agendamento segue proibido sem ordem escrita do CEO.
 
 ## 1. Resumo executivo
 

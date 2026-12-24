@@ -9,11 +9,15 @@ import { join, resolve } from 'node:path';
 
 const root = resolve(import.meta.dirname, '..');
 const lines = [];
+const checks = [];
+const jsonMode = process.argv.includes('--json');
 let failures = 0;
 const report = (level, name, detail) => {
   if (level === 'FAIL') failures += 1;
   lines.push(level.padEnd(4) + ' ' + name.padEnd(26) + ' ' + detail);
+  checks.push({ level, name, detail });
 };
+const startedAt = new Date().toISOString();
 
 const tcpCheck = (port) =>
   new Promise((done) => {
@@ -43,8 +47,10 @@ const httpCheck = (url) =>
     req.end();
   });
 
-console.log('Meqe Cine - status operacional (' + new Date().toISOString() + ')');
-console.log('');
+if (!jsonMode) {
+  console.log('Meqe Cine - status operacional (' + startedAt + ')');
+  console.log('');
+}
 
 const dbUp = await tcpCheck(54328);
 report(dbUp ? 'OK' : 'FAIL', 'banco PGlite :54328', dbUp ? 'escutando' : 'fora do ar (npm run dev)');
@@ -107,7 +113,11 @@ const disk = await statfs(root);
 const freeGb = (Number(disk.bfree) * Number(disk.bsize)) / 1024 ** 3;
 report(freeGb < 1 ? 'FAIL' : freeGb < 5 ? 'WARN' : 'OK', 'disco livre', freeGb.toFixed(1) + ' GB');
 
-console.log(lines.join('\n'));
-console.log('');
-console.log(failures ? failures + ' verificação(ões) em FAIL.' : 'Tudo OK.');
+if (jsonMode) {
+  console.log(JSON.stringify({ generatedAt: startedAt, failures, checks }, null, 2));
+} else {
+  console.log(lines.join('\n'));
+  console.log('');
+  console.log(failures ? failures + ' verificação(ões) em FAIL.' : 'Tudo OK.');
+}
 process.exitCode = failures ? 1 : 0;

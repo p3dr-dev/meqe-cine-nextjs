@@ -29,3 +29,6 @@ Dono do ritual: Financeiro. Dono das definicoes: Dados. Correcoes de sistema: Ba
 ## 4. Bloqueios conhecidos para o fechamento perfeito
 - R1 CSV nao e livro-caixa; R2 retirados conta pedidos; R5 meia sem prova persistida; R6 expiracao preguicosa; R9 total x itens sem CHECK; R13 bilheteria sem autor. Todos ja mapeados pelo Dados; correcoes sao do Backend/CTO via CEO.
 - Sem custos (aluguel, folha, distribuicao, impostos) o fechamento e de receita bruta, nao de lucro. Pedir planilha de custos ao CEO/Pedro.
+
+## 5. Template operacional (ciclo 2, compartilhado com Dados)
+Use fechamento-template.md + fechamento-template.csv (uma linha por semana seg-dom, centavos). Alinhado ao METRICS do Dados atualizado 2026-12-24 16:54 (secao 11/Q-CANON): divergencia esperada pre-P0-3 nos retirados = -375 no benchmark QA (375 pedidos vs 750 ingressos canonicos); meta zero apos Backend expor os campos canonicos.

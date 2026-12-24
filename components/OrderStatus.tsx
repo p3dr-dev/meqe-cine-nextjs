@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { rememberOrder } from '@/lib/shared/saved-orders';
 
 interface PublicOrder {
@@ -32,13 +32,15 @@ export default function OrderStatus({ id }: { id: string }) {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
   const [copied, setCopied] = useState(false);
+  const copyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   async function copyCode() {
     if (!order) return;
     try {
       await navigator.clipboard.writeText(order.id);
       setCopied(true);
-      setTimeout(() => setCopied(false), 2_000);
+      if (copyTimer.current) clearTimeout(copyTimer.current);
+      copyTimer.current = setTimeout(() => setCopied(false), 2_000);
     } catch {
       // Sem permissão de área de transferência: o código continua visível na tela.
     }
@@ -74,6 +76,10 @@ export default function OrderStatus({ id }: { id: string }) {
     }
   }, [id]);
 
+  useEffect(() => () => {
+    if (copyTimer.current) clearTimeout(copyTimer.current);
+  }, []);
+
   if (loading && !order) return <div className="panel" role="status">Carregando a reserva…</div>;
   if (error && !order) return (
     <div className="panel">
@@ -103,6 +109,7 @@ export default function OrderStatus({ id }: { id: string }) {
         <button type="button" className="link-button" onClick={() => void copyCode()}>
           {copied ? 'copiado!' : 'copiar'}
         </button>
+        <span className="sr-only" role="status" aria-live="polite">{copied ? 'Código da reserva copiado' : ''}</span>
       </p>
       <p>{state.message}</p>
       <div className="ticket-list">

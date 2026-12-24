@@ -2,12 +2,33 @@
 
 Pré-requisito comum: **E-00 - instrumentação (G-01)**. Sem eventos, nenhum experimento abaixo é mensurável; só existe baseline de banco (pedidos criados/pagos/expirados/cancelados), que cobre a etapa final do funil.
 
-## Status (2026-12-24T19:53Z, ciclo 1 da recontratação)
+## Status por ticket (atualizado 2026-12-24T19:56Z)
 
-- **E-00/G-01 destravado:** medição first-party aprovada pelo CEO em 2026-12-23 (docs/growth/EVENT-CONTRACT.md); tickets GT-BE-01 (Backend), GT-FE-07 (Frontend), GT-DA-01/02 (Dados) em company/inbox/ceo/growth.md.
-- **SEO P0:** GT-FE-01..06 (G-02..G-07) despachados ao CEO; reauditoria estática confirma todos abertos no código (sitemap 4 URLs/lastmod=now, robots sem Sitemap:, /admin sem metadata, título de sessão fixo, Event da home sem offers/image, MovieTheater sem telefone). Pendente: HTML servido no servidor isolado da QA (3102+) - comandos em docs/growth/SEO-REVIEW-CHECKLIST.md.
-- **Baseline:** só iniciar E-01..E-03 após 7 dias de funil com GT-FE-07 no ar (GT-DA-02).
-- **Bloqueios externos (Pedro):** horário oficial (G-06 completo), GSC/Bing/GBP (métrica primária orgânica de E-02).
+Despacho CEO (ACK): áreas donas acionadas - Backend após P0-3; Frontend após tsc verde; Dados/QA reconciliação. Cobrança ao Frontend ticket a ticket: docs/growth/GT-FE-ACCEPTANCE-CHECKLIST.md. Coluna Código = sonda em 2026-12-24T19:56Z.
+
+| Ticket | Dono | Estado (quem pegou/precisa) | Código | Precisa |
+|---|---|---|---|---|
+| GT-FE-06 /admin noindex | Frontend | Despachado (ACK CEO); inbox do dono sem GT na sonda; 1º da fila FE (após tsc verde) | PENDENTE | Frontend (XS) |
+| GT-FE-01 G-02 links SSR | Frontend | Despachado (ACK CEO); inbox do dono sem GT na sonda; fila FE | PENDENTE | Frontend |
+| GT-FE-02 G-03 metadata | Frontend | Despachado (ACK CEO); inbox do dono sem GT na sonda; fila FE | PENDENTE (title fixo) | Frontend |
+| GT-FE-03 G-04 sitemap+robots | Frontend | Despachado (ACK CEO); inbox do dono sem GT na sonda; fila FE | PENDENTE | Frontend |
+| GT-FE-04 G-05 Event offers/image | Frontend | Despachado (ACK CEO); inbox do dono sem GT na sonda; fila FE | PENDENTE (confirmar image no HTML) | Frontend |
+| GT-FE-05 G-06 MovieTheater parcial | Frontend | Despachado (ACK CEO); inbox do dono sem GT na sonda; fila FE | PENDENTE | Frontend; openingHours: Pedro |
+| GT-FE-07 G-01 cliente track.ts | Frontend | Despachado (ACK CEO); inbox do dono sem GT na sonda; paralelo GT-BE-01 | PENDENTE | Frontend |
+| GT-BE-01 POST /api/eventos | Backend | Despachado (ACK CEO); inbox do dono sem GT na sonda; após P0-3 | PENDENTE | Backend após P0-3 |
+| GT-DA-01 funil/reconciliação | Dados | Despachado (ACK CEO); inbox do dono sem GT na sonda; reconciliação | PENDENTE | Dados (endpoint depende GT-BE-01) |
+| GT-DA-02 baseline 7d | Dados | Aguardando GT-BE-01+GT-FE-07 | — | Dados (ver definição E-00 abaixo) |
+| GT-QA-01 regressão | QA | Despachado (ACK CEO); inbox do dono sem GT na sonda; ambiente 3102+ dela | sonda: fora (status=0) | QA sustentar env estável |
+| GT-SEC-01 revisão PII | Segurança | Despachado (ACK CEO) | — | Segurança pré-deploy |
+
+## Baseline E-00 (definida em 2026-12-24T19:56Z)
+- **Gate:** só mede quando POST /api/eventos (GT-BE-01) E o cliente (GT-FE-07) estiverem no ar - sem endpoint, E-00 não existe e nenhum experimento é mensurável.
+- **Nível A — validação técnica (QA, banco de teste):** E2E de compra gera checkout_submit+reservation_created; reconciliação reservation_created x cinema_orders <=5% no banco de teste; varredura de PII = 0. Prova a instrumentação; NÃO é baseline comportamental.
+- **Nível B — baseline comportamental (tráfego real, pós-deploy):** 7 dias consecutivos publicados por Dados (GT-DA-02): por dia - page_view(home), screening_click, seats_continue, tickets_continue, checkout_submit, reservation_created; orders held/paid/expired/cancelled; sessões mais visitadas; diff de reconciliação. Células <5 suprimidas; dados de teste/QA fora (filtrar is_test quando existir).
+- **Uso:** E-01..E-03 só começam após o Nível B; antes disso, só leading metrics técnicos/SEO (SERVER/logs/SEARCH - GSC depende do Pedro).
+- **Externo (Pedro):** GSC/Bing/GBP e horário oficial - registrados, não travam GT-FE/GT-BE/GT-DA.
+- **Sonda QA em 2026-12-24T19:56Z:** fora (status=0) (mudou vs ciclo 2: false).
+
 ## Regras
 
 - Métrica primária sempre ligada a receita ou retenção; leading metrics só para decisão rápida.

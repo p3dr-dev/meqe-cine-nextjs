@@ -151,7 +151,7 @@ try {
     celebrationText.replace(/\n/g, ' | ').slice(0, 120),
   );
   await page.waitForURL(/\/reserva\/[0-9a-f-]{36}$/, { timeout: 20000 });
-  await page.getByText('Pré-reserva criada').waitFor({ timeout: 15000 });
+  await page.getByText('Pré-reserva criada').first().waitFor({ timeout: 15000 });
   const createdId = page.url().split('/').pop();
   check('Checkout cria a pré-reserva e abre o comprovante', !!createdId, page.url());
 
@@ -191,7 +191,7 @@ try {
   // "Abrir" do cartão salvo no aparelho leva ao comprovante (último cartão: a lista vem depois da conta).
   await page.locator('.ticket-card', { hasText: alvo.title }).last().getByRole('link', { name: 'Abrir' }).click();
   await page.waitForURL('**/reserva/' + createdId, { timeout: 15000 });
-  await page.getByText('Pré-reserva criada').waitFor({ timeout: 15000 });
+  await page.getByText('Pré-reserva criada').first().waitFor({ timeout: 15000 });
   check('Abrir da lista salva abre o comprovante', true, page.url());
   await page.goto(BASE + '/reserva', { waitUntil: 'load' });
 
@@ -205,7 +205,7 @@ try {
   await lookup.fill(createdId);
   await page.locator('.reserve-lookup button').click();
   await page.waitForURL('**/reserva/' + createdId, { timeout: 15000 });
-  await page.getByText('Pré-reserva criada').waitFor({ timeout: 15000 });
+  await page.getByText('Pré-reserva criada').first().waitFor({ timeout: 15000 });
   check('Consulta por código válido abre o comprovante', page.url().endsWith('/reserva/' + createdId), page.url());
   await page.goto(BASE + '/reserva', { waitUntil: 'load' });
   await page.locator('.reserve-lookup input').fill(BASE + '/reserva/' + createdId);
@@ -1000,7 +1000,7 @@ try {
       await heldCard.waitFor({ timeout: 15000 });
       await heldCard.getByRole('link', { name: 'Abrir comprovante' }).click();
       await page.waitForURL('**/reserva/' + heldOrder.id, { timeout: 15000 });
-      await page.getByText('Pré-reserva criada').waitFor({ timeout: 15000 });
+      await page.getByText('Pré-reserva criada').first().waitFor({ timeout: 15000 });
       check('Comprovante de pré-reserva ativa', true, page.url());
       await page.goto(BASE + '/admin', { waitUntil: 'load' });
       await page.locator('#admin-orders').waitFor({ timeout: 20000 });
@@ -1418,7 +1418,7 @@ try {
     await page.check('.consent-label input[type=checkbox]');
     await page.getByRole('button', { name: /Reservar por 15 minutos/ }).click();
     await page.waitForURL(/\/reserva\/[0-9a-f-]{36}$/, { timeout: 20000 });
-    await page.getByText('Pré-reserva criada').waitFor({ timeout: 15000 });
+    await page.getByText('Pré-reserva criada').first().waitFor({ timeout: 15000 });
     const receiptText = await page.locator('.panel').first().innerText();
     check(
       'Compra completa pela UI chega ao comprovante',
@@ -1693,7 +1693,7 @@ try {
     if (!halfNavigated) halfNavigated = await submitHalf();
     const halfError = halfNavigated ? '' : await page.locator('p.error[role=alert]').first().innerText().catch(() => '');
     if (halfNavigated) {
-      await page.getByText('Pré-reserva criada').waitFor({ timeout: 15000 });
+      await page.getByText('Pré-reserva criada').first().waitFor({ timeout: 15000 });
       const receipt = await page.locator('.panel').first().innerText();
       halfCheckout = { meiaCard, totalMeia, receipt };
     } else {

@@ -50,3 +50,22 @@ UX-01 é falha da spec original (snippet "Depois" omitiu display/raio/margem) ap
 - [ ] Frontend aplica o fix de 1 linha em UX-01 (via CEO).
 - [ ] Check endurecido volta a 13/13 PASS.
 - [ ] Medições 360/768/1280 anexadas pelo Frontend/QA — revisão visual final da UX só fecha com elas.
+
+## Encerramento do CSS — 2026-12-24 16:54
+
+O delta nº 1 foi **aplicado pelo Frontend**: `.legend .dot` atual = `{width:12px;height:12px;display:inline-block;border-radius:3px;margin-right:6px;border:1px solid transparent}`. Re-rodei `node company/design/check-sprint-a.mjs` (script endurecido) → **13/13 PASS, exit 0**. **Sprint A (CSS) aprovado e fechado.** Resta apenas a medição visual 360/768/1280 do checklist acima, a executar pelo Frontend/QA; a revisão visual final fecha com essas evidências. Ver `sprint-a-patch-corrigido.md`.
+
+## Aprovação formal do Sprint A — 2026-12-24 16:55 (tick do CEO)
+
+**Veredito: APROVADO** (escopo: CSS e aceite executável). Re-rodei `node company/design/check-sprint-a.mjs` (endurecido) → **13/13 PASS, exit 0** e conferi cada delta no `app/globals.css` real:
+
+| ID | Esperado (patch corrigido) | CSS real conferido | Status |
+|---|---|---|---|
+| UX-01 | `.legend .dot` 12px + `display:inline-block;border-radius:3px;margin-right:6px`; cores livre/selecionado/ocupado | idêntico, com `#1b3a27/#52765b`, `#c7232e/#ffb3a7`, `#573934/#a06b62` | ✓ |
+| UX-02 | foco global + `main:focus{outline:none}` | idêntico | ✓ |
+| UX-03 | scrim `:after` + z-index + brand `10px;color:#fff;opacity:1` | idêntico | ✓ |
+| UX-04 | `.session-seats{11px;opacity:1}` | idêntico | ✓ |
+| UX-05 | `:root{color-scheme:dark}` único + 16px mobile | mesclado no `:root` existente; regra de 16px exata | ✓ |
+| UX-06 | `.pill` visível ≤520px (substituindo `display:none`) | `inline-flex` 10px no 1º bloco @520 | ✓ |
+
+**Defeitos de CSS: nenhum.** Limite deste veredito: ele **não** cobre a medição visual 360/768/1280 (sprint-a-visual-checklist.md, pendente de execução pelo Frontend/QA) — a revisão visual final fecha quando essas evidências chegarem.

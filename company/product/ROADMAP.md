@@ -88,7 +88,7 @@ Este arquivo é a fila priorizada de produto. O BOARD define o norte, o CEO apro
 - Testes em sandbox: pago, expirado, estorno, webhook repetido, webhook inválido e valor divergente.
 - Segurança revisa segredo, assinatura, replay e logs; nenhum dado de cartão em log.
 **Métrica:** participação online nos pedidos pagos; conversão pré-reserva → pago; receita/semana.
-**Áreas:** Produto, Backend, Segurança, Frontend, QA. Decisão de provedor: Fundador/CEO.
+**Áreas:** Produto, Backend, Segurança, Frontend, QA, Financeiro (gateways/conciliação). Spec detalhada em company/product/specs/P1-1-pagamento-online.md. Decisão de provedor e credenciais: Fundador/CEO - bloqueia a implementação, não a spec.
 
 ### P1-2 · Comunicação transacional + recuperação de senha
 **Problema:** não há envio de e-mail/WhatsApp (nenhuma dependência de e-mail no projeto) e o cliente que esquece a senha depende da equipe: a única redefinição é pelo admin. O e-mail do cadastro nunca é verificado.
@@ -200,3 +200,4 @@ P0-3 (em implementação: Backend → Frontend → QA/Dados) em paralelo às fat
 ## Registro de priorização
 - 2026-12-23: ciclo 1. P0 definido como medir o funil e corrigir a janela de hold; pagamento online em P1 por depender de decisão de provedor.
 - 2026-12-24: ciclo 1 da nova gestão. CEO adota a interpretação de P0-2 (teto de starts_at-2h só para renovação; criação mantém margem de 15 min); P0-3 entra na fila como item de confiança dos relatórios, com tarefas Backend/Frontend/QA/Dados na seção 8 da spec; P1-8 ganha spec detalhada com CA-1 a CA-12.
+- 2026-12-24 (continuação CEO): próxima spec da ordem de ataque detalhada - P1-1 pagamento online, com gates de decisão de provedor (Fundador/CEO), meia online (Financeiro/Segurança) e cancelamento/estorno (Financeiro). Backend já entregou a API de P0-3 e Dados reconciliou com divergência zero; faltam os cards do Frontend.

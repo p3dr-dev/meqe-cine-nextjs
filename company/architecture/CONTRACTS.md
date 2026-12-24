@@ -5,14 +5,14 @@
 
 ## A. Health check - GET /api/health (DevOps/SRE <-> Backend)
 
-**Pedido:** DevOps precisa de um endpoint leve para monitoramento. **Proposto (NÃO implementado até 24/12/2026 — verificado: `app/api/health/route.ts` inexistente):**
+**Pedido:** DevOps precisa de um endpoint leve para monitoramento. **Implementado pelo Backend em 24/12/2026 (revisto pelo CTO no ciclo 2): rota `app/api/health/route.ts` + payload puro em `lib/shared/health.ts`:**
 
 - Sem autenticação, `Cache-Control: no-store`, sem dados pessoais, sem detalhes internos.
 - Sucesso: `200` `{ "status": "ok", "db": "ok", "time": "<ISO-8601>" }`
 - Banco indisponível: `503` `{ "status": "degraded", "db": "down", "time": "<ISO-8601>" }`
 - Implementação: `SELECT 1` no pool com timeout curto; nunca expor URL do banco, versão ou stack.
-- Consumidor previsto: `scripts/ops-status.mjs` (DevOps) — hoje NÃO consome este endpoint: usa TCP 54328/3000 + HTTP GET / (verificado 24/12).
-- Dono da implementação: Backend. Prazo sugerido: próximo ciclo (pendente desde 23/12).
+- Consumidor previsto: `scripts/ops-status.mjs` (DevOps) — ainda NÃO consome este endpoint: usa TCP 54328/3000 + HTTP GET /; apontar a sonda HTTP p/ GET /api/health é ação do DevOps (prova HTTP ao vivo pendente, app externo fora do ar).
+- Dono da implementação: Backend (entregue 24/12; build:local EXIT=0 com rota dinamica; shapes 200/503 cobertos por teste unitario do payload).
 
 ## B. Métricas financeiras - fonte única (Dados <-> Backend)
 
@@ -29,7 +29,7 @@
 - Todas as respostas `Cache-Control: no-store`; corpo JSON com limite; rotas mutantes exigem same-origin.
 - Admin: `requireAdmin` sempre; público: nunca retornar comprador completo (nome completo é o máximo já aceito hoje).
 - Novas rotas entram no e2e e no relatório com shape documentado.
-- Revalidação CTO 24/12/2026: 29 rotas `route.ts`; 100% das mutantes com `assertSameOrigin`; 100% das `/api/admin/*` (incl. GETs) com `requireAdmin`/`verifyAdminToken`.
+- Revalidação CTO 24/12/2026: 30 rotas `route.ts` (incl. GET /api/health sem auth — Contrato A); 100% das mutantes com `assertSameOrigin`; 100% das `/api/admin/*` (incl. GETs) com `requireAdmin`/`verifyAdminToken`.
 
 ## D. Tipos compartilhados (Frontend <-> Backend)
 

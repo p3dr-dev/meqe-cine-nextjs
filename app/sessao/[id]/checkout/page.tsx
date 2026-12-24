@@ -33,7 +33,7 @@ export default async function CheckoutPage({ params }: { params: Promise<{ id: s
           <div className="steps">
             <span className="step">1 · Assentos ✓</span>
             <span className="step">2 · Tipo de ingresso ✓</span>
-            <span className="step active">3 · Bilheteria</span>
+            <span className="step active" aria-current="step">3 · Bilheteria</span>
           </div>
         </div>
         <Suspense fallback={<div className="panel">Carregando resumo…</div>}>
