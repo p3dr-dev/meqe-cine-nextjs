@@ -92,7 +92,7 @@ if (apiBase) {
 }
 await db.close();
 const aceite = diffs.length === 0;
-console.log('RECON_RESULT janela=' + dia + '+13d-placeholder'.replace('+13d-placeholder', '+' + dias + 'd SP') + ' serie_dias=' + canonRows.length + ' api_http=' + apiChecked);
+console.log('RECON_RESULT janela=' + dia + '+' + dias + 'd SP serie_dias=' + canonRows.length + ' api_http=' + apiChecked);
 console.log('RECON_TOTAIS pedidos_pagos=' + agg.pedidos_pagos + ' ingressos_pagos=' + agg.ingressos_pagos + ' pedidos_retirados=' + agg.pedidos_retirados + ' ingressos_retirados=' + agg.ingressos_retirados + ' receita_centavos=' + agg.receita_centavos);
 console.log('RECON_INTEGRIDADE pagos_sem_itens=' + integ.pagos_sem_itens + ' pagos_total_diverge_itens=' + integ.pagos_total_diverge_itens + ' retirados_nao_pagos=' + integ.retirados_nao_pagos);
 diffs.slice(0, 50).forEach((d) => console.log('DIVERGENCIA ' + d));

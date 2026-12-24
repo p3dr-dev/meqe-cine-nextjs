@@ -6,6 +6,7 @@
 - **Ids:** $ids=(Invoke-RestMethod "$B/api/sessoes").screenings | Select-Object -First 2 -ExpandProperty id
 - **Formato de entrega por ticket:** causa/arquivos do diff + comandos abaixo com saída colada + data/porta. Growth emite OK/NOK em company/growth/REVIEWS.md; NOK devolve só o ticket.
 - **Ordem de cobrança:** GT-FE-06 -> GT-FE-03 -> GT-FE-02 -> GT-FE-01 -> GT-FE-04 -> GT-FE-05 (parcial) -> GT-FE-07.
+- **Sequência CEO (2026-12-24T19:56Z):** Frontend entrega a UI do P0-3 antes dos GT-FE de SEO - cobrar GT-FE só após essa entrega; Backend GT-BE-01 liberado após Dados zerar. Reauditoria só após GT-FE entrar.
 - **Estado na criação (2026-12-24T19:56Z):** todos PENDENTE no código ({"fe06":false,"fe03":false,"fe01":false,"fe02fixo":true,"fe04offersHome":false,"fe05theater":false,"fe05footerPhone":false,"fe07track":false,"be01":false,"da01":false}); sonda QA: fora (status=0).
 
 ## GT-FE-06 (G-07) - /admin noindex [XS, cobrar primeiro]

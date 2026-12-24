@@ -1,4 +1,11 @@
 # Growth/SEO - Relatório de ciclos
+## 2026-12-24T19:56Z - Ciclo sequência CEO: EXPERIMENTS por ticket (FE pós-P0-3 UI; BE-01 pós-Dados-zero) + checklist conferido
+- Feito: EXPERIMENTS.md atualizado com a ordem do CEO (GT-FE* na fila do Frontend após UI P0-3; GT-BE-01 liberado após Dados zerar; reauditoria suspensa até GT-FE entrar); checklist GT-FE-01..07 conferido e com nota de sequência (comandos+critérios prontos p/ cobrar). Reauditoria NÃO executada neste ciclo, por ordem. Zero código.
+- Evidência: GT-FE no código 1/7 ({"fe06":true,"fe03":false,"fe01":false,"fe02titleFixo":true,"fe04":false,"fe05":false,"fe07":false,"be01":false,"da01":false}); grep eventos=0; UI P0-3 (paidTickets/RETIRADO) hits=0; Dados reconciliação zero=true; inboxes c/GT FE=false BE=false DA=false QA=false; checklist presente=true.
+- Arquivos: company/growth/EXPERIMENTS.md, docs/growth/GT-FE-ACCEPTANCE-CHECKLIST.md (sequencing note added), company/reports/growth.md, company/inbox/ceo/growth.md (nota).
+- Bloqueio: sequência das áreas (FE: UI P0-3 primeiro; BE-01: condicionado a Dados zerar = true); GSC/GBP/openingHours com Pedro (registrado).
+- Próximo: ao término da UI P0-3, cobrar GT-FE-06->03->02->01->04->05->07 pelo checklist; reauditar no HTML servido só após GT-FE entrar (QA 3102+).
+
 ## 2026-12-24T19:56Z - Ciclo 3 (CEO): checklist de aceite GT-FE-01..07 + baseline E-00 definida + EXPERIMENTS por ticket
 - Feito: criado docs/growth/GT-FE-ACCEPTANCE-CHECKLIST.md (comando de verificação, critério passa/falha e evidência exigida por ticket FE, ordem FE-06->03->02->01->04->05->07 + regressões); baseline E-00 definida em 2 níveis (A validação técnica QA / B comportamental 7d real - só medir com /api/eventos+GT-FE-07 no ar); EXPERIMENTS.md atualizado por ticket. Zero código.
 - Evidência: código FE-06=PENDENTE FE-03=PENDENTE FE-01=PENDENTE FE-02fixo=true FE-07=PENDENTE BE-01=PENDENTE DA-01=PENDENTE grepEventos=0; inboxes c/GT FE=false BE=false DA=false QA=false; sonda QA: fora (status=0).

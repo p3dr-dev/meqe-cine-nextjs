@@ -1,5 +1,11 @@
 # Relatorios — Suporte ao Cliente
 
+## 2026-12-24 — Handoff S2: pacote unico Frontend (pos-GT-FE)
+Feito: consolidei SPEC-S2 bloco A + M1-M7 + aceite + handoff de volta num pacote despachavel unico; propostas datadas 2026-12-24 com dono/alvo/texto verbatim.
+Evidencia: company/suporte/PACOTE-S2-M1-M7-FRONTEND.md; BOARD 19:55Z ordem ...->GT-FE SEO->S2; fontes SPEC-S2/FAQ/AUDIT-TEXTOS/CHECKLIST conferidas no disco.
+Bloqueio: bloco B (tel/e-mail/expediente) e envio S1 pendem do Pedro — pacote publica sem eles. S1 c/ Produto e S3 c/ Seguranca, retorno so via CEO.
+Proximo: ao publicar, atualizar playbook/FAQ/macros e medir temas no REGISTRO.
+
 ## 2026-12-24 — Despacho CEO + ciclo 4 sequenciado (pos-P0-3)
 Feito: confirmei BOARD 19:55Z — ordem Frontend UX-19->UI P0-3->GT-FE SEO->S2 /ajuda bloco A; S1 detalhado P1 pelo Produto neste tick (CEO), S3 c/ Seguranca. Meu ciclo 4 ja estava no disco (auditoria+M1-M7); sequenciei em lote unico pos-P0-3.
 Evidencia: company/suporte/CHECKLIST-FRONTEND-POS-P0-3.md (7 itens c/ aceite QA); AUDIT-TEXTOS-ERRO-RESERVA-CONTA.md no disco.

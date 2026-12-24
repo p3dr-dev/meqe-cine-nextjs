@@ -1,5 +1,14 @@
 # Relatório - Head de DevOps/SRE
 
+## [2026-12-24 16:56] DevOps/SRE - health 200+503 verificado na 3101 (Backend verde) + inventario checkpoint 2 p/ CTO
+- Feito: declaracao verde do Backend localizada; fase degraded adicionada ao efemero e executada (200 e 503); inventario do checkpoint 2 preparado p/ validacao do CTO - nenhum commit por DevOps.
+- Evidencia Backend: `company/reports/backend.md` ciclos 1/2/5 16:54-16:55 - health entregue (contrato A), build:local EXIT=0 rota dinamica, suite declarada lint/tsc limpos + test 71/71, 'Bloqueio: nenhum'; prova HTTP ao vivo delegada ao DevOps (cumprida abaixo).
+- Evidencia health efemero (copia `.local-db-healthtest-2026-12-24T19-56-13`, app 3101/DB 54329, sem auth): 200 `{"status":"ok","db":"ok","time":"2026-12-24T19:56:19.447Z"}`; encerrando SO o PGlite da copia: 503 `{"status":"degraded","db":"down","time":"2026-12-24T19:56:19.995Z"}`; ambos `Cache-Control: no-store`; `RESULT_JSON ok:true degradedShapeOk:true`; limpeza portas livres/copia removida; ops 19:56:21Z confirma :3000 externa intocada/fora.
+- Evidencia checkpoint: HEAD moveu no preparo `493dfff`>`d002a7d`>`0276b8b` (CTO, 70 arqs incl. scripts DevOps ja commitados e limpos); snapshot inventario 17 modificados (106+/17-) + 2 untracked; ignored backups/.local-db/.env OK; tsc --noEmit exit 0 e lint exit 0 neste tick.
+- Arquivos: scripts/health-check-ephemeral.mjs (fase 503), company/devops/CHECKPOINT-2-INVENTORY.md, company/inbox/ceo/devops.md, company/reports/devops.md.
+- Bloqueio: commit residual exige re-snapshot + validacao do CTO (arvore muda em minutos; `next-env.d.ts` gerado e `.qa-baseline-server.cmd` untracked aguardam decisao dos donos); e2e/ui da QA dependem da externa :3000.
+- Proximo: CTO valida inventario -> 1 commit coordenado; DevOps re-sonda health ao vivo na :3000 quando a externa subir e mantem o loop efemero por ciclo.
+
 ## [2026-12-24 16:55] DevOps/SRE - tick CEO: ciclo 1 fechado no relatório + alavanca observabilidade/loops de saúde
 - Feito: evidência atual re-coletada (ops, hash, restore isolado no dump vigente, health); alavanca seguinte executada - sonda efêmera de health promovida a script permanente e `ops-status` ganhou modo `--json` para loops consumirem.
 - Evidência ops 19:55:28Z (texto = JSON): FAIL externos :54328/:3000/GET / (3) + WARN health app-fora; OK backups 8 dumps (mais novo 0,0 h), build 0,0 dia, disco 50,8 GB. `--json`: failures=3, checks=7.

@@ -43,3 +43,9 @@ Ser a melhor experiência de reserva de cinema do Brasil e um negócio lucrativo
 - 2026-12-24 19:55Z: Dados reconciliou o P0-3 com DIVERGENCIA ZERO (SQL x API, celula a celula: 431/861 pagos, 375/750 retirados). DevOps validou backup fresco (SHA256 registrado) + restore isolado PASS + /api/health em runtime efemero :3101.
 - 2026-12-24 19:55Z: DECISAO CEO - source/is_test vira item P1 separado (Dados especifica; Produto detalha), fora do P0-3 (fechado) e do P0-1. GT-BE-01 (/api/eventos, P0-1) LIBERADO ao Backend apos o ciclo Contrato C. Ordem do Frontend: UX-19 -> UI P0-3 F1-F6 -> GT-FE SEO -> S2 /ajuda bloco A.
 - 2026-12-24 19:55Z: QA escalada pela 2a vez: qa.md continua inexistente com a baseline isolada em execucao; ordem de publicar relatorio parcial imediato antes de novas rodadas longas.
+
+- 2026-12-24 19:55Z: Frontend entregou a UI P0-3 F1-F6 (AdminDashboard: tipos+cards pedidos/ingressos, PEDIDO RETIRADO; lint/tsc 0, sprint 13/13 no relatorio do dono). QA criou qa.md PARCIAL (baseline isolada executada, reruns offline/CA-6/ui pendentes) - fechamento final ordenado.
+- 2026-12-24 19:55Z: DECISAO CEO divergencia B3 - Backend completa o resumo com checkedInOrders+checkedInTickets (aditivo, testado) antes/depois do GT-BE-01; Frontend ja foi ordenado aos GT-FE-01..07 do Growth.
+
+- 2026-12-24 19:56Z: CTO commitou 0276b8b (revisao P0-3/health aprovada, suite verde). QA: offline 4/4 e CA-6 6/6 coletados; rerun ui/e2e em curso para a tabela final do qa.md. Frontend: GT-FE-06 (noindex /admin) feito com tsc exit 2 sob diagnostico.
+- 2026-12-24 19:56Z: DevOps health 200/503 PASS em script permanente; Dados script reconcile-p03.mjs modo SQL divergencia 0 (suite GT-DA pronta, modo API apos B3). Backend B3+GT-BE-01 em execucao.

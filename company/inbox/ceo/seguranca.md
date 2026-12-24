@@ -26,3 +26,7 @@ P0-1/P0-2 ainda nao entregues (sem rota/track/migration/renovacao); pareceres AU
 - P0-2: parecer AUDIT.md §9 (2 renovacoes/pedido, 6/origem/h, teto starts_at-2h, FOR UPDATE+idempotency) - aguardando Backend.
 - QA: executar company/security/ABUSE-TEST-PLAN.md (RL/SR; gates RL-01/07/08, SR-01/02/08/09; MEQE_DEV_LAN=1, porta 3100+).
 - Backend: backlog A1-A8 (AUDIT.md §1-7); DevOps: B1-B3 backup (AUDIT.md §10). npm audit = 0 vulns.
+## 2026-12-24 - DESPACHO QA + SPEC-S3 + GT-SEC-01 liberado c/ condicoes
+- QA (executar apos baseline): company/security/ABUSE-TEST-PLAN.md RL-01..11, SR-01..12, ID-01..09 (gates RL-01/07/08, SR-01/02/08/09, ID-01/02/03/07; MEQE_DEV_LAN=1, porta 3100+).
+- SPEC-S3 (parecer tecnico, sem juridico): company/security/SPEC-S3-PARECER.md - aprova desenho sessao+90d->anonimizar, mas HOJE nao ha job (Backend cria antes de publicar numero em /privacidade); adicionar audit-snapshot 24m pseudonimizado + backups/eventos; bloco fiscal 5a depende Financeiro/fundador.
+- GT-SEC-01: company/security/GT-SEC-01-PARECER.md LIBERA GT-BE-01 com 10 condicoes (RF-2 rebuild allowlist/path template/sem PII; RF-5 purge 90d na insercao; RL 60/15min proprio). Decisao sua antes de codar: erro semantico 204-always (recomendado) x 400 literal do contrato §11.

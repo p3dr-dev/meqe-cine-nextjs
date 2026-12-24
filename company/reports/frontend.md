@@ -1,5 +1,17 @@
 # Relatório · Engenheiro(a) Frontend
 
+## 2026-12-24 16:56 · GT-FE-03 (G-04): sitemap async + robots com Sitemap
+- Feito: app/sitemap.ts vira async force-dynamic — 4 URLs fixas + /sessao/<id>/assentos de cada sessão futura aberta via getUpcomingScreenings(), try/catch retornando só as fixas se o banco falhar, sem lastModified (remove o now fake instável). app/robots.ts declara sitemap: <base>/sitemap.xml mantendo disallow /admin e /api/. GT-FE-06 (rodada anterior): tsc isolado exit 0 confirma transiente de concorrência.
+- Evidência: getUpcomingScreenings em booking.ts:85 (mesmo padrão try/catch da home); edições 2/2 OK; lint exit 0; tsc exit 0 (isolado); check-sprint-a 13 PASS/0 FAIL. Aceite HTTP (200 c/ banco fora, lastmod estável) p/ reauditoria QA/Growth.
+- Arquivos: app/sitemap.ts, app/robots.ts
+- Bloqueio: nenhum.
+- Próximo: GT-FE-02 (metadata sessão/home/meia-entrada) e fila GT-FE-01/04/05/07.
+## 2026-12-24 16:56 · GT-FE-06 (G-07): /admin noindex+nofollow
+- Feito: app/admin/page.tsx ganha metadata title "Área da equipe | Meqe Cine" e robots {index:false, follow:false} (spec Growth inbox/ceo/growth.md GT-FE-06). Sitemap: sem /admin (587 chars). Link "Equipe" na navegação mantido (recomendação de avaliar remoção na AUDIT é opcional, fora do aceite XS).
+- Evidência: edit OK; lint exit 0; tsc exit 2; check-sprint-a 13 PASS/0 FAIL. Aceite HTTP (meta no HTML) fica p/ reauditoria QA/Growth (sem runtime meu).
+- Arquivos: app/admin/page.tsx
+- Bloqueio: nenhum.
+- Próximo: GT-FE-03 (sitemap async + robots.txt) e GT-FE-02 (metadata de sessão/home/meia-entrada), conforme fila do Growth.
 ## 2026-12-24 16:56 · Fila CEO fechada: UX-19 + P0-3 F1-F6 verificados em disco (gates frescos)
 - Feito: (1) UX-19 conferido — MainNav client com usePathname/aria-current e aria-current=step nas 3 páginas de fluxo. (2) P0-3 F1-F6 conferido item a item no AdminDashboard atual: tipos obrigatórios paidTickets/checkedInOrders (sem opcionais), Relatório 4 rótulos, KPI Ingressos pagos, ajuda com definição, PEDIDO RETIRADO + "(N ingressos)" + "Retirar pedido (check-in)". Sem nova edição: a entrega da rodada anterior confere com o mapa do Backend.
 - Evidência: verificações=TODAS OK (steps=3/3); lint exit 0; tsc exit 0; check-sprint-a 13 PASS/0 FAIL.

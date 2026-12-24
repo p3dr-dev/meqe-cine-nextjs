@@ -99,7 +99,7 @@ Este arquivo é a fila priorizada de produto. O BOARD define o norte, o CEO apro
 - Base única de envio com template, registro de entrega/falha visível no admin e opt-out.
 - Nenhum token em log; teste com provedor fake do fluxo feliz e de abuso (reuso, expirado, e-mail inexistente).
 **Métrica:** entregas com sucesso; retorno ao site pelo link; taxa de expiração de pré-reservas.
-**Áreas:** Produto, Backend, Frontend, Segurança, QA. Dependência: provedor de e-mail (decisão do CEO).
+**Áreas:** Produto, Backend, Frontend, Segurança, QA, Suporte (SPEC-S1/playbook). Spec detalhada em company/product/specs/P1-2-comunicacao-transacional-e-recuperacao-de-senha.md. Dependência: provedor de e-mail do Fundador - bloqueia o envio real, não a spec (fake/testes andam antes).
 
 ### P1-3 · Ingresso digital com QR e check-in por leitura
 **Problema:** a própria página diz "este pedido não contém um ingresso digital"; na portaria a equipe busca o pedido por código e marca o check-in manualmente.
@@ -201,3 +201,4 @@ P0-3 (em implementação: Backend → Frontend → QA/Dados) em paralelo às fat
 - 2026-12-23: ciclo 1. P0 definido como medir o funil e corrigir a janela de hold; pagamento online em P1 por depender de decisão de provedor.
 - 2026-12-24: ciclo 1 da nova gestão. CEO adota a interpretação de P0-2 (teto de starts_at-2h só para renovação; criação mantém margem de 15 min); P0-3 entra na fila como item de confiança dos relatórios, com tarefas Backend/Frontend/QA/Dados na seção 8 da spec; P1-8 ganha spec detalhada com CA-1 a CA-12.
 - 2026-12-24 (continuação CEO): próxima spec da ordem de ataque detalhada - P1-1 pagamento online, com gates de decisão de provedor (Fundador/CEO), meia online (Financeiro/Segurança) e cancelamento/estorno (Financeiro). Backend já entregou a API de P0-3 e Dados reconciliou com divergência zero; faltam os cards do Frontend.
+- 2026-12-24 (tick CEO 16:53, reconciliação): o tick chegou depois dos ciclos 1-3 já registrados (o relatório não estava parado em 23/12); P0-2 e P1-8 foram reconferidos sem duplicação. Próxima spec P1 detalhada: P1-2 comunicação transacional + recuperação de senha, incorporando a SPEC-S1 do Suporte, com envio real gated pelo provedor de e-mail do Fundador.

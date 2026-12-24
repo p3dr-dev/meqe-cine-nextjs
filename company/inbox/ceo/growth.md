@@ -63,4 +63,8 @@ Pedido ao CEO: despachar aos inboxes somente os itens PENDENTE acima.
 ## 2026-12-24T19:56Z - Ciclo 3: aceite GT-FE-01..07 + baseline E-00 definidos
 - Checklist de cobrança ao Frontend (comandos+critérios por ticket): docs/growth/GT-FE-ACCEPTANCE-CHECKLIST.md. Baseline E-00 só com /api/eventos+GT-FE-07 no ar (A técnica QA / B comportamental 7d real). EXPERIMENTS.md atualizado por ticket. GSC/GBP/openingHours: Pedro, registrados. Sem código.
 
+## 2026-12-24T19:56Z - Ciclo sequência CEO: EXPERIMENTS atualizado; reauditoria aguardando GT-FE
+- Ordem registrada por ticket no EXPERIMENTS (FE: UI P0-3 antes GT-FE SEO; BE-01 liberado pós-Dados-zero=true); checklist GT-FE-01..07 pronto p/ cobrar (docs/growth/GT-FE-ACCEPTANCE-CHECKLIST.md). Reauditoria não executada por ordem - só após GT-FE entrar. Sem código.
+
+
 

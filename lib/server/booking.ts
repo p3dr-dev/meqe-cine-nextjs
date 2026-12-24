@@ -334,6 +334,10 @@ export interface AdminSummary {
   paidOrders: number;
   /** Ingressos dos pedidos pagos no periodo (itens), ao lado de paidOrders. */
   paidTickets: number;
+  /** Pedidos com checked_in_at no periodo (mesma canonicalizacao do relatorio). */
+  checkedInOrders: number;
+  /** Ingressos retirados no periodo: itens dos pedidos com checked_in_at (nunca COUNT de pedidos). */
+  checkedInTickets: number;
   revenueCents: number;
 }
 
@@ -344,6 +348,8 @@ export async function getAdminSummary(period: KpiPeriod = 'all'): Promise<AdminS
     waiting_orders: string;
     paid_orders: string;
     paid_tickets: string;
+    checked_in_orders: string;
+    checked_in_tickets: string;
     revenue_cents: string;
   }>(
     `WITH period AS (
@@ -365,6 +371,11 @@ export async function getAdminSummary(period: KpiPeriod = 'all'): Promise<AdminS
        (SELECT COUNT(*) FROM cinema_order_items AS item
          JOIN cinema_orders AS orders ON orders.id = item.order_id, period
          WHERE orders.status = 'paid' AND (period.start IS NULL OR orders.paid_at >= period.start)) AS paid_tickets,
+       (SELECT COUNT(*) FROM cinema_orders, period
+         WHERE checked_in_at IS NOT NULL AND (period.start IS NULL OR checked_in_at >= period.start)) AS checked_in_orders,
+       (SELECT COUNT(*) FROM cinema_order_items AS item
+         JOIN cinema_orders AS orders ON orders.id = item.order_id, period
+         WHERE orders.checked_in_at IS NOT NULL AND (period.start IS NULL OR orders.checked_in_at >= period.start)) AS checked_in_tickets,
        (SELECT COALESCE(SUM(total_cents), 0) FROM cinema_orders, period
          WHERE status = 'paid' AND (period.start IS NULL OR paid_at >= period.start)) AS revenue_cents`,
     [period],
@@ -376,6 +387,8 @@ export async function getAdminSummary(period: KpiPeriod = 'all'): Promise<AdminS
     waitingOrders: Number(row.waiting_orders),
     paidOrders: Number(row.paid_orders),
     paidTickets: Number(row.paid_tickets),
+    checkedInOrders: Number(row.checked_in_orders),
+    checkedInTickets: Number(row.checked_in_tickets),
     revenueCents: Number(row.revenue_cents),
   };
 }

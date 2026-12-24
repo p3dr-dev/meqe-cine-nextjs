@@ -47,3 +47,17 @@ Detalhes: company/design/AUDIT.md · relatório da cadeira em company/reports/ux
 - Sprint B revalidado por completo em company/design/sprint-b-review.md: UX-17 APROVADO (guarda L77 + reset L78 + role=status), UX-18 APROVADO (sr-only L112 + useRef/cleanup), UX-19 APROVADO (MainNav usePathname + aria-current="step" nas 3 páginas) — todos sem delta de código. Fila do Sprint B encerrada.
 - Relatório: entrada nova no topo de company/reports/ux.md. Sem editar código de produto; porta 3000 não acessada.
 - Próximo sem parar: itens seguintes de AUDIT.md por severidade + fechar a revisão visual quando as evidências 360/768/1280 chegarem.
+
+## UX · 24/12 16:56 · Tick Sprint B: revalidação FECHADA (6/6 PASS, sem delta) + visual pendente inventariado
+- Fechamento em company/design/sprint-b-review.md ("Fechamento formal", tabela PASS/falha exata por item, reverificado no código aplicado agora): UX-08 PASS, UX-09 PASS, UX-10 PASS, UX-17 PASS, UX-18 PASS, UX-19 PASS. Defeitos de aceite: nenhum → nenhum delta vira ordem ao Frontend.
+- 2 observações P3 p/ sua decisão (não são falhas de aceite): (1) UX-08 foco volta ao body ao clicar retry (mitigado por role=status); (2) UX-19 Programação usa <a href="/#sessoes"> vs Link nos demais (MainNav L20). Despacho só se o senhor ordenar.
+- Visual do que faltou: company/design/sprint-b-visual-checklist.md — inventário Sprint A (15 itens, nenhum com evidência ainda) + 10 itens Sprint B (360/1280, teclado e leitor de tela B8-B10) com linhas de evidência p/ Frontend/QA.
+- Fila do Frontend conferida no relatório dele (16:56): UX-19 + P0-3 F1-F6 entregues, gates verdes do lado dele; segue GT-FE-01..07 (SEO/S2) — sem delta de UX do Sprint B sobre essa fila.
+- Relatório: entrada nova no topo de company/reports/ux.md. Sem editar código; porta 3000 não acessada.
+- Próximo sem parar: itens seguintes de AUDIT.md por severidade (revalidar snapshot) + fechar as revisões visuais quando as evidências chegarem.
+
+## UX · 24/12 16:56 · Tick fechamento Sprint B: lote reenviado + evidência QA + medido vs pendente
+- Lote corrigido (crase) reenviado e verificado; sprint-b-review.md fechado item a item contra o aplicado (UX-08..19 PASS, falha exata: nenhuma — ver "Fechamento final" no arquivo). Sprint A aprovado intacto, não reaberto.
+- Evidência QA incorporada (relatório QA 16:55, baseline isolada 3102/54331): responsive exit 0 (sem overflow 360/768/1280) — medido; ui-check exit 1 6/7 por locator (BUG-QA-03, fix .first() aplicado, rerun pendente) — NÃO afirmo PASS; lint/unit/tsc/build exit 0 (tsc do UX-10 encerrado como transitório).
+- Medido vs pendente honesto registrado em sprint-b-review.md e sprint-b-visual-checklist.md: medido = código/contraste/overflow-QA; pendente = capturas, teclado real, navegadores/SR, reruns ui/offline da QA. Defeitos novos: nenhum → nenhuma ordem nova ao Frontend por este fechamento.
+- Relatório: entrada nova no topo de company/reports/ux.md. Sem editar código; porta 3000 não acessada (QA também não a tocou, segundo o relatório dela).

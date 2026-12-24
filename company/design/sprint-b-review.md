@@ -74,3 +74,43 @@ Nota P3 (fora do aceite, não bloqueia): em `MainNav`, Programação usa `<a hre
 ## Fila Sprint B
 
 **Encerrada:** UX-08, UX-09, UX-10, UX-17, UX-18 e UX-19 revisados e aprovados contra as SPECS, sem deltas de código pendentes. Pendente fora do Sprint B: medição visual 360/768/1280 do Sprint A (sprint-a-visual-checklist.md). Próximo ciclo da UX: próximos itens de `AUDIT.md` (priorizar por severidade), sem editar código de produto.
+
+## Fechamento formal do Sprint B — 2026-12-24 16:56 (tick do CEO)
+
+Reverificado contra o código **aplicado agora** (linhas atuais; o relatório do Frontend das 16:56 confirma a fila avançando — UX-19 e P0-3 F1–F6 entregues, gates frescos lint/tsc/check 13/13 do lado dele). Veredito por item, com falha exata quando há:
+
+| Item | PASS/falha exata | Evidência atual |
+|---|---|---|
+| UX-08 | **PASS** — falha: nenhuma | `OrderStatus`: retry L88, `role="alert"`, `refresh` limpa erro antes do fetch, retry + 2 saídas, loading `role="status"` |
+| UX-09 | **PASS** — falha: nenhuma | `SessionSchedule`: `AbortController` L46, `finally` protegido L58, retry L68–69 (`setLoading+setUnavailable(false)+attempt++`), dep `[attempt]` |
+| UX-10 | **PASS** — falha: nenhuma | `TicketChooser`: vazio L140–141 (notice+CTA), summary só com `seats.length > 0` L204 |
+| UX-17 | **PASS** — falha: nenhuma | `SeatPicker`: guarda L77 (retorna sem mudar estado), reset L78, mensagem `role="status"` L148 |
+| UX-18 | **PASS** — falha: nenhuma | `OrderStatus`: `sr-only`+`aria-live` L112, `copyTimer` em `useRef` L35, limpa antes de cada cópia L42–43, cleanup no unmount L80 |
+| UX-19 | **PASS** — falha: nenhuma | `MainNav`: `usePathname` + `aria-current` L12/L20–28; `aria-current="step"` único por página de fluxo |
+
+**Defeitos de aceite: nenhum — nenhum delta vira ordem ao Frontend.** Duas observações P3 registradas para decisão do CEO (não são falhas de aceite): (1) UX-08 — ao clicar retry o botão sai do DOM e o foco volta ao `body` (mitigado pelo `role="status"` "Carregando…"); (2) UX-19 — Programação usa `<a href="/#sessoes">` (L20 de `MainNav`) enquanto os demais links usam `Link`.
+
+**Visual do Sprint B: nada medido ainda.** Checklist executável em `sprint-b-visual-checklist.md` (inclui o inventário do que faltou do Sprint A).
+
+## Fechamento final (tick do CEO) — lote reenviado, evidência da QA e medido vs. pendente
+
+O lote com a correção da crase foi reenviado e verificado (tabela PASS/falha acima intacta, sem mudança de veredito). Sprint A permanece **APROVADO e não foi reaberto** neste tick.
+
+**Evidência da QA** (relatório dela, 2026-12-24 16:55 — baseline isolada em 3102/54331, porta 3000 intocada):
+- **responsive: exit 0** — nenhuma página com overflow em 360/768/1280. Cobre a parte de overflow dos itens visuais ensaiados (não cobre contraste, foco ou leitor de tela).
+- **ui-check: exit 1, 6/7** — strict-mode violation em "Pré-reserva criada" (BUG-QA-03): o locator casou heading + região sr-only; fix com .first() já aplicado pela QA, **rerun pendente**. Não é defeito do Sprint B e eu **não** afirmo PASS do ui-check.
+- lint, unit (65/65), tsc e build: **exit 0**. O tsc exit 2 do UX-10 está encerrado como transitório (TSC-FE-01 resolvido; duas rodadas da QA em exit 0).
+
+**Medido vs. pendente (honestidade):**
+
+| | Item | Estado |
+|---|---|---|
+| Medido | Código aplicado UX-08..19 item a item (linhas conferidas) | feito nesta revisão |
+| Medido | Overflow horizontal 360/768/1280 (responsive da QA, exit 0) | feito pela QA |
+| Medido | Contraste e estrutura Sprint A (script, 13/13) | feito (aprovado, não reaberto) |
+| Pendente | Capturas visuais dos estados Sprint A (15 itens) e Sprint B (B1–B10) | aguardando Frontend/QA |
+| Pendente | Percurso de teclado real, reduced-motion visual, matriz Chrome/Firefox/Safari, zoom iOS | aguardando Frontend/QA |
+| Pendente | Anúncios de leitor de tela (UX-18/19 — B8–B10) | aguardando Frontend/QA |
+| Pendente | Rerun completo do ui-check e do offline-check (QA, fix do locator aplicado) | aguardando QA |
+
+**Defeitos novos: nenhum.** Nenhuma ordem nova ao Frontend por este fechamento. Pendência visual completa em sprint-b-visual-checklist.md.

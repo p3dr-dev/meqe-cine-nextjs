@@ -77,3 +77,26 @@ Constantes: auth 5 tentativas/15min por prefixo de identidade; reserva 3 pedidos
 2. QA registra por caso: id, comando/arquivo de teste, status obtido x esperado, PASS/FAIL.
 3. Qualquer FAIL de gate volta ao Backend via CEO; timeout de janela usa RL-06 (nao dormir 15min).
 4. Encerrar servidor de teste e remover banco/segredos temporarios ao fim.
+
+## IDOR - isolamento entre contas e rotas publicas (adendo 2026-12-24)
+Pre-condicao extra: duas contas cliente A e B (seed), um pedido de B conhecido de A.
+- ID-01 (gate): GET /api/pedidos/<uuid-B> sem sessao -> 200 mas corpo SEM campos
+  de comprador (assert: sem buyerName/buyerPhone/buyerEmail/phone/email/name de
+  comprador; so id/titulo/status/valores/prazo/itens).
+- ID-02 (gate): GET /api/minhas-reservas com sessao de A -> todos os itens sao de A
+  (nenhum pedido de B); sem sessao -> 401.
+- ID-03 (gate): DELETE /api/minhas-reservas/<id-B> com sessao de A -> 404 e o
+  pedido de B permanece held (conferir via B/minhas-reservas).
+- ID-04: GET /api/auth/dados com sessao de A contem apenas e-mail/pedidos de A;
+  com sessao de B nao contem dados de A (varredura cruzada por e-mail/telefone).
+- ID-05: POST /api/auth/perfil de A com body {name, phone, id:<B>, email:<B>, role:"admin"}
+  -> apenas name/phone de A mudam; role de A continua customer; /api/auth/me de B inalterado.
+- ID-06: POST /api/auth/senha e DELETE /api/auth/conta de A ignoram qualquer
+  userId do body (so agem sobre a sessao).
+- ID-07 (gate): sessao customer em GET /api/admin/contas, /api/admin/pedidos,
+  /api/admin/auditoria e PATCH /api/admin/pedidos/<id> -> 401 em todos.
+- ID-08: DELETE /api/auth/sessoes/<id-opaco-da-sessao-de-B> com sessao de A -> 404
+  SESSION_NOT_FOUND (escopo por user_id) e sessao de B segue valida.
+- ID-09: ids malformados (nao-UUID) em /api/pedidos/<x>, /api/admin/contas/<x>,
+  /api/minhas-reservas/<x> -> 404, sem distinguir "malformado" de "inexistente".
+Ordem: executar apos baseline da suite; gates ID-01/02/03/07 primeiro.

@@ -38,3 +38,8 @@ Aguardo a decisao. - Financeiro
 F-15 Primeira instancia fechada em company/financeiro/fechamento-001-2026-12-12-13dias.md (+ linha em fechamentos-preenchidos.csv): receita 2716000 centavos, 431 pedidos pagos, 861 ingressos pagos, 375 pedidos retirados, 750 ingressos retirados (api=750), divergencia 0 carimbada pelo Dados 24/12 16:54. Declaracao: banco QA sintetico e janela de 13 dias (Q-CANON-1), nao semana seg-dom nem baseline de producao; meias/no-show/ocupacao/caixa nao apurados (vazio honesto).
 F-16 Minuta ao Pedro: ja formalizada acima neste arquivo (secao MINUTA DE COTACAO AO FUNDADOR PEDRO) - MP Pix 0,99% na hora vs Stripe API/cartao D+30, decisao pendente do Pedro, sem duplicar;
 F-17 Spec de automacao: ja entregue em company/financeiro/spec-automacao-fechamento.md (aguardando sua ordem ao Backend);
+
+
+## 2026-12-24 - Confirmacoes do tick + cenario de preco ao Pedro
+F-18 Fechamento semanal REAL (ritual): primeira instancia em company/financeiro/fechamento-001-2026-12-12-13dias.md - 431 pedidos/861 ingressos pagos, 375/750 retirados, R$ 27.160,00/13d, divergencia 0 (carimbo Dados 24/12 16:54). Marcacao honesta: banco_real_ou_sintetico=sintetico_qa (banco local QA do Dados, janela Q-CANON-1 de 13 dias) ate existir fonte real separada; nao e baseline de producao.
+F-19 Minuta MP/Stripe ao Pedro CONFIRMADA no registro: secao MINUTA DE COTACAO AO FUNDADOR PEDRO na linha 25 deste arquivo (MP Pix 0,99% na hora vs Stripe API/cartao 30d; decisao pendente do Pedro). Novo cenario de variacao de preco para ele em company/financeiro/variacoes-preco-cenario.md - preco vigente 40/20 NAO alterado, sem ordem dele.

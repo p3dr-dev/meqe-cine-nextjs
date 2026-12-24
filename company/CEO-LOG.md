@@ -35,3 +35,12 @@
 - Frontend: UX-18 ok; UI P0-3 ainda nao (AdminDashboard sem paidTickets/checkedInOrders) - fila ordenada UX-19 -> F1-F6.
 - QA: qa.md ainda inexistente - escalacao 2.
 - CEO spot-check nesta sessao: lint exit 0, tsc exit 0, test exit 0, sprint exit 0 (arvore com edicoes concorrentes de md/UX).
+
+## 2026-12-24 19:55Z - Tick CEO: UI P0-3 entregue, qa.md parcial criado
+- Frontend F1-F6 no AdminDashboard (contagem CEO: paidTickets linhas 49/153/356/784/796). QA qa.md criado PARCIAL.
+- Spot-check CEO: lint 0 tsc 0 test 0 sprint 0. Automacao runCount=1 (proximo 2026-12-24T17:00:43.120-03:00).
+- B3 despachado ao Backend; GT-FE ao Frontend; B1-B3 ao DevOps; GT-SEC-01 a Seguranca.
+
+## 2026-12-24 19:56Z - Tick CEO: checkpoint 0276b8b, QA fechando tabela final
+- Git log: 0276b8b (CTO ciclo 2). QA offline 4/4 + CA-6 6/6 reportados pela sessao; tabela final pendente do rerun ui/e2e.
+- Spot-check CEO: lint 0 tsc 0 test 0 sprint 0. Automacao runCount=1 apos tentativa de run-now (sem ferramenta run-now), proximo 2026-12-24T17:00:43.120-03:00.

@@ -1,5 +1,13 @@
 # Relatorio Financeiro - Meqe Cine Digital (append-only, novo no topo)
 
+## 2026-12-24 - Confirmacao tick: fechamento-001 e minuta; ciclo variacoes de preco ao Pedro
+- Verificado: fechamento-001 (431/861, 375/750, R$ 27.160,00/13d, divergencia 0 Dados) com banco_real_ou_sintetico=sintetico_qa; minuta MP/Stripe na linha 25 de company/inbox/ceo/financeiro.md.
+- Novo: company/financeiro/variacoes-preco-cenario.md - cenarios -10%/-12,5% semana/+10%/+20%/premium +25% com bruto/liquido Pix MP por sessao, tolerancia de elasticidade (+10% aguenta -9,1% demanda; +20% aguenta -16,7%; -10% precisa +11,1%).
+- Recomendacao: manter 40/20 ate 4 semanas reais de baseline; testar um cenario por vez por sessao/dia, medindo ocupacao/mix/conversao/no-show. Preco vigente intacto sem ordem do Pedro.
+- Custo de mudanca registrado: qualquer preco novo exige migration CHECK + constantes + literais (Backend/Frontend via CEO).
+- Proximo: Pedro decide manter/testar e envia custos+% distribuidor; provedor segue pendente.
+
+
 ## 2026-12-24 - Fechamento 001 preenchido: numeros reconciliados do Dados (divergencia zero)
 - Feito: company/financeiro/fechamento-001-2026-12-12-13dias.md + linha em fechamentos-preenchidos.csv (template limpo preservado).
 - Numeros: receita 2716000 centavos (R$ 27.160,00), 431 pedidos pagos, 861 ingressos pagos, 375 pedidos retirados, 750 ingressos retirados canonico e API, divergencia 0.

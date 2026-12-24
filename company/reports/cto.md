@@ -1,5 +1,12 @@
 # Relatório - CTO
 
+## [2026-12-24 16:56] CTO - Ciclo 2: revisao P0-3/health + checkpoint 2 0276b8b
+- Feito: revisei como CTO revisor Backend P0-3 (FECHADO: booking.ts:255-380, csv.ts:51-65, rotas admin requireAdmin) e health (APROVADO no Contrato A: route.ts:25-31 + lib/shared/health.ts, ressalva prova HTTP ao vivo); Frontend UX-10 tsc exit 2 RESOLVIDO (suite verde, diagnostico em reports/frontend.md:15-16) e OrderStatus.tsx em voo APROVADO. Divergencias com arquivo:linha em company/inbox/ceo/cto.md (MEDIA: AdminDashboard.tsx:44-50,:151 cards CA-1/CA-2 pendentes; ops-status nao consome /api/health). Avancei a fila: ADR-0003-metricas-financeiras.md PROPOSTO + .gitattributes criados; CONTRACTS/OVERVIEW atualizados (health implementado, 30 rotas, testes 71). Checkpoint 2 executado somente com suite verde + P0-3 do Backend fechado.
+- Evidencia: tsc exit 0, lint exit 0, test pass 71 fail 0 (suite pre-commit desta rodada); checkpoint2 HEAD 0276b8b652cfad2639898264d32f4c788ad78f8d; anterior d002a7d; checks programaticos p03BackendClosed=true healthShapeOk=true; next-env.d.ts excluido do add.
+- Arquivos: company/inbox/ceo/cto.md, company/reports/cto.md (esta), company/architecture/CONTRACTS.md, OVERVIEW.md, adr/ADR-0003-metricas-financeiras.md, .gitattributes + arvore (git add -A exceto next-env.d.ts).
+- Bloqueio: nenhum para o checkpoint 2. Pendentes escalados: cards Frontend CA-1/CA-2, prova HTTP do /api/health + sonda ops-status (DevOps), reconciliacao Dados/QA (CA-3/CA-6).
+- Proximo: revisar a fatia Frontend do P0-3 quando entregue; conferir prova HTTP do health com app no ar (QA/DevOps em porta isolada); ciclo 3.
+
 ## [2026-12-24 16:54] CTO - Registro do checkpoint de encerramento (tick CEO 16:53)
 - Checkpoint HEAD d002a7d4336d59c11381da5591f9ea5b73c17c5f (mensagem 'checkpoint: encerramento ciclo 1 CTO pos-tick CEO 16:53 - lista de divergencias ao CEO, suite leve verde'); inclui company/inbox/ceo/cto.md (divergencias por severidade), relatorio do ciclo 1 e arvore apos git add -A (checkpoint anterior 493dfff46dc4fc9dd6c6f7d97ca5f5223dcd7387). Suite leve verde na rodada final: tsc exit 0, lint exit 0, test 71/71 pass fail 0 (contagem subiu de 65 durante o ciclo com testes novos de outra sessao; OVERVIEW registra a rodada de 65).
 

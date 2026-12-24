@@ -1,5 +1,19 @@
 # Relatorios - seguranca
 
+## 2026-12-24 16:53 - Ciclo 10 (tick GT-SEC-01): parecer/plano ja publicados; GT-BE-01 e B1-B3 ainda nao entregues
+- Feito: re-verificacao neste tick - GT-SEC-01-PARECER.md e ABUSE-TEST-PLAN.md existem (ciclo 9), nao reescritos; checadas entregas GT-BE-01 e B1-B3 no codigo.
+- Evidencia: app/api/eventos e lib/shared/track.ts inexistentes, migrations ate 0009; db-backup sem cifragem/checksum no script, db-restore sem allowlist/checksum (grep+leitura). Parecer libera GT-BE-01 quando Backend implementar; B1-B3 seguem com DevOps.
+- Arquivos: company/security/GT-SEC-01-PARECER.md, ABUSE-TEST-PLAN.md (publicados ciclo 9); esta entrada.
+- Bloqueio: GT-BE-01 (Backend), B1-B3 (DevOps), execucao do plano (QA apos baseline). Seguranca sem bloqueio; aceite B1-B3 sera registrado na entrega.
+- Proximo: homologar GT-SEC-01 (matriz §11 + varredura PII) pos-GT-BE-01; revisar B1-B3 na entrega.
+
+## 2026-12-24 16:53 - Ciclo 9 (tick CEO): plano abuso+IDOR publicado, SPEC-S3 revisada, GT-SEC-01 liberado c/ condicoes
+- Feito: (1) ABUSE-TEST-PLAN.md ganhou secao IDOR ID-01..09 e despacho a QA no inbox do CEO; (2) parecer tecnico SPEC-S3 em company/security/SPEC-S3-PARECER.md (aprova/ajusta por linha, categorias omitidas audit-snapshot/backups/eventos, frase pronta p/ /privacidade so apos job de 90d existir); (3) GT-SEC-01-PARECER.md: LIBERA GT-BE-01 com 10 condicoes mandatorias RF-2/RF-5 e gate de homologacao.
+- Evidencia: SPEC-S3 lida na integra; /api/eventos/track seguem inexistentes (grep); plano anterior §RL/SR + IDOR ancorado em booking/accounts (escopos user_id, getPublicOrder sem PII).
+- Arquivos: company/security/ABUSE-TEST-PLAN.md, SPEC-S3-PARECER.md, GT-SEC-01-PARECER.md; company/inbox/ceo/seguranca.md (despachos QA/Backend/CEO).
+- Bloqueio: decisao CEO item 7 do parecer GT-SEC-01 (204-always semantico x 400 literal) antes de codar testes; job 90d e do Backend; prazo fiscal do Financeiro/fundador.
+- Proximo: homologar GT-SEC-01 pos-GT-BE-01; revisar execucao QA do plano de abuso apos baseline.
+
 ## 2026-12-24 16:53 - Ciclo 8: health-check-ephemeral revisado (aprovado) + B1 parcial via hash registrado
 - Feito: leitura scripts/health-check-ephemeral.mjs (novo do DevOps) e do topo de company/reports/devops.md.
 - Evidencia: validacao de portas >=3100 !=3000/54328, precheck :3000, killTree+finally com remocao da copia (guarda basename), sanitize() de URL/TOKEN/SECRET; DevOps registrou SHA256 de dump em seu relatorio (dump 19:54Z, drill PASS 11/11) - integridade parcial, criptografia B1 pendente.

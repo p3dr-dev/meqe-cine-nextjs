@@ -4,30 +4,27 @@ Pré-requisito comum: **E-00 - instrumentação (G-01)**. Sem eventos, nenhum ex
 
 ## Status por ticket (atualizado 2026-12-24T19:56Z)
 
-Despacho CEO (ACK): áreas donas acionadas - Backend após P0-3; Frontend após tsc verde; Dados/QA reconciliação. Cobrança ao Frontend ticket a ticket: docs/growth/GT-FE-ACCEPTANCE-CHECKLIST.md. Coluna Código = sonda em 2026-12-24T19:56Z.
+Sequência CEO (2026-12-24): Frontend faz UI P0-3 antes dos GT-FE de SEO; Backend GT-BE-01 liberado após Dados zerar (Dados: reconciliação zero = true na sonda). Cobrança FE: docs/growth/GT-FE-ACCEPTANCE-CHECKLIST.md. Reauditoria só após GT-FE entrar. Código = sonda 2026-12-24T19:56Z (grep eventos=0 hits; UI P0-3 hits=0).
 
 | Ticket | Dono | Estado (quem pegou/precisa) | Código | Precisa |
 |---|---|---|---|---|
-| GT-FE-06 /admin noindex | Frontend | Despachado (ACK CEO); inbox do dono sem GT na sonda; 1º da fila FE (após tsc verde) | PENDENTE | Frontend (XS) |
-| GT-FE-01 G-02 links SSR | Frontend | Despachado (ACK CEO); inbox do dono sem GT na sonda; fila FE | PENDENTE | Frontend |
-| GT-FE-02 G-03 metadata | Frontend | Despachado (ACK CEO); inbox do dono sem GT na sonda; fila FE | PENDENTE (title fixo) | Frontend |
-| GT-FE-03 G-04 sitemap+robots | Frontend | Despachado (ACK CEO); inbox do dono sem GT na sonda; fila FE | PENDENTE | Frontend |
-| GT-FE-04 G-05 Event offers/image | Frontend | Despachado (ACK CEO); inbox do dono sem GT na sonda; fila FE | PENDENTE (confirmar image no HTML) | Frontend |
-| GT-FE-05 G-06 MovieTheater parcial | Frontend | Despachado (ACK CEO); inbox do dono sem GT na sonda; fila FE | PENDENTE | Frontend; openingHours: Pedro |
-| GT-FE-07 G-01 cliente track.ts | Frontend | Despachado (ACK CEO); inbox do dono sem GT na sonda; paralelo GT-BE-01 | PENDENTE | Frontend |
-| GT-BE-01 POST /api/eventos | Backend | Despachado (ACK CEO); inbox do dono sem GT na sonda; após P0-3 | PENDENTE | Backend após P0-3 |
-| GT-DA-01 funil/reconciliação | Dados | Despachado (ACK CEO); inbox do dono sem GT na sonda; reconciliação | PENDENTE | Dados (endpoint depende GT-BE-01) |
-| GT-DA-02 baseline 7d | Dados | Aguardando GT-BE-01+GT-FE-07 | — | Dados (ver definição E-00 abaixo) |
-| GT-QA-01 regressão | QA | Despachado (ACK CEO); inbox do dono sem GT na sonda; ambiente 3102+ dela | sonda: fora (status=0) | QA sustentar env estável |
-| GT-SEC-01 revisão PII | Segurança | Despachado (ACK CEO) | — | Segurança pré-deploy |
+| GT-FE-06 /admin noindex | Frontend | Despachado; fila FE após UI P0-3 (ordem CEO) - GT-FE só após essa entrega; 1º GT-FE (XS) | FEITO | Frontend após UI P0-3 |
+| GT-FE-01 G-02 links SSR | Frontend | Despachado; fila FE após UI P0-3 (ordem CEO) - GT-FE só após essa entrega | PENDENTE | Frontend após UI P0-3 |
+| GT-FE-02 G-03 metadata | Frontend | Despachado; fila FE após UI P0-3 (ordem CEO) - GT-FE só após essa entrega | PENDENTE (title fixo) | Frontend após UI P0-3 |
+| GT-FE-03 G-04 sitemap+robots | Frontend | Despachado; fila FE após UI P0-3 (ordem CEO) - GT-FE só após essa entrega | PENDENTE | Frontend após UI P0-3 |
+| GT-FE-04 G-05 Event offers/image | Frontend | Despachado; fila FE após UI P0-3 (ordem CEO) - GT-FE só após essa entrega | PENDENTE (confirmar image no HTML) | Frontend após UI P0-3 |
+| GT-FE-05 G-06 MovieTheater parcial | Frontend | Despachado; fila FE após UI P0-3 (ordem CEO) - GT-FE só após essa entrega | PENDENTE | Frontend; openingHours: Pedro |
+| GT-FE-07 G-01 cliente track.ts | Frontend | Despachado; fila FE após UI P0-3 (ordem CEO) - GT-FE só após essa entrega; paralelo GT-BE-01 | PENDENTE | Frontend (E2E depende GT-BE-01) |
+| GT-BE-01 POST /api/eventos | Backend | Despachado; liberado após Dados zerar — condição cumprida (Dados: reconciliação zero) | PENDENTE | Backend |
+| GT-DA-01 funil/reconciliação | Dados | Reconciliação Dados (zero na sonda); endpoint depende GT-BE-01 | PENDENTE | Dados |
+| GT-DA-02 baseline 7d | Dados | Aguardando GT-BE-01+GT-FE-07 (gate E-00) | — | Dados após ambos |
+| GT-QA-01 regressão | QA | Despachado; reauditoria SÓ após GT-FE entrar (ordem CEO) | — (não executada) | QA: env 3102+ quando GT-FE entregar |
+| GT-SEC-01 revisão PII | Segurança | Despachado (ACK CEO); pré-deploy | — | Segurança quando BE-01/FE-07 entregarem |
 
-## Baseline E-00 (definida em 2026-12-24T19:56Z)
-- **Gate:** só mede quando POST /api/eventos (GT-BE-01) E o cliente (GT-FE-07) estiverem no ar - sem endpoint, E-00 não existe e nenhum experimento é mensurável.
-- **Nível A — validação técnica (QA, banco de teste):** E2E de compra gera checkout_submit+reservation_created; reconciliação reservation_created x cinema_orders <=5% no banco de teste; varredura de PII = 0. Prova a instrumentação; NÃO é baseline comportamental.
-- **Nível B — baseline comportamental (tráfego real, pós-deploy):** 7 dias consecutivos publicados por Dados (GT-DA-02): por dia - page_view(home), screening_click, seats_continue, tickets_continue, checkout_submit, reservation_created; orders held/paid/expired/cancelled; sessões mais visitadas; diff de reconciliação. Células <5 suprimidas; dados de teste/QA fora (filtrar is_test quando existir).
-- **Uso:** E-01..E-03 só começam após o Nível B; antes disso, só leading metrics técnicos/SEO (SERVER/logs/SEARCH - GSC depende do Pedro).
-- **Externo (Pedro):** GSC/Bing/GBP e horário oficial - registrados, não travam GT-FE/GT-BE/GT-DA.
-- **Sonda QA em 2026-12-24T19:56Z:** fora (status=0) (mudou vs ciclo 2: false).
+## Baseline E-00 (gate inalterado)
+- Só mede com POST /api/eventos (GT-BE-01) + cliente (GT-FE-07) no ar. Nível A (QA técnica, reconciliação <=5%) não é baseline; Nível B (7d tráfego real, GT-DA-02) é o pré-requisito de E-01..E-03.
+- Externo (Pedro): GSC/Bing/GBP, horário oficial - registrados, não travam.
+- GT-FE no código: 1/7 itens com sinal de entrega ({"fe06":true,"fe03":false,"fe01":false,"fe02titleFixo":true,"fe04":false,"fe05":false,"fe07":false,"be01":false,"da01":false}) - reauditoria não executada neste ciclo por ordem (só após GT-FE entrar).
 
 ## Regras
 

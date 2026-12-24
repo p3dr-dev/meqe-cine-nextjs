@@ -49,7 +49,7 @@ Dono: Head de Dados/Analytics (`dados`) · Cadência: toda segunda · Fuso: Amer
 
 - Integridade: `METRICS.md` §7.1.
 - Série diária por ingresso, funil, ocupação, no-show, recompra e série por sessão: `METRICS.md` §7.2.
-- Reconciliação P0-3 (pedidos x ingressos, 6 colunas canônicas): `METRICS.md` §11 (Q-CANON-1 série, Q-CANON-2 agregado, Q-CANON-3 resumo, Q-CANON-4 integridade).
+- Reconciliação P0-3 (pedidos x ingressos, 6 colunas canônicas): `METRICS.md` §11 (Q-CANON-1 série, Q-CANON-2 agregado, Q-CANON-3 resumo, Q-CANON-4 integridade) + automatizada em `company/data/reconcile-p03.mjs` (§11.9; aceite = divergência zero, exit 0).
 - Resumo do painel: `/api/admin/resumo?periodo=today|week|all`; relatório: `/api/admin/relatorio?dias=7&format=csv`.
 
 ## Checklist de publicação (antes de qualquer número sair)

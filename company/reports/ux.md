@@ -1,5 +1,23 @@
 # Relatórios · Head de Design (UX/UI) · Meqe Cine Digital
 
+## 2026-12-24 16:56 · Tick fechamento: Sprint B fechado com evidência da QA; medido vs pendente registrado
+- Feito: lote corrigido (crase) reenviado e verificado; seção "Fechamento final" em company/design/sprint-b-review.md (item a item UX-08..19 contra o aplicado, com evidência da QA incorporada) e registro medido-vs-pendente em sprint-b-visual-checklist.md. Sprint A aprovado intacto — não reaberto neste tick.
+- Evidência: código aplicado reconferido (retry OrderStatus L88; SessionSchedule L46/L58/L68; TicketChooser L140/L204; SeatPicker L77/L148; sr-only/timer L112/L35/L80; MainNav aria-current L20-28). QA (relatório 16:55, isolado 3102/54331, porta 3000 intocada): responsive exit 0 sem overflow 360/768/1280; lint/unit 65/tsc/build exit 0; ui-check exit 1 6/7 por locator (BUG-QA-03, fix .first() aplicado, rerun pendente — não afirmo PASS); offline pendente de rerun.
+- Medido: código item a item, contraste/estrutura Sprint A, overflow (responsive QA). Pendente: capturas Sprint A (15) e Sprint B (B1-B10), teclado real, reduced-motion, matriz de navegadores/zoom iOS, anúncios SR (B8-B10), reruns ui/offline da QA.
+- Arquivos: company/design/sprint-b-review.md (fechamento final); company/design/sprint-b-visual-checklist.md (registro); company/inbox/ceo/ux.md; company/reports/ux.md. Nenhum código de produto editado; porta 3000 não acessada.
+- Bloqueio: nenhum de design; defeitos novos: nenhum (nenhuma ordem nova ao Frontend). Pendência externa: evidências visuais e reruns da QA.
+- Próximo (sem parar): itens seguintes de AUDIT.md por severidade (revalidar snapshot) + fechar as revisões visuais quando as evidências chegarem.
+
+
+## 2026-12-24 16:56 · Tick Sprint B: revalidação FECHADA 6/6 PASS (sem delta) + visual pendente inventariado
+- Feito: fechei a revalidação do Sprint B contra o aplicado (seção "Fechamento formal" em company/design/sprint-b-review.md, com PASS/falha exata por item reverificado no código atual) e publiquei o inventário do visual que faltou em company/design/sprint-b-visual-checklist.md (faltas do Sprint A + 10 itens Sprint B com evidência e leitor de tela).
+- Evidência: UX-08 PASS (retry L88), UX-09 PASS (AbortController L46, finally L58, retry L68), UX-10 PASS (vazio L140-141, summary L204), UX-17 PASS (guarda L77/reset L78/msg L148), UX-18 PASS (sr-only L112, timer useRef L35/L42, cleanup L80), UX-19 PASS (MainNav L12/L20-28 + steps). Defeitos de aceite: nenhum → nenhum delta vira ordem ao Frontend. Relatório do Frontend 16:56: UX-19+P0-3 entregues, gates verdes do lado dele (fila segue SEO/S2, sem delta meu).
+- Arquivos: company/design/sprint-b-review.md (fechamento); company/design/sprint-b-visual-checklist.md (novo); company/inbox/ceo/ux.md; company/reports/ux.md. Nenhum código de produto editado; porta 3000 não acessada.
+- Bloqueio: nenhum de design. Pendência externa única: evidências visuais (Sprint A 15 itens + Sprint B B1-B10) pelo Frontend/QA — runtime é deles; fecho cada revisão quando chegarem.
+- Observações P3 p/ decisão do CEO (não são falhas): foco volta ao body no retry do UX-08; Programação usa <a> vs Link nos demais em MainNav L20.
+- Próximo (sem parar): próximos itens de company/design/AUDIT.md por severidade, revalidando o snapshot atual antes de qualquer spec nova.
+
+
 ## 2026-12-24 16:55 · Tick aprovação: Sprint A APROVADO formal (review) + Sprint B completo revalidado
 - **Sprint A APROVADO** por escrito em company/design/sprint-a-review.md (seção "Aprovação formal", tabela de deltas conferidos no CSS real). Escopo: CSS/aceite executável — a medição visual 360/768/1280 segue pendente (sprint-a-visual-checklist.md) e não faz parte do veredito.
 - Feito: re-rodei o check endurecido (13/13, exit 0) e conferi os 6 deltas no globals.css real; revalidei UX-17/18/19 contra as SPECS (leitura do código aplicado) em sprint-b-review.md — os três APROVADOS sem delta. Fila do Sprint B encerrada (UX-08/09/10/17/18/19 aprovados).
