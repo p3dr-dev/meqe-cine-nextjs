@@ -1,5 +1,18 @@
 # Relatorios — Suporte ao Cliente
 
+## 2026-12-24 — Reacendido pos-restart: auditoria de disco + card do dia
+Feito: conferi tudo em disco antes de agir (sem repetir entregas): /ajuda ao vivo c/ ancoras batendo nas macros, FAQ ja VERIFICADO AO VIVO, roteiro FINAL+mapa+escalas, inbox D-INC2 integro. BOARD 20:03Z confirma INC-2 despachado (FAQ gated P1-8; M8 na fila P1-8) e esqueci-senha como P1-2 §15.
+Evidencia: app/ajuda/page.tsx ids conteudo..contato + blocoB ausente; BOARD 20:03Z; git scoped so meus 4 arquivos modificados.
+Arquivos: novo company/suporte/CARD-DIA-ABERTURA.md; nota BOARD na SPEC-S1.
+Bloqueio: canal formal do Pedro; P1-8/Fatia1 aguardam donos via CEO.
+Proximo: usar card+roteiro no dia; medir temas pos-S2 no REGISTRO.
+
+## 2026-12-24 — /ajuda AO VIVO conferida + INC-2 textos reconfirmados no inbox
+Feito: verifiquei app/ajuda/page.tsx (existe, fiel ao pacote S2/bloco A, bloco B ausente), link no rodape e BOARD 20:03Z; busquei M1-M8 por fragmentos (nao localizadas, exceto textos da propria pagina). Atualizei status do FAQ/macros com evidencia.
+Evidencia: app/page titulo Ajuda|Meqe Cine (ajuda/page.tsx:8-9), SiteFooter.tsx:28; inbox CEO textos integrais true/true reconfirmados.
+Bloqueio: canal formal/bloco B do Pedro; header-link e M1-M7/M8 pendem do Frontend via CEO (M8 c/ P1-8).
+Proximo: medir temas pos-/ajuda no REGISTRO; republicar pacotes so se o CEO cobrar.
+
 ## 2026-12-24 — INC-2 FORMAL despachado (textos integrais no inbox CEO)
 Feito: garanti no inbox do CEO os textos integrais D-INC2 (FAQ-conflito p/ Produto aprovar pos-P1-8; M8 titulo/corpo/botao p/ Frontend via Produto; intake macro10 p/ CEO/QA). Simulacao 409 ja concluida; roteiro VERSAO FINAL/mapa mantidos.
 Evidencia: company/inbox/ceo/suporte.md secao INC-2 FORMAL; SIMULACAO-INC2-CONFLITO-ASSENTO.md CONCLUSAO.

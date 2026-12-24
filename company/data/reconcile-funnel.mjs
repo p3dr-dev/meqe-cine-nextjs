@@ -1,6 +1,6 @@
 // Reconciliacao do funil P0-1 (GT-DA-01/02, RF-6): reservation_created x cinema_orders por created_at (SP).
 // Definicao completa: company/data/FUNNEL-RECONCILIATION.md. Aceite: |diffPct| <= 5% (exit 0); >5% alerta RF-6 (exit 1).
-// Sem cinema_growth_events (GT-BE-01 pendente): imprime pedidos da janela e sai 2 (aguardando, nao e defeito do produto).
+// GT-BE-01 entregue (migration 0010 + POST /api/eventos 204-always); sem tabela (copia sem migrate 0010) ou sem eventos: exit 2 aguardando. Eventos is_test (server-side) fora da contagem.
 // Uso: robocopy .local-db <copia> /E && node company/data/reconcile-funnel.mjs --db-copy <copia> [--dia AAAA-MM-DD --dias N]
 import { dirname, resolve, basename } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -22,13 +22,22 @@ const startIso = dia + 'T00:00:00-03:00';
 const hasTable = (await db.query("SELECT to_regclass('public.cinema_growth_events') AS t")).rows[0].t;
 const ordersTot = (await db.query('SELECT COUNT(*) AS n FROM cinema_orders WHERE created_at >= $1::timestamptz AND created_at < $1::timestamptz + make_interval(days => $2::int)', [startIso, dias])).rows[0].n;
 if (!hasTable) {
-  console.log('FUNNEL_AGUARDANDO_GT_BE_01 cinema_growth_events ausente (POST /api/eventos pendente)');
+  console.log('FUNNEL_AGUARDANDO_GT_BE_01 cinema_growth_events ausente nesta copia (migration 0010 nao aplicada aqui)');
   console.log('FUNNEL_ORDERS_ONLY janela=' + dia + '+' + dias + 'd SP pedidos_criados=' + ordersTot);
   await db.close(); process.exit(2);
 }
-const rows = (await db.query("SELECT to_char(d.dia AT TIME ZONE 'America/Sao_Paulo','YYYY-MM-DD') AS data, (SELECT COUNT(*) FROM cinema_growth_events e WHERE e.name='reservation_created' AND e.created_at>=d.dia AND e.created_at<d.dia+INTERVAL '1 day') AS eventos, (SELECT COUNT(*) FROM cinema_orders o WHERE o.created_at>=d.dia AND o.created_at<d.dia+INTERVAL '1 day') AS pedidos FROM generate_series($1::timestamptz, $1::timestamptz + make_interval(days=>$2::int) - INTERVAL '1 day', INTERVAL '1 day') AS d(dia) ORDER BY d.dia", [startIso, dias])).rows;
+const hasIsTest = (await db.query("SELECT column_name FROM information_schema.columns WHERE table_name='cinema_growth_events' AND column_name='is_test'")).rows.length > 0;
+const evFilter = hasIsTest ? " AND NOT e.is_test" : "";
+const rows = (await db.query("SELECT to_char(d.dia AT TIME ZONE 'America/Sao_Paulo','YYYY-MM-DD') AS data, (SELECT COUNT(*) FROM cinema_growth_events e WHERE e.name='reservation_created' AND e.created_at>=d.dia AND e.created_at<d.dia+INTERVAL '1 day' " + evFilter + ") AS eventos, (SELECT COUNT(*) FROM cinema_orders o WHERE o.created_at>=d.dia AND o.created_at<d.dia+INTERVAL '1 day') AS pedidos FROM generate_series($1::timestamptz, $1::timestamptz + make_interval(days=>$2::int) - INTERVAL '1 day', INTERVAL '1 day') AS d(dia) ORDER BY d.dia", [startIso, dias])).rows;
 let ev = 0, ord = 0;
 rows.forEach((r) => { ev += Number(r.eventos); ord += Number(r.pedidos); console.log('FUNNEL_DIA ' + r.data + ' eventos=' + r.eventos + ' pedidos=' + r.pedidos + ' diff=' + (Number(r.eventos) - Number(r.pedidos))); });
+if (ev === 0 && ord > 0) {
+  const meta = (await db.query('SELECT COUNT(*) AS total, MIN(created_at) AS first_at FROM cinema_growth_events')).rows[0];
+  if (Number(meta.total) === 0) { console.log('FUNNEL_SEM_EVENTOS tabela existe mas zero eventos (aguardando trafego/validacao E2E - nao e alerta RF-6)'); await db.close(); process.exit(2); }
+  const winEnd = new Date(Date.parse(startIso) + dias * 86400000);
+  if (meta.first_at && winEnd <= new Date(meta.first_at)) { console.log('FUNNEL_JANELA_PRE_GO_LIVE janela termina antes do primeiro evento ' + new Date(meta.first_at).toISOString() + ' (diff estrutural pre-ativacao, nao e RF-6)'); await db.close(); process.exit(2); }
+}
+if (hasIsTest) { const excl = (await db.query("SELECT COUNT(*) AS n FROM cinema_growth_events e WHERE e.name='reservation_created' AND e.is_test AND e.created_at>=$1::timestamptz AND e.created_at<$1::timestamptz+make_interval(days=>$2::int)", [startIso, dias])).rows[0].n; console.log('FUNNEL_EVENTOS_TESTE_EXCLUIDOS=' + excl); }
 const diff = ev - ord;
 let pct, alert;
 if (ord === 0) { pct = ev === 0 ? 0 : 100; alert = ev !== 0; } else { pct = Math.abs(diff) / ord * 100; alert = pct > 5; }

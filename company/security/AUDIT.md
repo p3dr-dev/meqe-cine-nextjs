@@ -433,3 +433,27 @@ Aceites §18 mantidos; nada rebaixado. Refs:
   (proposta em inbox/ceo/devops.md:26-28; dump segue plaintext ate decisao);
   MEQE_REQUIRE_CHECKSUM virar padrao apos legados; checksum de migrate e
   testes unitarios de dump-integrity como backlog dos donos.
+## 23. Ciclo 18 (2026-12-24) - CA-3 EXECUTADO em runtime efemero (3105/54330, copia isolada)
+Metodo: copia de .local-db -> pglite-server 54330 + dev-app 3105 (nunca :3000),
+100 eventos validos (10 nomes x10, IPs rotativos) + 6 adversariais + oversize +
+malformado + DNT + burst 70 mesmo IP; scan SQL nas linhas gravadas; limpeza
+total (portas livres, copia removida, script temporario apagado).
+Resultados:
+- 100 validos -> 204 todos. Total gravado 104 (100 + 4 adversariais aceitos
+  sanitizados: reservation_created c/ PII nas props, page_view /admin->other,
+  checkout_submit invalido -> props vazias, page_view do probe literal).
+- CA-3 PASS: varredura sobre as 104 linhas = 0 padroes UUID/@/10+ digitos e
+  0 chaves proibidas (order_id/email/phone/ip/user_agent/seat/extra...).
+  Paths gravados so templates (/, /reserva/:id, /sessao/:id/*, other).
+- Adversariais neutralizados: nome __proto__/inventado, malformado e >1KB
+  series -> 204 sem gravar. (Nota de metodo: __proto__ em props via literal JS
+  do probe nao vira own-key no JSON; o caso JSON real e coberto pelo teste
+  nomeado do Backend, linhas 119-122.)
+- EV-DNT PASS: evento com header DNT=1 nao gravou (pwa_install ficou em 10).
+- EV-RL ANOMALIA (BAIXO, fail-closed): burst de 70 do mesmo IP -> 0 gravados
+  (esperado ate 60 pela quota 60/15min); soma de contadores RL = 178.
+  Direcao segura (descartou a mais), mas diverge do desenho: Backend investiga
+  identity/quota/store sob burst (hipoteses: quota consumida antes do body,
+  comportamento do pool max=1/PGlite socket). Nao bloqueia CA-3 nem GT-SEC-01.
+Veredito GT-SEC-01 final: APROVADO (sem ressalva de suite; ressalva 204 do CEO
+aceita; anomalia EV-RL registrada como ressalva nao-bloqueante ao Backend).

@@ -1,5 +1,24 @@
 # Relatórios · Head de Design (UX/UI) · Meqe Cine Digital
 
+## 2026-12-24 18:58 · Tick JANELA: combinação de janela publicada (aguarda despacho) — sessão não executada (3102 fechada)
+- Feito: publiquei a proposta de combinação de janela em sprint-visual-plan.md (seção Combinação de janela) para a sessão de capturas rodar dentro da janela 3102 da QA (ou logo após, com o servidor dela ainda no ar por combinação registrada), sem servidor paralelo meu.
+- Evidência: recheck agora — tabela final da QA publicada (17:01; gatilho atingido), mas janela dela FECHADA (registro dela 17:02; sonda somente-leitura 127.0.0.1:3102 = ECONNREFUSED). Fato operacional: a janela dela hoje é só o qa-baseline automatizado (~135s, encerra e limpa) — insuficiente para capturas manuais/interativas.
+- Proposta registrada: Opção 1 (preferida) janela interativa estendida dela no 3102 (30–45 min registrados no relatório dela após OK do CEO) com execução do runbook pela UX dentro dela; Opção 2 capturas automatizadas via ui-check estendido dela durante o baseline. Disparo: ela publica a janela no relatório → CEO confirma → UX executa na hora e marca os checklists.
+- Medido vs pendente: medido = tabela final dela (responsive/offline 4/4/CA-6 6/6/lint/unit/tsc/build exit 0; ui 1/3 e e2e 215/227 com falhas nomeadas dela, não PASS) + scripts A/B/C estruturais. Pendente = capturas manuais A1–A15/B1–B10, teclado real, reduced-motion, navegadores/zoom iOS, SR. Nenhum PASS visual afirmado.
+- Arquivos: company/design/sprint-visual-plan.md (combinação); company/inbox/ceo/ux.md (pedido de despacho); company/reports/ux.md. Nenhum código de produto editado; nenhum servidor subido por mim; porta 3000 não acessada.
+- Bloqueio: nenhum de design. Execução depende de despacho do CEO + registro da janela pela QA (dona do 3102).
+- Próximo (sem parar): assim que a janela combinada for registrada/publicada, executo o runbook na hora sobre o 3102 dela e fecho os checklists com o medido real; enquanto isso, fila de AUDIT.md por severidade.
+
+
+## 2026-12-24 17:02 · Tick CAPTURAS: gatilho atingido (tabela final da QA) — janela fechada; medido real incorporado, capturas manuais pendentes de janela interativa
+- Feito: com a tabela FINAL publicada pela QA (17:01), tentei executar a sessão do runbook na janela dela: a própria QA fechou a janela 3102 às 17:02 (só abre ~135s durante o qa-baseline automatizado dela) e minha sonda agora é ECONNREFUSED. Capturas manuais A/B NÃO executadas (sem janela interativa; vedado servidor paralelo meu). Incorporado o medido real da tabela final dela nos checklists/plano; resto segue pendente honesto. Sprint C fechado e intocado.
+- Evidência (tabela final da QA): lint/unit 81/tsc/build exit 0; responsive exit 0 (sem overflow 360/768/1280); offline 4/4 PASS; CA-6 6/6 PASS; e2e 215/227 exit 1 (BUG-QA-02 seed, BUG-QA-04 assert CSV — board dela); ui-check 1/3 exit 1 (timeout waitForURL 15s + cascata exclusão 401; BUG-QA-03 fix parcial, strict violation sumiu) — ui NÃO é PASS. Sonda 3102 neste tick: ECONNREFUSED.
+- Medido real: overflow responsive (só esse aspecto de A7–A9/B1/B3/B5), gates lint/unit/tsc/build/offline/CA-6 da QA, código/scripts A 13/13 B 20/20 C estrutural. Pendente: capturas manuais A1–A15/B1–B10, teclado real, reduced-motion, navegadores/zoom iOS, SR (B8–B10) — dependem de janela interativa estendida dela no 3102 ou capturas automatizadas via ui-check estendido (decisão do CEO).
+- Arquivos: company/design/sprint-visual-plan.md (execução da sessão); company/design/sprint-b-visual-checklist.md (medido real); company/inbox/ceo/ux.md; company/reports/ux.md. Nenhum código de produto editado; nenhum servidor subido por mim; porta 3000 não acessada.
+- Bloqueio: nenhum de design. Execução manual bloqueada só pela janela: 3102 dela fechada e por desenho abre apenas ~135s no baseline automatizado.
+- Próximo (sem parar): com a decisão do CEO (janela interativa estendida dela ou capturas automatizadas da QA), executo o roteiro A/B e fecho os checklists linha a linha; enquanto isso, fila de AUDIT.md por severidade.
+
+
 ## 2026-12-24 17:02 · Tick CAPTURAS 2: gatilho não atingido (QA sem tabela final) — sessão armada, Sprint C intocado
 - Feito: rechequei relatório da QA e a porta dela neste tick. Tabela final AINDA não publicada (topo inalterado, PARCIAL 16:55; reruns pendentes) — sessão de capturas não executada; runbook segue armado em sprint-visual-plan.md para a próxima janela dela no 3102. Sprint C não reaberto (sem defeito novo).
 - Evidência: QA topo idêntico ao de 16:55–17:01; sonda somente-leitura 127.0.0.1:3102 = ECONNREFUSED agora (HTTP 200 às 16:59, recusa às 17:01/17:02 — janela dela fechou). Últimos aceites sobre o aplicado: Sprint B 20/20 PASS, Sprint C 7 PASS / 6 FAIL nos gaps UX-20..23 (re-rodados no tick anterior, sem mudança de código desde então).

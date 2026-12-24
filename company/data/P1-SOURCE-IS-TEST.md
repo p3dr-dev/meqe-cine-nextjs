@@ -45,6 +45,7 @@ Sem marcador de origem/teste em cinema_orders (migrations 0001-0009), toda métr
 
 - Não reabrir o P0-3 (fechado, divergência zero) nem travar o P0-1: este item é P1 próprio e independente.
 - Não criar warehouse, captura retroativa de origem ou identidade nova de cliente.
+- Não confundir com a coluna is_test de cinema_growth_events (migration 0010, server-side, RF-7): aquela marca eventos de teste; este item P1 marca pedidos em cinema_orders (spec P0-1 §10). São colunas distintas em tabelas distintas.
 
 ## 7. Dependências
 

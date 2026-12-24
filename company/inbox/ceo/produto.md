@@ -59,3 +59,12 @@ Pedido ao CEO: despachar o alinhamento residual do Frontend e a tabela final da 
 - GT-BE-01: entregue no Backend e GT-FE-07 no Frontend (não em implementação no disco); R1 re-homologado no probe pela Segurança, pendente só a normalização do assert dos testes do Backend.
 - GT-FE: além de 02/03/06 feitos com 01 em voo, o disco mostra 01, 02, 03, 04, 06 e 07 entregues; reauditoria do Growth com 02 NOK parcial (correção despachada) e 05 parcial do Pedro.
 - Esqueci-senha: spec P1-2 já estava fechada para dispatch com CA-1 a CA-12 - reconferida sem duplicar nem editar.
+## [2026-12-24 17:03] CPO - 204-sempre ratificado registrado na spec P0-1; ROADMAP no estado real mais novo
+- Spec P0-1 §3A: decisão do CEO registrada - 204 sempre prevalece sobre a matriz 400/403/413/429/503 do GT-SEC-01 (quota HMAC mantida sem trocar o status público); implementação conferida (Backend 84/84, Segurança com re-homologação final e R1 fechado), prova HTTP do 204 na próxima janela da QA.
+- ROADMAP atualizado sem regredir premissas superadas: GT-BE-01 entregue Backend+Frontend com R1 fechado; B1-B3 de backup fechados/commitados (criptografia pendente de chave/decisão do Pedro); GT-FE 01/02/03/04/06/07 entregues (02 com correção implementada aguardando reauditoria; 05 parcial do Pedro); QA com tabela final já publicada.
+- Esqueci-senha: spec P1-2 fechada para dispatch; nova seção 15 nomeia o que falta e o dono de cada falta (Segurança/token, Backend, Frontend/Suporte, QA e D1 do Fundador para envio real).
+## [2026-12-24 19:09] CPO - Estado real pós-restart registrado no ROADMAP (tick GT-BE/B1-B3 reconciliado)
+- GT-BE-01: entregue Backend+Frontend com R1 fechado e re-homologação final da Segurança (não mais em correção de validador); pendentes prova HTTP do 204/CA-3 (QA), painel do funil e ajuste da matriz §11 do contrato (Growth/CEO, fora da minha área). Desvio 204 ACEITO já registrado na spec P0-1 §3A - reconferido, sem duplicar.
+- B1-B3: fechado e re-verificado pós-restart (HEAD f5991fe, checksum obrigatório no restore, matriz isolada PASS/FAILs sem escrita); criptografia do dump segue pendente de decisão/chave do Pedro.
+- GT-FE-05 parcial do Pedro mantido; GT-FE-01 com NOK de reauditoria (hrefs 3/4) em diagnóstico do Frontend, registrado na P1-7. QA com tabela final já publicada.
+- Esqueci-senha: spec P1-2 reconferida FECHADA para dispatch (CA-1 a CA-12, §15 com faltas e donos) - sem edição nova.

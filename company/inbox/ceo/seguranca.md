@@ -53,3 +53,7 @@ Positivo registrado: segredo local aleatorio 256b nao persistido + recusa de DB 
 Fix confirmado em lib/shared/growth-events.ts:50,53,81,87,89. GT-SEC-01 segue aprovado com ressalvas restantes (GT-FE-07/CA-3/E2E FE+QA; EV-01..03 na QA). B1-B3 aceite mantido + evidencia residual conferida: commit 1ad85c4 e reteste isolado do DevOps batem com meu probe 9/9.
 ## 2026-12-24 - Ciclo 17: vereditos finais GT-SEC-01 (aprovado, sem ressalva de suite) e B1-B3 (aceite fechado)
 Suite growth 11/11 reexecutada por mim; probe R1 limpo. Ressalva 204 = decisao CEO aceita. B1-B3 fechado c/ ressalvas de gestao (§22): criptografia A/B/C aguarda CEO/Pedro; MEQE_REQUIRE_CHECKSUM padrao futuro; migrate-checksum/testes dump backlog donos.
+## 2026-12-24 - Ciclo 18: CA-3 PASS em runtime (104 eventos, PII=0); anomalia EV-RL ao Backend
+- CA-3: varredura nas 104 linhas gravadas = 0 padroes PII / 0 chaves proibidas; adversariais neutralizados; DNT efetivo. GT-SEC-01 aprovado sem ressalva de suite (ressalva 204 aceita).
+- EV-RL BAIXO (fail-closed): burst 70 mesmo IP gravou 0 (esperado <=60); Backend investigar quota/store sob burst (growth-events quota antes do body, pool max=1/PGlite).
+- QA: repetir EV-01..03 no ambiente pos-baseline p/ verificacao cruzada.

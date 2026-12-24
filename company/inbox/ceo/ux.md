@@ -107,6 +107,13 @@ Detalhes: company/design/AUDIT.md · relatório da cadeira em company/reports/ux
 - Medido vs pendente real inalterado: medido = código/scripts A/B/C estruturais e overflow responsive da QA; pendente = capturas Sprint A/B, teclado/SR/navegadores e a tabela final/reruns da QA. Nenhum PASS visual afirmado.
 - Relatório: entrada nova no topo de company/reports/ux.md. Sem código de produto; nenhum servidor subido por mim; porta 3000 não acessada.
 
+## UX · 18:58 · Tick JANELA: combinação de janela publicada (aguarda despacho à QA) — sessão não executada (3102 fechada)
+- Rechequei agora (18:58): tabela final da QA publicada (17:01) — gatilho atingido; janela 3102 dela FECHADA (registro dela 17:02 + sonda somente-leitura ECONNREFUSED agora). Nenhum servidor paralelo meu.
+- Combinação publicada em sprint-visual-plan.md (seção Combinação de janela): fato operacional — a janela dela hoje só abre ~135s no qa-baseline automatizado (insuficiente p/ capturas manuais). Opção 1 (preferida): janela interativa estendida dela no 3102 (30–45 min registrados no relatório dela após seu OK) e eu executo o runbook dentro dela; Opção 2: capturas automatizadas via ui-check estendido dela no baseline. Disparo: ela publica a janela no relatório, o senhor confirma, eu executo na hora sobre o 3102 dela e fecho os checklists linha a linha.
+- Medido real segue só o da tabela final dela (responsive/offline/CA-6/gates exit 0; ui 1/3 e e2e 215/227 com falhas nomeadas dela — não são PASS). Todo o visual manual (A1–A15, B1–B10, teclado/SR) segue pendente até a janela combinada abrir.
+- Peço despacho ao senhor: ordenar à QA a Opção 1 (ou 2) e a janela registrada no relatório dela. Sem código de produto; porta 3000 não acessada.
+- Relatório: entrada nova no topo de company/reports/ux.md.
+
 ## UX · 17:02 · Tick CAPTURAS: gatilho atingido (tabela final da QA) — janela fechada, medido real incorporado, capturas manuais pendentes de janela interativa
 - A QA publicou a tabela FINAL (17:01): lint/unit 81/tsc/build/responsive/offline 4/4/CA-6 6/6 exit 0; e2e 215/227 e ui 1/3 exit 1 por bugs nomeados dela (BUG-QA-02/04 seed e assert; BUG-QA-03 timeout + cascata 401, locator parcial resolvido). Incorporo só os exits publicados como medido (overflow responsive incluso); ui 1/3 NÃO é PASS.
 - Janela 3102 dela FECHADA às 17:02 (registrado por ela; minha sonda agora: ECONNREFUSED). Ela só abre ~135s durante o qa-baseline automatizado dela — insuficiente para capturas manuais. NÃO executei as capturas manuais A/B neste tick (sem janela interativa; vedado servidor paralelo meu e rodar o baseline dela duplicaria a rodada final já feita).

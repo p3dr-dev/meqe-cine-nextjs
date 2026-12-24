@@ -1,0 +1,1 @@
+{"stage":"dev-app","ephemeral":true,"base":"http://127.0.0.1:3106","error":"dev-app nao respondeu","portsFreeAfterKill":{"app3106":true,"db54332":true},"logLines":["✓ Ready in 1292ms"]}

@@ -5,6 +5,7 @@ import { AppError } from './errors';
 import { canRequestHalfTickets, halfTicketQuota } from '@/lib/shared/rules';
 import { spDayStart, spNextDayStart } from '@/lib/shared/day-range';
 import { summarizeOrderCounts } from '@/lib/shared/order-counts';
+import { summarizeScreeningAttendance } from '@/lib/shared/attendance';
 import type { KpiPeriod } from '@/lib/shared/kpi';
 import { escapeLike } from '@/lib/shared/search';
 
@@ -391,6 +392,75 @@ export async function getAdminSummary(period: KpiPeriod = 'all'): Promise<AdminS
     checkedInTickets: Number(row.checked_in_tickets),
     revenueCents: Number(row.revenue_cents),
   };
+}
+
+export interface ScreeningAttendance {
+  screeningId: string;
+  startsAt: string;
+  seatCapacity: number;
+  paidOrders: number;
+  paidTickets: number;
+  /** Pedidos PAGOS retirados da sessao (recorte paid-only do no-show; difere do checkedInOrders
+   *  canonico do relatorio, que nao filtra status - spec Financeiro/no-show secao 2). */
+  paidCheckedInOrders: number;
+  paidCheckedInTickets: number;
+  noShowOrders: number;
+  /** Ingressos dos pedidos no-show (derivado dos itens; Dados valida antes de virar metrica oficial). */
+  noShowTickets: number;
+  taxaNoShowPedidos: number | null;
+  taxaRetiradaPedidos: number | null;
+  ocupacaoSessao: number | null;
+  revenueCents: number;
+}
+
+/** No-show por sessao madura (starts_at ha >2h): pagos x retirados agrupados por screening,
+ *  somente leitura; ingressos sempre derivados dos itens (anexo do Financeiro, sem rota nova). */
+export async function getMatureScreeningAttendance(): Promise<ScreeningAttendance[]> {
+  const result = await query<{
+    screening_id: string; starts_at: Date; seat_capacity: number;
+    paid_orders: string; paid_tickets: string;
+    checked_orders: string; checked_tickets: string;
+    no_show_orders: string; no_show_tickets: string; revenue_cents: string;
+  }>(
+    `WITH per_order AS (
+       SELECT orders.screening_id, orders.total_cents, orders.checked_in_at,
+         COUNT(item.order_id) AS items
+       FROM cinema_orders AS orders
+       LEFT JOIN cinema_order_items AS item ON item.order_id = orders.id
+       WHERE orders.status = 'paid'
+       GROUP BY orders.id, orders.screening_id, orders.total_cents, orders.checked_in_at
+     )
+     SELECT screening.id AS screening_id, screening.starts_at, screening.seat_capacity,
+       COUNT(per_order.screening_id) AS paid_orders,
+       COALESCE(SUM(per_order.items), 0) AS paid_tickets,
+       COUNT(per_order.screening_id) FILTER (WHERE per_order.checked_in_at IS NOT NULL) AS checked_orders,
+       COALESCE(SUM(per_order.items) FILTER (WHERE per_order.checked_in_at IS NOT NULL), 0) AS checked_tickets,
+       COUNT(per_order.screening_id) FILTER (WHERE per_order.checked_in_at IS NULL) AS no_show_orders,
+       COALESCE(SUM(per_order.items) FILTER (WHERE per_order.checked_in_at IS NULL), 0) AS no_show_tickets,
+       COALESCE(SUM(per_order.total_cents), 0) AS revenue_cents
+     FROM cinema_screenings AS screening
+     LEFT JOIN per_order ON per_order.screening_id = screening.id
+     WHERE screening.starts_at <= NOW() - INTERVAL '2 hours'
+     GROUP BY screening.id, screening.starts_at, screening.seat_capacity
+     ORDER BY screening.starts_at ASC, screening.id ASC`,
+  );
+  return result.rows.map((row) => {
+    const counts = {
+      paidOrders: Number(row.paid_orders),
+      paidTickets: Number(row.paid_tickets),
+      paidCheckedInOrders: Number(row.checked_orders),
+      paidCheckedInTickets: Number(row.checked_tickets),
+      seatCapacity: row.seat_capacity,
+    };
+    return {
+      screeningId: row.screening_id,
+      startsAt: row.starts_at.toISOString(),
+      seatCapacity: row.seat_capacity,
+      ...counts,
+      ...summarizeScreeningAttendance(counts),
+      revenueCents: Number(row.revenue_cents),
+    };
+  });
 }
 
 export async function updateScreeningSeats(screeningId: string, seats: string[]) {

@@ -2,27 +2,22 @@
 
 Pré-requisito comum: **E-00 - instrumentação (G-01)**. Sem eventos, nenhum experimento abaixo é mensurável; só existe baseline de banco (pedidos criados/pagos/expirados/cancelados), que cobre a etapa final do funil.
 
-## Status por ticket (atualizado 2026-12-24T20:02Z)
+## Status por ticket (atualizado 2026-12-24T22:09Z)
 
-Reauditoria GT-FE-01..06 pelo checklist (cópia efêmera própria :3106 (encerrada; portas livres={"app3106":true,"db54332":true})) — parecer em REVIEWS.md. Código sonda: {"fe06":true,"fe03":true,"fe01":false,"fe02":false,"fe04":true,"fe05":true,"fe07":true,"be01":true,"da01":false}.
+Regra CEO: sem RESULT_JSON não há veredito. Reauditoria GT-FE-01..06 2026-12-24T22:09Z (cópia efêmera própria :3106 (encerrada; portas livres={"app3106":true,"db54332":true}; 3000 intocada busy=false)): SEM MÉTRICAS — último válido: 2026-12-24T20:01Z (FE-01 NOK lotada, FE-02 NOK desc, FE-03/04/05/06 OK). Saída completa: company/growth/reaudit-output.json.
 
 | Ticket | Dono | Estado | Código | Precisa |
 |---|---|---|---|---|
-| GT-FE-01 G-02 SSR hrefs | Frontend | Reauditoria 2026-12-24T20:02Z: NOK (únicos=3/undefined; faltantes=["21-01-2027-22h18"]) | PARCIAL/VERIFICAR | FE: completar href faltante ou justificar sessão fechada |
-| GT-FE-02 G-03 metadata | Frontend | Reauditoria: NOK (desc 100/100 chars) | PARCIAL | FE: description 120-155 se NOK |
-| GT-FE-03 sitemap+robots | Frontend | Reauditoria: OK | FEITO | — |
-| GT-FE-04 G-05 JSON-LD | Frontend | Reauditoria: OK | FEITO | — |
-| GT-FE-05 G-06 parcial | Frontend | Reauditoria: OK theaters=[{"telephone":"+55-14-3441-5632","priceRange":"R$ 20–40","hasImage":true,"hasOpeningHours":false}] | FEITO | FE; openingHours: Pedro |
-| GT-FE-06 /admin noindex | Frontend | Reauditoria: OK | FEITO | — |
-| GT-FE-07 G-01 cliente | Frontend | Fora desta reauditoria (após cliente completo, ordem CEO) | track.ts presente | FE+QA E2E |
-| GT-BE-01 POST /api/eventos | Backend | Rota no código (sonda) | FEITO | Backend/QA/SEC E2E |
+| GT-FE-01..06 | Frontend | SEM VEREDITO nesta rodada (sem RESULT_JSON); vale o último parecer com RESULT_JSON (2026-12-24T20:01Z) | — | Repetir com captura completa |
+| GT-FE-07 G-01 cliente | Frontend | Fora desta reauditoria (após cliente) | presente | FE+QA E2E |
+| GT-BE-01 POST /api/eventos | Backend | Rota no código; validar E2E/QA/SEC | FEITO | Backend/QA/SEC |
 | GT-DA-01 funil | Dados | Depende validação GT-BE-01 | PENDENTE | Dados |
 | GT-DA-02 baseline 7d | Dados | Gate E-00 A/B | — | Dados/QA |
-| GT-QA-01 regressão | QA | Tabela final dela (menção=true); ambiente usado: cópia efêmera própria :3106 (encerrada; portas livres={"app3106":true,"db54332":true}) | — | QA fechar tabela |
+| GT-QA-01 regressão | QA | Tabela final dela; ambiente usado: efêmera própria encerrada | — | QA fechar tabela |
 | GT-SEC-01 PII | Segurança | Pré-deploy G-01 | — | Segurança |
 
 ## Baseline E-00 (gate)
-- GT-BE-01+GT-FE-07: Nível A (E2E QA + reconciliação + SEC) próximo; Nível B (7d real) pré-requisito E-01..E-03. Externo (Pedro): GSC/Bing/GBP, horário.
+- Só com GT-BE-01+GT-FE-07 validados E2E. Nível A (QA) ≠ Nível B (7d real). Externo (Pedro): GSC/Bing/GBP, horário.
 
 ## Regras
 

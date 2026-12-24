@@ -161,3 +161,16 @@ Decisão D10 (interino): até o D1 liberar, não se abre canal novo de reset ass
 | 2 Frontend telas | Contrato do passo de pedido/conclusão da Fatia 1 em fake | E1, E5, E6 e E8 na UI, teclado e leitor de tela; CA-4, CA-5 |
 | 3 Transacional (fake) | Adapter fake e matriz da seção 6 com idempotência por transição | Contagens exatas por evento; falha não desfaz pedido/pagamento; CA-6 a CA-10 |
 | 4 Envio real e rollout | D1 provedor do Fundador + aprovação de Segurança para produção | E10 substituído pelo fluxo online; Suporte atualiza playbook/FAQ/macro 4 no mesmo ciclo e passa a medir o tema no REGISTRO; CA-12 |
+
+## 15. Fechamento da spec e o que falta, com dono (2026-12-24)
+
+A spec está FECHADA para dispatch (status no cabeçalho); o que falta é implementação e gates externos, nenhum item de desenho de Produto em aberto:
+
+| Falta | Dono | Entrada que destrava |
+|---|---|---|
+| Aprovar desenho de token (hash, finalidade, anti-replay, retenção) | Segurança | Revisão de D2/D3/D8 com a S3 de retenção |
+| Fatia 1: token + endpoints com fake | Backend | Aprovação acima |
+| Fatia 2: telas /entrar, nova senha, selo em /conta | Frontend (microcópias com Suporte) | Contrato fake da Fatia 1 |
+| Fatia 3: adapter/fila e matriz transacional com fake | Backend | Fatias 1-2 em fake |
+| QA dos cenários E1-E10 com fake | QA | Fatias 1-3 em fake |
+| Envio real e rollout (playbook/FAQ/macro 4, medição no REGISTRO) | Suporte (rollout) + Backend (provedor) | D1 provedor de e-mail do Fundador/Pedro + aprovação de Segurança para produção |

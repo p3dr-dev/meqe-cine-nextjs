@@ -1,5 +1,12 @@
 # Relatorios - seguranca
 
+## 2026-12-24 16:53 - Ciclo 18 (CA-3 executado em runtime): PASS varredura 104 eventos; anomalia EV-RL registrada
+- Feito: runtime efemero proprio (copia .local-db, pglite 54330 + dev-app 3105, :3000 intocada): 100 eventos validos + 6 adversariais + oversize/malformado/DNT/burst70; scan SQL das linhas; limpeza total verificada.
+- Evidencia: 100 validos 204; total gravado 104; padraoPII=0 e chavesProibidas=0 (CA-3 PASS); paths so templates; DNT sem gravar (pwa_install=10); EV-RL burst 70 mesmo IP -> 0 gravados (esperado <=60) com soma contadores=178: anomalia fail-closed ao Backend.
+- Arquivos: company/security/AUDIT.md (§23); ABUSE-TEST-PLAN.md (EV executados); esta entrada; inbox CEO (anomalia ao Backend).
+- Bloqueio: nenhum critico. GT-FE-07 no ar (track.ts+9 disparos conferidos). QA repete EV pos-baseline no ambiente dela.
+- Proximo: Backend explica/corrige EV-RL; CA-3 repetido pela QA no ambiente dela fecha a verificacao cruzada.
+
 ## 2026-12-24 16:53 - Ciclo 17 (RE-HOMOLOGACAO FINAL): GT-SEC-01 aprovado sem ressalva de suite; B1-B3 fechado
 - Feito: reexecucao suite growth (11/11 PASS exit 0) + probe R1 completo (6 nomes -> null, valido ok, sem poluicao); conferencia da matriz final do DevOps publicada (16:59, commit 1ad85c4) contra meu probe independente 9/9.
 - Evidencia: suite 11/11 exit 0 nesta rodada; probe tsx exit 0; DevOps: drill fresco PASS 11tab/12033, adulterado FAIL checksum-diverge, injecao FAIL allowlist - identico ao meu probe cicloc14/16.

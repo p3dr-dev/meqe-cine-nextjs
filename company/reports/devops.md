@@ -1,5 +1,24 @@
 # Relatório - Head de DevOps/SRE
 
+## [2026-12-24 19:08] DevOps/SRE - B1-B3 re-verificados pos-restart: antes/depois + matriz isolada (integro PASS; adulterado/injecao/sem-checksum FAIL)
+- Antes (`0276b8b`, git show): `db-backup.mjs`/`db-restore.mjs` sem checksum (busca vazia); restore so checava `formato !== 1` (linha 13) e interpolava identificadores do JSON.
+- Depois (HEAD `f5991fe` do CTO, scripts limpos na arvore): `db-backup.mjs:31` grava checksum SHA-256 interno; `db-restore.mjs:36` recusa checksum divergente, `:40` recusa ausencia sem `MEQE_ALLOW_LEGACY_DUMP=1`, `:78` confere contagens pre-TRUNCATE - tudo antes de qualquer escrita, com allowlist `cinema_*`/schema/linhas validados.
+- Testes agora (isolado 54330, sintaxe+oxlint limpos): integro v2 PASS (11 tab/12.033 linhas); adulterado FAIL `checksum-diverge`; injecao em nome de tabela c/ checksum recalculado FAIL allowlist; legado 21/12 sem env FAIL sem-checksum. (A 1a tentativa deste tick morreu no restart do servidor ZERO - spawn cmd erro 19; matriz reexecutada completa apos o restart.)
+- Criptografia: proposta escrita em `company/inbox/ceo/devops.md` 26-28 (age c/ chave do Pedro recomendado; BitLocker; ou risco aceito) - nenhum segredo/chave em arquivo; dump plaintext ate a decisao CEO/Pedro.
+- Arquivos: nenhum script alterado neste tick (implementacao ja commitada em `f5991fe` pelo CTO); apenas esta entrada em company/reports/devops.md.
+- Bloqueio: externa :3000/:54328 fora do ar e intocada (ops 21:59:06Z; backup mais novo ha 2,0 h); criptografia aguarda decisao/chave; checkpoint e do CTO (4 ja inclui o aperto B1-B3).
+- Proximo: backup fresco no ciclo de backup; criptografia pos-decisao; sondagem viva na :3000 quando a externa voltar.
+
+## [2026-12-24 17:03] DevOps/SRE - B1-B3: checksum obrigatorio por padrao no restore (matriz isolada completa) + health 200/503 republicado · inventario checkpoint 3
+- Health republicado (pedido do tick): efemero 3101 sem auth, copia isolada - 200 `{"status":"ok","db":"ok","time":"2026-12-24T20:02:16.045Z"}`; encerrando SO o PGlite da copia, 503 `{"status":"degraded","db":"down","time":"2026-12-24T20:02:16.595Z"}`; ambos `no-store`, `RESULT_JSON ok:true degradedShapeOk:true`, limpeza total; :3000 intocada (ops 20:02:18Z externa fora).
+- Mudanca B1/B2: antes, ausencia de checksum so recusava com `MEQE_REQUIRE_CHECKSUM=1`; agora ausencia = recusa por padrao ANTES de qualquer escrita (restore + validateDump do drill), legado formato 1 somente com `MEQE_ALLOW_LEGACY_DUMP=1` explicito. Escopo seguro: unicos consumidores do db-restore sao o drill DevOps e o script npm manual (grep em scripts/*.mjs + package.json; QA nao referencia).
+- Matriz isolada (sintaxe+oxlint+lint da suite exit 0): integro v2 PASS (dump 11 tab/12.033 linhas, iso 54330); adulterado FAIL checksum-diverge; injecao em nome de tabela c/ checksum recalculado FAIL allowlist; legado 21/12 sem env FAIL sem-checksum; legado com env PASS 4.480 linhas (invocacao cmd correta apos 2 falhas de sintaxe do set, provada por testemunha ENVTEST).
+- Criptografia: continua proposta escrita ao CEO/Pedro (`company/inbox/ceo/devops.md` 26-28: age recomendado c/ chave do Pedro, BitLocker, ou risco aceito) - nenhum segredo/chave em arquivo; dump plaintext ate a decisao.
+- Checkpoint 3: inventario atualizado (`company/devops/CHECKPOINT-2-INVENTORY.md` secao 17:03): HEAD 1ad85c4, snapshot 63M+17?? em todas as areas, DevOps pendente em 8 arquivos (2 scripts + 6 docs listados); NENHUM commit por DevOps - so via CTO com suite verde validada.
+- Arquivos: scripts/db-restore.mjs, scripts/db-restore-test.mjs, company/devops/{BACKUP-POLICY,RUNBOOK-RECOVERY,STATUS,CHECKPOINT-2-INVENTORY}.md, company/reports/devops.md.
+- Bloqueio: commit do checkpoint 3 aguarda CTO/suite; criptografia aguarda decisao+chave CEO/Pedro; sondagem viva na :3000 aguarda a externa voltar; deploy LOCAL, sem tarefa agendada.
+- Proximo: CTO valida checkpoint 3; implementar criptografia pos-decisao; loop de saude por ciclo (ops --json + efemero 200/503).
+
 ## [2026-12-24 16:59] DevOps/SRE - B1-B3 fechados c/ antes/depois: checksum+validacao commitados pelo CTO (1ad85c4), retestados isolados
 - Antes (`0276b8b`, evidencia git show): `db-backup.mjs`/`db-restore.mjs` sem checksum (busca vazia); restore so checava `formato !== 1 || !tabelas` (linha 13) e interpolava identificadores do JSON no TRUNCATE/INSERT.
 - Depois (HEAD `1ad85c4`): `scripts/db-dump-integrity.mjs` novo no checkpoint do CTO (`git log -- <arquivo>` = 1ad85c4; arvore limpa nos scripts); `db-backup` grava checksum SHA-256 interno do payload canonico (linhas 30-31) + ACL best-effort; `db-restore` valida tamanho<=256MiB, estrutura, allowlist `cinema_*`, identificadores vs schema do destino, linhas x colunas e checksum ANTES do TRUNCATE, com guarda do vivo `:54328`.

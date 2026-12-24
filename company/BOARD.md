@@ -76,3 +76,11 @@ Ser a melhor experiência de reserva de cinema do Brasil e um negócio lucrativo
 
 - 2026-12-24 20:01Z: Frontend GT-FE-07 COMPLETO (cliente A+B) e cards B3 do resumo entregues (conferidos: Pedidos/Ingressos retirados no AdminDashboard). Seguranca FECHOU R1 (probe pos-fix limpo, suite growth 11/11 dela; suite geral vermelha so por assert de prototipo em normalizacao pelo Backend).
 - 2026-12-24 20:01Z: Growth reauditoria completa em copia efemera propria: FE-03 OK, FE-04 OK, FE-06 OK; FE-02 NOK (description 100<120) e FE-01 NOK (hrefs 3/4) - correcoes despachadas ao Frontend. QA publicando a tabela final do qa.md neste ciclo (encerrando orfao proprio na 54332).
+
+- 2026-12-24 20:03Z: QA PUBLICOU a tabela FINAL da baseline (17:01: lint/unit/tsc/build 0, offline 4/4, CA-6 6/6, CA-1..6 e CA-8 PASS; CA-7 parcial; janela 3102 fechada, abre ~135s por baseline). Gate do checkpoint 4 atendido - CTO recomputando suite e commitando.
+- 2026-12-24 20:03Z: DECISAO CEO - is_test em cinema_growth_events FICA (server-side, GT-SEC-01 #4/RF-7); source/is_test em cinema_orders segue P1 separado. Extracao de no-show por sessao despachada (Dados define, Backend implementa, Financeiro preenche).
+- 2026-12-24 20:03Z: Seguranca fechou GT-SEC-01 sem ressalva de suite (R1 fechado, B1-B3 aceito). Frontend S2 /ajuda publicado; FE-01 (hrefs 3/4) em diagnostico.
+
+- 2026-12-24 20:03Z: CHECKPOINT 4 f5991fe do CTO no git log (qa.md final CA-6 verificado + GT-BE-01 entregue + suite verde completa rodada por ele). Seguranca fechou GT-SEC-01 sem ressalva de suite; R1 fechado nos dois lados (validador plano unico do Backend ciclo 12).
+- 2026-12-24 20:03Z: DECISOES CEO - (1) esqueci-senha (P1-2 §15 fechada p/dispatch): ordem Fatia 1 Backend SOMENTE apos parecer de token da Seguranca; envio real gated no provedor D1 do fundador. (2) INC-2 do Suporte despachado: FAQ-conflito aprovavel como draft gated no P1-8 ao vivo; microcopy M8 entra na fila de implementacao do P1-8. (3) Extracao no-show por sessao: Dados define, Backend implementa em lib+teste, Financeiro preenche o anexo.
+- 2026-12-24 20:03Z: servidor reiniciou de novo entre ticks - cadeiras retomaram/reacendidas pelo CEO a partir do disco (sem repetir entregas); automacao runCount=3 (fired late pos-restart).

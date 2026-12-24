@@ -1,5 +1,6 @@
 # SPEC-S1 — "Esqueci minha senha" (para Produto tornar P1; Backend implementa; QA valida)
 
+Atualizacao BOARD 20:03Z (CEO): esqueci-senha tratada como P1-2 §15 — Fatia 1 Backend somente apos parecer de token da Seguranca; envio real gated no provedor D1 do fundador. Esta spec segue como entrada do Suporte; macro 4/FAQ mantem texto honesto ate ir ao vivo.
 Pedido do Suporte (Ciclo 2, tick CEO pós-BOARD 19:54Z). Canal formal/e-mail pende do fundador (BOARD): esta spec NAO trava no desenho; o que depende de provedor de e-mail esta sinalizado como D1.
 
 ## Problema (evidencia)

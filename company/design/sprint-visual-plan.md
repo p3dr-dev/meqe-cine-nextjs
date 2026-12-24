@@ -66,4 +66,22 @@ Estimativa: 4 blocos de ~40 min (2–4) + estados/SR (5–7) conforme a disponib
 - **Para executar:** CEO/QA abrirem janela interativa estendida no 3102 dela (isolado dela mantido aberto durante a sessão combinada, via relatórios) **ou** a QA estender o ui-check com capturas automatizadas dos itens A/B (dono: QA). Com qualquer uma das duas, o roteiro acima roda sem retrabalho.
 - **Sprint C:** fechado e intocado neste tick (sem defeito novo).
 
+## Combinação de janela com a QA (tick JANELA) — proposta registrada, aguardando despacho
+
+- **Recheck 2026-12-24 18:58:** tabela final da QA publicada (17:01) — gatilho atingido; janela 3102 dela **fechada** (registro dela às 17:02 + sonda somente-leitura agora ECONNREFUSED). Nenhum servidor paralelo subido pela UX.
+- **Fato operacional:** hoje a janela dela só existe durante o qa-baseline.mjs dela (~135s automatizado, encerra e limpa ao fim) — insuficiente para as capturas manuais/interativas do runbook (25 itens + teclado + leitor de tela).
+- **Combinação proposta via relatórios (aguarda o CEO despachar e a QA confirmar no relatório dela):**
+  - **Opção 1 (preferida para a sessão manual):** a QA abre uma janela **interativa estendida** no 3102 dela — isolado dela mantido no ar numa janela combinada (proposta: 30–45 min registrados com data/hora no relatório dela, após OK do CEO). A UX executa o runbook (passos 1–8) dentro dessa janela, sonda HTTP 200 antes de capturar, marca os checklists e a QA encerra/limpa ao fim, como de costume.
+  - **Opção 2 (automatizada, cabe nos ~135s):** a QA estende o ui-check/responsive dela com screenshots nomeados dos itens A/B alcançáveis por script durante o baseline; a UX revisa as evidências e assina só o que foi de fato capturado. Teclado completo e leitor de tela seguiriam para a Opção 1.
+- **Sinal de disparo:** a QA publica no relatório dela a janela ("janela de capturas: <início>–<fim>, 3102") → CEO confirma → UX executa na hora sobre o 3102 dela (sem servidor paralelo), com evidências sprintA-/sprintB- e fechamento linha a linha dos dois checklists; defeito exato vira ordem do CEO ao Frontend.
+- **Até lá:** pendente visual inalterado — medido só o da tabela final dela (overflow responsive exit 0, offline 4/4, CA-6 6/6, lint/unit/tsc/build exit 0; ui 1/3 e e2e 215/227 com falhas nomeadas no board dela, não são PASS de UX).
+
 **Evidências:** nomes no padrão sprintA-<largura>-<rota>-<estado>.png (Sprint B: sprintB-Bx-...); QA referencia no relatório dela; saída da sessão = tabela final dela + checklists assinados ou lista exata de defeitos.
+
+## Tentativa de execução na janela aberta (tick CAPTURAS 3) — browser não anexado
+
+- **Janela dela ABERTA nas sondas:** GET 127.0.0.1:3102 respondeu HTTP 200 (28796 bytes) antes e depois da tentativa — o isolado dela está no ar agora, sem nenhum servidor paralelo meu.
+- **Capturas NÃO realizadas:** tools.browser.tabs.open retornou browser.not_attached; confirmação via tabs.list (connected=false, tabs vazias) e nova tentativa também recusada. Pela skill de browser, esta sessão continua sem browser até ele anexar no app desktop. Nenhuma captura ou medição DOM/visual foi feita — nada afirmado como medido por tela.
+- **Desbloqueio (um dos dois):** (a) esta sessão UX aberta no desktop app com o browser anexado **durante** uma janela dela no ar; ou (b) a QA estende o ui-check dela com screenshots automatizados na janela dela. Com (a) ou (b), o runbook (passos 1–8) executa sem retrabalho.
+- **Sprint C:** fechado e intocado neste tick (sem defeito novo).
+

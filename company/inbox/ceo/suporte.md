@@ -60,3 +60,9 @@ Simulacao 409 concluida: company/suporte/SIMULACAO-INC2-CONFLITO-ASSENTO.md (CON
 - P/ FRONTEND via PRODUTO (microcopy M8 na P1-8, alinhar UX): Titulo "Um assento foi reservado por outra pessoa" + Corpo "Atualizamos o mapa: seus outros assentos continuam marcados. Escolha substitutos e reserve de novo — nada e cobrado ate concluir." + Botao "Escolher substitutos".
 - P/ CEO/QA: intake INC-2 = macro10 (etapa, msg literal, hora, tentativa, cadeira marcada).
 Roteiro de abertura VERSAO FINAL publicado mantido. Canal formal pendente do Pedro.
+
+## 2026-12-24 — INC-2 textos integrais reconfirmados + /ajuda AO VIVO verificada
+Posicao do CEO confirmada por leitura: textos integrais INC-2 estao neste inbox (FAQ-conflito + M8 titulo/corpo/botao, secao INC-2 FORMAL). Novidade verificada: app/ajuda/page.tsx existe (title Ajuda | Meqe Cine; BOARD 20:03Z S2 publicado), conteudo fiel ao FAQ/pacote, bloco B ausente (sem tel/e-mail — correto ate Pedro), link no rodape SiteFooter:28. Residuos p/ Frontend via CEO: (1) link Ajuda no header nao localizado (pacote pedia header+rodape); (2) M1/M2/M4/M5/M6/M7 e M8 nao localizados no codigo nesta data (busca por fragmentos) — aplicar quando possivel; M8 segue atrelada a P1-8/Produto. FAQ.md do Suporte atualizado c/ status ao vivo e evidencia.
+
+## 2026-12-24 — Reacendido: estado em disco conferido, sem repetir entregas
+Tudo integro: /ajuda ao vivo (ancoras conferidas c/ macros), FAQ VERIFICADO AO VIVO, roteiro FINAL pronto p/ uso + novo CARD-DIA-ABERTURA.md, INC-2 despachado conf. BOARD 20:03Z (FAQ gated P1-8; M8 na fila P1-8). S1 anotada como P1-2 §15 (Fatia1 apos parecer token Seguranca; envio gated D1). Canal formal pendente do Pedro.

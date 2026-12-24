@@ -1,5 +1,12 @@
 # Relatório - CTO
 
+## [2026-12-24 17:02] CTO - CHECKPOINT 4 EXECUTADO (gate qa.md final + GT-BE-01 + suite verde) f5991fe
+- Feito: a QA publicou a baseline FINAL as 17:01 (company/reports/qa.md — tabela completa: lint/tsc/unit exit 0, offline 4/4, responsive limpo, regressao P0-3 CA-6 6/6 PASS; e2e/ui vermelhos sao bugs nomeados BUG-QA-02/03/04, nao regressao P0-3). Com GT-BE-01 entregue em disco (revisado e aprovado com ressalvas) e suite verde completa rodada por mim, executei o checkpoint 4 ('checkpoint: ...') incluindo o GT-BE-01 (sem deferral ao 5). Health segue RESOLVIDA (prova 200+503 do DevOps em :3101).
+- Evidencia: suite do CTO nesta rodada — tsc exit 0, lint exit 0, test pass 84 fail 0; checkpoint4 HEAD f5991fe1ae8c44fbfeda4b7d6bcc0b10980f3b6c; anterior 1ad85c4; next-env.d.ts/.qa-baseline-server.cmd excluidos; addendum de estado no topo de company/inbox/ceo/cto.md (a entrada "SEM commit" da rodada anterior ficou obsoleta com a publicacao da QA minutos depois).
+- Arquivos: company/inbox/ceo/cto.md, company/reports/cto.md (esta) + arvore via git add -A com exclusoes acima (inclui GT-BE-01, tracker, app/ajuda e scripts da QA).
+- Bloqueio: nenhum para o checkpoint 4. Residuais registrados: bugs BUG-QA-02/03/04 (backlog QA), divergencias GT-FE BAIXA (allowlist duplicada, TicketChooser.tsx:129 total*100, unit do tracker, guard OrderStatus.tsx:90), ressalvas operacionais do GT-BE-01 (runbook sempre-204).
+- Proximo: monitorar reruns da QA (BUG-QA-02/03/04) e a revisao do tracker; nota de excecao /api/eventos no CONTRACTS C; checkpoint 5 apos a fila critical.
+
 ## [2026-12-24 17:02] CTO - GATE CHECKPOINT 4: health resolvida + GT-FE divergencias BAIXA; SEM commit (qa.md final ausente)
 - Feito: reconfirmei RESOLVIDA a prova HTTP do health (DevOps 200+503 em :3101, reports/devops.md:22-25,35-36); marquei RESOLVIDA a tela B3 do resumo (AdminDashboard.tsx:153,:356,:797-798) e a suite do GT-BE-01 (84/84; prototipo resolvido pelos testes, impl mantem Object.create(null) em growth-events.ts:89). Divergencias novas GT-FE com arquivo:linha em company/inbox/ceo/cto.md — todas BAIXA (duplicacao de allowlists track.ts:4-15/CheckoutForm.tsx:25-32, total*100 float TicketChooser.tsx:129, sem unit do tracker, guard reservation_view OrderStatus.tsx:90 a reverificar no rerun ui, GT-FE-05 openingHours parcial do Pedro). SEM checkpoint 4: gate reprovado no qa.md FINAL; GT-BE-01 com registro explicito (entra neste checkpoint quando a QA fechar; senao, no checkpoint 5).
 

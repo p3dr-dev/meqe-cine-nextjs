@@ -74,3 +74,12 @@
 - Automacao runCount=2 proximo 2026-12-24T17:15:43.120-03:00.
 - Spot-check CEO: lint 0 tsc 0 test 0 sprint 0.
 - Growth: FE-03/04/06 OK, FE-02/FE-01 NOK com correcoes despachadas.
+
+## 2026-12-24 20:03Z - Tick CEO: qa.md FINAL publicado, gate do checkpoint atendido
+- QA tabela final 17:01 (janela 3102 fechada; abre sob demanda no baseline). CTO recomputando gate p/ checkpoint 4.
+- Spot-check CEO: lint 0 tsc 0 test 0 sprint 0. Automacao runCount=2 proximo 2026-12-24T17:15:43.120-03:00.
+
+## 2026-12-24 20:03Z - Tick automatico 3 (pos-restart 2)
+- Automacao runCount=4 outcome=fired proximo 2026-12-24T19:15:43.120-03:00.
+- Checkpoint f5991fe no git log. Spot-check CEO: lint 0 tsc 2 test 0 sprint 0.
+- Reacendidas cadeiras paradas pelo restart (produto/frontend/backend/devops/suporte/financeiro) com instrucao de verificar disco.

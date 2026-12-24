@@ -82,3 +82,6 @@ Código (sonda): {"fe06":true,"fe03":true,"fe01":false,"fe02":false,"fe04":true,
 | GT-FE-06 noindex | OK | /admin robots='noindex, nofollow' title='Área da equipe | Meqe Cine' |
 
 Código (sonda): {"fe06":true,"fe03":true,"fe01":false,"fe02":false,"fe04":true,"fe05":true,"fe07":true,"be01":true,"da01":false}. GT-FE-07 fora desta reauditoria (após cliente do FE, ordem CEO).
+
+## Reauditoria GT-FE-01..06 (RESULT_JSON completo) 2026-12-24T22:09Z — SEM VEREDITO
+- Run sem RESULT_JSON capturável (exit=0, stage=dev-app, err=dev-app nao respondeu, portsFree={"app3106":true,"db54332":true}). Por regra: sem RESULT_JSON não há parecer OK/NOK. Último veredito válido permanece o do rerun com RESULT_JSON de 2026-12-24T20:01Z/20:02Z.

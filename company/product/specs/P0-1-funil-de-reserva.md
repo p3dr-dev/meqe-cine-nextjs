@@ -16,6 +16,12 @@ Medir a jornada de reserva de ponta a ponta, sem PII e sem cookies de rastreamen
 - O contrato técnico de eventos, a allowlist e a tabela `cinema_growth_events` são os de `docs/growth/MEASUREMENT-SPEC.md`.
 - Esta spec acrescenta os requisitos de produto (painel, reconciliação, exclusão de testes, definições de Dados) e **não duplica** a taxonomia do Growth.
 
+## 3A. Ratificação do CEO: 204-sempre prevalece sobre a matriz 429 (2026-12-24)
+
+- Decisão registrada no BOARD e ratificada pelo CEO: para POST /api/eventos vale o 204 sempre do RF-1 (inclusive corpo inválido, rate limit e falha interna, com descarte silencioso e sem log de corpo), prevalecendo sobre a matriz de transporte 400/403/413/429/503 do parecer GT-SEC-01 (itens 6-7). A quota própria por HMAC continua existindo como proteção, sem trocar o status público.
+- Estado conferido na implementação: Backend entregou a rota nestes termos (migration 0010 + validador, suíte própria verde após o fix R1) e a Segurança homologou com a ressalva registrada desta decisão; a prova HTTP de runtime do 204-always fica para a próxima janela da QA, sem reabrir o contrato.
+- Esta ratificação não altera RF-2 a RF-10 nem a exclusão de testes por is_test server-side dos eventos; o marcador source/is_test em cinema_orders é o item separado P1-9, fora do GT-BE-01.
+
 ## 4. Não-objetivos
 - Heatmap, gravação de sessão, teste A/B, atribuição de marketing, pixels de terceiros.
 - Identificar pessoa, conta, pedido ou assento em qualquer evento.

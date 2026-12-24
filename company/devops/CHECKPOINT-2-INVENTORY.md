@@ -60,3 +60,11 @@ git commit -m "checkpoint: residuo pos-ciclo-2 (dados/ux/financeiro/suporte/fron
 - `git log --oneline -- scripts/db-dump-integrity.mjs` = `1ad85c4` (checkpoint do CTO): scripts B1-B3 (`db-dump-integrity.mjs` novo, `db-backup.mjs`, `db-restore.mjs`, `db-restore-test.mjs`) estao TRACKED e com working tree limpo (`git status --short -- scripts` vazio neste tick).
 - Antes/depois: em `0276b8b`, `db-backup`/`db-restore` nao tinham checksum (so `formato !== 1`, linha 13 do restore); em `1ad85c4` ha checksum SHA-256 no dump e validacao pre-TRUNCATE. Reteste isolado sobre o codigo commitado: fresco PASS, adulterado FAIL, injecao FAIL (relatorio DevOps 16:59).
 - Residuo DevOps no working tree: apenas documentacao (`company/inbox/ceo/devops.md`, `company/reports/devops.md`, este inventario) - entra no proximo checkpoint coordenado com o CTO. Nenhum commit feito por DevOps.
+
+## Checkpoint 3 (preparacao 24/12 17:03) - NAO COMMITADO; so via CTO com suite verde
+
+- HEAD `1ad85c4`; snapshot: 63 modificados + 17 untracked em todas as areas (CTO re-snapshot antes do commit - a arvore muda a cada tick).
+- DevOps pendente (8 arquivos): `scripts/db-restore.mjs`, `scripts/db-restore-test.mjs` (checksum obrigatorio por padrao no restore; legado so com `MEQE_ALLOW_LEGACY_DUMP=1`) + `company/devops/{BACKUP-POLICY,RUNBOOK-RECOVERY,STATUS,CHECKPOINT-2-INVENTORY}.md`, `company/inbox/ceo/devops.md`, `company/reports/devops.md`.
+- Gates antes do commit (CTO valida): lint exit 0 e matriz de restore isolada (integro/adulterado/injecao/legado) evidenciadas por DevOps neste ciclo; suite completa (tsc/unit/e2e/offline) e escopo final sao do veredito do CTO/QA.
+- Mensagem sugerida: `checkpoint: B1-B3 checksum obrigatorio no restore (DevOps) + residuo ciclo 3 - suite verde`
+- Nenhum commit por DevOps; nenhuma tarefa agendada; criptografia segue proposta aguardando decisao/chave do CEO/Pedro.

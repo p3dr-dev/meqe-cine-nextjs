@@ -1,5 +1,23 @@
 # Relatório · Engenheiro(a) Frontend
 
+## 2026-12-24 19:09 · FE-01 diagnóstico refeito por comparação de strings (corrige a contagem 18:59)
+- Feito: a rodada 18:59 zerou por Date.parse rejeitar o formato do sandbox; refeita a contagem na cópia somente-leitura com comparação lexicográfica ISO (dbNow=2026-12-24 22:08:55.408+00). Números: total=336 passadas=4 futuras=332 abertas=2 desligadas=330 lotadasAbertas=1. Detalhe: abertas: 21-01-2027-22h18, 04-02-2027-22h11 | desligadas(futuras): 21-01-2027-19h07, 21-01-2027-19h38, 21-01-2027-19h40, 21-01-2027-19h41, 21-01-2027-19h42, 21-01-2027-19h43, 21-01-2027-19h44, 21-01-2027-19h45 ...(+322) | lotadas entre abertas: 21-01-2027-22h18. Leitura: hoje não há sessão futura aberta na cópia (todas as futuras estão desligadas — massa E2E posterior à reauditoria), logo o 3/4 da Growth não se reproduz no estado atual; no código, o único descarte de href era o ramo availableSeats===0 (corrigido); sales_enabled/datas/dedupe conferidos sem descarte (SQL filtra abertas; agrupamento não remove itens; chave=id).
+- Evidência: contagem acima; tsc isolado exit 2; lint exit 0 (0 warnings); check-sprint-a 13 PASS/0 FAIL.
+- Arquivos: company/reports/frontend.md (correção; nenhum código novo)
+- Bloqueio: nenhum do FE-01; aceite final 4/4 hrefs na reauditoria Growth/QA quando houver sessões abertas no ambiente dela.
+- Próximo: M1 (microcopy reserva não encontrada — parte FE) na ordem do pacote do Suporte.
+## 2026-12-24 18:59 · FE-01 diagnóstico por contagem (cópia .local-db via PGlite, somente leitura)
+- Feito: contagem das sessões na cópia local (script temporário removido; cópia em %TEMP% apagada): futuras abertas(sales_enabled+starts_at>now)=0 | futuras desligadas=0 | datas invalidas=0 | lotadas(avail=0)=0. causa não isolada na cópia local (dados podem ter mudado pós-reauditoria); guarda initialScreenings conferida no código sem descarte. Prova no código: SQL filtra sales_enabled+starts_at>now (booking.ts getUpcomingScreenings); agrupamento por data|título não descarta itens; chave React = id da sessão.
+- Evidência: linhas na copia=336 dbNow=2026-12-24 21:59:05.785+00 | futuras abertas(sales_enabled+starts_at>now)=0 | futuras desligadas=0 | datas invalidas=0 | lotadas(avail=0)=0; tsc isolado exit 0; lint exit 0 (0 warnings); check-sprint-a 13 PASS/0 FAIL.
+- Arquivos: company/reports/frontend.md (diagnóstico; nenhum código novo nesta rodada — fix da lotada na rodada anterior)
+- Bloqueio: depende da reauditoria confirmar a sessão.
+- Próximo: M1 (microcopy reserva não encontrada — parte FE; msg da API é do Backend) na ordem do pacote.
+## 2026-12-24 17:03 · Tick CEO 2 correcoes: FE-02 description revalidada + FE-01 href em sessao lotada
+- Feito: (1) FE-02 já estava corrigido (fallback com description top-level 143ch + teto 155/piso 120 no dinâmico) — reconferido em disco, sem nova edição. (2) FE-01: diagnóstico — o ramo availableSeats===0 renderizava <button disabled> sem href (a 4ª sessão da reauditoria); agora vira <a href="/sessao/<id>/assentos" aria-disabled="true"> com clique prevenido (sem navegação p/ usuário com JS, href presente no HTML p/ crawlers/sem-JS e sem screening_click). Guarda initialScreenings conferida OK (prop alimenta estado+loading).
+- Evidência: fallbackDesc=true pad120=true teto155=true; edições 1 OK; tsc isolado exit 0; lint exit 0 (0 warnings); check-sprint-a 13 PASS/0 FAIL. Aceite HTTP (4/4 hrefs) via reauditoria Growth/QA.
+- Arquivos: components/SessionSchedule.tsx (verificação em app/sessao/[id]/assentos/page.tsx)
+- Bloqueio: nenhum.
+- Próximo: M1 (MyReservations + msg API está no Backend — parte FE) e demais microcopys na ordem do pacote.
 ## 2026-12-24 17:03 · S2 /ajuda bloco A publicado + links/âncoras (pacote Suporte)
 - Feito: nova página /ajuda (metadata Ajuda|Meqe Cine, breadcrumb, painel privacy) com as 10 respostas do FAQ na ordem do pacote (âncoras #custa..#contato), links para /meia-entrada, /privacidade e /conta nos itens pertinentes, bloco "falar com alguém" SÓ com endereço/horário/redes/bilheteria (bloco B desligado: sem telefone, e-mail ou expediente; sem placeholder). Links: header (MainNav Ajuda), rodapé (Atalhos) e âncoras contextuais /entrar→#senha, /reserva→#cancelo, /privacidade→#dados.
 - Evidência: edições 6/6 OK; tsc isolado exit 0; lint exit 0 (0 warnings); check-sprint-a 13 PASS/0 FAIL. Aceite visual 360/QA conforme pacote (sem runtime meu).

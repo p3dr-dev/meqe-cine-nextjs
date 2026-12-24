@@ -1,5 +1,12 @@
 # Relatorio Financeiro - Meqe Cine Digital (append-only, novo no topo)
 
+## 2026-12-24 - NO-SHOW por sessao: extracao ainda nao recebida (pos-restart) - anexo segue NAO APURADO
+- Verificacao pos-restart: BOARD 20:03Z despachou (Dados define, Backend implementa, Financeiro preenche), mas NAO ha entrega rotulada no repo: METRICS sem numeros/definicao por sessao (no_show segue por pedido l.53), codigo com 0 hits noShow/no_show, relatorio Dados ultimo = ciclo 10 reconciliacao B3 (sem extracao), Backend ciclos 11-12 = growth events.
+- Anexo no template permanece NAO APURADO (celulas vazias, nenhuma taxa derivada dos totais 431/861 ou 375/750); schema por sessao madura ja pronto em fechamento-template.md/no-show-por-sessao.md para preencher assim que os numeros rotulados chegarem.
+- Bloqueio externo: definicao+extracao do Dados/Backend sob ordem do CEO (despachada 20:03Z). Sem numero recebido, sem preenchimento - regra do tick cumprida.
+- Proximo: ao receber numeros rotulados (banco/janela/screening_id), preencher anexo na instancia fechamento-001 e reconciliar identidade pagos=retirados+no-show por sessao.
+
+
 ## 2026-12-24 - NO-SHOW por sessao FECHADO no template (definicao Dados); snapshot carimbado so como referencia
 - Template: anexo renomeado definicao fechada/dados pendentes; duas leituras por sessao madura - pedidos (canonico Dados: pagos x retirados x no-show >2h) e ingressos derivados (pagos-itens x retirados-itens x diferenca, taxa_no_show_ingressos_derivada rotulada).
 - Snapshot: 431/375 pedidos e 861/750 ingressos (fechamento-001, QA sintetico 13d, divergencia 0) referenciado como total reconciliado - explicitamente NAO e taxa por sessao e nao preenche o anexo.

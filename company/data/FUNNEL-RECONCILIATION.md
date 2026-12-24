@@ -1,12 +1,12 @@
 # Reconciliação do funil P0-1 (GT-DA-01/02) - eventos x pedidos (RF-6)
 
-Dono: Head de Dados/Analytics (dados) · Área: company/data/ · Status: DEFINIDA em 2026-12-24, pronta para executar quando o Backend entregar POST /api/eventos (GT-BE-01) e o Frontend o cliente (GT-FE-07).
+Dono: Head de Dados/Analytics (dados) · Área: company/data/ · Status: DEFINIDA em 2026-12-24; GT-BE-01 entregue no código (migration 0010 + POST /api/eventos 204-always, 24/12 ~16:57) e GT-FE-07 completo no código - falta a validação E2E da QA (Baseline Nível A, §7) para a reconciliação ter janela válida.
 Fontes normativas: spec P0-1 (RF-6 linha 31, CA-4), docs/growth/MEASUREMENT-SPEC.md (reconciliação >5%), docs/growth/EVENT-CONTRACT.md (contrato do painel), company/data/G01-VALIDATION.md (plano de validação do endpoint).
 
 ## 1. Definições canônicas
 
-- eventos (E) = COUNT(*) em cinema_growth_events com name = 'reservation_created' e created_at na janela. O evento dispara no sucesso da criação da pré-reserva (CheckoutForm, EVENT-CONTRACT), ou seja, no hold criado - NÃO no pagamento.
-- pedidos (P) = COUNT(*) em cinema_orders com created_at na janela, qualquer status no momento da leitura (held/paid/expired/cancelled): o par do evento é o pedido CRIADO, não o pago.
+- eventos (E) = COUNT(*) em cinema_growth_events com name = 'reservation_created' e created_at na janela. Eventos com is_test=true (coluna server-side da migration 0010, RF-7) ficam FORA de E e são contados à parte (FUNNEL_EVENTOS_TESTE_EXCLUIDOS no script). O evento dispara no sucesso da criação da pré-reserva (CheckoutForm, EVENT-CONTRACT), ou seja, no hold criado - NÃO no pagamento.
+- pedidos (P) = COUNT(*) em cinema_orders com created_at na janela, qualquer status no momento da leitura (held/paid/expired/cancelled): o par do evento é o pedido CRIADO, não o pago. Até o item P1 source/is_test aterrissar (cinema_orders ainda sem a coluna - é outro is_test, no pedido), P conta todos os pedidos criados; quando o P1 entrar, P também exclui is_test e os dois lados ficam simétricos.
 - Janela (America/Sao_Paulo): [início, início + intervalo), início à meia-noite SP. Formas padrão: dia SP, últimos 7 dias, semana seg-dom. Os dois lados usam o MESMO relógio (created_at) e a mesma janela - paid_at/checked_in_at nunca entram aqui.
 - diff = E - P. diffPct = ABS(diff) / P * 100. Denominador = pedidos (a verdade operacional); evento sem pedido correspondente e pedido sem evento contam nos dois sentidos dentro do diff líquido - por isso o diagnóstico (§4) abre por dia antes de culpar o agregado.
 - Casos-limite: P=0 e E=0 => diffPct 0 (aceite trivial da janela vazia). P=0 e E>0 => alerta (diffPct tratado como 100): evento órfão em janela sem nenhum pedido é falha de tracking ou de escrita, nunca silêncio.
@@ -17,6 +17,7 @@ Fontes normativas: spec P0-1 (RF-6 linha 31, CA-4), docs/growth/MEASUREMENT-SPEC
 - diffPct <= 5% => reconciliação aceita (CA-4 da spec P0-1).
 - diffPct > 5% => ALERTA RF-6 no painel + incidente registrado por Dados (mesmo regime do §9 do METRICS: divergência não é arredondamento). O número do funil não é publishado como oficial enquanto o alerta estiver aberto; publica-se E, P, diffPct e o estado do incidente.
 - A_métrica oficial do funil (conversão entre etapas) só vale com reconciliação aceita na mesma janela.
+- Vigência: a reconciliação só vale para janelas posteriores à ativação da instrumentação (primeiro evento registrado/go-live). Janela anterior ao go-live tem diff estrutural (pedidos históricos sem eventos) e NÃO é alerta RF-6: o script responde FUNNEL_JANELA_PRE_GO_LIVE (exit 2) e, com zero eventos na tabela, FUNNEL_SEM_EVENTOS (exit 2).
 
 ## 3. SQL canônica
 
@@ -28,7 +29,7 @@ SELECT to_char(d.dia AT TIME ZONE 'America/Sao_Paulo','YYYY-MM-DD') AS data,
   (SELECT COUNT(*) FROM cinema_orders o WHERE o.created_at>=d.dia AND o.created_at<d.dia+INTERVAL '1 day') AS pedidos
 FROM generate_series($1::timestamptz, $1::timestamptz + make_interval(days=>$2::int) - INTERVAL '1 day', INTERVAL '1 day') AS d(dia) ORDER BY d.dia;
 
-Totais da janela = soma da série (conferir com as contagens diretas sobre [$$1, $$1+intervalo) antes de publicar).
+Totais da janela = soma da série (conferir com as contagens diretas sobre [$$1, $$1+intervalo) antes de publicar). Com a coluna is_test presente (migration 0010), o sub-select de eventos ganha AND NOT e.is_test (o script detecta a coluna).
 
 ## 4. Diagnóstico quando RF-6 alerta (ordem de checagem)
 
@@ -49,10 +50,11 @@ Série diária com os mesmos campos por dia. Sem esses campos, o aceite do GT-DA
 
 - Script: company/data/reconcile-funnel.mjs (cópia do banco, nunca o .local-db vivo; comando no cabeçalho do script).
 - Saída: FUNNEL_RESULT com E, P, diff, diffPct (+ volume_baixo quando P<20) e FUNNEL_ACEITE SIM/NAO. Exit 0 = aceite (<=5%); exit 1 = alerta RF-6; exit 2 = pré-condição ausente (tabela cinema_growth_events ainda não existe - GT-BE-01 pendente; nesse caso imprime só pedidos da janela, sem fingir reconciliação).
-- Estado em 2026-12-24: executado sobre cópia do .local-db => FUNNEL_AGUARDANDO_GT_BE_01 (exit 2), pedidos_criados=1712 na janela padrão de 7 dias - lado SQL pronto; lado eventos aguarda GT-BE-01 + GT-FE-07.
+- Estado em 2026-12-24: executado sobre cópia do `.local-db` => FUNNEL_AGUARDANDO_GT_BE_01 (exit 2; a cópia ainda não tem a migration 0010 aplicada - o serve-local aplica no boot), pedidos_criados=1712 na janela padrão de 7 dias - lado SQL pronto. Em ambiente com 0010 aplicada, as guardas SEM_EVENTOS/PRE_GO_LIVE evitam falso alerta sobre histórico pré-instrumentação.
 
 ## 7. GT-DA-02 - baseline (gate E-00)
 
 - Nível A (técnico, QA/Dados): compra completa E2E gera checkout_submit + reservation_created e reconciliação <=5% no ambiente isolado. Não é baseline de negócio.
 - Nível B (7 dias de tráfego real): após GT-BE-01 + GT-FE-07 no ar em produção, registrar 7 dias seg-dom completos com E, P, diffPct por dia e o veredito RF-6 de cada dia. Só então a baseline do funil existe; antes disso, nenhum experimento E-01..E-03 se mede (EXPERIMENTS.md).
 - Registro da baseline (append-only, um bloco por ciclo de 7 dias): janela SP | eventos | pedidos | diffPct | dias em alerta | veredito. Preencher a partir da primeira janela real completa - nunca com dado sintético/e2e.
+- Estado dos gates em 2026-12-24 (~17h): GT-BE-01 código FEITO e GT-FE-07 código FEITO (sonda em EXPERIMENTS.md); Nível A pendente de E2E da QA + re-homologação da Segurança; Nível B não iniciado - baseline NÃO fabricada sobre dado sintético.

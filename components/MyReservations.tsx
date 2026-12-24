@@ -270,7 +270,7 @@ export default function MyReservations() {
               <div>
                 <h3>Reserva não encontrada</h3>
                 <p>{entry.id}</p>
-                <p className="error">Ela pode ter sido apagada ou o código está errado.</p>
+                <p className="error">Reserva não encontrada. Confira se o código/link está completo; logado, veja Minhas reservas da conta. Se a sessão é hoje, a bilheteria pode ajudar presencialmente.</p>
               </div>
               <div className="choice">
                 <button className="link-button" type="button" onClick={() => remove(entry.id)}>Remover</button>
