@@ -1,5 +1,14 @@
 # Relatório - Head de DevOps/SRE
 
+## [2026-12-24 19:18] DevOps/SRE - spec retencao publicada em company/devops/ (confirmada) + loop de saude executado c/ ops --json
+- Spec publicada e confirmada em disco: `company/devops/RESTORE-AUTOMATION-SPEC.md` (141 linhas, 8.477 bytes, SHA256 `31c6319e8f01d0d58c6833f22a109d791b630ab6002fc38bec1a6fd4ccf8b01d`) - retencao 7+4/min30d mover-sem-apagar+manifest, restore assistido isolado (drill semanal/from-copy mensal), simulacao atual MANTER 10/MOVER 0/APAGAR 0; anexo de cadencia do loop presente. Arquivo ja no HEAD `15c4459` do CTO (status limpo no escopo antes desta entrada) - sem duplicar publicacao.
+- Loop executado agora: `node scripts/health-loop.mjs` exit 0 - OPS_JSON failures=3 checks=7 failed=[banco :54328; app :3000; GET /] warned=[GET /api/health]; efemero exit 0; `RESULT_JSON {ok:true, externalDown:true, healthStatus:200, degradedStatus:503}`. Cadencia documentada no anexo da spec: loop manual no inicio de cada ciclo + drill semanal + from-copy mensal.
+- Tarefas agendadas: `schtasks /query` filtrado por meqe/ops-maintenance/health-loop = vazio - nenhuma tarefa criada (agendamento segue proibido sem ordem expressa do CEO).
+- Criptografia A/B/C: segue pendente do Pedro no BOARD (proposta em company/inbox/ceo/devops.md 26-28) - sem chave nao se implementa; B1-B3 fechado/committed registrado nos ticks anteriores.
+- Arquivos: apenas esta entrada em company/reports/devops.md neste tick (spec, loop e STATUS ja commitados pelo CTO em 15c4459/407fcbb); nenhum commit por DevOps.
+- Bloqueio: Fase 1+ da spec aguarda aprovacao do CEO (checklist na spec); externa :3000 fora p/ sondagem viva; criptografia aguarda Pedro.
+- Proximo: repetir o loop a cada ciclo DevOps; implementar ops-maintenance (Fase 1) apos aprovacao; agendar so com ordem expressa.
+
 ## [2026-12-24 19:17] DevOps/SRE - spec retencao confirmada em company/devops/ + loop de saude executado (ops --json + efemero, cadencia documentada)
 - Spec confirmada sem duplicar: `company/devops/RESTORE-AUTOMATION-SPEC.md` (129 linhas antes do anexo, publicada no tick anterior) - retencao 7+4/min30d mover-sem-apagar + restore assistido isolado; simulacao: manter 10/mover 0/apagar 0; agendamento so como texto, ordem separada do CEO.
 - Loop novo executado: `node scripts/health-loop.mjs` exit 0 - OPS_JSON failures=3 checks=7 failed=[banco :54328; app :3000; GET /] warned=[GET /api/health]; health efemero exit 0 (200+503 degraded, no-store); `RESULT_JSON {ok:true, externalDown:true, healthStatus:200, degradedStatus:503}`. Standalone `ops-status --json` exit 1 esperado (failures>0 da externa). Semantica: loop reprova so se o contrato falhar; externa fora e registrada, nunca tocada.

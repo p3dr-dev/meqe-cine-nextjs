@@ -1,5 +1,19 @@
 # Relatorios - seguranca
 
+## 2026-12-24 16:53 - Ciclo 27 (HOMOLOGACAO FATIA 1): probe entropia/TTL executado - pendencia do CTO fechada
+- Feito: probe tsx de entropia/TTL/hash em lib/shared/auth-tokens.ts (1000 amostras) + veredito Fatia 1 por item E1-E7/E9+CA-1..3/CA-11 vs RT-01..12 consolidado no AUDIT §31.
+- Evidencia: 1000/1000 unicos, 43 chars base64url, 32 bytes/256 bits randomBytes(node:crypto); hash sha256hex confere; TTL reset=1800000ms verify=604800000ms exatos. Suite reset 9/9 ja reexecutada nos ciclos 23/25/26.
+- Arquivos: company/security/AUDIT.md (§31); esta entrada.
+- Bloqueio: nenhum. Fatia 1 aprovada sem acionaveis; restam INFO F1-3 (E2E Fatia 2/QA) e envio real gated D1.
+- Proximo: homologar Fatia 2 (telas) quando aterrissar; EV cruzado QA opcional.
+
+## 2026-12-24 16:53 - Ciclo 26 (HOMOLOGACAO FATIA 1 tick): F1-2 homologado; suite 9/9 reexecutada
+- Feito: verifiquei o delta do Backend ciclo 17 (F1-1 purge + F1-2 adapter-antes-de-emitir) no codigo e reexecutei a suite de reset.
+- Evidencia: auth-tokens.ts:41-46 adapter resolvido antes de issueAuthToken (prod -> dummy, zero orfaos); suite backend-password-reset 9/9 PASS exit 0 reexecutada por mim.
+- Arquivos: company/security/AUDIT.md (§30); esta entrada.
+- Bloqueio: nenhum. Resta F1-3 INFO: E2E telas Fatia 2 (Frontend) + QA; EV cruzado opcional na janela QA.
+- Proximo: homologar Fatia 2 quando aterrissar.
+
 ## 2026-12-24 16:53 - Ciclo 25 (HOMOLOGACAO FATIA 1 tick): F1-1 aplicado+homologado; suite 9/9 reexecutada
 - Feito: detectei mudanca em disco desde o ciclo 24 (purge de eventos F1-1 em lib/server/auth-tokens.ts:6,24); li a linha e reexecutei a suite de reset.
 - Evidencia: PURGE_OLD_AUTH_TOKEN_EVENTS_SQL DELETE >12 months na emissao; tests/backend-password-reset.test.ts 9/9 PASS exit 0 reexecutado por mim; sem telas Fatia 2 ainda.

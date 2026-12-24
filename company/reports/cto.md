@@ -1,5 +1,10 @@
 # Relatório - CTO
 
+## [2026-12-24 19:17] CTO - ADDENDUM ao gate: limpeza tipos PROD stale destravou o tsc; checkpoint 15c4459
+- Feito: o tsc da recomputacao saiu exit 2 SOMENTE por tipos prod gerados stale (.next/types/validator.ts:30 e .next-pglite/types/validator.ts:30, TS2344 Route constraint — residuo P1 ja registrado: exclude vigente cobre so /dev). Limpei os diretorios gerados .next/types e .next-pglite/types (compile-time, regenerados no build/dev; nenhum processo tocado) e rodei a suite completa DIRETA: tsc exit0 zero error TS, lint exit0, test pass 97 fail 0. Gate 3/3 (qa.md FINAL + asserts normalizados + cards B3 AdminDashboard.tsx:797-798) -> checkpoint executado, superando a entrada "SEM commit" de minutos antes (append-only preservado abaixo). P1 definitivo (exclude das distDirs inteiras no tsconfig, dono Backend) segue BAIXA aberta — limpeza manual e paliativo.
+- Evidencia: suite pos-limpeza acima; HEAD 15c4459ae3cac312c4883006622255e2077a445f; anterior 407fcbb; staging cirurgico company/docs/scripts/tests conferido.
+- Proximo: Backend amplia exclude do tsconfig; CTO revalida com stale presente; revisar diffs de codigo em voo (booking/AccountPanel/MyReservations/OrderStatus/sessao) no proximo checkpoint.
+
 ## [2026-12-24 19:17] CTO - CHECKPOINT (tick CEO): SEM commit (gate incompleto na recomputacao)
 - Feito: gate recomputado em disco — qaFinal=true b3Cards=true suiteVerde=false (tsc exitCode 2 errLines=4 .next-pglite/types/validator.ts(30,44): error TS2344: Type 'Route' does not satisfy the constraint 'never'. | .next-pglite/types/validator.ts(30,75): error TS2344: Type 'Route' does not satisfy the constraint 'never'. | .next/types/validator.ts(30,44): error TS2344: Type 'Route' does not satisfy the constraint 'never'. | .next/types/validator.ts(30,75): error TS2344: Type 'Route' does not satisfy the constraint 'never'.; lint exitCode 0; test pass 97 ℹ fail 0 ). Sem commit por regra do CEO; detalhe em company/inbox/ceo/cto.md.
 - Evidencia: HEAD inalterado nesta rodada.

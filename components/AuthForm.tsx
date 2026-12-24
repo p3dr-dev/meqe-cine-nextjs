@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, type FormEvent } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { formatPhone } from '@/lib/shared/rules';
 
@@ -82,6 +83,11 @@ export default function AuthForm() {
       <button className="btn" type="submit" disabled={busy}>
         {busy ? 'Enviando…' : mode === 'login' ? 'Entrar' : 'Criar conta e entrar'}
       </button>
+      {mode === 'login' && (
+        <p className="muted">
+          <Link href="/recuperar-senha">Esqueci minha senha</Link>
+        </p>
+      )}
     </form>
   );
 }

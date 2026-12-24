@@ -67,3 +67,5 @@ Suite growth 11/11 reexecutada por mim; probe R1 limpo. Ressalva 204 = decisao C
 ## 2026-12-24 - Ciclo 23: Fatia 1 HOMOLOGADA c/ ressalvas baixas; EV-RL runtime pos-fix aguarda janela QA
 - Fatia 1 aprovada (9/9 reexecutados por mim; RT-01..12 conferidos no codigo). F1-1 BAIXO -> Backend: purge de cinema_auth_token_events (>12m) na emissao.
 - EV-RL: suite PGlite 12/12 + tx atomica lida aprovam o fix; HTTP pos-fix nao reexecutado (portas efemeras em contencao nesta janela) - QA repete na janela 3102 dela.
+## 2026-12-24 - Ciclo 27: pendencia entropia/TTL do CTO FECHADA por probe executado
+Probe 1000 amostras: 256 bits randomBytes, base64url 43ch, sha256 confere, TTLs 30min/7d exatos (lib/shared/auth-tokens.ts). Veredito Fatia 1 por item no AUDIT.md §31: APROVADO, sem acionaveis (resta F1-3 E2E Fatia 2/QA).

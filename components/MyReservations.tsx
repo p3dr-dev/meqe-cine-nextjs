@@ -140,7 +140,7 @@ export default function MyReservations() {
     try {
       const response = await fetch('/api/minhas-reservas/' + encodeURIComponent(order.id), { method: 'DELETE' });
       const result = await response.json();
-      if (!response.ok) throw new Error(result.message ?? 'Não foi possível cancelar a reserva.');
+      if (!response.ok) throw new Error(result.message ?? 'Não foi possível cancelar agora. Confira o status em Minhas reservas antes de tentar de novo.');
       // Sob o filtro "Ativas" a reserva cancelada deixa de pertencer à lista.
       setAccountOrders((previous) => (accountFilter === 'held'
         ? previous.filter((item) => item.id !== order.id)
@@ -151,7 +151,7 @@ export default function MyReservations() {
         cancelled: (previous.cancelled ?? 0) + 1,
       });
     } catch (reason) {
-      setAccountError(reason instanceof Error ? reason.message : 'Não foi possível cancelar a reserva.');
+      setAccountError(reason instanceof Error ? reason.message : 'Não foi possível cancelar agora. Confira o status em Minhas reservas antes de tentar de novo.');
     } finally {
       setCancelling(null);
     }
@@ -194,7 +194,14 @@ export default function MyReservations() {
               })}
             </div>
           )}
-          {accountError && <p className="error" role="alert">{accountError}</p>}
+          {accountError && (
+            <div>
+              <p className="error" role="alert">{accountError}</p>
+              <div className="session-actions mt-12">
+                <button className="btn secondary" type="button" onClick={() => void loadAccountOrders()}>Tentar novamente</button>
+              </div>
+            </div>
+          )}
           {accountOrders.length ? (
             <div className="ticket-list">
               {accountOrders.map((order) => (

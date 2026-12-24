@@ -6,6 +6,7 @@ import { canRequestHalfTickets, halfTicketQuota } from '@/lib/shared/rules';
 import { spDayStart, spNextDayStart } from '@/lib/shared/day-range';
 import { summarizeOrderCounts } from '@/lib/shared/order-counts';
 import { summarizeScreeningAttendance } from '@/lib/shared/attendance';
+import { unavailableSeatCodes } from '@/lib/shared/seat-availability';
 import type { KpiPeriod } from '@/lib/shared/kpi';
 import { escapeLike } from '@/lib/shared/search';
 
@@ -41,8 +42,8 @@ interface ScreeningRow {
   half_remaining: string;
 }
 
-function fail(message: string, code: string, status: number): never {
-  throw new AppError(message, code, status);
+function fail(message: string, code: string, status: number, details?: unknown): never {
+  throw new AppError(message, code, status, details);
 }
 
 function canonicalRequestHash(input: ReservationRequest): string {
@@ -455,7 +456,6 @@ export async function getMatureScreeningAttendance(): Promise<ScreeningAttendanc
     return {
       screeningId: row.screening_id,
       startsAt: row.starts_at.toISOString(),
-      seatCapacity: row.seat_capacity,
       ...counts,
       ...summarizeScreeningAttendance(counts),
       revenueCents: Number(row.revenue_cents),
@@ -635,7 +635,9 @@ export async function createReservation(input: ReservationRequest, rateLimitIden
       fail('Um ou mais assentos não pertencem a esta sessão.', 'INVALID_SEATS', 400);
     }
     if (seatResult.rows.some((seat) => seat.state !== 'available')) {
-      fail('Um ou mais assentos já foram reservados. Atualize o mapa e escolha outros.', 'SEATS_UNAVAILABLE', 409);
+      fail('Um ou mais assentos já foram reservados. Atualize o mapa e escolha outros.', 'SEATS_UNAVAILABLE', 409, {
+        unavailableSeats: unavailableSeatCodes(seatResult.rows.map((seat) => ({ seat: seat.seat_code, state: seat.state }))),
+      });
     }
 
     const requestedHalfCount = input.seats.filter((item) => item.type === 'half').length;

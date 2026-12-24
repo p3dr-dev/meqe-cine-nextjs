@@ -1,6 +1,6 @@
 import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 import { query } from './db';
-import { AppError } from './errors';
+import { AppError, buildErrorPayload } from './errors';
 
 export function assertSameOrigin(request: Request): void {
   const origin = request.headers.get('origin');
@@ -255,7 +255,7 @@ export async function parseJsonBody(request: Request, maxBytes = 12_000): Promis
 export function errorResponse(error: unknown): Response {
   if (error instanceof AppError) {
     return Response.json(
-      { error: error.code, message: error.message },
+      buildErrorPayload(error),
       { status: error.status, headers: { 'Cache-Control': 'no-store' } },
     );
   }

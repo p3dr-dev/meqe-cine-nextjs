@@ -1,5 +1,11 @@
 # Relatorios — Suporte ao Cliente
 
+## 2026-12-24 — INC-1 tick: guardrail de conflito nomeado; Fatia2 em codigo, nao afirmada ao vivo
+Feito: fechei o tabletop nomeando Produto=guardrail de conflito P1-8 (+token/D1) e Frontend=M8 gated; localizei telas Fatia2 em codigo (/recuperar-senha/page.tsx, AuthForm:88, RecoveryRequestForm por glob) sem afirmar live (envio gated D1, aguarda CEO/QA).
+Evidencia: SIMULACAO-INC1-ABERTURA.md secao guardrail; regioes app/recuperar-senha; M8 CONFLICT_RECOVERY x3 definicoes; FAQ sem whatsapp/canal formal.
+Bloqueio: canal formal do Pedro; M8/FAQ-conflito gated P1-8; textos Fatia2 pos-confirmacao CEO.
+Proximo: ao confirmar Fatia2 ao vivo, atualizar macro4+FAQ-senha no mesmo ciclo.
+
 ## 2026-12-24 — Correcao tick5: M8 staged gated (constantes, sem render)
 Feito: ao reconferir M8, achei CONFLICT_RECOVERY_* em CheckoutForm.tsx:13-15 (comentario gated Fatia 2, 3 ocorrencias/so definicoes) — corrijo 'nao localizada' da entrada anterior. Nao ao vivo; FAQ-conflito segue gated.
 Evidencia: CheckoutForm.tsx:11-15 + contagem 3; ajudaLive true; esqueci so em app/ajuda.

@@ -8,6 +8,12 @@ import { prefillBuyerFields, type AccountContact, type BuyerFields } from '@/lib
 import { formatPhone } from '@/lib/shared/rules';
 import { track } from '@/lib/shared/track';
 
+// M8 (P1-8 §12, gated na Fatia 2): texto do painel de recuperação de conflito — usar só quando
+// a recuperação de conflito entrar; ajustar concordância (1/N assentos) na integração com UX.
+export const CONFLICT_RECOVERY_TITLE = 'Um assento foi reservado por outra pessoa';
+export const CONFLICT_RECOVERY_BODY = 'Atualizamos o mapa: seus outros assentos continuam marcados. Escolha substitutos e reserve de novo — nada é cobrado até concluir.';
+export const CONFLICT_RECOVERY_CTA = 'Escolher substitutos';
+
 type Item = { seat: string; type: 'full' | 'half'; halfConfirmed: boolean };
 
 function money(cents: number) {

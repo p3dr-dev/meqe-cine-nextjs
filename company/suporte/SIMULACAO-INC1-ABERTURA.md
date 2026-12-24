@@ -43,3 +43,6 @@ Tabletop de abertura concluido; gaps despachados ao CEO por dono: (a) PRODUTO vi
 
 ## Correcao M8 tick5 (2026-12-24)
 Supera a frase 'nao localizada' da secao anterior: as constantes M8 existem em components/CheckoutForm.tsx:13-15 com comentario 'gated na Fatia 2 / usar so quando a recuperacao entrar' e 3 ocorrencias (so definicao, sem renderizacao localizada). Leitura correta: texto staged/gated no codigo, NAO ao vivo na tela; FAQ-conflito segue gated. Busca 'esqueci' so acha app/ajuda (item FAQ), sem tela Fatia 2 localizada em app/components alem disso.
+
+## Fechamento tick INC-1 (guardrail de conflito, 2026-12-24)
+Tabletop de abertura concluso; gaps por dono via CEO: PRODUTO — guardrail de conflito P1-8 (recuperacao so por acao do cliente, sem reenvio/substituicao automatica, idempotencia payload/chave; texto FAQ-conflito so apos render ao vivo) e guardrail/token esqueci-senha (envio gated D1). FRONTEND via CEO — M8 segue gated (constantes CheckoutForm:13-15 sem render localizado); telas Fatia 2 em codigo (/recuperar-senha + link AuthForm:88 localizados) NAO sao afirmadas ao vivo pelo Suporte ate confirmacao CEO/QA — textos de apoio (macro4/FAQ-senha) so mudam quando aterrissarem+confirmadas. FAQ pos-S2 sem canal formal afirmado.

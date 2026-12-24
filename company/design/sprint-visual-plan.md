@@ -132,6 +132,8 @@ Estimativa: 4 blocos de ~40 min (2–4) + estados/SR (5–7) conforme a disponib
 - **Sonda 19:16 (tick CAPTURAS):** 3102 HTTP 200 (janela dela segue aberta); browser desta sessão connected=false rechecado — runbook não executado, sem PASS visual. Estrutural re-rodado: B 20/20 PASS; C 12 PASS / 1 FAIL (só UX-23; patch exato publicado, fila pós-M7). Medido-vs-pendente inalterado desde o tick anterior.
 
 - **Sonda 19:17 (tick checker):** 3102 HTTP 200 (janela dela aberta); browser desta sessão connected=false rechecado — capturas manuais seguem ARMADAS, sem PASS visual. Estrutural: B 20/20 PASS exit 0; C 13/13 PASS exit 0 após correção da janela do checker (âncora accountError; retry a +263 chars; a janela antiga de 900 a partir do alerta genérico ficava a 1447 chars do botão — falso FAIL, medição do Frontend confere). UX-23 aplicado verificado por script; confirmação visual segue pendente da sessão com browser.
+- **Sonda 19:18 (tick checker repetido):** 3102 HTTP 200 (janela dela segue aberta); browser connected=false de novo — capturas ARMADAS, sem PASS visual. Estrutural re-rodado: B 20/20 PASS; C 13/13 PASS exit 0 (âncora accountError mantida, UX-23 aplicado segue verificado). Sem mudança desde o tick do checker além desta sonda.
+
 
 
 

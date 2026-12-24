@@ -37,8 +37,9 @@ if (checksum.present && !checksum.ok) {
   console.error('Dump recusado: checksum SHA256 diverge do conteudo (' + checksum.reason + '). Nenhuma escrita foi feita.');
   process.exit(1);
 }
-if (!checksum.present && process.env.MEQE_ALLOW_LEGACY_DUMP !== '1') {
-  console.error('Dump recusado: sem checksum interno (obrigatorio no restore desde B1/B2). Dump legado formato 1 antigo so restaura com MEQE_ALLOW_LEGACY_DUMP=1 explicito do operador, ciente do risco.');
+const legacyAllowed = process.env.MEQE_ALLOW_LEGACY_DUMP === '1' && process.env.MEQE_REQUIRE_CHECKSUM !== '1';
+if (!checksum.present && !legacyAllowed) {
+  console.error('Dump recusado: sem checksum interno (obrigatorio no restore desde B1/B2). Dump legado formato 1 antigo so restaura com MEQE_ALLOW_LEGACY_DUMP=1 explicito do operador (e sem MEQE_REQUIRE_CHECKSUM=1, que tem precedencia e recusa), ciente do risco.');
   process.exit(1);
 }
 if (!checksum.present) {

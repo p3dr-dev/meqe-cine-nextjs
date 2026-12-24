@@ -93,3 +93,6 @@ Conclusao do tabletop registrada em SIMULACAO-INC1-ABERTURA.md (Fechamento tick5
 
 ## 2026-12-24 — Correcao M8 tick5: constantes gated no codigo, sem render ao vivo
 Supera 'ausente' do despacho anterior: CheckoutForm.tsx:13-15 define CONFLICT_RECOVERY_TITLE/BODY/CTA (comentario gated Fatia 2), 3 ocorrencias = so definicoes. M8 segue gated P1-8/Fatia2 ate renderizar; nao afirmar ao vivo. Fatia2 telas: busca esqueci so em /ajuda ate aqui.
+
+## 2026-12-24 — INC-1 tick: guardrail de conflito (Produto) + M8 gated (Frontend)
+Fechamento em SIMULACAO-INC1-ABERTURA.md (secao guardrail de conflito). Produto via CEO: guardrails P1-8 (sem auto-reenvio/substituicao; idempotencia) governam quando FAQ-conflito/M8 podem ir ao vivo. Frontend via CEO: M8 segue gated (constantes sem render); Fatia2 telas ja em codigo (/recuperar-senha, link AuthForm) mas Suporte nao afirma ao vivo ate sua confirmacao (envio gated D1) — textos de apoio entram entao. FAQ pos-S2 sem canal formal.

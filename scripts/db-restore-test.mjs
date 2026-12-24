@@ -195,7 +195,7 @@ async function validateDump(file) {
   if (!Object.keys(counts).length || total === 0) fail('Dump vazio (sem linhas): ' + file);
   const checksum = verifyDumpChecksum(dump);
   if (checksum.present && !checksum.ok) fail('Checksum interno diverge do conteudo (' + checksum.reason + '): ' + file);
-  if (!checksum.present && process.env.MEQE_ALLOW_LEGACY_DUMP !== '1') fail('Dump sem checksum interno recusado (obrigatorio no restore; legado exige MEQE_ALLOW_LEGACY_DUMP=1): ' + file);
+  if (!checksum.present && !(process.env.MEQE_ALLOW_LEGACY_DUMP === '1' && process.env.MEQE_REQUIRE_CHECKSUM !== '1')) fail('Dump sem checksum interno recusado (obrigatorio no restore; legado exige MEQE_ALLOW_LEGACY_DUMP=1 sem MEQE_REQUIRE_CHECKSUM=1): ' + file);
   console.log('Dump valido: ' + basename(file) + ' criadoEm=' + dump.criadoEm + ' tabelas=' + Object.keys(counts).length + ' linhas=' + total + ' checksum=' + (checksum.present ? 'OK' : 'ausente-legado-autorizado'));
   return { dump, counts, total };
 }

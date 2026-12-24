@@ -1,8 +1,9 @@
 import {query, withTransaction} from './db';
 import {authTokenTtlMs, generateAuthToken, hashAuthToken, type AuthTokenPurpose} from '@/lib/shared/auth-tokens';
-import {getPasswordResetEmailAdapter, passwordResetLink} from './email';
+import {getPasswordResetEmailAdapter, passwordResetLink, type PasswordResetEmailAdapter} from './email';
 
 export const PURGE_EXPIRED_AUTH_TOKENS_SQL = `DELETE FROM cinema_auth_tokens WHERE expires_at < NOW() - INTERVAL '30 days'`;
+export const PURGE_OLD_AUTH_TOKEN_EVENTS_SQL = `DELETE FROM cinema_auth_token_events WHERE created_at < NOW() - INTERVAL '12 months'`;
 export const SUPERSEDE_USER_TOKENS_SQL = `UPDATE cinema_auth_tokens SET invalidated_at = NOW() WHERE user_id = $1 AND purpose = $2 AND used_at IS NULL AND invalidated_at IS NULL`;
 export const INSERT_AUTH_TOKEN_SQL = `INSERT INTO cinema_auth_tokens (user_id, purpose, token_hash, expires_at) VALUES ($1, $2, $3, $4)`;
 export const CONSUME_AUTH_TOKEN_SQL = `UPDATE cinema_auth_tokens SET used_at = NOW() WHERE token_hash = $1 AND purpose = $2 AND used_at IS NULL AND invalidated_at IS NULL AND expires_at > NOW() RETURNING user_id`;
@@ -20,6 +21,7 @@ export async function issueAuthToken(userId: string, purpose: AuthTokenPurpose):
   const expiresAt = new Date(Date.now() + authTokenTtlMs(purpose));
   await withTransaction(async (client) => {
     await client.query(PURGE_EXPIRED_AUTH_TOKENS_SQL);
+    await client.query(PURGE_OLD_AUTH_TOKEN_EVENTS_SQL); // F1-1: eventos >12m nao acumulam para sempre
     await client.query(SUPERSEDE_USER_TOKENS_SQL, [userId, purpose]);
     await client.query(INSERT_AUTH_TOKEN_SQL, [userId, purpose, hashAuthToken(rawToken), expiresAt]);
   });
@@ -34,11 +36,19 @@ export async function processPasswordResetRequest(emailNormalized: string): Prom
     hashAuthToken(generateAuthToken());
     return;
   }
+  // F1-2: resolve o adapter ANTES de emitir - em producao (fake proibido) nenhum token orfao e gravado.
+  let adapter: PasswordResetEmailAdapter | null = null;
+  try { adapter = getPasswordResetEmailAdapter(); } catch { adapter = null; }
+  if (!adapter) {
+    hashAuthToken(generateAuthToken());
+    console.error('[recuperacao] Falha no envio do e-mail de recuperacao.');
+    return;
+  }
   const user = found.rows[0];
   const rawToken = await issueAuthToken(user.id, 'password_reset');
   await query(RECORD_AUTH_TOKEN_EVENT_SQL, [user.id, 'reset_requested']);
   try {
-    await getPasswordResetEmailAdapter().sendPasswordReset({email: user.email, resetUrl: passwordResetLink(rawToken)});
+    await adapter.sendPasswordReset({email: user.email, resetUrl: passwordResetLink(rawToken)});
   } catch {
     console.error('[recuperacao] Falha no envio do e-mail de recuperacao.');
   }

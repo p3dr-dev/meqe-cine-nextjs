@@ -1,19 +1,19 @@
 # Dashboard - Meqe Cine Digital
 
-Atualizado: 2026-12-24 22:16Z (TICK AUTOMATICO 5)
+Atualizado: 2026-12-24 22:17Z (tick CEO)
 Spot-check CEO: lint 0 | tsc 0 | test 0 | sprint-a 0. Automacao aut_2a8c88471001neQcAhNShCaV54: runCount=5 proximo 2026-12-24T19:30:43.120-03:00.
 
 ## Git
-... -> cad0036 (ultimo). Proximo: checkpoint Fatia 1 do CTO apos gate estrito (exitCode direto).
+... -> 7273660 -> cad0036 -> 407fcbb (checkpoint gate CTO). Proximo apos Fatia 2 + exclude distDirs total (Backend).
 
 ## Validado neste tick
-- Fatia 1 HOMOLOGADA (Seguranca ciclo 23: aprovada c/ ressalvas baixas F1-1/2/3; suite reset 9/9 dela). Backend formal ciclo 16 (97/97, contrato publicado).
-- Janela estendida QA ABERTA (3102, hold ate ~19:43): capturador RF-6 do Dados armado pos-e2e; UX sem browser anexado (capturas armadas, estrutural C 12/13 por janela do checker - ajuste e da UX).
-- Frontend: Sprint C completo no codigo (UX-23 aplicado; checker mede janela); Fatia 2 telas despachada agora.
-- Growth: FE-07 linha gravada a verificar na janela aberta; Nivel A gated em RF-6+CA-3 cruzado.
+- Fatia 1 HOMOLOGADA c/ ressalvas baixas (Seguranca ciclo 23); F1-1 aplicado pelo Backend (purge eventos) - re-homologacao em curso.
+- Growth: FE-02 FECHADO (155/152); FE-05 parcial Pedro. Frontend: Sprint C completo no codigo (checker 12/13 e janela da UX); Fatia 2 telas despachada.
+- QA: janela estendida aberta no 3102 (hold ate ~19:43; capturador RF-6 do Dados rearmado destacado pos-restart); BUG-04 corrigido em disco p/ rerun.
+- CTO: gate estrito novo (exitCode direto + zero error TS) registrado apos addendum cad0036.
 
 ## Fila critica
-Homologacao Fatia 2 (Sec) -> checkpoint CTO -> RF-6/Nivel A na janela -> BUG-QA-02/03 (QA) -> P1 source/is_test (Produto->Backend) -> P1-8.
+Exclude distDirs (Backend) -> Fatia 2 telas + homologacao -> checkpoint CTO -> RF-6/Nivel A na janela -> P1-8 (Backend fatia) -> P1 source/is_test.
 
 ## Pendente do fundador
-Vercel; provedor e-mail D1 (envio real Fatia 4); pagamento; GSC/GBP; canal suporte/DPO; chave criptografia; openingHours.
+Vercel; provedor e-mail D1; pagamento; GSC/GBP; canal suporte/DPO; chave criptografia; openingHours.

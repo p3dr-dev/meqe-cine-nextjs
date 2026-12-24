@@ -44,6 +44,7 @@ export default function AccountPanel() {
   const [deletePassword, setDeletePassword] = useState('');
   const [deleteConfirm, setDeleteConfirm] = useState(false);
   const [deleteError, setDeleteError] = useState('');
+  const [deleteMessage, setDeleteMessage] = useState('');
   const [sessions, setSessions] = useState<ActiveSession[]>([]);
   const [sessionsMessage, setSessionsMessage] = useState('');
   const [sessionsError, setSessionsError] = useState('');
@@ -63,11 +64,15 @@ export default function AccountPanel() {
   const loadSessions = useCallback(async () => {
     try {
       const response = await fetch('/api/auth/sessoes', { cache: 'no-store' });
-      if (!response.ok) return;
+      if (!response.ok) {
+        setSessionsError('Não foi possível listar as sessões agora. Tente atualizar a página.');
+        return;
+      }
       const data = (await response.json()) as { sessions: ActiveSession[]; total: number };
       setSessions(data.sessions);
+      setSessionsError('');
     } catch {
-      // Seção secundária: sem rede a conta continua utilizável.
+      setSessionsError('Não foi possível listar as sessões agora. Tente atualizar a página.');
     }
   }, []);
 
@@ -206,8 +211,11 @@ export default function AccountPanel() {
         setDeleteError(result.message ?? 'Não foi possível excluir a conta.');
         return;
       }
-      router.push('/');
-      router.refresh();
+      setDeleteMessage('Conta excluída. Você saiu de todas as sessões. Pedidos foram mantidos de forma anonimizada para fins fiscais.');
+      setTimeout(() => {
+        router.push('/');
+        router.refresh();
+      }, 4_000);
     } catch {
       setDeleteError('Falha de conexão. Confira sua internet e tente de novo; se persistir, tente mais tarde ou procure a bilheteria.');
     } finally {
@@ -254,7 +262,7 @@ export default function AccountPanel() {
               )}
             </li>
           ))}
-          {!sessions.length && <li className="muted">Nenhuma sessão ativa listada.</li>}
+          {!sessions.length && !sessionsError && <li className="muted">Nenhuma sessão ativa listada.</li>}
         </ul>
         {sessionsMessage && <p className="success" role="status">{sessionsMessage}</p>}
         {sessionsError && <p className="error" role="alert">{sessionsError}</p>}
@@ -319,7 +327,8 @@ export default function AccountPanel() {
             Entendo que minha conta e meus dados pessoais serão excluídos e não poderão ser recuperados.
           </label>
           {deleteError && <p className="error" role="alert">{deleteError}</p>}
-          <button className="btn ghost" type="submit" disabled={busy}>Excluir conta definitivamente</button>
+          {deleteMessage && <p className="success" role="status">{deleteMessage}</p>}
+          <button className="btn ghost" type="submit" disabled={busy || !!deleteMessage}>Excluir conta definitivamente</button>
         </form>
       </details>
     </div>

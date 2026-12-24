@@ -60,3 +60,7 @@ Série diária com os mesmos campos por dia. Sem esses campos, o aceite do GT-DA
 - Nível B (7 dias de tráfego real): após GT-BE-01 + GT-FE-07 no ar em produção, registrar 7 dias seg-dom completos com E, P, diffPct por dia e o veredito RF-6 de cada dia. Só então a baseline do funil existe; antes disso, nenhum experimento E-01..E-03 se mede (EXPERIMENTS.md).
 - Registro da baseline (append-only, um bloco por ciclo de 7 dias): janela SP | eventos | pedidos | diffPct | dias em alerta | veredito. Preencher a partir da primeira janela real completa - nunca com dado sintético/e2e.
 - Estado dos gates em 2026-12-24 (~17h): GT-BE-01 código FEITO e GT-FE-07 código FEITO (sonda em EXPERIMENTS.md); Nível A pendente de E2E da QA + re-homologação da Segurança; Nível B não iniciado - baseline NÃO fabricada sobre dado sintético.
+
+## 8. Execuções na janela da QA (vereditos)
+
+- **2026-12-24 ~19:18 SP (janela estendida 3102 em hold): FUNNEL_SEM_EVENTOS.** Sondagem somente-leitura (transação READ ONLY na 54331, health 200): eventos reservation_created não-teste hoje = 0, is_test = 0, pedidos criados hoje = 0, total de eventos na tabela = 0. Sem coorte, não há diffPct a publicar - veredito honesto desta janela até as etapas gerarem compras. Capturador somente-leitura rearmado em background para capturar HTTP+SQL+RF-6 quando o e2e/ui gerar eventos estáveis (log em temp do operador; se o servidor reiniciar e matá-lo, repetir o armado na próxima baseline).

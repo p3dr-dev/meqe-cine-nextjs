@@ -94,6 +94,7 @@ export default function OrderStatus({ id }: { id: string }) {
   if (error && !order) return (
     <div className="panel">
       <p className="error" role="alert">{error}</p>
+      <p className="muted">Confira se copiou o código inteiro (ele fica no topo da reserva).</p>
       <div className="session-actions mt-12">
         <button className="btn" type="button" onClick={() => void refresh()}>Tentar novamente</button>
         <Link className="btn secondary" href="/reserva">Minhas reservas</Link>
@@ -106,7 +107,7 @@ export default function OrderStatus({ id }: { id: string }) {
   const state = {
     held: { title: 'Pré-reserva criada', message: `Pague na bilheteria até ${localDateTime(order.expiresAt)}. Este código ainda não é um ingresso.` },
     paid: { title: 'Pagamento confirmado na bilheteria', message: 'Apresente este código à equipe para retirar os ingressos. Este pedido não contém um ingresso digital.' },
-    expired: { title: 'Prazo da pré-reserva encerrado', message: 'Os assentos foram liberados. Volte à programação para escolher novamente.' },
+    expired: { title: 'Prazo da pré-reserva encerrado', message: 'Os assentos foram liberados. Volte à programação para escolher novamente. Se a sessão é hoje, passe na bilheteria — não garantimos os mesmos assentos.' },
     cancelled: { title: 'Pré-reserva cancelada', message: 'Os assentos foram liberados.' },
   }[order.status];
 

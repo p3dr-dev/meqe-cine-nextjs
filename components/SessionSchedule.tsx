@@ -73,7 +73,12 @@ export default function SessionSchedule({ initialScreenings }: { initialScreenin
       </div>
     );
   }
-  if (!screenings.length) return <p className="muted">Não há sessões futuras disponíveis no momento.</p>;
+  if (!screenings.length) return (
+    <div className="notice" role="status">
+      <p>Não há sessões futuras disponíveis no momento.</p>
+      <button className="btn secondary" type="button" onClick={() => { setLoading(true); setAttempt((a) => a + 1); }}>Tentar novamente</button>
+    </div>
+  );
 
   const groups = new Map<string, Screening[]>();
   for (const screening of screenings) {

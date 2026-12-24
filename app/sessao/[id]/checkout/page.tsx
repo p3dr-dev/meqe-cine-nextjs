@@ -1,3 +1,4 @@
+import PageLoading from '@/components/PageLoading';
 import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import SiteHeader from '@/components/SiteHeader';
@@ -36,7 +37,7 @@ export default async function CheckoutPage({ params }: { params: Promise<{ id: s
             <span className="step active" aria-current="step">3 · Bilheteria</span>
           </div>
         </div>
-        <Suspense fallback={<div className="panel">Carregando resumo…</div>}>
+        <Suspense fallback={<PageLoading label="Carregando o resumo da reserva…" />}>
           <CheckoutForm id={id} title={screening.title} startsAt={screening.startsAt} />
         </Suspense>
       </main>

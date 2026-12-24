@@ -549,3 +549,36 @@ repetir na janela da QA pos-baseline. Nao afirmo PASS de runtime pos-fix.
   F1-3 (E2E HTTP com telas = Fatia 2/QA). Veredito Fatia 1 permanece
   APROVADO (ciclo 23) sem item acionavel aberto para Backend/Frontend alem disso.
 - EV-RL encerrado dos dois lados; CA-3 PASS; repeticao EV cruzada na QA opcional.
+## 30. Ciclo 26 (2026-12-24) - F1-2 endurecido e homologado; Fatia 1 so resta F1-3 (Fatia 2/QA)
+- Worker resolve o adapter ANTES de emitir (auth-tokens.ts:41-46): em producao
+  (fake proibido -> adapter null) faz dummy+return, zero token orfao gravado.
+  Fecha a ressalva INFO F1-2 do ciclo 23.
+- Suite de reset reexecutada pela Seguranca: 9/9 PASS exit 0 (inclui purge
+  estendido 13m/1dia do F1-1).
+- Fatia 1: APROVADO (RT-01..12) com ressalva unica restante F1-3 INFO -
+  E2E HTTP com telas na Fatia 2 (Frontend) + QA. EV-RL homologado (ciclo 22);
+  repeticao cruzada EV na janela QA opcional.
+## 31. Ciclo 27 (2026-12-24) - Probe entropia/TTL (pendencia do CTO) + veredito Fatia 1 por item
+Pendencia do CTO (reports/cto.md cad0036 addendum): "entropia/TTL em
+lib/shared/auth-tokens.ts nao verificados" na revisao profunda auth/reset.
+Probe executado pela Seguranca (tsx, 1000 amostras, exit 0):
+- Entropia: randomBytes(32) node:crypto = 256 bits; 1000/1000 tokens unicos,
+  todos 43 chars base64url [A-Za-z0-9_-], decodificam p/ 32 bytes, sem padding.
+- Hash: sha256 hex 64 chars da string utf8 exata, deterministico, confere
+  com createHash independente.
+- TTL: PASSWORD_RESET_TTL_MS=1800000 (30min), EMAIL_VERIFY_TTL_MS=604800000
+  (7d); authTokenTtlMs mapeia por finalidade. INFO: runtime fora do tipo TS
+  qualquer string != password_reset cai no TTL de verify - chamadores server
+  passam literais tipados, sem acao.
+Veredito Fatia 1 por item (suite reexecutada ciclos 23/25/26 + probe deste ciclo):
+- E1-E2/CA-1 anti-oraculo+generico: PASS (teste estrutura rotas).
+- E4 supersessao+uso-unico (CA-2): PASS PGlite real.
+- E6 finalidade cruzada (CA-2): PASS.
+- E7/CA-3 conclusao tx (senha+sessoes revogadas+selo+invalidacao): PASS.
+- E5 politica sem consumir: PASS por leitura+teste de conclusao (ordem na rota).
+- E9 timing worker+dummy: PASS estrutural (RT-07).
+- CA-11/RT-09 auditoria sem PII: PASS (schema sem coluna email/token/senha).
+- RT-01/02/06 entropia/hash/TTL/fragmento: PASS probe deste ciclo.
+- RT-08/10/12 RL numeros, fake fail-closed, purge 30d/12m: PASS (ciclos 23/25/26).
+Fatia 1: APROVADO sem ressalva acionavel (restam INFO F1-3 E2E telas Fatia 2/QA;
+envio real gated D1/Fatia 4). Pendencia entropia/TTL do CTO: FECHADA.

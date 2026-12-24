@@ -1,5 +1,17 @@
 # Relatório · Engenheiro(a) Frontend
 
+## 2026-12-24 19:19 · Fatia 2 completa: tela verificar e-mail (token do fragmento, confirma 1x)
+- Feito: /verificar-email lê #t=, limpa a URL, POST /api/auth/verificar-email uma única vez (guarda por ref) e mostra estados honestos: verificando (role=status), "E-mail verificado." + ir a /entrar, inválido (mensagem genérica do contrato) ou falha de conexão (M4). Página noindex. Sprint C reverificado 13/13 no checker nesta rodada.
+- Evidência: pagePath=/verificar-email (grep de links em lib/ na rodada); edições OK; tsc isolado exit 0; lint exit 0 (0 warnings); sprintA 13 PASS/0 FAIL; sprintC 13 PASS/0 FAIL. E2E HTTP das telas é da QA.
+- Arquivos: app/verificar-email/page.tsx, components/VerifyEmailForm.tsx (novos)
+- Bloqueio: nenhum do FE (envio real gated D1; path do link confere com o grep de lib/).
+- Próximo: fila do CEO (M8 publica com a Fatia 2 do P1-8; openingHours aguarda Pedro).
+## 2026-12-24 19:18 · Fatia 2 esqueci-senha (A): solicitar + redefinir sobre o contrato publicado
+- Feito: /entrar ganha "Esqueci minha senha" (modo login) → /recuperar-senha (POST /api/auth/recuperacao-senha; confirmação única anti-oráculo qualquer que seja a resposta HTTP; falha de rede com texto M4 honesto). /redefinir lê o token só do fragmento #t=, limpa a URL via replaceState na montagem, valida 8-200+confirmação no cliente antes de enviar (espelho da API, sem consumir à toa) e trata sucesso (200 → painel + ir a /entrar) e inválido (400 genérico do servidor). Páginas noindex como as demais de auth. Sub-etapa B (verificar-email) na rodada seguinte conforme path do link grepado.
+- Evidência: edições 6 OK; tsc isolado exit 0; lint exit 0 (0 warnings); sprintA 13 PASS/0 FAIL; sprintC 13 PASS/0 FAIL. Runtime/E2E HTTP com telas é da QA (janela dela).
+- Arquivos: app/recuperar-senha/page.tsx, app/redefinir/page.tsx (novos), components/RecoveryRequestForm.tsx, components/ResetPasswordForm.tsx (novos), components/AuthForm.tsx
+- Bloqueio: nenhum (envio real segue gated no D1 do Fundador; fake dev do Backend).
+- Próximo: sub-etapa B verificar-email + gates; depois fila do CEO.
 ## 2026-12-24 19:17 · M8 staged gated no P1-8 (CheckoutForm, nao publicado)
 - Feito: texto M8 da spec P1-8 §12 (título/corpo/botão aprovados como draft) staged como constantes exportadas CONFLICT_RECOVERY_* no topo do CheckoutForm, com comentário gated — nada renderizado nem publicado antes da Fatia 2 do P1-8 (integração ajusta concordância 1/N com UX). UX-23 reverificado com gates frescos na rodada anterior.
 - Evidência: edição OK; tsc isolado exit 0; lint exit 0 (0 warnings); sprintA 13 PASS/0 FAIL; sprintC 12 PASS/1 FAIL (janela do checker com a UX).

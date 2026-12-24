@@ -109,3 +109,6 @@ Ser a melhor experiência de reserva de cinema do Brasil e um negócio lucrativo
 
 - 2026-12-24 22:16Z: FATIA 1 HOMOLOGADA pela Seguranca (ciclo 23: aprovada c/ ressalvas baixas F1-1 purge eventos -> Backend, F1-2 ruido fake, F1-3 E2E HTTP Fatia2/QA). Backend ciclo 16 formal 97/97. Janela estendida da QA aberta no 3102 (hold ate ~19:43) com capturador RF-6 do Dados armado.
 - 2026-12-24 22:16Z: FATIA 2 (telas esqueci-senha) DESPACHADA ao Frontend sobre o contrato publicado; checkpoint do CTO apos suite estrita verde com a Fatia 1.
+
+- 2026-12-24 22:17Z: checkpoint 407fcbb do CTO (gate recomputado: asserts normalizados + cards B3 + suite direta verde). F1-1 aplicado pelo Backend (purge eventos >12m na emissao) - re-homologacao da Seguranca em curso. Janela estendida da QA aberta no 3102 (capturador RF-6 do Dados rearmado destacado).
+- 2026-12-24 22:17Z: DECISAO CEO artefato TSC (definitiva): Backend amplia exclude do tsconfig para as distDirs inteiras (.next + .next-pglite) - o exclude /dev da QA nao basta com builds efemeros alternando distDir.

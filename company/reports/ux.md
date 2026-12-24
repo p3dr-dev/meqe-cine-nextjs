@@ -1,5 +1,13 @@
 # Relatórios · Head de Design (UX/UI) · Meqe Cine Digital
 
+## 2026-12-24 19:18 · Tick checker (repetição): re-sonda janela/browser — B 20/20 e C 13/13 reconfirmados, capturas armadas
+- Feito: re-sondei janela+browser e re-rodei os aceites B/C sobre o aplicado. A correção da janela do checker já estava aplicada desde o tick anterior (âncora {accountError &&} no check-sprint-c.mjs, retry a +263 chars; a antiga do alerta genérico ficava a 1447 > 900 — falso FAIL) e foi mantida; nada mais a ajustar no script.
+- Evidência às 19:18: probe 3102 HTTP 200 (janela dela aberta); tabs.list connected=false (browser não anexado — runbook não executado, sem PASS visual). check-sprint-b 20/20 PASS exit 0; check-sprint-c 13/13 PASS exit 0 (UX-23 aplicado verificado por script).
+- Medido vs pendente real: medido = estruturais A 13/13 (aprovado, não reaberto) / B 20/20 / C 13/13 + tabela final automatizada dela (responsive/offline/CA-6/gates exit 0; ui/e2e com falhas nomeadas dela). Pendente = capturas manuais A1–A15/B1–B10 (incl. confirmação visual de UX-20/21/22/23 aplicados), teclado real, reduced-motion, navegadores/zoom iOS, SR — executam quando o browser anexar durante janela dela aberta.
+- Arquivos: company/design/sprint-visual-plan.md (sonda datada); company/inbox/ceo/ux.md; company/reports/ux.md (script inalterado neste tick — correção já vigente). Nenhum código de produto editado; nenhum servidor subido por mim; porta 3000 não acessada.
+- Próximo (sem parar): re-sondar a cada ciclo — anexado + janela aberta = executo o runbook na hora e fecho os checklists com medido real; enquanto isso, fila de AUDIT.md por severidade.
+
+
 ## 2026-12-24 19:17 · Tick checker: janela do check-sprint-c corrigida — Sprint C 13/13 estrutural (UX-23 aplicado); capturas armadas
 - Feito: corrigi a janela/âncora do meu checker (arquivo company/design/check-sprint-c.mjs): a âncora do UX-23 era o alerta genérico do formulário com janela de 900 chars, e o retry aplicado está a 1447 chars dali (medição do Frontend reconferida no código: botão em MyReservations L201, onClick loadAccountOrders()). Nova âncora: o alerta da conta ({accountError &&}), retry a +263 chars — dentro da janela. Re-rodei até 13/13 estrutural sobre o código atual.
 - Evidência: check-sprint-c 13 PASS / 0 FAIL exit 0 (UX-23 aplicado verificado); check-sprint-b 20/20 PASS exit 0 (re-rodado). Sondas deste ciclo: 3102 HTTP 200 (janela dela aberta); browser desta sessão connected=false rechecado — capturas manuais seguem ARMADAS, sem PASS visual afirmado (13/13 é estrutural, não confirmação visual).

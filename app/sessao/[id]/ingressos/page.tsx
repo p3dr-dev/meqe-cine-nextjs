@@ -1,3 +1,4 @@
+import PageLoading from '@/components/PageLoading';
 import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import SiteHeader from '@/components/SiteHeader';
@@ -44,7 +45,7 @@ export default async function TicketsPage({ params }: { params: Promise<{ id: st
             <span className="step">3 · Bilheteria</span>
           </div>
         </div>
-        <Suspense fallback={<div className="panel">Carregando ingressos…</div>}>
+        <Suspense fallback={<PageLoading label="Carregando ingressos…" />}>
           <TicketChooser id={id} />
         </Suspense>
       </main>
