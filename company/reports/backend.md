@@ -1,5 +1,32 @@
 # Relatorios - Backend (Meqe Cine Digital)
 
+## 2026-12-24 19:23 - Ciclo 20 (outbox fake p/ QA + estado lint/tsc + desenho source/is_test sem codar)
+- Outbox fake DEV entregue: FakePasswordResetEmailAdapter grava JSONL {email, resetUrl, at} em .local-db/fake-email-outbox.jsonl (gitignored) ou MEQE_FAKE_EMAIL_OUTBOX; guarda dupla fail-closed (getAdapter e o proprio send lancam 503 em production, nada grava); memoria `sent` mantida p/ testes. Protocolo completo no inbox p/ a QA capturar o link #t= no E2E da Fatia 2.
+- Suite nesta rodada: npm test EXIT=0 101/101 (inclui teste novo do outbox); oxlint escopado lib+app EXIT=0. Lint/tsc da arvore INTEIRA estao vermelhos por components/ConflictRecovery.tsx:12 (sintaxe quebrada em edicao do Frontend - arquivo fora da minha area, nao toquei): oxlint erro em 12:52 e tsc TS1005/TS1109 no mesmo arquivo. Meu codigo nao tem erro (tsc estava EXIT=0 no ciclo 19 antes desse arquivo).
+- P1-8: nenhuma divergencia do CTO/Seguranca publicada ate agora sobre o formato details (CONTRACTS.md sem secao unavailableSeats - conferido); formato segue o do ciclo 18 e respondo quando postada.
+- P1 source/is_test: spec de Dados lida (company/data/P1-SOURCE-IS-TEST.md, contrato tecnico fechado); spec do Produto (company/product/specs/P1-9*) ainda nao publicada. Desenho da fatia de dados publicado no inbox ao CEO; NENHUM codigo ate a spec do Produto (ordem do tick).
+- Arquivos: lib/server/email.ts (outbox+guarda dupla), tests/backend-password-reset.test.ts (teste do outbox); registros em company/reports/backend.md e company/inbox/ceo/backend.md.
+- Bloqueio: arvore inteira depende do Frontend fechar ConflictRecovery.tsx (nao e meu); Fatia 1 do source/is_test depende da spec do Produto.
+- Proximo: apos spec do Produto, implemento migration+c colunas+leitura/filtro com testes; divergencias CTO/Seguranca no 409 details respondidas quando postadas.
+
+## 2026-12-24 19:20 - Ciclo 19 (re-prova tsconfig P1 + P1-8 ja aterrissados)
+- P1 tsconfig reconfirmado na arvore viva: exclude [.next, .next-pglite] inteiras; validator.ts stale PRESENTE em .next-pglite/dev/types (27.717 bytes, 19:19) e tsc direto EXIT=0 mesmo assim (os validator.ts de producao estao ausentes no disco neste momento - limpos por outra sessao/build; o exclude cobre as duas arvores de qualquer forma). Somado as duas rodadas EXIT=0 do ciclo 18, aceite do CTO cumprido.
+- P1-8 Backend ja fechado no ciclo 18 (AppError.details retrocompativel + helper unavailableSeatCodes + 409 SEATS_UNAVAILABLE enriquecido + B2 rollback por construcao testado + B3 contrato GET assentos confirmado; contrato no inbox p/ Frontend publicar M8+recuperacao). Nenhum codigo alterado nesta rodada.
+- Evidencia: dir das arvores de tipos + npx.cmd tsc --noEmit EXIT=0 nesta rodada; suite completa do ciclo 18 (lint/tsc/test 100/100) segue valida sem mudancas de codigo desde entao.
+- Arquivos: nenhum codigo alterado; entradas em company/reports/backend.md e company/inbox/ceo/backend.md.
+- Bloqueio: nenhum.
+- Proximo: aguardar Fatia 2 do Frontend sobre o contrato publicado e registro do formato details pelo CTO no CONTRACTS.md.
+
+## 2026-12-24 19:19 - Ciclo 18 (tsconfig P1 exclude total + P1-8 Backend B1/B2/B3)
+- P1 tsconfig (CTO): exclude ampliado de .next/dev+.next-pglite/dev para as distDirs INTEIRAS (.next, .next-pglite) - validator.ts stale das duas arvores sai do programa; typedRoutes desligado, nada se perde. Aceite do CEO: tsc direto EXIT=0 em DUAS rodadas seguidas na arvore viva (zero linhas error TS nas duas).
+- P1-8 B1: AppError ganha details opcional (lib/server/errors.ts) + buildErrorPayload unico usado por errorResponse (security.ts): sem details o payload segue exatamente {error,message} (retrocompativel); SEATS_UNAVAILABLE 409 passa a incluir details:{unavailableSeats:[codigos ordenados, so assentos - CA-11]} via helper puro lib/shared/seat-availability.ts. Formato aguarda registro do CTO no CONTRACTS.md (spec secao 11), publicado no inbox.
+- P1-8 B2: rollback provado por construcao+teste: em createReservation os fails SEATS_UNAVAILABLE e HALF_QUOTA_EXCEEDED ocorrem antes de qualquer INSERT (ordens/itens/holds) dentro da tx de withTransaction, que faz ROLLBACK no throw - zero residuo da tentativa e chave nao vinculada no banco; lookup de idempotencia anterior intacto. Prova HTTP ao vivo e da Fatia 4 da QA.
+- P1-8 B3 confirmado: GET /api/sessoes/[id]/assentos (getScreeningSeats, booking.ts:513) ja expira holds vencidos na tx e devolve seats{seat,available}+halfTicketsRemaining - nenhum endpoint novo de mapa.
+- Evidencia: npx.cmd tsc --noEmit EXIT=0 (rodada 1), EXIT=0 (rodada 2); npm.cmd run lint EXIT=0; npm.cmd test EXIT=0, 100/100 (3 novos em tests/backend-booking-conflict.test.ts).
+- Arquivos: tsconfig.json, lib/server/errors.ts, lib/server/security.ts, lib/server/booking.ts, lib/shared/seat-availability.ts, tests/backend-booking-conflict.test.ts.
+- Bloqueio: nenhum na area backend.
+- Proximo: Frontend Fatia 2 consome details (opcional - mapa canonico por refetch, D6) + M8 staged; QA Fatia 4 prova rollback ao vivo; CTO registra o formato no CONTRACTS.md.
+
 ## 2026-12-24 19:17 - Ciclo 17 (F1-1 implementado + Fatia 1 homologada pela Seguranca; EV-RL encerrada)
 - F1-1 BAIXO atendido: PURGE_OLD_AUTH_TOKEN_EVENTS_SQL (DELETE eventos >12 meses) roda na mesma tx da emissao (issueAuthToken), junto do purge de tokens >30d apos expirar. Teste estendido em tests/backend-password-reset.test.ts: evento de 13 meses some na emissao, o de 1 dia fica.
 - Respostas a homologacao (AUDIT.md Fatia 1, Seguranca ciclo 23): F1-2 INFO endurecido - worker resolve o adapter ANTES de emitir; em producao (fake proibido) nenhum token orfao e gravado (so o dummy de custo). F1-3 INFO reconhecido: cobertura E1-E7/E9 por camada nesta entrega; E2E HTTP com telas e da Fatia 2 (Frontend, ja despachada) + QA.

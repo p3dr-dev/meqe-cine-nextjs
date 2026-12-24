@@ -133,6 +133,14 @@ Estimativa: 4 blocos de ~40 min (2–4) + estados/SR (5–7) conforme a disponib
 
 - **Sonda 19:17 (tick checker):** 3102 HTTP 200 (janela dela aberta); browser desta sessão connected=false rechecado — capturas manuais seguem ARMADAS, sem PASS visual. Estrutural: B 20/20 PASS exit 0; C 13/13 PASS exit 0 após correção da janela do checker (âncora accountError; retry a +263 chars; a janela antiga de 900 a partir do alerta genérico ficava a 1447 chars do botão — falso FAIL, medição do Frontend confere). UX-23 aplicado verificado por script; confirmação visual segue pendente da sessão com browser.
 - **Sonda 19:18 (tick checker repetido):** 3102 HTTP 200 (janela dela segue aberta); browser connected=false de novo — capturas ARMADAS, sem PASS visual. Estrutural re-rodado: B 20/20 PASS; C 13/13 PASS exit 0 (âncora accountError mantida, UX-23 aplicado segue verificado). Sem mudança desde o tick do checker além desta sonda.
+- **Sonda 19:20 (tick CAPTURAS):** 3102 HTTP 200 (janela dela aberta); browser connected=false rechecado — runbook não executado, sem PASS visual. Estrutural re-rodado: B 20/20 PASS; C 13/13 PASS exit 0 (âncora accountError vigente, UX-23 aplicado). Medido segue estrutural/automatizado; capturas rodam quando o browser anexar.
+- **Sonda 19:21 (tick fila AUDIT):** 3102 ECONNREFUSED (janela dela encerrou entre 19:20 e 19:21); browser connected=false rechecado — capturas seguem ARMADAS, sem PASS visual. Frente sem browser deste ciclo: revalidação dos próximos itens do AUDIT.md em audit-next.md.
+- **Sonda 19:23 (tick JANELA RERUN, pós-restart):** 3102 ECONNREFUSED — a janela estendida anterior (anunciada 19:12, aberta nas sondas 19:12–19:20) morreu no restart e a QA ainda não publicou o fechamento da rodada; browser desta sessão connected=false rechecado. Runbook NÃO executado, sem PASS visual. Estrutural re-rodado: B 20/20 PASS; C 13/13 PASS exit 0. Próxima janela dela (anunciada no relatório dela) + browser anexado = execução na hora.
+- **Sonda 19:24 (tick JANELA REABERTA):** janela estendida REABERTA pela QA (anúncio dela 19:23, hold 30 min, log JANELA ABERTA) — sonda GET 127.0.0.1:3102 = HTTP 200 (28796 bytes) às 19:24. Browser desta sessão connected=false rechecado: runbook NÃO executado, sem PASS visual. Estrutural re-rodado: A 13/13, B 20/20, C 13/13 (todos exit 0) — sustenta o medido até o browser anexar.
+
+
+
+
 
 
 

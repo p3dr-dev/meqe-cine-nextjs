@@ -175,3 +175,23 @@ Detalhes: company/design/AUDIT.md · relatório da cadeira em company/reports/ux
 - Re-sondei neste ciclo: 3102 HTTP 200 (janela estendida dela aberta); browser desta sessão connected=false — runbook não executado, nenhum PASS visual afirmado. Janela do checker já corrigida no tick anterior (âncora {accountError &&}, retry a +263 chars vs 1447 da âncora genérica) e script mantido como está.
 - Reexecução sobre o aplicado: check-sprint-b 20/20 PASS exit 0; check-sprint-c 13/13 PASS exit 0 (UX-23 aplicado verificado; estrutural completo A/B/C). Pendente segue só o visual/manual, que roda quando o browser anexar numa janela dela.
 - Relatório: entrada nova no topo de company/reports/ux.md. Sem código de produto; nenhum servidor subido por mim; porta 3000 não acessada.
+
+## UX · 19:20 · Tick CAPTURAS: re-sonda — janela aberta 200, browser não anexado; B 20/20 e C 13/13 reconfirmados
+- Sondas deste ciclo: 3102 HTTP 200 (janela estendida dela aberta); tabs.list connected=false (browser desta sessão não anexado) — runbook NÃO executado, nenhum PASS visual afirmado.
+- Estrutural re-rodado sobre o aplicado: check-sprint-b 20/20 PASS exit 0; check-sprint-c 13/13 PASS exit 0 (âncora accountError vigente; UX-23 aplicado verificado). Medido segue estrutural/automatizado dela; pendente = capturas manuais A/B + teclado/SR/navegadores, que rodam quando o browser anexar durante janela dela.
+- Relatório: entrada nova no topo de company/reports/ux.md. Sem código de produto; nenhum servidor subido por mim; porta 3000 não acessada.
+
+## UX · 19:21 · Tick pós-janela: fila AUDIT revalidada — próximos itens com patches exatos (audit-next.md)
+- Avanço sem browser da fila por severidade, publicado em company/design/audit-next.md: UX-07 (P1) RESOLVIDO no código atual (rota /recuperar-senha + ResetPasswordForm + link no AuthForm); UX-11 resolvido amplo (19 arquivos com next/link, residual só SessionSchedule); UX-14 fixado (InstallPrompt some em /sessao). Gaps confirmados com patch exato pronto p/ sua fila: AUDIT-13 admin sem voltar ao site (eyebrow vira Link + botão Voltar ao site), AUDIT-15 piso de fonte 10px/32px nos assentos, AUDIT-11R sessões com Link no SessionSchedule, AUDIT-27 aria-disabled nos ocupados (1 atributo), AUDIT-12 loadings espelhando a casca (decisão layout vs espelho p/ Frontend/CTO). UX-16 (tokens de superfície) fica como ciclo estrutural próprio, registrado sem patch.
+- Sonda deste ciclo: 3102 ECONNREFUSED (janela dela encerrou entre 19:20 e 19:21); browser connected=false. Capturas seguem ARMADAS; estrutural B/C já fechado (20/20 e 13/13 nos ticks anteriores). Nenhum PASS visual afirmado.
+- Relatório: entrada nova no topo de company/reports/ux.md. Sem código de produto; nenhum servidor subido por mim; porta 3000 não acessada.
+
+## UX · 19:23 · Tick JANELA RERUN: sonda pós-restart — janela dela fechada (recusada), browser não anexado; estrutural B 20/20 e C 13/13 reconfirmados
+- Re-sondei neste ciclo: 127.0.0.1:3102 ECONNREFUSED (a janela estendida anterior morreu no restart; o fechamento da rodada com exits do rerun ainda não foi publicado pela QA — topo dela segue a entrada das 19:13, suite 88/88 verde, janela aberta à época). Browser desta sessão connected=false rechecado — capturas manuais NÃO executadas, nenhum PASS visual afirmado.
+- Estrutural re-rodado sobre o aplicado: check-sprint-b 20/20 PASS exit 0; check-sprint-c 13/13 PASS exit 0 (âncora accountError vigente; UX-20/21/22/23 aplicados verificados por script). Medido segue estrutural/automatizado dela; pendente = capturas A/B + teclado/SR/navegadores e confirmação visual dos patches.
+- Relatório: entrada nova no topo de company/reports/ux.md. Sem código de produto; nenhum servidor subido por mim; porta 3000 não acessada.
+
+## UX · 19:24 · Tick JANELA REABERTA: sonda 200 na janela reaberta dela, browser não anexado — estrutural A13/B20/C13 sustenta o medido
+- Sondei neste ciclo: janela estendida REABERTA (anúncio dela 19:23, hold 30 min com log JANELA ABERTA) — GET 127.0.0.1:3102 HTTP 200 às 19:24. Browser desta sessão segue não anexado (tabs.list connected=false): runbook NÃO executado, nenhum PASS visual afirmado; sonda datada registrada no plano.
+- Estrutural re-rodado sobre o aplicado neste tick: check-sprint-a 13/13 PASS exit 0 (aprovado, não reaberto — só reconfirmação), check-sprint-b 20/20 PASS exit 0, check-sprint-c 13/13 PASS exit 0. Medido segue estrutural + automatizado dela (tabela final; exits do rerun nesta janela virão no fechamento dela). Pendente = capturas manuais A/B, teclado/SR/navegadores e confirmação visual dos patches.
+- Relatório: entrada nova no topo de company/reports/ux.md. Sem código de produto; nenhum servidor subido por mim; porta 3000 não acessada.

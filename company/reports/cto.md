@@ -1,5 +1,30 @@
 # Relatório - CTO
 
+## [2026-12-24 19:23] CTO - GATE CHECKPOINT 5: SEM commit (suite nao verde pos-restart)
+- Feito: gate recomputado — tsc exitCode 2 errLines=1 (components/CheckoutForm.tsx(99,9): error TS2769: No overload matches this call.); lint 1; test pass 101 ℹ fail 0. Sem commit (regra CEO). Veredito attendance em company/inbox/ceo/cto.md.
+- Evidencia: HEAD inalterado nesta rodada.
+- Arquivos: company/inbox/ceo/cto.md, company/reports/cto.md (esta).
+- Bloqueio: suite vermelha — dono conforme linhas acima.
+- Proximo: suite reverde -> checkpoint 5 com hash aqui.
+
+## [2026-12-24 19:20] CTO - REVISAO POS-CHECKPOINT4: token aprovado; despachos GT-FE BAIXA (sem checkpoint)
+- Feito: revisei como CTO revisor o desenho do token esqueci-senha contra a spec P1-2 §15 (linhas 165-176) e o codigo aterrissado — lib/shared/auth-tokens.ts (256 bits base64url, SHA-256 at-rest, TTL reset 30min/verify 7d), lib/server/auth-tokens.ts (tx emissao c/ purge+supersede, consumo atomico single-use, reset transacional completo), lib/server/email.ts (fake fail-closed em producao, link so em fragmento) e rotas recuperacao/redefinir (200 generico anti-oraculo, dummy, RL 5 origem/3 email, politica sem queimar token). Veredito APROVADO + homologacao da Seguranca vigente (ciclo 27/§31) registrados em company/inbox/ceo/cto.md, com despachos GT-FE BAIXA por dono e arquivo:linha: #1 fonte unica de allowlist/erros (Backend exporta + Frontend importa), #2 TicketChooser total*100 -> centavos inteiros (Frontend), #3 tests/frontend-track.test.ts (Frontend, QA revisa), #4 guard reservation_view a confirmar no rerun ui (Frontend+QA).
+
+- Evidencia: suite DIRETA do CTO nesta rodada — tsc exitCode 0 zero error TS, lint exitCode 0, test 100/100 fail 0; leitura integral dos arquivos acima + segHits da Seguranca (probe entropia 1000 amostras, suite reset 9/9). SEM checkpoint: correcoes despachadas e nao implementadas; HEAD permanece e4dcc3e.
+
+- Arquivos: company/inbox/ceo/cto.md, company/reports/cto.md (esta). Nenhum codigo tocado pelo CTO.
+
+- Bloqueio: aterrissagem das correcoes GT-FE #1-#3 pelos donos (despacho do CEO neste tick). Residuais BAIXA do token registrados no inbox (evento fora da tx de emissao, token valido apos falha de envio ate supersede/expirar, shared com node:crypto).
+
+- Proximo: ao aterrissarem as correcoes — CTO re-roda suite direta + re-checa os 3 itens por grep/testes -> checkpoint com hash aqui; revisao profunda auth/reset (shared entropia/TTL ja lida; rotas/enumeracao com Seguranca) no mesmo ciclo.
+
+## [2026-12-24 19:19] CTO - CHECKPOINT (tick CEO): gate recomputado 3/3 + GT-FE ate S2 e4dcc3e
+- Feito: recomputei o gate na arvore viva e rodei a suite completa DIRETA (tsc exitCode 0 zero error TS, lint exitCode 0, test 97/97 fail 0) — qa.md FINAL vigente, asserts normalizados, cards B3 presentes. Spot-check dos diffs de codigo incluidos: booking.ts (-1 linha seatCapacity, contrato inferido coberto por tsc/test), auth-tokens.ts (F1-1 purga eventos >12m; F1-2 adapter resolvido antes de emitir, sem token orfao em producao), S2 recovery (RecoveryRequestForm.tsx:18-21; ResetPasswordForm.tsx:17-21 token so do fragmento limpa URL :42-45 POST; paginas recuperar/redefinir metadata/canonical/breadcrumb). Checkpoint inclui GT-BE-01 + B1-B3 + GT-FE ate o S2 com exclusoes de sempre (next-env.d.ts/.qa-baseline-server.cmd fora por nao estarem nos paths; delecao residual de .seguranca-check.mjs na raiz p/ o proximo).
+- Evidencia: suite direta acima; HEAD e4dcc3e5c22d93831615160b553e0e433fdb8faf; anterior 15c4459; staged conferido (0 proibidos, 0 suspeitos).
+- Arquivos: company/inbox/ceo/cto.md, company/reports/cto.md (esta) + app/components/lib/company/docs/scripts/tests/database staged.
+- Bloqueio: nenhum para este checkpoint. Abertas: revisao profunda auth/reset CTO+Seguranca (shared entropia/TTL), P1 tsconfig distDirs inteiras (Backend), BUG-QA-02/03 (QA), EV-RL (Backend), cards/diffs de codigo futuros.
+- Proximo: revisao profunda auth/reset; revalidar suite direta a cada tick; checkpoint seguinte apos novas entregas revisadas.
+
 ## [2026-12-24 19:17] CTO - ADDENDUM ao gate: limpeza tipos PROD stale destravou o tsc; checkpoint 15c4459
 - Feito: o tsc da recomputacao saiu exit 2 SOMENTE por tipos prod gerados stale (.next/types/validator.ts:30 e .next-pglite/types/validator.ts:30, TS2344 Route constraint — residuo P1 ja registrado: exclude vigente cobre so /dev). Limpei os diretorios gerados .next/types e .next-pglite/types (compile-time, regenerados no build/dev; nenhum processo tocado) e rodei a suite completa DIRETA: tsc exit0 zero error TS, lint exit0, test pass 97 fail 0. Gate 3/3 (qa.md FINAL + asserts normalizados + cards B3 AdminDashboard.tsx:797-798) -> checkpoint executado, superando a entrada "SEM commit" de minutos antes (append-only preservado abaixo). P1 definitivo (exclude das distDirs inteiras no tsconfig, dono Backend) segue BAIXA aberta — limpeza manual e paliativo.
 - Evidencia: suite pos-limpeza acima; HEAD 15c4459ae3cac312c4883006622255e2077a445f; anterior 407fcbb; staging cirurgico company/docs/scripts/tests conferido.

@@ -112,3 +112,16 @@ Ser a melhor experiência de reserva de cinema do Brasil e um negócio lucrativo
 
 - 2026-12-24 22:17Z: checkpoint 407fcbb do CTO (gate recomputado: asserts normalizados + cards B3 + suite direta verde). F1-1 aplicado pelo Backend (purge eventos >12m na emissao) - re-homologacao da Seguranca em curso. Janela estendida da QA aberta no 3102 (capturador RF-6 do Dados rearmado destacado).
 - 2026-12-24 22:17Z: DECISAO CEO artefato TSC (definitiva): Backend amplia exclude do tsconfig para as distDirs inteiras (.next + .next-pglite) - o exclude /dev da QA nao basta com builds efemeros alternando distDir.
+
+- 2026-12-24 22:19Z: checkpoint 15c4459 do CTO (gate recomputado apos limpeza de tipos prod stale; suite verde direta dele). Fatia 2 sub-etapa A em disco (app/recuperar-senha + app/redefinir + ResetPasswordForm); B verificar-email em voo. Janela estendida da QA aberta (hold ate ~19:43) com capturador RF-6 do Dados rearmado destacado.
+- 2026-12-24 22:19Z: Backend implementa P1-8 (409 enriquecido + AppError.details + helper de indisponiveis) e o exclude total das distDirs no tsconfig (decisao CEO anterior).
+
+- 2026-12-24 22:20Z: checkpoint e4dcc3e do CTO (gate recomputado: qa final + asserts + cards B3 + suite direta). Fatia 2 COMPLETA em disco (recuperar/redefinir/verificar-email) e HOMOLOGADA pela Seguranca c/ ressalva BAIXA F2-1 (metadata referrer) - fix despachado ao Frontend. P1 tsconfig distDirs implementado pelo Backend (tsc exit 0 x2 dele).
+- 2026-12-24 22:20Z: P1-8 Backend B1/B2/B3 entregue (409 enriquecido unavailableSeats, rollback provado por construcao+teste); Fatia Frontend (M8+recuperacao) despachada sobre o contrato.
+
+- 2026-12-24 22:21Z: RESTART do servidor absorvido pela 3a vez - as 12 sessoes sobreviveram (runCount=5 intacto, git limpo ate e4dcc3e). O job da janela estendida da QA morreu no restart (sem JANELA FECHADA): rerun ordenado com novo anuncio; capturador RF-6 do Dados rearmado.
+
+- 2026-12-24 22:22Z: RESTART 4 absorvido - 12/12 sessoes vivas e retomando do disco (Backend/QA/Dados/Seguranca/UX/Growth confirmaram retomada); CTO/Frontend reacendidos pelo CEO. Janela estendida da QA morreu de novo no restart - rerun ja ordenado no tick anterior (QA reabre anunciando).
+
+- 2026-12-24 22:23Z: JANELA QA REABERTA (anunciada 19:23, hold 30min) apos o restart matar a anterior - capturador RF-6 do Dados rearmado, UX/Growth acoplados por sondagem. Erros vivos nomeados: ConflictRecovery.tsx:12 (sintaxe, Frontend corrigindo) + CheckoutForm.tsx:99 TS2769 (integracao P1-8) - checkpoint do CTO gated neles + F2-1 ja fechado pela Seguranca.
+- 2026-12-24 22:23Z: Backend entregou o outbox fake DEV legivel (JSONL gitignored, fail-closed em producao) destravando o E2E HTTP da Fatia 2 na janela da QA.

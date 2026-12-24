@@ -404,16 +404,19 @@ try {
   const searchRows = await page.locator('#admin-contas .account-list li').allInnerTexts();
   check('Busca de contas filtra no servidor', searchRows.length === 1 && searchRows[0].includes(targetEmail), 'linhas=' + searchRows.length);
 
+  const clearSearchResp = page.waitForResponse((item) => item.url().includes('/api/admin/contas'), { timeout: 5000 });
   await page.fill('#account-search', '');
-  await sleep(700);
+  await clearSearchResp.catch(() => undefined);
   // "Todas" também existe nos chips da auditoria: restringe ao grupo do papel.
   const roleChips = page.getByRole('group', { name: 'Filtrar contas por papel' });
+  const clientesResp = page.waitForResponse((item) => item.url().includes('/api/admin/contas'), { timeout: 5000 });
   await roleChips.getByRole('button', { name: /^Clientes/ }).click();
-  await sleep(700);
+  await clientesResp.catch(() => undefined);
   const customerRows = await page.locator('#admin-contas .account-list li').allInnerTexts();
   check('Filtro Clientes mostra só clientes', customerRows.length > 0 && customerRows.every((text) => text.includes('CLIENTE')), 'linhas=' + customerRows.length);
+  const equipeResp = page.waitForResponse((item) => item.url().includes('/api/admin/contas'), { timeout: 5000 });
   await roleChips.getByRole('button', { name: /^Equipe/ }).click();
-  await sleep(700);
+  await equipeResp.catch(() => undefined);
   const teamRows = await page.locator('#admin-contas .account-list li').allInnerTexts();
   check('Filtro Equipe mostra só equipe', teamRows.length > 0 && teamRows.every((text) => text.includes('EQUIPE')), 'linhas=' + teamRows.length);
 
@@ -430,8 +433,9 @@ try {
       csvRoles.length > 0 && csvRoles.every((role) => role === 'equipe'),
     'url=' + downloadUrl.replace(BASE, '') + ', linhas=' + csvRoles.length,
   );
+  const todasResp = page.waitForResponse((item) => item.url().includes('/api/admin/contas'), { timeout: 5000 });
   await roleChips.getByRole('button', { name: /^Todas/ }).click();
-  await sleep(700);
+  await todasResp.catch(() => undefined);
 
   // Ordenação da lista de contas (feita no servidor).
   const accountEmails = () => page.locator('#admin-contas .account-list li small').allInnerTexts();
@@ -2144,7 +2148,7 @@ try {
   );
   accountDeleted = true;
 } catch (error) {
-  check('Execução sem exceções', false, String(error).slice(0, 300));
+  check('Execução sem exceções', false, String(error).slice(0, 800) + ' | url=' + (page ? page.url() : '-'));
 } finally {
   // Limpeza: remove a conta alvo e a conta do teste (anonimiza os pedidos), e fecha o navegador.
   if (targetId) {

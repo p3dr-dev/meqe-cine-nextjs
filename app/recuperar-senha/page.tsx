@@ -7,6 +7,7 @@ import SiteHeader from '@/components/SiteHeader';
 export const metadata: Metadata = {
   title: 'Recuperar senha | Meqe Cine',
   alternates: { canonical: '/recuperar-senha' },
+  referrer: 'no-referrer',
   robots: { index: false, follow: false },
 };
 

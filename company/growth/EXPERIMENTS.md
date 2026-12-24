@@ -2,27 +2,35 @@
 
 Pré-requisito comum: **E-00 - instrumentação (G-01)**. Sem eventos, nenhum experimento abaixo é mensurável; só existe baseline de banco (pedidos criados/pagos/expirados/cancelados), que cobre a etapa final do funil.
 
-## Status por ticket (atualizado 2026-12-24T22:17Z)
+## Status por ticket (atualizado 2026-12-24T22:24Z)
 
-Fechamento FE-02 dois caminhos (copia efemera propria :3106 v7 (meta+OG) (encerrada; portas livres script={"app3106":true,"db54332":true} externa3106Livre=true; 3000 busy=false)): FE-02 FECHADO OK; FE-05 parcial nomeado (openingHours do Pedro). Nível A: CA-3=["## 2026-12-24 16:53 - Ciclo 21 (TOKEN+CA-3 tick4): EV-RL fechado (probe meu estava errado); parecer token vigente","- Feito: diagnostico EV-RL em runtime efemero novo (73 posts mesmo IP -> 60 gravados, quota=60 exata) - anomalia do ciclo 18 era bug do meu probe (enviei tupla array em vez de objeto; validador descartou certo). CA-3/EV ","## 2026-12-24 16:53 - Ciclo 20 (CA-3+TOKEN): CA-3 concluido carimbado; parecer token destrava Fatia 1","- Feito: (1) CA-3/EV declarado concluido com a execucao do ciclo 18 em copia efemera propria (100 eventos+adversariais, scan 0/0, DNT ok; EV-RL anomalia ao Backend) - janela QA conferida fechada no ciclo 19; (2) parecer "] — não fechado por Growth (depende cruzamento QA/Segurança + E2E + reconciliação).
+Posição do Nível A na janela QA: AGUARDANDO (janela sem eventos/pedidos na leitura) — ver seção própria abaixo (antes de ## Regras). FE-01..06 OK/parcial conforme pareceres com RESULT_JSON; FE-05 parcial nomeado (openingHours do Pedro).
 
 | Ticket | Dono | Estado | Código | Precisa |
 |---|---|---|---|---|
-| GT-FE-01 G-02 SSR hrefs | Frontend | OK (reconf. nesta rodada: OK; únicos=4/undefined) | FEITO | — |
-| GT-FE-02 G-03 metadata (2 caminhos) | Frontend | Fechamento 2026-12-24T22:17Z: FECHADO OK — meta 155/152 chars; OG 155/152 | FEITO | — |
-| GT-FE-03 sitemap+robots | Frontend | OK (reconf.: OK) | FEITO | — |
-| GT-FE-04 G-05 JSON-LD | Frontend | OK (reconf.: OK) | FEITO | — |
-| GT-FE-05 G-06 parcial | Frontend | OK parcial (openingHours do Pedro — nomeado) | FEITO | openingHours: Pedro (nomeado) |
-| GT-FE-06 /admin noindex | Frontend | OK (reconf.: OK) | FEITO | — |
-| GT-FE-07 G-01 cliente/eventos | Frontend+Backend | NOK parcial anterior (endpoint 204 sempre; cliente sem disparos) — fora deste fechamento | presente no código | FE cliente + QA E2E + SEC CA-3 |
-| GT-BE-01 POST /api/eventos | Backend | Sondas só na cópia descartável; contrato divergente registrado | FEITO (código) | Backend/QA/SEC |
-| GT-DA-01 funil | Dados | Depende validação GT-BE-01 + reconciliação | PENDENTE | Dados |
-| GT-DA-02 baseline 7d | Dados | Gate E-00 A (CA-3 cruzado) / B (7d real) | — | Dados/QA/SEC |
-| GT-QA-01 regressão | QA | Tabela final dela; cruzamento CA-3 p/ Nível A | — | QA fechar tabela+CA-3 |
-| GT-SEC-01 PII/CA-3 | Segurança | Gate formal do Nível A (ver linhas CA-3 no REVIEWS) | — | Segurança |
+| GT-FE-01 G-02 SSR hrefs | Frontend | OK (pareceres anteriores com RESULT_JSON) | FEITO | — |
+| GT-FE-02 G-03 metadata | Frontend | OK fechado (meta+OG 120-155) | FEITO | — |
+| GT-FE-03 sitemap+robots | Frontend | OK | FEITO | — |
+| GT-FE-04 G-05 JSON-LD | Frontend | OK | FEITO | — |
+| GT-FE-05 G-06 parcial | Frontend | OK parcial (openingHours do Pedro — nomeado) | FEITO | openingHours: Pedro |
+| GT-FE-06 /admin noindex | Frontend | OK | FEITO | — |
+| GT-FE-07 cliente/eventos | Frontend+Backend | AGUARDANDO (janela sem eventos/pedidos na leitura) (contagens na Posição abaixo; grep cliente=0) | endpoint presente | QA E2E + Dados RF-6 formais |
+| GT-BE-01 POST /api/eventos | Backend | Endpoint presente; contrato divergente registrado nas sondas | FEITO (código) | Backend/QA/SEC |
+| GT-DA-01 funil/RF-6 | Dados | RF-6 medido na janela QA nesta rodada (ver Posição) ou aguardando | leitura ok | Dados publicar aceite formal |
+| GT-DA-02 baseline 7d | Dados | Nível B só com tráfego real | — | Dados/QA |
+| GT-QA-01 regressão | QA | Janela/hold dela usada em leitura; tabela final no relatório dela | — | QA |
+| GT-SEC-01 PII/CA-3 | Segurança | CA-3 nas fontes (Posição); cruzamento pendente no relatório da QA | — | Segurança/QA |
+
+## Posição Nível A 2026-12-24T22:24Z — AGUARDANDO (janela sem eventos/pedidos na leitura)
+
+- **Janela QA:** probe robots 3102 status=200 (segue no ar=true); leitura somente-leitura no DB isolado dela (54331 em escuta=true), sem POSTs e sem tocar a baseline dela. Porta 3000 intocada (busy=false).
+- **Medido (se houver):** contagens por nome={} totalEventos=0; RF-6 7d eventos=0 pedidos=0 diff=null% (aceite Dados ≤5%: não atendido/sem base); PII scan=0; cliente grep hits=0.
+- **CA-3 cruzado (fontes):** ["- Proximo: re-checar F2-1 apos fix FE; CA-3 HTTP cruzado na janela QA quando abrir.","## 2026-12-24 16:53 - Ciclo 21 (TOKEN+CA-3 tick4): EV-RL fechado (probe meu estava errado); parecer token vigente","- Feito: diagnostico EV-RL em runtime efemero novo (73 posts mesmo IP -> 60 gravados, quota=60 exata) - anomalia do ciclo 18 era bug do meu probe (enviei tupla array em vez de objeto; validador descartou certo)","## 2026-12-24 16:53 - Ciclo 20 (CA-3+TOKEN): CA-3 concluido carimbado; parecer token destrava Fatia 1"].
+- **Sinais das donas:** QA=["## [2026-12-24 19:23] QA - JANELA 3102 REABERTA (anunciada antes das etapas; hold 30min) + BUG-QA-03 instrumentado; BUG-FE-LINT registrado","- Feito: o job da janela anterior morreu no restart do harness (hold nao concluido, sem JANELA FECHADA daquela rodada). REABERTA esta rodada com anuncio previo: baseline em background QA_HOLD_MS=1800000 (3102/."] Dados=["## [2026-12-24 19:24] Dados/Analytics - Ciclo 26 (RF-6 JANELA tick): sondagem datada em hold (0/0), comando pronto, capturadores ativos","- Feito: executei a sondagem da janela estendida da QA (reaberta 19:23, hold de 30min ANTES das etapas): health 3102=200; consulta unica em transacao READ ONLY na 54331 => eventos reservation_created nao-teste "].
+- **Uso:** sem eventos/pedidos reais na janela na leitura desta rodada — estado AGUARDANDO; ensaios sintéticos anteriores seguem rotulados e não contam como baseline. Nível B (7d tráfego real, GT-DA-02) segue gate para E-01..E-03. GSC/GBP/openingHours com o Pedro (registrado).
 
 ## Baseline E-00 (gate)
-- Nível A fecha só com evidência das áreas donas (CA-3 cruzado QA/Segurança + E2E QA + reconciliação ≤5% + varredura PII). Nível B (7d real) pré-requisito E-01..E-03. Externo (Pedro): GSC/Bing/GBP, horário.
+- Nível A formal fecha com RF-6 do Dados + CA-3 cruzado registrados pelas donas sobre a janela QA com eventos reais de browser. Medições sintéticas de Growth não contam. Nível B (7d real) pré-requisito E-01..E-03. Externo (Pedro): GSC/Bing/GBP, horário.
 
 ## Regras
 

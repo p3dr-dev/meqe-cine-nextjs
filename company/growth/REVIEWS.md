@@ -173,3 +173,52 @@ Baseline Nível A: NÃO fechada por Growth — sondas acima são parciais (endpo
 
 Demais tickets (FE-01/03/04/06): vereditos OK da reauditoria com RESULT_JSON imediatamente anterior; métricas desta rodada p/ eles: FE-01=OK FE-03=OK FE-04=OK FE-06=OK.
 Baseline Nível A: CA-3 nas fontes=["## 2026-12-24 16:53 - Ciclo 21 (TOKEN+CA-3 tick4): EV-RL fechado (probe meu estava errado); parecer token vigente","- Feito: diagnostico EV-RL em runtime efemero novo (73 posts mesmo IP -> 60 gravados, quota=60 exata) - anomalia do ciclo 18 era bug do meu probe (enviei tupla array em vez de objeto; validador descartou certo). CA-3/EV ","## 2026-12-24 16:53 - Ciclo 20 (CA-3+TOKEN): CA-3 concluido carimbado; parecer token destrava Fatia 1","- Feito: (1) CA-3/EV declarado concluido com a execucao do ciclo 18 em copia efemera propria (100 eventos+adversariais, scan 0/0, DNT ok; EV-RL anomalia ao Backend) - janela QA conferida fechada no ciclo 19; (2) parecer "]; sondas eventos (só cópia descartável)={"validPageViewStatus":204,"unknownNameStatus":204,"oversizedStatus":204,"dbCheckError":"read ECONNRESET"}. Nível A não é fechado por Growth — depende do cruzamento CA-3 da QA/Segurança + E2E + reconciliação Dados na janela QA.
+
+## Baseline Nível A — ensaio sintético 2026-12-24T22:19Z — SEM MEDIÇÃO
+- Run sem métricas/sintético no RESULT_JSON (patch=v8 patched (segment replace), exit=0, stage=done, err=undefined, eventos={"validPageViewStatus":204,"unknownNameStatus":204,"oversizedStatus":204,"malformedStatus":204,"dbCheckError":"read ECONNRESET"}). Sem RESULT_JSON com métricas não há medição; vale o último registro válido em REVIEWS.md.
+
+## Janela QA: FE-07 + sondas Nível A 2026-12-24T22:20Z
+- Ambiente: janela QA :3102 (GETs + sondas de eventos no DB dela; 3102 continua no ar=true). Saída completa: company/growth/reaudit-output.json (RESULT_JSON). Sondas de eventos escritas SOMENTE no DB isolado da QA (janela estendida, por ordem CEO); nada em produção, porta 3000 intocada (busy=false).
+| Item | Parecer | Evidência |
+|---|---|---|
+| GT-FE-07 eventos no ar | NOK parcial (ver evidencia: statuses/sanitizacao/cliente) | POST /api/eventos: page_view(valid c/ order_id extra)=204 screening_click x2=[204,204] desconhecido=204 oversized=204 malformado=204 (contrato espera 204/204/400/413/400); contagens pós-sonda={}; linha gravada=null; cliente grep hits=0 (browser E2E = QA) |
+| GT-FE-01 SSR hrefs (recheck) | OK | hrefs=1 únicos=1 futuras=undefined faltantes=[] |
+| GT-FE-02 metadata (recheck) | NOK | desc meta 100/null descOk=false; OG 155/null ogDescOk=false; títulos distinct=false time=false |
+| GT-FE-03/04/06 (reconfirmação) | 03=OK 04=OK 06=OK | home 2/2: Sessão de demonstração (local) img:true(200) offers:true status:true org:true; sitemap sessaoLocs=1 robotsSitemap=true; admin robots='noindex, nofollow' |
+| GT-FE-05 (contexto) | OK parcial (openingHours do Pedro — nomeado) | theaters=[{"telephone":"+55-14-3441-5632","priceRange":"R$ 20–40","hasImage":true,"hasOpeningHours":false}] footerPhone=true — parcial só por openingHoursSpecification (horário oficial do Pedro, nomeado; não trava os demais OK) |
+| RF-6 (DB QA, pós-sondas) | eventos reservation_created 7d=0 pedidos 7d=0 | Sondas sintéticas Growth na janela QA; reconciliação formal/B é de Dados+QA com tráfego real (Nível B) |
+
+CA-3 nas fontes: ["- Proximo: re-checar F2-1 apos fix FE; CA-3 HTTP cruzado na janela QA quando abrir.","## 2026-12-24 16:53 - Ciclo 21 (TOKEN+CA-3 tick4): EV-RL fechado (probe meu estava errado); parecer token vigente","- Feito: diagnostico EV-RL em runtime efemero novo (73 posts mesmo IP -> 60 gravados, quota=60 exata) - anomalia do ciclo 18 era bug do meu probe (enviei tupla array em vez de objeto; validador descar"]. Nível A formal não é declarado por Growth: depende E2E de compra (browser) da QA + reconciliação de Dados + gate Segurança na janela dela.
+
+## FE-07 linha gravada (janela QA, leitura pós-e2e) 2026-12-24T22:23Z
+- Ambiente: janela QA :3102 (leitura somente-leitura pos-e2e; 3102 segue no ar=true; 3000 busy=false). Somente SELECTs no DB isolado da QA (:54331); nenhum POST/escrita nesta rodada; junto da captura do Dados (sinais no relatório dela: ["- Feito: reli o log do capturador (ultima linha 22:21:01Z, todos POLL 0/0 - nenhum evento/pedido chegou a existir nesta janela) e resondei a 3102 apos o restart: health DOWN + conexao recusada na 54331. O resta","- Bloqueio: nenhum em Dados. A execucao RF-6 real depende da proxima baseline da QA com janela estendida (anuncio no relatorio dela); GT-DA-02 gated em trafego real."]).
+| Item | Parecer | Evidência |
+|---|---|---|
+| Linha page_view gravada/sanitizada | NOK | stored=null (path deve ser template do contrato; props sem chaves order/email/name/phone/user/cpf/token e sem '@') |
+| Emissão do cliente (contagens) | NÃO COMPROVADA | contagens por nome={}; últimas linhas=[]; grep disparos no código=0 hits em [] |
+| Varredura PII (DB QA) | count=0 | path/props com @ ou UUID no path (todas as linhas da janela) |
+| RF-6 (DB QA, 7d) | eventos reservation_created=0 pedidos=0 diff=null% | Escopo: DB de teste da QA pós-e2e (não baseline de produção); aceite formal ≤5% é do Dados |
+| GT-FE-07 (consolidado) | NOK parcial (ver evidencia) | Soma: sanitização + emissão + contrato medido nas rodadas anteriores (statuses 204 vs contrato registrados) |
+
+CA-3 nas fontes: ["- Proximo: re-checar F2-1 apos fix FE; CA-3 HTTP cruzado na janela QA quando abrir.","## 2026-12-24 16:53 - Ciclo 21 (TOKEN+CA-3 tick4): EV-RL fechado (probe meu estava errado); parecer token vigente","- Feito: diagnostico EV-RL em runtime efemero novo (73 posts mesmo IP -> 60 gravados, quota=60 exata) - anomalia do ciclo 18 era bug do meu probe (enviei tupla array em vez de objeto; validador descartou certo)"]. Nível A formal segue dependendo do registro cruzado QA/Segurança + reconciliação do Dados sobre esta janela.
+
+## FE-07 linha gravada (janela QA pós-e2e) 2026-12-24T22:24Z
+- Ambiente: janela QA :3102 leitura somente-leitura pos-e2e (3102 segue no ar=true; 3000 busy=false). Somente SELECTs no DB isolado da QA (:54331); nenhum POST/escrita nesta rodada; coordenado com a captura do Dados (sinais: ["## [2026-12-24 19:24] Dados/Analytics - Ciclo 25 (JANELA REABERTA QA 19:23): sondagem 0/0 em hold, capturador rearmeado p/ fase pós-e2e","- Feito: a QA reabriu a janela estendida 3102 nesta rodada (hold 30min desde 19:23, anunciada no relatorio dela). Sondei somente-leitura: health 200 (22:24:00Z), eventos reservation_created nao-teste=0, pedidos"]). Critério CEO: status 204 (sondas anteriores) + props limpas na linha gravada = FE-07 OK.
+| Item | Parecer | Evidência |
+|---|---|---|
+| Linha gravada sanitizada | SEM LINHA | storedPageView=null; últimas linhas=[] |
+| Emissão/contagens | totalEventos=0 counts={} | cliente grep hits=0 (código); presença de page_view/screening_click no DB = false |
+| Varredura PII (DB QA) | count=0 | path/props com @ ou UUID no path, todas as linhas da janela |
+| RF-6 (DB QA, 7d) | eventos=0 pedidos=0 diff=null% | Escopo DB de teste QA pós-e2e; aceite formal ≤5% é do Dados |
+| GT-FE-07 consolidado | NOK/SEM LINHA (ver evidencia) | CA-3 fontes=["- Proximo: re-checar F2-1 apos fix FE; CA-3 HTTP cruzado na janela QA quando abrir.","## 2026-12-24 16:53 - Ciclo 21 (TOKEN+CA-3 tick4): EV-RL fechado (probe meu estava errado); parecer token vigente","- Feito: diagnostico EV-RL em runtime efemero novo (73 posts mesmo IP -> 60 gravados, quota=60 exata) - anomalia do ciclo 18 era bug do meu probe (enviei tupla array em vez de objeto; validador descartou certo)"]; sinais QA=["## [2026-12-24 19:23] QA - JANELA 3102 REABERTA (anunciada antes das etapas; hold 30min) + BUG-QA-03 instrumentado; BUG-FE-LINT registrado","- Feito: o job da janela anterior morreu no restart do harness (hold nao concluido, sem JANELA FECHADA daquela rodada). REABERTA esta rodada com anuncio previo: baseline em background QA_HOLD_MS=1800000 (3102/."] |
+
+## Nível A na janela QA 2026-12-24T22:24Z — AGUARDANDO (janela sem eventos/pedidos na leitura)
+- Leitura somente-leitura no DB isolado da QA (:54331) durante a janela dela (3102 no ar=true, 3000 busy=false); nenhum POST/escrita. Sinais QA=["## [2026-12-24 19:23] QA - JANELA 3102 REABERTA (anunciada antes das etapas; hold 30min) + BUG-QA-03 instrumentado; BUG-FE-LINT registrado","- Feito: o job da janela anterior morreu no restart do harness (hold nao concluido, sem JANELA FECHADA daquela rodada). REABERTA esta rodada com anuncio previo: baseline em background QA_HOLD_MS=1800000 (3102/."] Dados=["## [2026-12-24 19:24] Dados/Analytics - Ciclo 26 (RF-6 JANELA tick): sondagem datada em hold (0/0), comando pronto, capturadores ativos","- Feito: executei a sondagem da janela estendida da QA (reaberta 19:23, hold de 30min ANTES das etapas): health 3102=200; consulta unica em transacao READ ONLY na 54331 => eventos reservation_created nao-teste "] CA-3=["- Proximo: re-checar F2-1 apos fix FE; CA-3 HTTP cruzado na janela QA quando abrir.","## 2026-12-24 16:53 - Ciclo 21 (TOKEN+CA-3 tick4): EV-RL fechado (probe meu estava errado); parecer token vigente"].
+| Gate | Estado | Evidência |
+|---|---|---|
+| Eventos reais do ambiente (pós-e2e QA) | counts={} total=0 | últimas=[] |
+| RF-6 (7d, DB QA) | eventos reservation_created=0 pedidos=0 diff=null% (aceite Dados ≤5%: sem base) | Escopo: janela de teste da QA pós-e2e dela, não produção |
+| PII scan | count=0 | path/props com @ ou UUID no path (todas as linhas da janela) |
+| Cliente FE-07 (código) | grep hits=0 | presença de chamadas no código; emissão em browser é o E2E da QA |
+
+Posição: AGUARDANDO (janela sem eventos/pedidos na leitura). Baseline comportamental (Nível B, tráfego real) NÃO fabricada sobre sintético; ensaios anteriores seguem rotulados.

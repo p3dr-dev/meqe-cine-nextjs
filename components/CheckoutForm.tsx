@@ -7,6 +7,7 @@ import CinemaCelebration from '@/components/CinemaCelebration';
 import { prefillBuyerFields, type AccountContact, type BuyerFields } from '@/lib/shared/buyer-prefill';
 import { formatPhone } from '@/lib/shared/rules';
 import { track } from '@/lib/shared/track';
+import ConflictRecovery from '@/components/ConflictRecovery';
 
 // M8 (P1-8 §12, gated na Fatia 2): texto do painel de recuperação de conflito — usar só quando
 // a recuperação de conflito entrar; ajustar concordância (1/N assentos) na integração com UX.
@@ -61,12 +62,14 @@ function readItems(value: string | null): Item[] {
 export default function CheckoutForm({ id, title, startsAt }: { id: string; title: string; startsAt: string }) {
   const router = useRouter();
   const params = useSearchParams();
-  const items = readItems(params.get('itens'));
+  const [items, setItems] = useState<Item[]>(() => readItems(params.get('itens')));
   const [buyer, setBuyer] = useState<BuyerFields>({ name: '', phone: '', email: '' });
   const [dataNoticeAccepted, setDataNoticeAccepted] = useState(false);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const [celebration, setCelebration] = useState<string | null>(null);
+  const [recoveryOpen, setRecoveryOpen] = useState(false);
+  const [errorAction, setErrorAction] = useState<{ href: string; label: string } | null>(null);
   const idempotencyKey = useRef<string | null>(null);
 
   // Completa o formulário com os dados da conta logada; o que o cliente digitar tem prioridade.
@@ -87,17 +90,11 @@ export default function CheckoutForm({ id, title, startsAt }: { id: string; titl
     [items],
   );
 
-  async function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setError('');
-    if (!items.length) {
-      setError('Não encontramos assentos válidos. Volte e escolha seus lugares.');
-      return;
-    }
-
+  async function sendOrder(orderItems: Item[]) {
+    const orderTotalCents = orderItems.reduce((sum, item) => sum + (item.type === 'half' ? 2_000 : 4_000), 0);
     setBusy(true);
     idempotencyKey.current ??= crypto.randomUUID();
-    track('checkout_submit', { screening_id: id, seat_count: items.length, total_cents: totalCents });
+    track('checkout_submit', { screening_id: id, seat_count: orderItems.length, total_cents: orderTotalCents });
     try {
       const response = await fetch('/api/pedidos', {
         method: 'POST',
@@ -107,18 +104,43 @@ export default function CheckoutForm({ id, title, startsAt }: { id: string; titl
         },
         body: JSON.stringify({
           screeningId: id,
-          seats: items,
+          seats: orderItems,
           buyer,
           dataNoticeAccepted,
         }),
       });
       const result = await response.json();
       if (!response.ok) {
-        track('reservation_error', { screening_id: id, error_code: errorCodeOf(result.code) });
+        const code = typeof result.error === 'string' ? result.error : typeof result.code === 'string' ? result.code : '';
+        track('reservation_error', { screening_id: id, error_code: errorCodeOf(code) });
+        if (code === 'SEATS_UNAVAILABLE' || code === 'INVALID_SEATS') {
+          // 409 enriquecido (P1-8): o mapa novo é a autoridade (D6) — o painel busca o GET canônico.
+          setRecoveryOpen(true);
+          return;
+        }
+        if (code === 'SALES_CLOSED') {
+          setError('As reservas online encerraram para esta sessão.');
+          setErrorAction({ href: '/', label: 'Voltar à programação' });
+          return;
+        }
+        if (code === 'RESERVATION_EXPIRED') {
+          setError('Esta pré-reserva expirou. Inicie uma nova reserva.');
+          setErrorAction({ href: `/sessao/${id}/assentos`, label: 'Voltar ao mapa da sessão' });
+          return;
+        }
+        if (code === 'IDEMPOTENCY_CONFLICT') {
+          setError('Sua solicitação anterior pode já ter sido concluída. Não use estes dados de novo.');
+          setErrorAction({ href: '/reserva', label: 'Ver minhas reservas' });
+          return;
+        }
+        if (code === 'RATE_LIMITED') {
+          setError('Muitas tentativas. Aguarde alguns minutos e tente de novo.');
+          return;
+        }
         setError(result.message ?? 'Não foi possível criar a pré-reserva.');
         return;
       }
-      track('reservation_created', { screening_id: id, total_cents: totalCents });
+      track('reservation_created', { screening_id: id, total_cents: orderTotalCents });
       setCelebration(result.id);
     } catch {
       track('reservation_error', { screening_id: id, error_code: 'NETWORK' });
@@ -126,6 +148,27 @@ export default function CheckoutForm({ id, title, startsAt }: { id: string; titl
     } finally {
       setBusy(false);
     }
+  }
+
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setError('');
+    setErrorAction(null);
+    if (!items.length) {
+      setError('Não encontramos assentos válidos. Volte e escolha seus lugares.');
+      return;
+    }
+    idempotencyKey.current ??= crypto.randomUUID();
+    await sendOrder(items);
+  }
+
+  function resolveRecovery(newItems: Item[]) {
+    if (JSON.stringify(newItems) !== JSON.stringify(items)) {
+      idempotencyKey.current = crypto.randomUUID();
+    }
+    setItems(newItems);
+    setRecoveryOpen(false);
+    void sendOrder(newItems);
   }
 
   if (celebration) {
@@ -148,6 +191,18 @@ export default function CheckoutForm({ id, title, startsAt }: { id: string; titl
             </div>
           ))}
         </div>
+      )}
+      {recoveryOpen && (
+        <ConflictRecovery
+          screeningId={id}
+          items={items}
+          title={CONFLICT_RECOVERY_TITLE}
+          titlePlural="Assentos foram reservados por outra pessoa"
+          body={CONFLICT_RECOVERY_BODY}
+          cta={CONFLICT_RECOVERY_CTA}
+          onResolve={resolveRecovery}
+          onCancel={() => setRecoveryOpen(false)}
+        />
       )}
       <div className="summary">
         <b>Total estimado</b>
@@ -179,7 +234,12 @@ export default function CheckoutForm({ id, title, startsAt }: { id: string; titl
       <div className="notice">
         Pagamento somente presencial na bilheteria. Esta página não processa Pix nem cartão e a pré-reserva não é um ingresso. Pague em até 15 minutos; depois desse prazo, os assentos voltam a ficar disponíveis.
       </div>
-      {error && <p className="error" role="alert">{error}</p>}
+      {error && (
+        <>
+          <p className="error" role="alert">{error}</p>
+          {errorAction && <p><Link className="link-button" href={errorAction.href}>{errorAction.label}</Link></p>}
+        </>
+      )}
       <div className="summary">
         <Link className="btn secondary" href={`/sessao/${id}/ingressos?assentos=${encodeURIComponent(items.map((item) => item.seat).join(','))}`}>Voltar</Link>
         <button className="btn" type="submit" disabled={busy || !items.length}>

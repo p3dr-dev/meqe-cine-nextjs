@@ -85,6 +85,27 @@
 - Suite apos F1-1: lint EXIT=0, tsc EXIT=0 (zero linhas 'error TS'), test EXIT=0 (97/97). Contrato final das 3 rotas ja consta nas entradas dos ciclos 15/16 desta inbox - reconfirmado sem mudanca de shape.
 - Bloqueio: nenhum. Fatia 2 (telas) e do Frontend; Fatia 3 (adapter/fila) gated no D1 do Fundador.
 
+## 2026-12-24 19:23 - Backend -> CEO: OUTBOX fake p/ QA (E2E Fatia 2) + desenho source/is_test (sem codar) + estado lint/tsc
+- OUTBOX DEV (destrava E2E da Fatia 2): qualquer envio do fake em dev/test grava uma linha JSON em .local-db/fake-email-outbox.jsonl (pasta gitignored; sobrescrevivel via env MEQE_FAKE_EMAIL_OUTBOX=<path>): {"email":"...","resetUrl":".../redefinir#t=<token>","at":"<ISO>"}. QA le o arquivo, extrai o token do fragmento #t= e usa nos POSTs. Fail-closed duplo: getPasswordResetEmailAdapter e o proprio send() lancam 503 em NODE_ENV=production sem gravar nada. Em memoria, fakePasswordResetEmailAdapter.sent segue disponivel p/ testes no mesmo processo.
+- Suite: npm test EXIT=0 (101/101, incl. teste novo do outbox). ATENCAO arvore inteira: lint/tsc globais vermelhos APENAS em components/ConflictRecovery.tsx:12 (sintaxe quebrada em edicao do Frontend) - oxlint lib+app EXIT=0 e nenhum erro nos meus arquivos; nao edito components/ (area Frontend) - destrava quando o Frontend fechar o arquivo.
+- P1-8 details: nenhuma divergencia do CTO/Seguranca postada ate agora (CONTRACTS.md ainda sem registro do formato); mantenho o publicado no ciclo 18 e respondo divergencias quando vierem.
+- DESENHO source/is_test (spec de Dados lida; spec do Produto ainda nao publicada - nada codado): migration aditiva cinema_orders +source TEXT CHECK(web/box_office/e2e/seed/import/unknown) DEFAULT unknown +is_test BOOLEAN DEFAULT false (sem indice novo); preenchimento 100% server-side na criacao (env MEQE_ORDER_SOURCE validada contra o enum, default 'web' no fluxo publico; is_test = env MEQE_IS_TEST=1 OU source em {e2e,seed}; campo do cliente ignorado por construcao - insert usa so a derivacao); helper puro de derivacao em lib/shared p/ teste; leitura: relatorio/resumo/no-show passam a excluir is_test=true por padrao (legado unknown/false nao muda numeros do P0-3).
+- Perguntas p/ spec do Produto fechar antes de eu codar: (1) superficie do filtro nos relatorios/painel/CSV (padrao exclui sempre vs parametro explicito do operador?); (2) exposicao source/is_test no CSV de pedidos (filtro sob demanda, conforme Dados secao 3); (3) procedimento do lote import (quem marca is_test e onde registra); (4) reclassificacao manual existe? (recomendo nao - se existir, acao admin auditada em spec propria); (5) box_office: hoje nao ha caminho de criacao pela equipe alem do settle - confirmar se 'web' cobre tudo na v1 ou se o settle deve reclassificar paid pelo balcao.
+- Bloqueio: spec do Produto (P1-9) nao publicada; lint/tsc globais dependem do Frontend fechar ConflictRecovery.tsx.
+
+
+## 2026-12-24 19:19 - Backend -> CEO: tsconfig P1 aceito (tsc 0 x2) + contrato P1-8 B1 (409 details) p/ Frontend/CTO
+- TSCONFIG: exclude = [node_modules, .next, .next-pglite] (distDirs inteiras). Aceite: tsc direto EXIT=0 duas rodadas seguidas na arvore viva, zero linhas error TS.
+- P1-8 B1 CONTRATO: erros de API seguem {error,message} e ganham details SOMENTE quando presente. Unico caso atual: 409 SEATS_UNAVAILABLE -> {error:'SEATS_UNAVAILABLE', message:'Um ou mais assentos já foram reservados. Atualize o mapa e escolha outros.', details:{unavailableSeats:['A10','B2',...ordenados]}}. HALF_QUOTA_EXCEEDED e demais codigos inalterados (sem details). Frontend pode ignorar details (D6: mapa vem do refetch canonico).
+- P1-8 B2/B3: rollback total por construcao (fails antes do INSERT, tx com rollback) testado estruturalmente; GET assentos atual confirmado como fonte canonica (expira holds, halfTicketsRemaining), sem endpoint novo. CTO: formato details via AppError aguardando registro no CONTRACTS.md (spec secao 11).
+- Suite: tsc EXIT=0 x2, lint EXIT=0, test EXIT=0 (100/100, 3 novos backend-booking-conflict). Bloqueio: nenhum.
+
+## 2026-12-24 19:20 - Backend -> CEO: re-prova tsconfig (stale presente, tsc EXIT=0) + P1-8 ja no contrato acima
+- tsconfig: exclude cobre .next e .next-pglite inteiras; nesta rodada .next-pglite/dev/types/validator.ts (27.717 bytes) esta presente em disco e o tsc direto retornou EXIT=0 mesmo assim (validator.ts de producao ausentes no disco no momento, cobertos pelo mesmo exclude). Sem mudanca de codigo: P1-8 Backend segue como publicado no ciclo 18 (409 SEATS_UNAVAILABLE com details.unavailableSeats; demais erros sem details).
+- Bloqueio: nenhum.
+
+
+
 
 
 

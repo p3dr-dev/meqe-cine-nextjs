@@ -1,5 +1,40 @@
 # Relatorios - seguranca
 
+## 2026-12-24 16:53 - Ciclo 32 (reaquecido pos-restart): E2E HTTP reset completo PASS em efemero proprio
+- Feito: verifiquei em disco (F2-1 presente nas paginas; fake outbox em email.ts:16-36; janela QA 3102 aberta e nao tocada) e executei o fluxo HTTP completo em copia efemera propria 3109/54335 com outbox isolado.
+- Evidencia: 11/11 PASS - cadastro/cookie/me, pedido generico identico existe/nao-existe, link #t= 43ch sem query via fake outbox, confirmacao errada nao consome, redefinir 200, reuso=token-errado mesmo 400 generico, sessao antiga revogada, login antigo 401/novo 200; limpeza portas+copia ok.
+- Arquivos: company/security/AUDIT.md (§36); esta entrada.
+- Bloqueio: nenhum. Browser E2E das telas segue com a QA na janela dela; F2-2 selo /conta segue com Frontend.
+- Proximo: homologar browser E2E quando QA registrar; fechar F2-2 pos-fix FE.
+
+## 2026-12-24 16:53 - Ciclo 31 (RE-HOMOLOGACAO F2-1): referrer no-referrer nas 3 paginas - FECHADO
+- Feito: grep de leitura nas paginas de token pos-despacho ao Frontend (retomado apos restart, sem repetir o grep anterior).
+- Evidencia: referrer:'no-referrer' presente em app/redefinir/page.tsx, app/verificar-email/page.tsx, app/recuperar-senha/page.tsx; selo: grep emailVerified em app/components = 0 hits (F2-2 aberto).
+- Arquivos: company/security/AUDIT.md (§35); esta entrada.
+- Bloqueio: nenhum. F2-1 fechado; restantes F2-2 (FE) e F1-3 E2E HTTP (QA, fake legivel em dev via Backend).
+- Proximo: fechar F2-2 quando FE exibir selo; homologar E2E HTTP na janela QA.
+
+## 2026-12-24 16:53 - Ciclo 30 (HOMOLOGACAO FATIA 2 tick): probe CTO ja no AUDIT §31; F2-1 aberto; selo F2-2
+- Feito: re-check Fatia 2 em disco - referrer meta ausente (F2-1 aberto), probe entropia/TTL ja publicado no §31 (ciclo 27, nada reescrito), selo verificado nao exibido em /conta (F2-2).
+- Evidencia: grep referrer=false nas 3 paginas de token; email_verified so em lib/server/auth-tokens.ts:73,90 (zero hits em app/components); AUDIT §31 contem probe 1000/1000.
+- Arquivos: company/security/AUDIT.md (§34); esta entrada; inbox CEO (F2-1/F2-2 ao Frontend).
+- Bloqueio: nenhum. Fatia 1 fechada; Fatia 2 aprovada c/ F2-1/F2-2 BAIXA no Frontend; E2E HTTP telas na QA.
+- Proximo: re-checar F2-1/F2-2 apos fix FE.
+
+## 2026-12-24 16:53 - Ciclo 29 (RE-HOMOLOGACAO F1-1): purge confirmado + suite 9/9; Fatia 1 sem acionaveis
+- Feito: leitura do purge F1-1 (auth-tokens.ts:6,24) + suite de reset reexecutada; conferencia F2-1 (referrer meta ainda ausente nas paginas).
+- Evidencia: PURGE_OLD_AUTH_TOKEN_EVENTS_SQL DELETE >12 months na emissao; tests/backend-password-reset.test.ts 9/9 PASS exit 0; grep referrer nas 3 paginas = false.
+- Arquivos: company/security/AUDIT.md (§33); esta entrada.
+- Bloqueio: nenhum. Fatia 1 fechada (F1-1/F1-2); F2-1 BAIXA com Frontend; F1-3 E2E com QA.
+- Proximo: re-checar F2-1 pos-fix FE; E2E HTTP telas na janela QA.
+
+## 2026-12-24 16:53 - Ciclo 28 (HOMOLOGACAO FATIA 2): aprovado c/ ressalva BAIXA (referrer meta)
+- Feito: leitura integral das 3 paginas + 3 forms da Fatia 2; conferencia fragmento/anti-oraculo/noindex/guarda single-fire.
+- Evidencia: ResetPasswordForm:19-23 le #t= e replaceState; VerifyEmailForm:18-19 idem + fired ref; RecoveryRequestForm mensagem generica identica; robots noindex 3/3; autocomplete new-password. Unica falta: metadata referrer no-referrer (F2-1 BAIXO, FE).
+- Arquivos: company/security/AUDIT.md (§32); esta entrada; inbox CEO (F2-1 ao Frontend).
+- Bloqueio: nenhum. E2E HTTP telas+fake na janela QA (F1-3) segue com QA.
+- Proximo: re-checar F2-1 apos fix FE; CA-3 HTTP cruzado na janela QA quando abrir.
+
 ## 2026-12-24 16:53 - Ciclo 27 (HOMOLOGACAO FATIA 1): probe entropia/TTL executado - pendencia do CTO fechada
 - Feito: probe tsx de entropia/TTL/hash em lib/shared/auth-tokens.ts (1000 amostras) + veredito Fatia 1 por item E1-E7/E9+CA-1..3/CA-11 vs RT-01..12 consolidado no AUDIT §31.
 - Evidencia: 1000/1000 unicos, 43 chars base64url, 32 bytes/256 bits randomBytes(node:crypto); hash sha256hex confere; TTL reset=1800000ms verify=604800000ms exatos. Suite reset 9/9 ja reexecutada nos ciclos 23/25/26.

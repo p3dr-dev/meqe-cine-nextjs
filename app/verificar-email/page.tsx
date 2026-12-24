@@ -7,6 +7,7 @@ import VerifyEmailForm from '@/components/VerifyEmailForm';
 export const metadata: Metadata = {
   title: 'Verificar e-mail | Meqe Cine',
   alternates: { canonical: '/verificar-email' },
+  referrer: 'no-referrer',
   robots: { index: false, follow: false },
 };
 

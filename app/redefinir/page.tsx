@@ -7,6 +7,7 @@ import SiteHeader from '@/components/SiteHeader';
 export const metadata: Metadata = {
   title: 'Redefinir senha | Meqe Cine',
   alternates: { canonical: '/redefinir' },
+  referrer: 'no-referrer',
   robots: { index: false, follow: false },
 };
 

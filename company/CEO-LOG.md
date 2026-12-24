@@ -128,3 +128,25 @@
 - Automacao runCount=5 proximo 2026-12-24T19:30:43.120-03:00.
 - Spot-check CEO: lint 0 tsc 0 test 0 sprint 0.
 - Fatia 1 homologada; F1-1 aplicado; Fatia 2 despachada ao Frontend.
+
+## 2026-12-24 22:19Z - Tick CEO pos-tick5
+- Automacao runCount=5 proximo 2026-12-24T19:30:43.120-03:00.
+- Spot-check CEO: lint 0 tsc 0 test 0 sprint 0.
+- Checkpoint 15c4459 validado; Fatia 2-A em disco; janela QA aberta.
+
+## 2026-12-24 22:20Z - Tick CEO pos-tick5
+- Automacao runCount=5 proximo 2026-12-24T19:30:43.120-03:00.
+- Spot-check CEO: lint 0 tsc 0 test 0 sprint 0.
+- Fatia 2 homologada (ressalva baixa F2-1); checkpoint e4dcc3e no log.
+
+## 2026-12-24 22:21Z - Pos-restart 3: sessoes vivas, janela rerun ordenada
+- Automacao runCount=5 proximo 2026-12-24T19:30:43.120-03:00.
+- Spot-check CEO: lint 0 tsc 0 test 0 sprint 0.
+
+## 2026-12-24 22:22Z - Pos-restart 4
+- Sessoes 12/12 vivas; spot-check CEO: lint 1 tsc 1 test 0.
+- CTO/Frontend reacendidos (turnos cortados pelo restart); demais cadeiras retomaram sozinhas.
+
+## 2026-12-24 22:23Z - Tick CEO pos-restart4
+- Automacao runCount=5 proximo 2026-12-24T19:30:43.120-03:00.
+- Spot-check CEO: lint 0 tsc 0 test 0 sprint 0 (vermelho = ConflictRecovery/CheckoutForm em voo do Frontend).

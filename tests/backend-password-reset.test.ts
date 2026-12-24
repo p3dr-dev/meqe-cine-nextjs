@@ -1,10 +1,12 @@
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {readFileSync} from 'node:fs';
+import {mkdtempSync, readFileSync, rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join, resolve} from 'node:path';
 import {test} from 'node:test';
 import {PGlite} from '@electric-sql/pglite';
 import {authTokenTtlMs, generateAuthToken, hashAuthToken, normalizeEmail, PASSWORD_RESET_TTL_MS, EMAIL_VERIFY_TTL_MS} from '../lib/shared/auth-tokens';
-import {fakePasswordResetEmailAdapter, getPasswordResetEmailAdapter, passwordResetLink} from '../lib/server/email';
+import {fakeEmailOutboxPath, fakePasswordResetEmailAdapter, getPasswordResetEmailAdapter, passwordResetLink} from '../lib/server/email';
 import {AppError} from '../lib/server/errors';
 
 const USER_ID = '11111111-1111-1111-1111-111111111111';
@@ -200,3 +202,34 @@ test('CA-1/E1-E2 estrutura: solicitar nao faz lookup na rota e responde generico
   assert.ok(conclusion.indexOf('A nova senha deve ter de 8 a 200 caracteres.') < conclusion.indexOf('completePasswordReset(token'));
   assert.ok(conclusion.indexOf('As senhas não conferem.') < conclusion.indexOf('completePasswordReset(token'));
 });
+test('outbox fake dev (E2E Fatia 2): JSONL legivel fora de producao; em producao o fake falha e nada grava', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'meqe-fake-outbox-'));
+  const file = join(dir, 'outbox.jsonl');
+  const env = process.env as Record<string, string | undefined>;
+  const prevOutbox = env.MEQE_FAKE_EMAIL_OUTBOX;
+  const prevNodeEnv = env.NODE_ENV;
+  try {
+    env.MEQE_FAKE_EMAIL_OUTBOX = file;
+    env.NODE_ENV = 'development';
+    assert.equal(fakeEmailOutboxPath(), resolve(file));
+    const adapter = getPasswordResetEmailAdapter();
+    await adapter.sendPasswordReset({email: 'qa@example.com', resetUrl: '/redefinir#t=TOKQA'});
+    const lines = readFileSync(file, 'utf8').trim().split('\n');
+    const parsed = JSON.parse(lines.at(-1) ?? '') as {email: string; resetUrl: string; at: string};
+    assert.equal(parsed.email, 'qa@example.com');
+    assert.ok(parsed.resetUrl.includes('#t=TOKQA'));
+    assert.equal(typeof parsed.at, 'string');
+    env.NODE_ENV = 'production';
+    const before = readFileSync(file, 'utf8');
+    await assert.rejects(
+      () => adapter.sendPasswordReset({email: 'qa@example.com', resetUrl: '/redefinir#t=OUTRO'}),
+      (error: unknown) => error instanceof AppError && error.code === 'APP_NOT_CONFIGURED',
+    );
+    assert.equal(readFileSync(file, 'utf8'), before);
+  } finally {
+    env.NODE_ENV = prevNodeEnv;
+    if (prevOutbox === undefined) delete env.MEQE_FAKE_EMAIL_OUTBOX; else env.MEQE_FAKE_EMAIL_OUTBOX = prevOutbox;
+    rmSync(dir, {recursive: true, force: true});
+  }
+});
+

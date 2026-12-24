@@ -69,3 +69,12 @@ Suite growth 11/11 reexecutada por mim; probe R1 limpo. Ressalva 204 = decisao C
 - EV-RL: suite PGlite 12/12 + tx atomica lida aprovam o fix; HTTP pos-fix nao reexecutado (portas efemeras em contencao nesta janela) - QA repete na janela 3102 dela.
 ## 2026-12-24 - Ciclo 27: pendencia entropia/TTL do CTO FECHADA por probe executado
 Probe 1000 amostras: 256 bits randomBytes, base64url 43ch, sha256 confere, TTLs 30min/7d exatos (lib/shared/auth-tokens.ts). Veredito Fatia 1 por item no AUDIT.md §31: APROVADO, sem acionaveis (resta F1-3 E2E Fatia 2/QA).
+## 2026-12-24 - Ciclo 28: Fatia 2 homologada c/ ressalva BAIXA F2-1
+- F2-1 -> Frontend: adicionar metadata referrer:'no-referrer' em app/redefinir/page.tsx e app/verificar-email/page.tsx (RT-02 defesa em profundidade). Resto aprovado (fragmento, single-fire verify, generico identico, noindex).
+- F1-3: E2E HTTP telas+fake na janela QA pos-baseline.
+## 2026-12-24 - Ciclo 30: Fatia 2 re-check - F2-1 aberto, F2-2 selo nao exibido (Frontend)
+- Probe entropia/TTL do CTO: ja integral no AUDIT.md §31 (ciclo 27), nada a republicar.
+- F2-1 BAIXO: meta referrer no-referrer ainda ausente nas paginas de token.
+- F2-2 BAIXO: selo e-mail verificado nao exibido em /conta (email_verified_at existe no servidor, nenhuma tela le). Sem risco; escopo Fatia 2/D5.
+## 2026-12-24 - Ciclo 31: F2-1 FECHADO (referrer no-referrer nas 3 paginas)
+Restam: F2-2 selo /conta nao exibido (Frontend) e F1-3 E2E HTTP telas+fake (QA pos-baseline, fake legivel em dev via Backend).

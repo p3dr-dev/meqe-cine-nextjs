@@ -96,3 +96,15 @@ Supera 'ausente' do despacho anterior: CheckoutForm.tsx:13-15 define CONFLICT_RE
 
 ## 2026-12-24 — INC-1 tick: guardrail de conflito (Produto) + M8 gated (Frontend)
 Fechamento em SIMULACAO-INC1-ABERTURA.md (secao guardrail de conflito). Produto via CEO: guardrails P1-8 (sem auto-reenvio/substituicao; idempotencia) governam quando FAQ-conflito/M8 podem ir ao vivo. Frontend via CEO: M8 segue gated (constantes sem render); Fatia2 telas ja em codigo (/recuperar-senha, link AuthForm) mas Suporte nao afirma ao vivo ate sua confirmacao (envio gated D1) — textos de apoio entram entao. FAQ pos-S2 sem canal formal.
+
+## 2026-12-24 — Fatia2 conferida em codigo; macro futura GATED (aguarda QA/D1 via CEO)
+Reconferencia pre-live: rotas /recuperar-senha e /redefinir + RecoveryRequestForm/ResetPasswordForm localizados; textos alinham a SPEC-S1 (generica anti-enumeracao, token fragmento, 8-200+confirmacao, invalido->novo link, sucesso->/entrar). NAO afirmo ao vivo ao cliente: envio gated D1 e falta confirmacao QA/via CEO. Macro 4-FUTURA gated pronta em docs/suporte/MACROS.md item 12; macro4 interim segue valendo. Canal formal pendente do Pedro.
+
+## 2026-12-24 — Macro recuperacao GATED ate D1 real (interim honesta mantida)
+Verificacao: lib/server/email.ts = fake somente fora de producao; em producao lanca APP_NOT_CONFIGURED/503 (fail-closed RT-10); provedor real so na Fatia 3/4 c/ decisao D1 do fundador (BOARD 20:03Z/22:11Z). Logo envio real NAO existe ainda. Macro 4-FUTURA segue gated em MACROS.md com criterios de ativacao (confirmacao QA via CEO + D1 real + teste ponta-a-ponta); macro4 interim e item FAQ-senha 'em tratativa' seguem sem afirmar fluxo ao vivo alem de codigo/QA. Canal formal pendente do Pedro.
+
+## 2026-12-24 — Reacendido: macro/FAQ NAO ativadas (QA rerun + D1 pendentes)
+Auditoria pos-restart (HEAD e4dcc3e): Fatia2 completa em disco/homologada (ressalva baixa F2-1), mas janela QA morreu no restart sem publicar exits (rerun reordenado BOARD 22:21Z) e D1 segue fake-only/fail-closed. Logo_macro futura continua GATED e FAQ pos-Fatia2 nao afirma fluxo ao vivo — so apos seus despachos de rerun/D1. Nada repetido do que ja foi entregue.
+
+## 2026-12-24 — FAQ pos-janela-QA: stamp atualizado ate o limite da evidencia
+Janela QA reaberta 22:23Z (BOARD), rerun em curso, exits Fatia2 ainda nao publicados no BOARD/qa.md nesta conferencia; Fatia2 completa/homologada em disco (F2-1 fechada), D1 fake-only dev (outbox QA, prod fail-closed). FAQ.md: carimbo atualizado so ate aqui — sem afirmar recuperacao/enivo ao vivo alem da QA; macro futura segue gated, interim honesta. Canal formal pendente do Pedro.

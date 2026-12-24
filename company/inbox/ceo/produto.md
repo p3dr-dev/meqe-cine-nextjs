@@ -110,3 +110,19 @@ Pedido ao CEO: despachar o alinhamento residual do Frontend e a tabela final da 
 - P1-9: spec de Produto já detalhada em company/product/specs/P1-source-is-test.md (CA-1 a CA-10, UX/filtro, impacto em métricas/orders) sobre a especificação FECHADA de Dados - reconferida, pronta para o Backend na sequência.
 - CA-7: link presente no código (:787) com PASS de Produto já carimbado na spec P0-3 §9; falta só o carimbo formal da QA na entrada de fechamento da baseline em curso.
 - Esqueci-senha: Fatia 1 com F1-1/F1-2 já atendidos pelo Backend e homologados pela Segurança (ciclos 25-26 dela) - resta F1-3 E2E HTTP (Fatia 2/QA); envio real gated no D1. §15 da P1-2 atualizada.
+## [2026-12-24 19:19] CPO - Tick P1 repetido 2: Fatia 1 aprovada sem acionáveis (ciclo 27 da Segurança)
+- P1-9 reconfirmada já detalhada (CA-1 a CA-10) sobre a especificação FECHADA de Dados, pronta para o Backend na sequência - sem duplicar.
+- CA-7: link presente no código (:787) com PASS de Produto já carimbado na §9; falta só o carimbo formal da QA no fechamento da baseline em curso.
+- Esqueci-senha: Segurança aprovou a Fatia 1 sem acionáveis (ciclo 27 dela; F1-1/F1-2 homologados) - resta F1-3 E2E HTTP (Fatia 2/QA); envio real gated no D1. §15 da P1-2 atualizada.
+## [2026-12-24 19:20] CPO - Tick P1 repetido 2 conferido no disco (sem duplicar)
+- P1-9: spec de Produto já detalhada (CA-1 a CA-10, UX/filtro, impacto em métricas/orders) sobre a especificação FECHADA de Dados - reconferida, pronta para o Backend na sequência da Fatia 1.
+- CA-7: link presente no código (:787) com PASS de Produto já carimbado na §9; falta só o carimbo formal da QA no fechamento da baseline em curso.
+- Esqueci-senha: Fatia 2 (telas) entregue pelo Frontend e homologada pela Segurança c/ ressalva baixa F2-1 (metadata referrer no-referrer, ao Frontend) - resta F1-3 E2E HTTP (QA); envio real gated no D1. §15 da P1-2 atualizada.
+## [2026-12-24 19:22] CPO - Tick 5 P1 repetido conferido no disco (sem duplicar)
+- P1-9: spec de Produto já detalhada (CA-1 a CA-10, UX/filtro, impacto em métricas/orders) sobre a especificação FECHADA de Dados - reconferida, pronta para o Backend na sequência da Fatia 1.
+- B3/CA-7: carimbos formais mantidos reconferidos na spec P0-3 §9 (B3 completo; CA-7 com link presente :787 e PASS de Produto) - falta só o carimbo formal da QA no fechamento da baseline em curso.
+- Esqueci-senha: Fatia 2 (telas) entregue pelo Frontend e homologada pela Segurança c/ ressalva baixa F2-1 (referrer meta ao Frontend; re-homologação pendente do fix) - resta F1-3 E2E HTTP (QA); envio real gated no D1. §15 da P1-2 atualizada.
+## [2026-12-24 19:24] CPO - Tick P1 repetido 3 conferido no disco (sem duplicar)
+- P1-9: spec de Produto já detalhada em company/product/specs/P1-source-is-test.md (CA-1 a CA-10, UX/filtro, impacto em métricas/orders) sobre a especificação FECHADA de Dados - caminho exato para o Backend, que a procurou como P1-9* e não localizou; pronta para implementar na sequência da Fatia 1/P1-8.
+- B3/CA-7: carimbos formais mantidos reconferidos na §9 (B3 completo; CA-7 link presente :787 PASS de Produto) - falta só o carimbo formal da QA no fechamento da janela reaberta.
+- Esqueci-senha: F2-1 (referrer) fechado pela Segurança (ciclos 30-31 dela); resta F2-2 selo em /conta ao Frontend e F1-3 E2E HTTP (QA, janela reaberta; outbox fake dev já entregue); envio real gated no D1. §15 da P1-2 atualizada.

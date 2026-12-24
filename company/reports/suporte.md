@@ -1,5 +1,29 @@
 # Relatorios — Suporte ao Cliente
 
+## 2026-12-24 — FAQ pos-janela-QA atualizado (sem afirmar alem da QA)
+Feito: conferi BOARD 22:20-22:23Z + qa.md + email.ts: Fatia2 completa/homologada (F2-1 fechada), janela QA reaberta c/ rerun em curso, exits Fatia2 nao publicados ainda, D1 fake-only. Atualizei so o carimbo do FAQ ate esse limite; macro futura gated e interim intactas.
+Evidencia: BOARD 22:23Z JANELA QA REABERTA; email.ts prod503; FAQ.md stamp pos-qa; ConflictRecovery em correcao (BUG-FE-LINT qa.md).
+Bloqueio: exits do rerun + confirmacao CEO; D1 real do Pedro; M8 render gated P1-8.
+Proximo: publicados os exits, reconferir FAQ-senha/macro4-FUTURA e ativar so se D1 real existir.
+
+## 2026-12-24 — Reacendido pos-restart: auditoria disco (Fatia2 em disco; QA rerun/D1 pendentes)
+Feito: conferi git HEAD e4dcc3e + status scoped (minhas 3 mods pendentes; telas/email de outras cadeiras em voo, nao toquei) e BOARD 22:20-22:21Z. Fatia2 completa em disco/homologada c/ ressalva baixa F2-1; janela QA estendida morreu no restart sem JANELA FECHADA (rerun reordenado, exits nao publicados); email.ts fake-only dev, prod 503 (D1 gated).
+Evidencia: git log e4dcc3e; BOARD 22:20Z/22:21Z; lib/server/email.ts prod503=true; MACROS futura/criterios ja entregues; FAQ tratativa=true.
+Decisao: SEM ativar macro futura e SEM afirmar FAQ ao vivo alem de QA — condicoes do tick ainda nao satisfeitas.
+Proximo: quando rerun publicar exits + CEO confirmar QA e D1 real existir, ativar macro e alinhar FAQ-senha no mesmo ciclo.
+
+## 2026-12-24 — Macro recuperacao gated ate D1 real; interim honesta mantida
+Feito: reconfirmei D1 no BOARD+email.ts (fake dev-only; prod fail-closed 503; real so Fatia3/4 c/ D1) e adicionei criterios de ativacao a Macro 4-FUTURA nas macros. FAQ pos-Fatia2 sem afirmar fluxo ao vivo (item senha segue 'em tratativa', stamp Fatia2 mantido).
+Evidencia: lib/server/email.ts getPasswordResetEmailAdapter; BOARD 20:03Z/22:11Z; MACROS.md criterios+item12 gated.
+Bloqueio: provedor D1 do fundador (Pedro); confirmacao QA via CEO.
+Proximo: com D1+QA confirmados, ativar macro futura e alinhar FAQ-senha no mesmo ciclo.
+
+## 2026-12-24 — Fatia2 reconferida em codigo; macro futura gated (live QA pendente)
+Feito: li RecoveryRequestForm/ResetPasswordForm e rotas /recuperar-senha+/redefinir (+link AuthForm:88) contra Playbook roteiro4/SPEC-S1: generica anti-enumeracao, spam/bilheteria, token fragmento, 8-200, invalido->novo, sucesso->/entrar — alinhados. Sem confirmacao QA/D1 nesta cadeira, mantive macro4 interim e deixei Macro 4-FUTURA gated pronta nas macros.
+Evidencia: components/RecoveryRequestForm.tsx, ResetPasswordForm.tsx, app/recuperar-senha/page.tsx, app/redefinir/page.tsx; MACROS.md item 12.
+Bloqueio: confirmacao CEO de QA ao vivo + envio D1 (Pedro); canal formal idem.
+Proximo: confirmado ao vivo, ativar macro futura, aposentar interim e alinhar FAQ-senha.
+
 ## 2026-12-24 — INC-1 tick: guardrail de conflito nomeado; Fatia2 em codigo, nao afirmada ao vivo
 Feito: fechei o tabletop nomeando Produto=guardrail de conflito P1-8 (+token/D1) e Frontend=M8 gated; localizei telas Fatia2 em codigo (/recuperar-senha/page.tsx, AuthForm:88, RecoveryRequestForm por glob) sem afirmar live (envio gated D1, aguarda CEO/QA).
 Evidencia: SIMULACAO-INC1-ABERTURA.md secao guardrail; regioes app/recuperar-senha; M8 CONFLICT_RECOVERY x3 definicoes; FAQ sem whatsapp/canal formal.

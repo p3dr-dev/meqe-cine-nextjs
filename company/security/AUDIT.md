@@ -582,3 +582,63 @@ Veredito Fatia 1 por item (suite reexecutada ciclos 23/25/26 + probe deste ciclo
 - RT-08/10/12 RL numeros, fake fail-closed, purge 30d/12m: PASS (ciclos 23/25/26).
 Fatia 1: APROVADO sem ressalva acionavel (restam INFO F1-3 E2E telas Fatia 2/QA;
 envio real gated D1/Fatia 4). Pendencia entropia/TTL do CTO: FECHADA.
+## 32. Ciclo 28 (2026-12-24) - HOMOLOGACAO Fatia 2 (telas): aprovado c/ ressalva BAIXA
+Leitura integral: app/redefinir|recuperar-senha|verificar-email pages +
+ResetPasswordForm/RecoveryRequestForm/VerifyEmailForm + link em AuthForm:88.
+- RT-02 fragmento PASS: le #t=, guarda em memoria, replaceState limpa a URL
+  (ResetPasswordForm:19-23, VerifyEmailForm:18-19); token so no POST body.
+- Verify confirma 1x: guarda fired/useRef impede consumo duplo no mount.
+- Reset: busy desabilita submit; politica 8-200+confirmacao espelhada antes
+  do POST (servidor revalida sem consumir); autocomplete=new-password.
+- Anti-oraculo nas telas PASS: Recuperar mostra GENERIC_MESSAGE identica
+  qualquer resposta HTTP; invalido usa texto unico do contrato nas 2 telas;
+  erro de rede e honesto e nao revela existencia de conta.
+- Paginas token com robots noindex/nofollow (3/3).
+- F2-1 BAIXO (FE): metadata referrer no-referrer ausente nas paginas de token
+  (RT-02 defesa em profundidade). Risco residual baixo: fragmento nunca vai
+  a Referer e a URL e limpa no mount; Referrer-Policy global strict-origin
+  cobre same-origin. Correcao de 1 linha/pagina: metadata.referrer.
+- INFO: token permanece em state apos sucesso ate navegar (memoria da pagina);
+  F1-3 E2E HTTP com fake nas telas segue p/ QA na janela dela.
+Veredito Fatia 2: APROVADO COM RESSALVA BAIXA (F2-1). Fatia 1 inalterada.
+## 33. Ciclo 29 (2026-12-24) - F1-1 reconfirmado; ressalvas da Fatia 1 fechadas
+- Leitura: PURGE_OLD_AUTH_TOKEN_EVENTS_SQL (auth-tokens.ts:6) roda na emissao
+  (:24) - eventos >12 meses apagados, junto do purge de tokens >30d.
+- Suite backend-password-reset reexecutada: 9/9 PASS exit 0 (inclui purge
+  estendido 13m/1dia do ciclo 17 do Backend).
+- Fatia 1: F1-1 FECHADO, F1-2 FECHADO (ciclo 26); unica nota restante e a INFO
+  F1-3 (E2E HTTP das telas = Fatia 2/QA), fora do escopo da Fatia 1.
+- Fatia 2 (homologada no ciclo 28): F2-1 referrer meta segue aberto no Frontend
+  (conferido ausente nas 3 paginas de token nesta data).
+## 34. Ciclo 30 (2026-12-24) - Fatia 2 re-check: F2-1 aberto; selo /conta nao exibido (F2-2)
+- Probe entropia/TTL do CTO: resultado integral ja publicado no §31 (ciclo 27) -
+  1000/1000 unicos, 43ch base64url/32B/256bits, sha256 confere, TTLs 30min/7d.
+  Nada a republicar; pendencia do CTO fechada la.
+- F2-1 (meta referrer no-referrer): segue AUSENTE em redefinir/verificar-email/
+  recuperar-senha (grep nesta data) - ressalva BAIXA do §32 permanece aberta.
+- F2-2 BAIXO (Frontend): email_verified_at e gravado no servidor (auth-tokens.ts:73,90)
+  mas nenhuma tela/componente le o campo - selo "e-mail verificado" em /conta
+  (escopo Fatia 2, P1-2 D5) ainda nao exibido. Sem risco de seguranca (login nao gateado).
+- Fatia 2 demais itens homologados no §32 (fragmento, single-fire, generico, noindex).
+## 35. Ciclo 31 (2026-12-24) - F2-1 FECHADO (referrer no-referrer nas 3 paginas de token)
+- Grep de leitura: metadata.referrer='no-referrer' presente em app/redefinir,
+  app/verificar-email e app/recuperar-senha (metadata das 3 paginas).
+  Ressalva F2-1 encerrada; Fatia 2 segue APROVADA (ciclo 28) sem essa ressalva.
+- Restantes: F2-2 BAIXO selo "e-mail verificado" nao exibido em /conta
+  (grep emailVerified/email_verified_at em app+components = 0 hits; campo so
+  existe no servidor, auth-tokens.ts:73,90) - com Frontend.
+- F1-3 E2E HTTP telas+fake: com QA quando o fake legivel em dev estiver despachado.
+## 36. Ciclo 32 (2026-12-24) - E2E HTTP Fatia 1/2 (API+fake) executado; F2-1 reconfirmado
+Metodo: runtime efemero proprio (copia .local-db, pglite 54335 + dev-app 3109,
+outbox fake isolado via MEQE_FAKE_EMAIL_OUTBOX na copia; janela 3102 da QA
+aberta e NAO tocada). Fluxo real via HTTP, 11/11 PASS (exit 0, limpeza total):
+cadastro 201+cookie -> me ok -> pedido de recuperacao com corpo/status
+IDENTICOS p/ e-mail existente e inexistente -> link do outbox fake no
+fragmento #t= (43ch, sem query) -> confirmacao errada 400 sem consumir ->
+redefinir 200 -> reuso do token e token errado com o MESMO 400 generico ->
+sessao antiga revogada (me=null) -> login senha antiga 401 / nova 200.
+- F2-1 reconfirmado fechado: referrer no-referrer presente nas paginas de token.
+- F1-3 parcialmente fechado: fluxo HTTP completo provado em runtime; restam
+  telas no navegador (E2E browser da QA na janela dela) e repeticao EV cruzada.
+- Fake legivel em dev conferido: outbox JSONL .local-db/fake-email-outbox.jsonl
+  (email.ts:16-36) ou env MEQE_FAKE_EMAIL_OUTBOX; producao segue fail-closed.

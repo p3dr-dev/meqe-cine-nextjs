@@ -117,6 +117,34 @@ Pedido ao CEO: despachar aos inboxes somente os itens PENDENTE acima.
 ## 2026-12-24T22:17Z - Ciclo fechamento FE-02 dois caminhos (RESULT_JSON): FE-02=FECHADO OK
 - Parecer em company/growth/REVIEWS.md (meta+OG; saida completa em company/growth/reaudit-output.json); EXPERIMENTS.md por ticket. FE-05 parcial nomeado: openingHours do Pedro, sem travar os demais OK. Nivel A: CA-3=["## 2026-12-24 16:53 - Ciclo 21 (TOKEN+CA-3 tick4): EV-RL fechado (probe meu estava errado); parecer token vigente","- Feito: diagnostico EV-RL em runtime efemero novo (73 posts mesmo IP -> 60 gravados, quota=60 exata) - anomalia do ciclo 18 era bug do meu probe (enviei tupla array em vez de objeto; validador descartou certo). CA-3/EV ","## 2026-12-24 16:53 - Ciclo 20 (CA-3+TOKEN): CA-3 concluido carimbado; parecer token destrava Fatia 1","- Feito: (1) CA-3/EV declarado concluido com a execucao do ciclo 18 em copia efemera propria (100 eventos+adversariais, scan 0/0, DNT ok; EV-RL anomalia ao Backend) - janela QA conferida fechada no ciclo 19; (2) parecer "] — fechamento depende QA/Seguranca/Dados, nao declarado por Growth. Ambiente: copia efemera propria :3106 v7 (meta+OG) (encerrada; portas livres script={"app3106":true,"db54332":true} externa3106Livre=true; 3000 busy=false).
 
+## 2026-12-24T22:19Z - Ciclo baseline Nivel A: ENSAIO SINTETICO medido (sem trafego real)
+- EXPERIMENTS.md: baseline Nivel A rotulada ensaio sintetico na copia efemera encerrada (delta injecao=gravacao: false; RF-6 7d eventos=- pedidos=- diff nao-comparavel=null%; PII scan=-; statuses contrato divergentes registrados p/ Backend/SEC). Detalhe em REVIEWS.md; saida completa em reaudit-output.json. Nivel B so com trafego real. GSC/GBP: Pedro.
+
+## 2026-12-24T22:20Z - Ciclo janela QA: FE-07 + sondas Nivel A com RESULT_JSON
+- Parecer na janela QA :3102 em company/growth/REVIEWS.md (saida completa em company/growth/reaudit-output.json): FE-07=NOK parcial (ver evidencia: statuses/sanitizacao/cliente); FE-01/FE-02 rechecados OK se metricas acima; FE-05 parcial nomeado (openingHours do Pedro). Sem efemera propria nesta rodada; 3000 intocada. Nivel A formal segue com QA/SEC/Dados.
+
+## 2026-12-24T22:20Z - Correcao FE-02 janela QA: meta 100 NOK (OG 155 OK)
+- Linha do EXPERIMENTS corrigida: FE-02 NOK nesta janela (meta description herdada 100 chars; og:description 155 OK; ambiente com 1 sessao futura). REVIEWS ja registrava NOK com evidencia; demais vereditos da rodada inalterados.
+
+## 2026-12-24T22:23Z - Ciclo posicao Nivel A (janela QA): ABERTO, gates nomeados, sem baseline fabricada
+- Posicao em company/growth/EXPERIMENTS.md (secao Posicao Nivel A): persistencia/contrato do endpoint, cliente FE-07 (grep=0), CA-3 cruzado pendente no relatorio da QA, RF-6 funil nao executado pelo Dados. Sondas anteriores de Growth seguem rotuladas sinteticas/sem-medicao. GSC/GBP: Pedro.
+
+## 2026-12-24T22:23Z - Ciclo FE-07 linha gravada (janela QA, leitura pos-e2e): NOK parcial (ver evidencia)
+- Parecer final FE-07 em company/growth/REVIEWS.md a partir de SELECTs somente-leitura no DB isolado da QA (sem POSTs, sem interferir na baseline dela; junto da captura do Dados). Sanitizada=false emissao=false RF-6diff=null%. Nivel A fecha com RF-6 do Dados + CA-3 cruzados registrados pelas donas.
+
+## 2026-12-24T22:24Z - Ciclo FE-07 linha gravada tick5: janela reaberta ainda 0/0 pre-e2e
+- Leitura somente-leitura na janela reaberta da QA: counts={} latest=[] (e2e dela ainda nao produziu eventos/pedidos no momento da leitura; capturador do Dados rearmeado p/ pos-e2e). FE-07 sem fechamento nesta rodada por ausencia de linha - reler apos o e2e dela dentro do hold. Detalhe em REVIEWS.md/EXPERIMENTS.md.
+
+## 2026-12-24T22:24Z - Ciclo posicao Nivel A na janela QA: AGUARDANDO (janela sem eventos/pedidos na leitura)
+- Posicao em company/growth/EXPERIMENTS.md a partir de leitura somente-leitura no DB isolado da QA (eventos reais do ambiente dela pos-e2e, se houver) + RF-6 do Dados + CA-3 cruzado nas fontes. RF-6diff=null% aceite<=5%: false. Nenhuma baseline fabricada sobre sintetico; Nivel B so com trafego real. GSC/GBP/openingHours: Pedro (nomeado).
+
+
+
+
+
+
+
+
 
 
 

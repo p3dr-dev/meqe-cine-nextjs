@@ -1,5 +1,32 @@
 # Relatório - Head de DevOps/SRE
 
+## [2026-12-24 19:21] DevOps/SRE - pos-restart: disco verificado (nada repetido) + loop de saude do ciclo executado
+- Verificacao em disco (sem repetir trabalho entregue): `company/devops/RESTORE-AUTOMATION-SPEC.md` existe (141 linhas/8.477 bytes, anexo do loop presente, simulacao manter10/mover0), `scripts/health-loop.mjs` (50 linhas), `scripts/health-check-ephemeral.mjs`, `scripts/ops-status.mjs` e `scripts/db-dump-integrity.mjs` todos presentes; HEAD `e4dcc3e` (CTO) com escopo DevOps limpo antes desta entrada (so este relatorio modificado). B1-B3 permanece fechado/committed - matriz nao reexecutada neste tick.
+- Loop do ciclo executado: `node scripts/health-loop.mjs` exit 0 - OPS_JSON failures=3 checks=7 failed=[banco :54328; app :3000; GET /] warned=[GET /api/health]; efemero exit 0 (200+503); `RESULT_JSON {ok:true, externalDown:true, healthStatus:200, degradedStatus:503}`. Ops avulso 22:21:29Z identico (externa fora, intocada; disco 51,4GB; backup mais novo ha 0,2h).
+- Cadencia: loop manual por ciclo DevOps + drill semanal + from-copy mensal (anexo da spec). `schtasks` filtrado por meqe = vazio - nenhuma tarefa agendada criada/alterada (so com ordem expressa do CEO).
+- Criptografia A/B/C: segue pendente do Pedro no BOARD - sem chave nao se implementa; nenhum segredo em arquivo.
+- Arquivos: apenas esta entrada em company/reports/devops.md (spec/loop/scripts ja commitados pelo CTO); nenhum commit por DevOps. Nota de processo: a 1a tentativa de verificacao deste tick foi interrompida por restart do servidor ZERO e repetida so na leitura - nenhum drill/loop foi duplicado alem do ciclo acima.
+- Bloqueio: externa :3000/:54328 fora do ar (sondagem viva pendente dela); Fase 1 da spec aguarda aprovacao; criptografia aguarda Pedro.
+- Proximo: repetir o loop a cada ciclo; implementar ops-maintenance (Fase 1) apos aprovacao; backup fresco no ciclo de backup.
+
+## [2026-12-24 19:20] DevOps/SRE - B1-B3 FECHAMENTO FINAL: matriz completa c/ legado por MEQE_REQUIRE_CHECKSUM explicito + spec retencao confirmada
+- Matriz final reexecutada neste tick (isolada 54329/54330/3101, portas livres no precheck; sintaxe+oxlint limpos):
+
+| Caso | Comando | Exit | Resultado |
+|---|---|---|---|
+| v2 integro | `node scripts/db-restore-test.mjs --dump backups/meqe-cine-2026-12-24T22-10-42.json` | 0 | PASS 11 tab/12.033 linhas; extras `fora do dump (ignorado)=0` |
+| Adulterado | `node scripts/db-restore-test.mjs --dump C:\Users\Tavimm\AppData\Local\Temp\opencode\tampered.json` | 1 | FAIL `checksum-diverge-do-conteudo` (pre-escrita) |
+| Malicioso c/ checksum recalculado | `node scripts/db-restore-test.mjs --dump C:\Users\Tavimm\AppData\Local\Temp\opencode\evil.json` | 1 | FAIL allowlist `cinema_*` (validacao estrutural pre-TRUNCATE) |
+| Legado c/ `MEQE_REQUIRE_CHECKSUM=1` explicito | `set MEQE_REQUIRE_CHECKSUM=1&& node scripts/db-restore-test.mjs --dump backups/meqe-cine-2026-12-21T11-22-35.json` | 1 | FAIL recusado sem-checksum (REQUIRE tem precedencia) |
+| Legado c/ `MEQE_ALLOW_LEGACY_DUMP=1` (sem REQUIRE) | `set MEQE_ALLOW_LEGACY_DUMP=1&& node scripts/db-restore-test.mjs --dump backups/meqe-cine-2026-12-21T11-22-35.json` | 0 | PASS 4.480 linhas (formato antigo legivel/compativel) |
+| Health efemero 3101 sem auth | `node scripts/health-check-ephemeral.mjs` | 0 | PASS 200 `2026-12-24T22:20:19.446Z` + 503 degraded `22:20:20.023Z`, `no-store` |
+- Regra final do legado (implementada neste tick): checksum obrigatorio por padrao; `MEQE_REQUIRE_CHECKSUM=1` recusa legado SEMPRE (precedencia sobre o escape); unica excecao e apenas `MEQE_ALLOW_LEGACY_DUMP=1` explicito sem REQUIRE. Ajuste em `db-restore.mjs`+`db-restore-test.mjs` (+docs BACKUP-POLICY/RUNBOOK) - ja absorvido no HEAD `e4dcc3e` do CTO (status escopado limpo).
+- Spec retencao publicada/confirmada: `company/devops/RESTORE-AUTOMATION-SPEC.md` SHA256 `31c6319e8f01d0d58c6833f22a109d791b630ab6002fc38bec1a6fd4ccf8b01d` (inalterada; manter10/mover0/apagar0 na simulacao); manutencao assistida isolada, sem tarefa agendada (`schtasks` filtrado = vazio neste tick; criar so com ordem expressa do CEO).
+- Criptografia A/B/C: segue pendente do Pedro no BOARD (proposta em company/inbox/ceo/devops.md 26-28) - sem chave nao se implementa; nenhum segredo em arquivo.
+- Arquivos: scripts/db-restore.mjs, scripts/db-restore-test.mjs, company/devops/{BACKUP-POLICY,RUNBOOK-RECOVERY}.md (precedencia REQUIRE) + esta entrada; nenhum commit por DevOps (CTO ja checkpointou em e4dcc3e).
+- Bloqueio: nenhum cenario aberto na matriz; pendentes apenas decisao de criptografia/chave (CEO/Pedro) e aprovacao da Fase 1+ da spec.
+- Proximo: implementar criptografia pos-decisao; ops-maintenance (Fase 1) apos aprovacao; repetir esta matriz a cada mudanca nos scripts de dump.
+
 ## [2026-12-24 19:18] DevOps/SRE - spec retencao publicada em company/devops/ (confirmada) + loop de saude executado c/ ops --json
 - Spec publicada e confirmada em disco: `company/devops/RESTORE-AUTOMATION-SPEC.md` (141 linhas, 8.477 bytes, SHA256 `31c6319e8f01d0d58c6833f22a109d791b630ab6002fc38bec1a6fd4ccf8b01d`) - retencao 7+4/min30d mover-sem-apagar+manifest, restore assistido isolado (drill semanal/from-copy mensal), simulacao atual MANTER 10/MOVER 0/APAGAR 0; anexo de cadencia do loop presente. Arquivo ja no HEAD `15c4459` do CTO (status limpo no escopo antes desta entrada) - sem duplicar publicacao.
 - Loop executado agora: `node scripts/health-loop.mjs` exit 0 - OPS_JSON failures=3 checks=7 failed=[banco :54328; app :3000; GET /] warned=[GET /api/health]; efemero exit 0; `RESULT_JSON {ok:true, externalDown:true, healthStatus:200, degradedStatus:503}`. Cadencia documentada no anexo da spec: loop manual no inicio de cada ciclo + drill semanal + from-copy mensal.

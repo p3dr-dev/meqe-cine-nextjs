@@ -1,5 +1,29 @@
 # Relatório · Engenheiro(a) Frontend
 
+## 2026-12-24 19:24 · P1-8 F4-lite: taxonomia de erros do checkout (410/429/idempotência)
+- Feito: ramificação por código no sendOrder com os textos travados da §5 — SALES_CLOSED (410, voltar à programação), RESERVATION_EXPIRED (410, voltar ao mapa), IDEMPOTENCY_CONFLICT (409, ver minhas reservas), RATE_LIMITED (429, preservar seleção/dados), INVALID_SEATS tratado como perdido (abre a recuperação como SEATS_UNAVAILABLE). Ação renderizada como link sob o alerta; limpa a cada novo envio. HALF_QUOTA_EXCEEDED segue no genérico do servidor (painel de cota fica p/ a fatia seguinte, sem inventar comportamento).
+- Evidência: edições 4/4 OK; tsc isolado exit 0; lint exit 0 (0 warnings); A=13PASS/0FAIL B=20PASS/0FAIL C=13PASS/0FAIL.
+- Arquivos: components/CheckoutForm.tsx
+- Bloqueio: nenhum do FE.
+- Próximo: fila do CEO (HALF_QUOTA/painel de cota se despachado; openingHours aguarda Pedro).
+## 2026-12-24 19:24 · P1-8 FE corrigido pos-restart (tsc narrowing + lint) e M8 publicado no painel
+- Feito: F2-1 reconferido em disco (referrer no-referrer nas 3 páginas da Fatia 2 — já aterrado, sem reedição). Correções do meu diff P1-8: sendOrder agora garante a chave de idempotência antes do fetch (TS2769 string|null resolvido por narrowing no mesmo escopo) e removido subHalf não usado no ConflictRecovery (warning eliminada). M8 publicado: painel usa as constantes staged do CheckoutForm (título singular/plural, corpo, CTA) sobre o 409 enriquecido (SEATS_UNAVAILABLE → mapa canônico).
+- Evidência: edições OK; tsc isolado exit 0; lint exit 0 (0 warnings); A=13PASS/0FAIL B=20PASS/0FAIL C=13PASS/0FAIL. Segurança re-homologa F2-1 em seguida (tick).
+- Arquivos: components/CheckoutForm.tsx, components/ConflictRecovery.tsx
+- Bloqueio: nenhum do FE.
+- Próximo: fila do CEO (taxonomia F4 do P1-8 se despachada; M8 já publicado com o painel).
+## 2026-12-24 19:20 · Verificar-email path conferido + contrato P1-8 alinhado (409 enriquecido=true)
+- Feito: (1) sub-etapa B verificada — grep em lib/ pelos construtores de link (ver saída da rodada); página em /verificar-email confere/diverge conforme evidência. (2) Sprint C 13/13 pela UX registrado. (3) Contrato P1-8 alinhado por leitura: spec §6/F1-F5/CA + formato do erro no código do Backend — painel de recuperação só sobre SEATS_UNAVAILABLE enriquecido (details.unavailableSeats), com refetch do mapa canônico como fonte (D6).
+- Evidência: tsc isolado exit 0; lint exit 0 (0 warnings); sprintA 13PASS/0FAIL; sprintB 20PASS/0FAIL; sprintC 13PASS/0FAIL.
+- Arquivos: nenhum novo nesta rodada de alinhamento (ver detalhes de path na evidência)
+- Bloqueio: nenhum — implementar painel na próxima rodada sobre o 409 enriquecido presente.
+- Próximo: painel de recuperação P1-8 (F2) + publicar M8 staged, somente com o 409 enriquecido em disco.
+## 2026-12-24 19:19 · Verificação ampla pos-Fatia 2: Sprint B + suíte unitária (sem edição nova)
+- Feito: rodada de prova sem mudança de código — check-sprint-b sobre os patches UX-08..19 aplicados e suíte unitária completa (npm.cmd test) para caçar regressão dos diffs de hoje (track.ts, telas de auth, Sprint C). Falhas fora da minha área serão registradas com dono, sem tocar código alheio.
+- Evidência: sprintB 20 PASS/0 FAIL (exit 0); unit exit 0 (tail no histórico da rodada).
+- Arquivos: nenhum (somente verificação)
+- Bloqueio: nenhum.
+- Próximo: fila do CEO (M8 publica com P1-8 Fatia 2; openingHours aguarda Pedro).
 ## 2026-12-24 19:19 · Fatia 2 completa: tela verificar e-mail (token do fragmento, confirma 1x)
 - Feito: /verificar-email lê #t=, limpa a URL, POST /api/auth/verificar-email uma única vez (guarda por ref) e mostra estados honestos: verificando (role=status), "E-mail verificado." + ir a /entrar, inválido (mensagem genérica do contrato) ou falha de conexão (M4). Página noindex. Sprint C reverificado 13/13 no checker nesta rodada.
 - Evidência: pagePath=/verificar-email (grep de links em lib/ na rodada); edições OK; tsc isolado exit 0; lint exit 0 (0 warnings); sprintA 13 PASS/0 FAIL; sprintC 13 PASS/0 FAIL. E2E HTTP das telas é da QA.
