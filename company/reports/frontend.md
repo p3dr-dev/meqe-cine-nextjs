@@ -1,8 +1,40 @@
 # Relatório · Engenheiro(a) Frontend
 
-## 2026-12-23 19:11 · Acessibilidade: atalho "Pular para o conteúdo" no site público
-- Feito: adicionei o skip link (WCAG 2.4.1 Bypass Blocks) como primeiro elemento focável do SiteHeader e `id="conteudo" tabIndex={-1}` em todas as <main> públicas (11 páginas + 4 loading.tsx). O admin já tinha seus próprios skip links e ficou intacto.
-- Evidência: `npm run lint` exit 0; `npx tsc --noEmit` exit 0; no dev server do projeto (porta 3000) GET /meia-entrada devolve primeiro <a> = `<a class="skip-link" href="#conteudo">` antes do <header> e `<main class="wrap" id="conteudo" tabindex="-1">`; /entrar idem. Checagem estática: 11/11 páginas com SiteHeader têm o alvo.
-- Arquivos: components/SiteHeader.tsx; app/page.tsx, app/not-found.tsx; app/{conta,entrar,meia-entrada,privacidade}/page.tsx; app/reserva/page.tsx, app/reserva/[id]/{page,loading}.tsx; app/sessao/[id]/{assentos,ingressos,checkout}/{page,loading}.tsx
+## 2026-12-24 16:53 · Sprint B UX-09 aplicado + correção P0-3 (condicionais removidos)
+- Feito (UX-09): SessionSchedule ganha estado attempt; falha exibe aviso + botão "Tentar novamente" (setLoading(true) + setUnavailable(false) + attempt++), refetch com AbortController e dependência [attempt]. finally protegido (!signal.aborted) p/ o abort do effect anterior não apagar o loading do retry.
+- Feito (P0-3): removidos paidTickets?/checkedInOrders? condicionais de AdminDashboard (tipos, spans do Relatório, cards do Resumo) — Backend ainda só expõe paidOrders/checkedInTickets (grep fresco; reports/backend.md ausente) e o CEO vedou inventar campo de API. Mantido PEDIDO RETIRADO (usa checkedInAt já existente).
+- Evidência: edições 9/9 OK (ver pre-check no histórico); lint exit 0; tsc exit 0; check-sprint-a 13 PASS/0 FAIL.
+- Arquivos: components/SessionSchedule.tsx, components/AdminDashboard.tsx, company/inbox/ceo/frontend.md
+- Bloqueio: cards P0-3 aguardam Backend publicar paidOrders/paidTickets/checkedInOrders/checkedInTickets (sinalizado ao CEO).
+- Próximo: UX-10 (TicketChooser vazio) e UX-17/18/19 do Sprint B.
+## 2026-12-24 13:06 · Ciclo 3 (Sprint B UX-08): erro da reserva com recuperação em OrderStatus
+- Feito: estado error&&!order passa a exibir alerta (role=alert) + "Tentar novamente" + saídas "Minhas reservas" (/reserva) e "Ver programação" (/), via next/link como no restante do arquivo. refresh() já limpava o erro antes do fetch (linha 49). Guia server-and-client-components.md lido antes do código.
+- Evidência: rotas /reserva=true e /=true existem; .session-actions e .mt-12 existem em app/globals.css; edit OK; lint exit 0; tsc exit 0.
+- Arquivos: components/OrderStatus.tsx
+- Bloqueio: nenhum no ciclo 3. Cards P0-3 seguem aguardando paidTickets/checkedInOrders do Backend (sinalizado ao CEO).
+- Próximo: ciclo 4 — Sprint B UX-09 (SessionSchedule "Tentar novamente") e UX-10 (TicketChooser vazio).
+## 2026-12-24 13:05 · Ciclo 2 (P0-3): rótulo PEDIDO RETIRADO + cards pedidos×ingressos condicionais
+- Feito: Bilheteria — pill 'RETIRADO'→'PEDIDO RETIRADO' e "Ingresso retirado em"→"Pedido retirado em" (usa checkedInAt por pedido, já existente). Tipos DailyReport/kpiSummary ganham paidTickets?/checkedInOrders?; Relatório e Resumo exibem "ingressos pagos"/"pedidos retirados" só quando a API fornecer (sem número falso). Docs Next lidos antes do código.
+- Evidência: grep em 87 arquivos — paidTickets/checkedInOrders ausentes no Backend; lib/server/booking.ts:272,291 checkedInTickets = COUNT(*) de cinema_orders c/ checked_in_at (conta PEDIDOS, não ingressos) — exibido hoje como "ingressos retirados" (AdminDashboard) = divergência 375×750 do BOARD, sinalizada ao CEO. Edições 7/7 OK; lint exit 0; tsc exit 0.
+- Arquivos: components/AdminDashboard.tsx; company/inbox/ceo/frontend.md (sinalização P0-3)
+- Bloqueio: cards completos aguardam Backend expor paidTickets (SUM itens pagos), checkedInOrders (COUNT pedidos retirados) e corrigir checkedInTickets (SUM itens retirados).
+- Próximo: ciclo 3 — Sprint B UX-08 (OrderStatus erro+retry); P0-3 cards ligam sozinhos quando a API entregar os campos.
+## 2026-12-24 13:01 · Sprint A (UX-01..06) aplicado em app/globals.css
+- Feito: UX-01 legenda (.legend .dot 12px; .dot #1b3a27/#52765b; .sel #c7232e/#ffb3a7; .taken #573934/#a06b62) · UX-02 foco global :focus-visible + main:focus{outline:none} · UX-03 scrim .movie-poster:after + z-index filhos/frame + brand/foot 10px opacity:1 color:#fff (c9→fff p/ casar c/ medição #ffffff da spec) · UX-04 .session-seats 11px opacity:1 · UX-05 :root color-scheme:dark + select/date/datetime-local 16px ≤760px · UX-06 .pill visível ≤520px (inline-flex 10px). Sem !important novo; tokens mantidos.
+- Evidência: check-sprint-a baseline 7 PASS/6 FAIL → depois 13 PASS/0 FAIL (meta 13 PASS); npm.cmd run lint exit 0; npx tsc --noEmit exit 0. Edições: 8/8 OK.
+- Arquivos: app/globals.css
+- Bloqueio: nenhum no ciclo 1 (CSS puro, sem código Next.js). Ciclo 2 (UI P0-3) aguarda paidOrders/paidTickets/checkedInOrders/checkedInTickets do Backend.
+- Próximo: ciclo 2 — UI P0-3 se a API estiver pronta; senão Sprint B (UX-08 OrderStatus erro+retry).
+## 2026-12-23 19:24 · Acessibilidade: anúncio de troca de rota para leitores de tela
+- Feito: novo `RouteAnnouncer` (client) montado no layout: em navegação client-side (agora que os links usam next/link) anuncia "Página carregada: <h1>" via região `role="status" aria-live="polite"` visualmente oculta (`.sr-only`). Não anuncia no primeiro carregamento; espera o conteúdo por até ~1,5s.
+- Evidência: Playwright (Edge, 360x740): no load inicial o anúncio é ""; após clicar no header para /reserva: "Página carregada: Minhas reservas"; depois no rodapé para /meia-entrada: "Página carregada: Meia-entrada". `npm run lint` e `npx tsc --noEmit` exit 0.
+- Arquivos: components/RouteAnnouncer.tsx (novo), app/layout.tsx, app/globals.css
 - Bloqueio: nenhum.
-- Próximo: performance de navegação (âncoras internas viram next/link) com verificação de transição client-side.
+- Próximo: segunda rodada de contraste nos cartazes e na tela da sala.
+
+## 2026-12-23 19:24 · Acessibilidade: contraste AA de texto sobre o vermelho da marca
+- Feito: `.skip-link`, `.how-steps b` e `.choice button.active` passaram de `#17140b` para `#fff8f2` sobre `--gold` (#c7232e).
+- Evidência: auditoria de contraste própria (Playwright/Edge) nas páginas públicas + admin: antes 3.25:1 nesses elementos (mínimo 4.5:1 para texto normal); depois 5.38:1 calculado e 0 achados reais em /admin e /meia-entrada. Em / restam apenas falsos positivos do medidor (botão desabilitado "Sessão lotada", isento, e texto sobre gradiente claro medido à mão em 5.63–11.15:1).
+- Arquivos: app/globals.css
+- Bloqueio: nenhum.
+- Próximo: avaliar contraste dos rótulos pequenos dos cartazes (poster decorativo) e o gradiente da tela da sala.

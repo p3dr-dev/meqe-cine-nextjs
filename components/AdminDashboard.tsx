@@ -1015,9 +1015,9 @@ export default function AdminDashboard() {
                     <p>{order.title} · {localDateTime(order.startsAt)}</p>
                     <p>Código {order.id} · Expira {localDateTime(order.expiresAt)}</p>
                     {order.paidAt && <p>Pago em {localDateTime(order.paidAt)}</p>}
-                    {order.checkedInAt && <p>Ingresso retirado em {localDateTime(order.checkedInAt)}</p>}
+                    {order.checkedInAt && <p>Pedido retirado em {localDateTime(order.checkedInAt)}</p>}
                   </div>
-                  <span className="pill">{order.checkedInAt ? 'RETIRADO' : order.status === 'paid' ? 'PAGO' : 'AGUARDANDO'}</span>
+                  <span className="pill">{order.checkedInAt ? 'PEDIDO RETIRADO' : order.status === 'paid' ? 'PAGO' : 'AGUARDANDO'}</span>
                 </div>
                 <p>Assentos: {order.items.map((item) => `${item.seat} (${item.type === 'half' ? 'meia' : 'inteira'})`).join(', ')}</p>
                 <p>Total: <b>{money(order.totalCents)}</b> · <Link className="link-button" href={'/reserva/' + order.id}>Abrir comprovante</Link></p>

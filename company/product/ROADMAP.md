@@ -60,7 +60,7 @@ Este arquivo é a fila priorizada de produto. O BOARD define o norte, o CEO apro
 **Problema:** a pré-reserva expira em 15 minutos fixos (`HOLD_MINUTES = 15`, `expires_at = NOW() + INTERVAL '15 minutes'`) e não há renovação. Quem reserva de casa precisa chegar ao cinema e pagar nesse prazo; ao expirar, perde os assentos e recomeça. A bilheteria também não confirma pagamento de pedido expirado.
 **Resultado esperado:** janela compatível com a compra presencial, transparente para o cliente e sem virar estacionamento de assento.
 **Critérios de aceite (mensuráveis):**
-- Janela configurável por sessão, com padrão definido em spec (proposta: até 2h antes do início ou 120 min, o que for menor; nunca ultrapassa o início da sessão).
+- Janela configurável por sessão (padrão proposto: 120 min, faixa 15-240) com teto de 15 min antes do início da sessão; `company/product/specs/P0-2-janela-de-pre-reserva.md` detalha a decisão.
 - Countdown visível na confirmação, em `/reserva/[id]` e em "minhas reservas"; aviso destacado com menos de 5 min.
 - Ação "Renovar pré-reserva" mantém os assentos se ainda livres, com a mesma chave de idempotência e os limites de taxa preservados.
 - Tela de expirada oferece voltar à sessão com um toque e explica que os assentos foram liberados.

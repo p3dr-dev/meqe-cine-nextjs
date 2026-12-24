@@ -7,7 +7,7 @@
  */
 import { chromium } from 'playwright-core';
 
-const BASE = 'http://localhost:3000';
+const BASE = process.env.E2E_BASE_URL ?? process.env.APP_BASE_URL ?? 'http://localhost:3000';
 const sizes = [
   ['celular', 360, 740],
   ['tablet', 768, 1024],

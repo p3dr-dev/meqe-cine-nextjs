@@ -1,0 +1,54 @@
+# Política de Backup - Meqe Cine
+
+Área: DevOps/SRE · Versão 1 · 2026-12-23 · Aprovador: CEO
+Complementa: `company/devops/STATUS.md` e `company/devops/RUNBOOK-RECOVERY.md`.
+
+## Objetivo
+Garantir que qualquer perda de dados do Meqe Cine seja recuperável com perda máxima conhecida e testada, tanto no banco local (PGlite) quanto em produção (PostgreSQL gerenciado).
+
+## Regras
+
+### Frequência
+- **Diário** enquanto houver dados reais no banco local: `npm run db:backup`.
+- **Antes de** migração de schema, restore, deploy ou mudança grande: backup novo obrigatório.
+- Em produção: backup automático do provedor (Neon/Supabase) **com point-in-time recovery** habilitado quando disponível - o dump lógico não substitui PITR.
+
+### Retenção
+- 7 dumps diários + 4 semanais (domingo) + 1 dump por mudança relevante.
+- Dumps antigos são movidos para `backups/arquivo`/`backups/old/`, nunca apagados sem registro.
+- Retenção mínima de 30 dias para qualquer dump que contenha dados reais.
+
+### Proteção
+- `backups/` contém dados pessoais e hashes de senha: nunca versionar (já em `.gitignore`), nunca enviar por e-mail/chat, nunca colar em relatório.
+- Cópia externa (quando existir): criptografada e em local controlado pelo fundador.
+- Acesso restrito à máquina/ao usuário de operação.
+
+### Verificação
+- **Frescor**: checado a cada ciclo - `node scripts/ops-status.mjs` (WARN acima de 24 h, FAIL acima de 72 h).
+- **Integridade**: todo dump novo deve abrir como JSON com `formato = 1` e conter as tabelas `cinema_*` esperadas.
+- **Restore testado**: 1x por mês num banco descartável (`.local-db-restore-test-*`, porta de teste), seguindo o runbook; registrar data e resultado no relatório. Comando local: `node scripts/db-restore-test.mjs --from-local-db-copy` (backup da cópia + migrate/restore isolados + conferência de contagens; nunca no banco vivo).
+- **Último teste**: 24/12/2026 13:08 (-03:00) PASS 2x - dump `meqe-cine-2026-12-24T16-08-17.json` (11 tabelas, 12.033 linhas) restaurado em PGlite isolado vazio com contagens idênticas por tabela; diretórios de teste removidos.
+- Um backup que nunca foi restaurado é considerado **não verificado**.
+
+### Responsabilidade
+- DevOps/SRE executa e registra; CEO aprova restore em dados reais; fundador fornece credenciais de produção.
+- Incidente de perda de dados: seguir `RUNBOOK-RECOVERY.md` (Cenário B/E) e avisar o CEO.
+
+## Rotina
+
+| Quando | Ação |
+|---|---|
+| Diário | `npm run db:backup` + validar JSON + conferir `ops-status` |
+| Semanal | Cópia protegida do mais recente + limpeza de retenção (após aprovação) |
+| Mensal | Teste de restore no banco descartável + registro no relatório |
+| Antes de mudança | Backup + validação + (produção) snapshot do provedor |
+
+## Métricas de operação
+- Horas desde o último dump (meta: ≤ 24 h).
+- Dias desde o último teste de restore (meta: ≤ 31 dias).
+- Número de dumps válidos disponíveis (meta: ≥ 5, sendo ≥ 1 recente).
+
+## Limitações atuais
+- Os 4 dumps de 12/12 têm schema antigo (7 tabelas); os de 21/12, 23/12 e 24/12 refletem o schema atual (11 tabelas). Em 24/12 há 7 dumps no total (meta >= 5 atingida).
+- Não há backup automático agendado ainda - precisa de aprovação para criar tarefa agendada no Windows.
+- Não há cópia externa nem criptografia dos dumps hoje.

@@ -18,7 +18,7 @@ export default async function SiteHeader({ back }: SiteHeaderProps) {
             <span>MEQE CINE<small>TUPÃ · SP</small></span>
           </Link>
           <nav className="main-nav" aria-label="Navegação principal">
-            <Link href="/#sessoes">Programação</Link>
+            <a href="/#sessoes">Programação</a>
             <Link href="/reserva">Minhas reservas</Link>
             <Link href="/admin">Equipe</Link>
             {back && (

@@ -213,5 +213,13 @@ Execução somente leitura via PGlite sobre `.local-db`: 395 sessões, 1.989 ped
 
 1. Toda métrica nova é definida aqui **antes** de entrar em dashboard, relatório ou CSV.
 2. Antes de publicar número: rodar a reconciliação da seção 7.1. Divergência > 0 é incidente, não arredondamento.
-3. Cada ciclo registra em `company/reports/dados.md`; propostas de código vão ao CEO (`company/inbox/ceo.md`), nunca direto na área de outro cargo.
+3. Cada ciclo registra em `company/reports/dados.md`; propostas de código vão ao CEO (`company/inbox/ceo/<slug>.md`), nunca direto na área de outro cargo.
 4. Próxima revisão obrigatória: quando houver o primeiro dado real de bilheteria - definir baseline da métrica-norte e revisar as definições com números reais.
+
+## 10. Alinhamento com Produto (2026-12-23)
+
+- **Convergência**: `company/product/METRICS.md` (CPO) define a mesma métrica-norte - "ingressos pagos por semana", mesma fórmula e mesmo fuso. Sem conflito.
+- **Divergência a resolver - conversão de pré-reserva**: Produto usa `pagos / criados` da coorte semanal, mantendo ativos no denominador e ajustando uma semana depois; aqui uso `pagos / (pagos + expirados + cancelados)` de coorte madura (≥ 1 dia). A madura é comparável entre semanas sem ajuste retroativo; a corrente mostra fricção na hora. Decisão proposta: publicar as duas com nomes distintos - `conversao_corrente` e `conversao_madura` - em vez de escolher uma.
+- **Divergência a resolver - ocupação**: Produto diz "assentos pagos / capacidade das sessões já realizadas, ponderado por sessão"; aqui uso `SUM(assentos vendidos) / SUM(capacidade)` (ponderada por capacidade). A ponderada por capacidade responde "quanto da sala encheu"; a média por sessão responde "quão cheia é a sessão típica". Publicar as duas com sufixos `_capacidade` e `_sessao_media`.
+- **Lacuna comum**: Produto pede excluir pedidos de teste/E2E, mas `cinema_orders` não tem marcador de origem/teste e o e2e compartilha o banco local com o desenvolvimento. Sem marcador, qualquer número local é contaminado. Proposta: coluna `source`/`is_test` no pedido (Backend), preenchida por ambiente.
+- **Dependência**: guardrails de Produto (409 por 100 reservas, 5xx, p95) só existem quando houver instrumentação de eventos - cobertos pelas lacunas G2/G10 deste documento.

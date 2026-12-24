@@ -1,24 +1,29 @@
 # Organograma - Meqe Cine Digital
 
-Atualizado: 2026-12-23T22:10:35.019Z
+Atualizado: 2026-12-24 (expansao para 12 cadeiras) (sucessao do CEO; recontratacao integral apos as sessoes anteriores retornarem 'Session not found')
 Fundador: Pedro
-CEO: sessão ses_d5b12b189ffeFx7b0OaRFFVx8P
+CEO: sessao ses_d5a77511dffeQlWNAN3MYuIz28 (Meqe Cine | CEO)
+CEO predecessor inativo: ses_d5b12b189ffeFx7b0OaRFFVx8P (fundou a empresa em 23/12/2026; nao promptar)
 
-| Cargo | Slug | Sessão | Área principal | Status |
+| Cargo | Slug | Sessao | Area principal | Status |
 |---|---|---|---|---|
-| CTO | cto | ses_d5b0e2f0dffdETIfXODCMI0h0O | Arquitetura, padrões e integração | ativo |
-| Head de Produto (CPO) | produto | ses_d5b0e2f0cffeKUZsNMoo7XRlr8 | Roadmap, requisitos e métricas | ativo |
-| Head de Design (UX/UI) | ux | ses_d5b0e2f0cffdTkJrtp0Ih7b11t | Usabilidade, acessibilidade e design | ativo |
-| Engenheiro(a) Frontend | frontend | ses_d5b0e2f0cffcjUeiuAtxriPm0t | app/ (exceto api), components/, public/ | ativo |
-| Engenheiro(a) Backend | backend | ses_d5b0e2f0cffbuwJ4X57gfGN1df | lib/, database/, app/api/, proxy.ts | ativo |
-| Engenheiro(a) de QA | qa | ses_d5b0e2f0cffatSg5tqBE8iSlco | tests/, scripts de checagem, bug board | ativo |
-| Engenheiro(a) de Segurança | seguranca | ses_d5b0e2f0cff9360OeaLr9EEZ24 | Auth, dados, pagamentos e dependências | ativo |
-| Head de Growth/SEO | growth | ses_d5b0b3871ffeURomjyNFgFPpjG | SEO, funil, conversão e retenção | ativo |
-| Head de DevOps/SRE | devops | ses_d5b0b3871ffdbMwW3FzLNwZiCq | Deploy, ambientes, backup e observabilidade | ativo |
-| Head de Dados/Analytics | dados | ses_d5b0b3871ffcRARTZiqy34gXkK | Métricas, KPIs e qualidade de dados | ativo |
+| CTO | cto | ses_d57377b69ffeeZgM4J7CbSuyce | ver CHARTER.md | ativo |
+| Head de Produto | produto | ses_d57377ad2ffdAdIMmU7SaUc7MJ | ver CHARTER.md | ativo |
+| Head de UX/UI | ux | ses_d57377aafffecogPdJ51ffVwez | ver CHARTER.md | ativo |
+| Frontend | frontend | ses_d57377a81ffepvBMt8uvDlcbWc | ver CHARTER.md | ativo |
+| Backend | backend | ses_d57377a52ffeDU7lZzN3ew6rBP | ver CHARTER.md | ativo |
+| QA | qa | ses_d57377a1effeJ5ZpZydNf1mBg2 | ver CHARTER.md | ativo |
+| Seguranca | seguranca | ses_d573779f1ffeis8MydWRGtZrON | ver CHARTER.md | ativo |
+| Growth/SEO | growth | ses_d573779c0ffeJDqc3CAP2KYcvz | ver CHARTER.md | ativo |
+| DevOps/SRE | devops | ses_d57377999ffd8HFr64av2uqOui | ver CHARTER.md | ativo |
+| Dados/Analytics | dados | ses_d5737794fffesUBWxoYF85HCja | ver CHARTER.md | ativo |
+
+| Suporte ao Cliente | suporte | ses_d57323982ffeLrUlhjL9e2LFe6 | ver CHARTER.md | ativo |
+| Financeiro | financeiro | ses_d573238d9ffeLC8ZmBywG9J2wi | ver CHARTER.md | ativo |
 
 ## Regras
-- Funcionários são sessões independentes, não subagentes.
+- Funcionarios sao sessoes independentes, nao subagentes.
 - O CEO pode renomear, redistribuir, contratar e demitir.
-- Cada cargo trabalha só na própria área (ver CHARTER.md).
-- Expansão: novos cargos só com decisão do CEO no BOARD.md.
+- Cada cargo trabalha so na propria area (ver CHARTER.md).
+- Expansao: novos cargos so com decisao do CEO no BOARD.md.
+- Outra empresa/projeto: nunca misturar sessoes ou arquivos.

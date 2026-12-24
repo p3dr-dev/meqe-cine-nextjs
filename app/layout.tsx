@@ -4,6 +4,7 @@ import { headers } from 'next/headers';
 import { connection } from 'next/server';
 import { DM_Sans, Playfair_Display } from 'next/font/google';
 import InstallPrompt from '@/components/InstallPrompt';
+import RouteAnnouncer from '@/components/RouteAnnouncer';
 import ServiceWorkerRegister from '@/components/ServiceWorkerRegister';
 import './globals.css';
 
@@ -76,6 +77,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
           dangerouslySetInnerHTML={{ __html: JSON.stringify({ ...movieTheater, url: baseUrl }) }}
         />
         {children}
+        <RouteAnnouncer />
         <InstallPrompt />
         <ServiceWorkerRegister />
       </body>

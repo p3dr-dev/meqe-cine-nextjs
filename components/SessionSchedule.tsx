@@ -40,6 +40,7 @@ export default function SessionSchedule() {
   const [screenings, setScreenings] = useState<Screening[]>([]);
   const [loading, setLoading] = useState(true);
   const [unavailable, setUnavailable] = useState(false);
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -54,14 +55,21 @@ export default function SessionSchedule() {
         if (error instanceof Error && error.name === 'AbortError') return;
         setUnavailable(true);
       })
-      .finally(() => setLoading(false));
+      .finally(() => { if (!controller.signal.aborted) setLoading(false); });
 
     return () => controller.abort();
-  }, []);
+  }, [attempt]);
 
   if (loading) return <p className="muted" role="status">Carregando sessões…</p>;
   if (unavailable) {
-    return <p className="notice" role="status">A programação está temporariamente indisponível. Tente novamente mais tarde.</p>;
+    return (
+      <div className="notice" role="status">
+        <p>A programação está temporariamente indisponível. Tente novamente mais tarde.</p>
+        <button className="btn secondary" type="button" onClick={() => { setLoading(true); setUnavailable(false); setAttempt((a) => a + 1); }}>
+          Tentar novamente
+        </button>
+      </div>
+    );
   }
   if (!screenings.length) return <p className="muted">Não há sessões futuras disponíveis no momento.</p>;
 

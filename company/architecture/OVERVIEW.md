@@ -2,10 +2,11 @@
 
 > Autor: CTO · 2026-12-23 ~19:15 (-03:00) · Documento vivo (primeira versão após recon completo)
 > Evidência deste ciclo: `npm.cmd run lint` verde (oxlint, exit 0), `npm.cmd test` 65/65 verde (12 arquivos, node:test), `tsc --noEmit` verde (exit 0). `test:e2e`, `test:ui`, `test:offline` NÃO rodados neste ciclo (exigem servidor + banco migrado + token admin; QA concentra os testes pesados).
+> Revisão CTO (reconcontratado) 2026-12-24: suíte leve revalidada (tsc/lint exit 0; test 65/65 exit 0); divergências de contagem/versão/git corrigidas abaixo (§1, §2, §5, §6, §7.1, §10).
 
 ## 1. Stack e topologia
 
-- **Next.js 16.5.1 (App Router) + React 19.3.1 + TypeScript strict**, Node >=20.9 (máquina atual: Node 26.12.1).
+- **Next.js ^16.5.1 (App Router) + React ^19.1.0 + TypeScript strict** (versões declaradas em `package.json`), Node >=20.9 (máquina atual verificada 24/12: Node v26.12.1, npm 12.2.3).
 - **PostgreSQL 8.x via `pg`** (pool max 5 por padrão, clamp 1..10; statement_timeout 10s, query_timeout 12s) em `lib/server/db.ts`.
 - **PGlite local** para desenvolvimento/testes: `pglite-server` na porta 54328 + `.local-db`, orquestrado por `scripts/dev-app.mjs` / `scripts/serve-local.mjs`.
 - **PWA próprio**: `app/manifest.ts` + `public/sw.js` (shell offline; nunca cacheia `/api`, `/admin` ou páginas de reserva).
@@ -23,12 +24,12 @@ app/                  páginas (RSC) + app/api/ (rotas HTTP)
   api/admin/          auth, sessões, pedidos, contas, relatório, auditoria, resumo
   sessao/[id]/...     assentos -> ingressos -> checkout (jornada de compra)
   reserva/, conta/, entrar/, admin/, meia-entrada/, privacidade/
-components/           17 componentes (AdminDashboard 56 KB é o maior)
-lib/server/           accounts.ts (30 KB), booking.ts (40 KB), security.ts, db.ts, validation.ts
-lib/shared/           lógica pura testável (rules, reservation, pagination, csv, audit, kpi...)
+components/           18 componentes (AdminDashboard 56.130 bytes é o maior; RouteAnnouncer.tsx adicionado em 23/12)
+lib/server/           accounts.ts (29.862 B), booking.ts (40.229 B), security.ts, db.ts, validation.ts, errors.ts (6 arquivos)
+lib/shared/           lógica pura testável (rules, reservation, pagination, csv, audit, kpi, day-range, order-counts, order-status, buyer-prefill, saved-orders, search, admin-filters — 14 arquivos)
 database/migrations/  9 migrações SQL numeradas (0001..0009)
 tests/                12 arquivos node:test
-scripts/              dev/serve local, migrate, backup/restore, e2e (103 KB), ui-check (123 KB), offline, responsive
+scripts/              dev/serve local, migrate, backup/restore, e2e (103.298 B), ui-check (123.230 B), offline, responsive; novos: db-counts.mjs, ops-status.mjs (DevOps), qa-report-check.mjs (QA, app isolada :3103/banco 54332)
 proxy.ts              CSP com nonce
 next.config.ts        headers de segurança e distDir condicional
 ```
@@ -81,16 +82,18 @@ next.config.ts        headers de segurança e distDir condicional
 5. `backups/*.json` contêm dados pessoais de compradores (LGPD): fora do repo (.gitignore), mas exigem política de retenção e proteção.
 6. Parâmetros de scrypt (defaults do Node) e política de senha precisam de decisão explícita.
 
+**Revisão da superfície de API (CTO, 2026-12-23; revalidada 24/12/2026 por varredura estática dos `route.ts`):** matriz de 29 rotas verificada - **100% das rotas mutantes chamam `assertSameOrigin`**, **100% das rotas `/api/admin/*` (incl. GETs) chamam `requireAdmin`/`verifyAdminToken`**, e todos os endpoints consumidos pela UI existem. GETs públicos sem same-origin são leitura (esperado). Nenhuma rota mutante sem proteção encontrada. Convenções e contratos em `company/architecture/CONTRACTS.md`.
+
 ## 6. Qualidade e verificação
 
-- **Unitários**: 65 testes em 12 arquivos, cobrindo `lib/shared/` (regras, validação, paginação, CSV, auditoria, contagens, dia SP) + `restore-sequences`. **Nenhum teste unitário direto de `lib/server/`** (booking, accounts, security, db) - esses módulos dependem apenas de e2e.
+- **Unitários**: 65 testes em 12 arquivos, cobrindo `lib/shared/` (regras, validação, paginação, CSV, auditoria, contagens, dia SP) + `restore-sequences`. **Nenhum teste unitário direto de `lib/server/`** (booking, accounts, security, db) - esses módulos dependem apenas de e2e. Revalidado 24/12/2026 (CTO ciclo 1): `npm.cmd test` 65/65 pass, exit 0 (~3,4 s).
 - **e2e.mjs (103 KB)**: jornada HTTP completa contra servidor real (site, CSP nonce, PWA, auth, admin, sessões, reserva, idempotência, meia, pagamento, check-in...).
 - **ui-check.mjs (123 KB)** e **responsive-check.mjs**: Playwright contra UI real. **offline-check.mjs**: build de produção isolado + Edge + corte de rede.
 - `npm run verify` = lint + unit + e2e + offline (não inclui ui/responsive). Não há CI configurado (sem `.github`), nem medição de cobertura.
 
 ## 7. Riscos (ordenados por impacto)
 
-1. **Sem controle de versão**: não há `.git` (verificado). Sete especialistas editam a mesma árvore sem diff, histórico, rollback ou revisão - risco alto de perda de trabalho e regressão silenciosa.
+1. **Árvore compartilhada sem isolamento**: o risco original "sem `.git`" foi encerrado em 23/12 (baseline `6afcd1c`, branch `main`; só CTO/DevOps rodam git — ver §10), mas 10 sessões ainda editam a mesma árvore/banco/porta 3000 externa; o checkpoint manual com suíte verde é a rede de segurança (atualizado 24/12).
 2. **Concorrência no mesmo diretório/banco/porta**: `.local-db`, porta 3000 e `.next` são compartilhados; migrações numeradas podem colidir.
 3. **Segredo único** (item 5.1) e confiança em cabeçalho de IP (5.2).
 4. **Cobertura desequilibrada**: regras puras muito testadas; servidor sem testes unitários; e2e/ui dependem de ambiente manual.
@@ -118,13 +121,13 @@ next.config.ts        headers de segurança e distDir condicional
 | `proxy.ts` (Backend) x CSP/inline scripts (Frontend/Security) | Nonce e allowed sources | Revisão conjunta obrigatória; CTO aprova mudanças de CSP |
 | `lib/shared/` | Não atribuído explicitamente no ORG | Backend mantém; Frontend e QA revisam; CTO arbitra |
 | `tests/` (QA) x devs | Edição de teste alheio | Regra do CHARTER: novos testes com prefixo do cargo; QA revisa |
-| `company/inbox/ceo.md` | 7 sessões escrevendo no mesmo arquivo (lost update) | Preferir arquivo por funcionário em `company/inbox/ceo-<slug>.md` ou sobrescrita via append verificado |
+| `company/inbox/ceo.md` | Escrita concorrente causou perda de entrada (incidente registrado pelo Produto em 23/12). | Resolvido por convenção: `company/inbox/ceo/<slug>.md`; `ceo.md` está marcado LEGADO |
 | `.local-db` e porta 3000 | Um servidor por vez | Portas e bancos por especialista; QA usa ambiente isolado |
 | `database/migrations/` | Dois devs criando 0010 ao mesmo tempo | Reserva de número via CTO/BOARD antes de criar |
 
 ## 10. Git e worktrees para concorrência (avaliação)
 
-**Estado atual verificado:** `Test-Path .git` = falso; `git status` = "not a git repository". `.gitignore` já existe e cobre node_modules, .next, .next-pglite, .local-db, .env*, backups - sinal claro de que o projeto foi pensado para git.
+**Estado histórico (23/12):** `Test-Path .git` = falso. **Estado verificado em 24/12/2026 (CTO ciclo 1):** repositório git em `main`, baseline `6afcd1c` preservado + checkpoint do ciclo 1 com suíte leve verde (hash registrado em `company/reports/cto.md`); `.gitignore` cobre node_modules, .next, .next-pglite, .local-db, .env*, backups.
 
 **Avaliação:**
 - Sem git, a regra "diffs pequenos e verificados" é impossível de provar; não há rollback, blame, revisão nem integração contínua.
@@ -132,12 +135,9 @@ next.config.ts        headers de segurança e distDir condicional
 - Worktrees isolam `.next`, `.next-pglite` e `.local-db` por especialista, evitando builds e servidores colidindo; node_modules pode ser compartilhado por junction no Windows ou reinstalado.
 - Custo: `npm ci` por worktree (disco) e complexidade operacional no Windows.
 
-**Recomendação (depende de aprovação do CEO/fundador, pois muda o workspace global):**
-1. `git init` + commit-base do estado atual (incluindo os blocos do AGENTS.md como estão, para não gerar ruído).
-2. Remote privado (GitHub) para backup e CI.
-3. `main` como trunk; uma branch por especialista; merge só com lint + tsc + unit verdes (portão CTO/QA).
-4. Worktree por especialista apenas para trabalho pesado paralelo (Frontend/Backend/QA), com porta e `DATABASE_URL` próprias.
-5. Reserva de número de migração e de portas registrada no BOARD ou em `company/architecture/LOCKS.md`.
+**Decisão do CEO (2026-12-23):** `git init` + commit-baseline **aprovados**; **worktrees não aprovados por enquanto**; apenas CTO/DevOps executam git; remote GitHub aguarda credenciais do fundador.
+
+**Implementado (CTO, 19:15 -03:00):** repositório iniciado, branch `main`, baseline **6afcd1c** (167 arquivos, 17.248 inserções), `.gitignore` completado com artefatos de runtime. Recursos compartilhados agora são reservados em `company/architecture/LOCKS.md`. Política de commits e regra de isolamento de ambiente propostas ao CEO no inbox.
 
 ## 11. Plano de 30 dias priorizado
 

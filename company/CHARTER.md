@@ -23,6 +23,8 @@ O CEO contrata, demite, renomeia, redistribui e integra. Ninguém abaixo do CEO 
 - Growth/SEO: company/growth/, docs/growth/ (specs; código é do Frontend).
 - DevOps/SRE: company/devops/, docs/DEPLOY.md, docs/DEV-SERVER.md e scripts operacionais (exceto checagens da QA).
 - Dados/Analytics: company/data/, docs/data/.
+- Suporte ao Cliente: company/suporte/, docs/suporte/ (sem codigo, sem dados pessoais).
+- Financeiro: company/financeiro/ (precificacao, gateways, fechamento; sem codigo, sem credenciais).
 Novos cargos (Suporte, Financeiro, COO) são criados pelo CEO conforme a necessidade.
 
 ## Propriedade de arquivos

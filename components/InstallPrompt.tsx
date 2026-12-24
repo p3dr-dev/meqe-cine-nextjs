@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -10,6 +11,7 @@ interface BeforeInstallPromptEvent extends Event {
 const DISMISSED_KEY = 'meqe-install-dismissed';
 
 export default function InstallPrompt() {
+  const pathname = usePathname();
   const [deferred, setDeferred] = useState<BeforeInstallPromptEvent | null>(null);
 
   useEffect(() => {
@@ -22,7 +24,8 @@ export default function InstallPrompt() {
     return () => window.removeEventListener('beforeinstallprompt', handler);
   }, []);
 
-  if (!deferred) return null;
+  // Durante a compra o aviso fixo cobriria a barra fixa de assentos no celular.
+  if (!deferred || pathname.startsWith('/sessao')) return null;
 
   async function install() {
     if (!deferred) return;

@@ -3,18 +3,26 @@ import { resolve } from 'node:path';
 import { withDatabase } from './db-helper.mjs';
 
 const dump = await withDatabase(async (db) => {
-  const tables = await db.query(
-    "SELECT tablename FROM pg_tables WHERE schemaname = 'public' ORDER BY tablename",
-  );
-  const result = { formato: 1, criadoEm: new Date().toISOString(), tabelas: {} };
-  for (const { tablename } of tables.rows) {
-    const data = await db.query('SELECT * FROM "' + tablename + '"');
-    result.tabelas[tablename] = {
-      colunas: data.fields.map((field) => field.name),
-      linhas: data.rows,
-    };
+  // Snapshot consistente: todas as tabelas são lidas no mesmo instante lógico.
+  await db.query('BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY');
+  try {
+    const tables = await db.query(
+      "SELECT tablename FROM pg_tables WHERE schemaname = 'public' ORDER BY tablename",
+    );
+    const result = { formato: 1, criadoEm: new Date().toISOString(), tabelas: {} };
+    for (const { tablename } of tables.rows) {
+      const data = await db.query('SELECT * FROM "' + tablename + '"');
+      result.tabelas[tablename] = {
+        colunas: data.fields.map((field) => field.name),
+        linhas: data.rows,
+      };
+    }
+    await db.query('COMMIT');
+    return result;
+  } catch (error) {
+    await db.query('ROLLBACK').catch(() => {});
+    throw error;
   }
-  return result;
 });
 
 const stamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);

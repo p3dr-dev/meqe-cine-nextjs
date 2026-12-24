@@ -75,7 +75,16 @@ export default function OrderStatus({ id }: { id: string }) {
   }, [id]);
 
   if (loading && !order) return <div className="panel" role="status">Carregando a reserva…</div>;
-  if (error && !order) return <div className="panel"><p className="error" role="alert">{error}</p></div>;
+  if (error && !order) return (
+    <div className="panel">
+      <p className="error" role="alert">{error}</p>
+      <div className="session-actions mt-12">
+        <button className="btn" type="button" onClick={() => void refresh()}>Tentar novamente</button>
+        <Link className="btn secondary" href="/reserva">Minhas reservas</Link>
+        <Link className="btn secondary" href="/">Ver programação</Link>
+      </div>
+    </div>
+  );
   if (!order) return null;
 
   const state = {

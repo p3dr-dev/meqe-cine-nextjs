@@ -15,8 +15,8 @@ import { chromium } from 'playwright-core';
 
 const PORT = Number(process.env.OFFLINE_PORT ?? 3101);
 const BASE = 'http://localhost:' + PORT;
-const DB_DIR = '.local-db-offline';
-const DB_PORT = 54330;
+const DB_DIR = process.env.OFFLINE_DB_DIR ?? '.local-db-offline';
+const DB_PORT = Number(process.env.OFFLINE_DB_PORT ?? 54330);
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 const results = [];

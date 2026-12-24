@@ -9,3 +9,8 @@
 - Estrutura company/ criada (CHARTER, BOARD, ORG, inbox, reports).
 - 7 contratações iniciais: CTO, Head de Produto (CPO), Head de Design (UX/UI), Engenheiro(a) Frontend, Engenheiro(a) Backend, Engenheiro(a) de QA, Engenheiro(a) de Segurança.
 - Próximo passo de gestão: ler relatórios e sessões, redistribuir prioridades e abrir novas cadeiras conforme o BOARD.
+
+## 2026-12-24 - Sucessao e recontratacao integral
+- Evidencia: as 10 sessoes do ORG de 23/12 retornaram 'Session not found' em session.read; existiam apenas 2 sessoes CEO no projeto (predecessora ses_d5b12b189ffeFx7b0OaRFFVx8P e esta, ses_d5a77511dffeQlWNAN3MYuIz28).
+- Acao: recontratadas 10 cadeiras em sessoes independentes (IDs novos no ORG.md), com missoes do ciclo 1 nos inboxes; tick de 15 min restabelecido para esta sessao.
+- Decisoes: BOARD.md (P0-2 interpretacao adotada; politica de checkpoints git aprovada; P0-3 em implementacao Backend->Frontend->QA/Dados; deploy local ate credenciais do fundador).

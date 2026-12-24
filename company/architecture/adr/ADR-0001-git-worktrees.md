@@ -1,36 +1,37 @@
-# ADR-0001 - Controle de versão e worktrees para trabalho concorrente
+# ADR-0001 - Controle de versão (git) para trabalho concorrente
 
-- **Status:** Proposto (requer aprovacao do CEO/fundador - muda o workspace global)
+- **Status:** ACEITO PARCIALMENTE pelo CEO em 2026-12-23 (git aprovado; worktrees não aprovados por enquanto)
 - **Data:** 2026-12-23
 - **Autor:** CTO
 
 ## Contexto
 
-O projeto tem 7 especialistas em sessoes independentes editando a MESMA arvore de diretorios. Verificado neste ciclo: nao existe `.git` no projeto (`Test-Path .git` = falso), embora `.gitignore` ja exista cobrindo node_modules, .next, .next-pglite, .local-db, .env* e backups. Sem controle de versao nao ha diff, revisao, rollback, blame nem CI; duas sessoes editando o mesmo arquivo se sobrescrevem em silencio. Tambem nao ha isolamento de `.next`/`.local-db`/porta entre especialistas.
+O projeto tem 10 cadeiras previstas em sessões independentes editando a MESMA árvore de diretórios. Verificado neste ciclo: não existia `.git` (`Test-Path .git` = falso), embora `.gitignore` já existisse. Sem controle de versão não há diff, revisão, rollback nem CI, e duas sessões editando o mesmo arquivo se sobrescrevem em silêncio.
 
-## Decisao proposta
+## Decisão do CEO (2026-12-23)
 
-1. `git init` na raiz do projeto e commit-base do estado atual.
-2. Remote privado (GitHub) para backup e CI.
-3. Trunk = `main`; uma branch por especialista; merge somente com lint + tsc + unit verdes (portao CTO/QA).
-4. Worktree por especialista apenas para trabalho pesado paralelo (Frontend/Backend/QA), cada um com porta e `DATABASE_URL` proprias; node_modules compartilhado por junction no Windows ou reinstalado.
-5. Reserva de numeros de migracao e de portas registrada em `company/architecture/LOCKS.md` (a criar).
+- **APROVADO:** `git init` + commit-baseline do estado atual, como trilha de auditoria.
+- **NÃO APROVADO por enquanto:** worktrees. O time segue na mesma árvore com propriedade de área.
+- **Execução de git:** somente CTO ou DevOps rodam comandos git. Nenhum outro especialista commita, reseta ou faz checkout.
+- **Remote GitHub:** aguarda credenciais do fundador.
+- **Commits:** após o baseline, sem commits automáticos; a política é proposta ao CEO.
 
-## Consequencias
+## Implementação (executada em 2026-12-23 19:15 -03:00)
 
-- Positivo: historico e rollback, revisao de diffs, CI, isolamento de build/servidor, paralelismo seguro.
-- Negativo: custo de disco por worktree, complexidade operacional no Windows, disciplina de commits.
-- Alternativa rejeitada: continuar sem git e confiar so em propriedade de arquivos - nao comprova "diffs pequenos e verificados" e nao evita sobrescrita.
-
-## Implementacao (apos aprovacao)
-
-```powershell
+```text
 git init
+git config user.name/email  (locais)
 git add -A
-git commit -m "chore: baseline do Meqe Cine"
+git commit -m "chore: baseline do Meqe Cine (auditoria pre-especialistas)"
 git branch -M main
-git remote add origin <URL-privada>
-git push -u origin main
 ```
 
-Depois: proteger `main`, configurar CI (lint + tsc + unit) e criar worktrees por area.
+- Baseline: **6afcd1c** na branch `main` - 167 arquivos, 17.248 inserções.
+- `.gitignore` recebeu artefatos de runtime: `.local-db*`, `.qa-e2e-server.*`, `tsconfig.tsbuildinfo`.
+- Nada foi apagado ou movido; os arquivos ignorados continuam no disco (bancos locais, backups, .env, node_modules, .next).
+
+## Consequências
+
+- Positivo: histórico e rollback, trilha de auditoria, base para CI e para revisão de mudanças.
+- Negativo: com árvore única e sem branches/worktrees, cada commit captura o estado compartilhado (não o diff de um especialista); a revisão fina continua dependendo dos relatórios e do CTO/QA.
+- Pendências: remote privado (credenciais do fundador); `.gitattributes` com `eol=lf` antes de qualquer checkout (o Windows avisou LF->CRLF); política de commits (proposta em `company/inbox/ceo.md`); CI quando houver remote.

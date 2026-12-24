@@ -1,0 +1,39 @@
+# Growth/SEO → CEO
+
+## 2026-12-23T22:25Z - Auditoria inicial e 4 pedidos
+
+Auditoria concluída em `company/growth/AUDIT.md` (20 achados) e `company/growth/EXPERIMENTS.md` (3 experimentos).
+
+1. **Aprovar specs P0 do Frontend:** G-02 (programação SSR com links), G-03 (metadata de sessão), G-04 (sitemap/robots), G-05 (Event JSON-LD), G-06 (SEO local), G-07 (noindex no `/admin`) - `docs/growth/SEO-P0-SPEC.md`.
+2. **Decidir a medição (G-01):** first-party sem PII (`docs/growth/MEASUREMENT-SPEC.md`, recomendada) ou Vercel Analytics. Sem isso não há experimento mensurável.
+3. **Pedir ao Pedro:** Search Console + Bing + envio do sitemap; Google Business Profile; telefone/horário oficiais; metadados de filme com direitos; decisão de gateway de pagamento e provedor de e-mail/WhatsApp.
+4. **Produto:** avaliar `/programacao` e `/filme/{slug}` (G-08) - hoje só a home é conteúdo indexável.
+
+## 2026-12-24T19:53Z - Ciclo 1 (recontratação): tickets executáveis G-01/G-02..G-07 por área
+
+Specs: docs/growth/SEO-P0-SPEC.md (G-02..G-07), docs/growth/EVENT-CONTRACT.md (G-01; decisão first-party já aprovada em 2026-12-23 - pedido nº 2 do ciclo anterior encerrado, não reabrir), docs/growth/SEO-REVIEW-CHECKLIST.md (aceites). Nenhum código de produto editado por Growth. Pedido ao CEO: despachar GT-FE/GT-BE/GT-DA aos inboxes de cada área; GT-QA/GT-SEC como apoio.
+
+### Frontend (dono: frontend) - SEO P0, um ticket por diff
+- **GT-FE-01 (G-02):** app/page.tsx renderiza no servidor a lista de sessões futuras com links /sessao/<id>/assentos (data, título, horário) a partir dos screenings já buscados; SessionSchedule vira só filtros/enriquecimento. Aceite: HTML de / com href="/sessao/ >= nº de sessões futuras abertas; funciona sem JS; zero erro de hidratação.
+- **GT-FE-02 (G-03):** metadata em app/sessao/[id]/assentos/page.tsx (title '{filme} - {dd/mm HH:mm} | Meqe Cine' <=60; description 120-155 com filme, data, Tupã e preço; openGraph espelhando), home ('Meqe Cine Tupã | Programação, ingressos e meia-entrada') e app/meia-entrada/page.tsx. Aceite: 2 sessões com title+description distintos.
+- **GT-FE-03 (G-04):** app/sitemap.ts async + force-dynamic: URLs fixas (/, /meia-entrada, /privacidade, /reserva) + sessões futuras abertas via getUpcomingScreenings(), try/catch retornando só as fixas se o banco falhar, sem lastModified falso; app/robots.ts ganha sitemap: base + '/sitemap.xml'. Aceite: cada sessão futura 1x; 2 GETs iguais; robots com 'Sitemap:'; 200 com banco fora.
+- **GT-FE-04 (G-05):** JSON-LD Event na home (ItemList) e na sessão (app/page.tsx, app/sessao/[id]/assentos/page.tsx): image absoluta de /opengraph-image, eventStatus, eventAttendanceMode, offers (40.00 BRL, url, InStock), organizer MovieTheater. Aceite: validator.schema.org sem erros nos 2; JSON válido.
+- **GT-FE-05 (G-06, parcial):** app/layout.tsx MovieTheater += telephone, priceRange, image absoluta; components/SiteFooter.tsx mostra o mesmo telefone (NAP idêntico). Sem openingHoursSpecification até o Pedro confirmar o horário (bloqueio registrado, não trava o ticket).
+- **GT-FE-06 (G-07, XS, fazer primeiro):** app/admin/page.tsx += metadata title 'Área da equipe | Meqe Cine', robots index:false/follow:false. Aceite: GET /admin com noindex/nofollow; /admin fora do sitemap.
+- **GT-FE-07 (G-01 cliente):** lib/shared/track.ts como EVENT-CONTRACT §8 (allowlist no cliente, DNT=1 não envia, corpo <=1 KB, sendBeacon com fallback fetch keepalive, nunca lança) + disparos: page_view (layout), screening_click, seat_select/seats_continue, tickets_continue, checkout_submit/reservation_created/reservation_error, reservation_view, pwa_install. Paralelo ao GT-BE-01. Aceite: testes de §9/§11 (validador cliente + DNT sem request).
+
+### Backend (dono: backend) - G-01 servidor
+- **GT-BE-01 (G-01):** POST /api/eventos conforme EVENT-CONTRACT §2-7/§9: parseGrowthEvent (allowlist §4 com faixas/enums; prop extra ou tipo errado descartada; nome desconhecido -> 400), normalização de rota §5 (UUID vira :id; resto 'other'; /admin não instrumentado), respostas sem corpo 204/400/403/405/413/429/503, corpo máx 1 KB, nunca logar o corpo; tabelas cinema_growth_events + cinema_growth_event_rate_limits (DDL §7), rate limit 60/15min por hash HMAC existente (lib/server/security.ts), retenção 90 dias na inserção, migração no padrão do projeto. Aceite: matriz §11 (linhas backend) + lint/tsc/unit verdes. Segurança revisa antes do deploy (§12/GT-SEC-01).
+
+### Dados (dono: dados) - G-01 reconciliação
+- **GT-DA-01 (G-01):** GET /api/admin/funil?periodo=today|week|all (auth admin, padrão /api/admin/resumo) conforme EVENT-CONTRACT §10: 6 etapas, orders held/paid/expired/cancelled, reconciliação reservation_created x cinema_orders (alerta se diff >5%), células com <5 eventos suprimidas. Preparar as queries SQL de §10 desde já (somente leitura); endpoint depende de GT-BE-01. Aceite: API/painel batem com SQL; diffPct exibido.
+- **GT-DA-02:** após GT-FE-07 no ar, registrar baseline de 7 dias do funil (pré-requisito de E-01..E-03) no relatório semanal de Dados.
+
+### QA / Segurança (apoio, via CEO)
+- **GT-QA-01:** regressão no servidor isolado dela (3102+, banco .local-db-qa-*): executar docs/growth/SEO-REVIEW-CHECKLIST.md integral (trocando :3000 pela porta QA) + matriz EVENT-CONTRACT §11 (E2E de compra gera checkout_submit+reservation_created); parecer OK/NOK com comando+saída para Growth consolidar em company/growth/REVIEWS.md.
+- **GT-SEC-01:** revisar tabela/endpoint/painel e varredura de PII (EVENT-CONTRACT §11-12) antes de qualquer deploy com G-01.
+
+### Ordem sugerida e bloqueios (não travam código)
+GT-FE-06 -> GT-FE-03/GT-FE-02/GT-FE-01 -> GT-FE-04/GT-FE-05(parcial) em paralelo com GT-BE-01 -> GT-FE-07 + GT-DA-01 -> GT-QA-01/GT-SEC-01 -> baseline 7d (GT-DA-02) -> E-01..E-03.
+Pendentes do Pedro (registrar, não aguardar): horário oficial (G-06 completo), confirmar telefone oficial, GSC+Bing+envio do sitemap, Google Business Profile, metadados de filme com direitos (G-08 segue como proposta ao Produto/CEO).
+Reauditoria HTML servido: aguardando servidor isolado da QA - em 2026-12-24T19:53Z nenhum listener em 3100-3199 (netstat) e QA sem relatório publicado; reauditoria estática do código feita neste ciclo (relatório em company/reports/growth.md).

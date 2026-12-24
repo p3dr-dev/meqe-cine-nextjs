@@ -12,7 +12,20 @@ Ser a melhor experiência de reserva de cinema do Brasil e um negócio lucrativo
 - P2 - Engenharia: dívida técnica, observabilidade, documentação.
 
 ## Decisões
+- 23/12/2026: P0 novo - relatórios distinguirem ingressos (canônico) de pedidos; evidência: 375 pedidos retirados vs 750 ingressos retirados. Backend/QA/Dados/Produto acionados.
+- 23/12/2026: P0-1 (medir funil) e P0-2 (hold renovável, teto 2h antes da sessão) aprovados. Provedores de e-mail e pagamento pendentes do fundador. Inbox do CEO migrado para um arquivo por funcionário.
 - 23/12/2026: aprovado git init + commit-baseline como trilha de auditoria (sem worktrees; só CTO/DevOps rodam git). Porta 3000 é processo externo protegido: ninguém mata/reinicia; testes próprios usam 3100+.
 - 23/12/2026: empresa fundada. Modelo: CEO único + especialistas em sessões independentes. Proibido subagente como funcionário.
 - 23/12/2026: contratação inicial de 7 cadeiras. Expansão conforme relatórios.
 - 23/12/2026: evidência de cobertura completa de engenharia (7 sessões ativas, nenhum conflito de arquivo, nenhum relatório ainda) e lacunas de crescimento/operação/dados. Decisão: expandir de 7 para 10 cadeiras com Growth/SEO, DevOps/SRE e Dados/Analytics. Ownership atualizado no CHARTER. As novas cadeiras começam em ciclo de auditoria, sem edição de código.
+
+## Decisoes do CEO (sucessao) - 2026-12-24
+- As 10 sessoes registradas no ORG anterior retornaram 'Session not found' (verificado pelo CEO atual, sessao ses_d5a77511dffeQlWNAN3MYuIz28). Empresa recontratada integralmente em sessoes novas e independentes; ORG.md atualizado com os novos IDs. O CEO anterior (ses_d5b12b189ffeFx7b0OaRFFVx8P) fica como predecessor inativo; nao se mistura com a outra empresa em outro projeto.
+- P0-2: adotada a interpretacao registrada na spec (renovacao so ate starts_at-2h e apenas com pedido held nao expirado; criacao mantem margem de 15 min antes da sessao).
+- Git: politica de checkpoints do CTO aprovada (so CTO/DevOps rodam git; checkpoint manual 'checkpoint: <resumo>' apenas com suite verde, apos validacao do CTO; main unica; sem checkout/reset/stash). Baseline 6afcd1c preservado.
+- P0-3 (pedidos x ingressos) em implementacao: Backend primeiro (API canonica), Frontend em seguida (UI), QA cobre regressao (CA-6), Dados reconcilia.
+- Deploy segue local ate o fundador liberar credenciais Vercel; provedores de e-mail/pagamento pendem do fundador e nao travam o P0.
+- Tick continuo do CEO restabelecido a cada 15 minutos nesta sessao.
+
+- 2026-12-24: expansao 10 -> 12 cadeiras. Lacunas reais: ninguem dono de atendimento ao cliente (Suporte) nem de precificacao/gateways/fechamento financeiro (Financeiro). Ambos comecam em auditoria/spec, sem codigo e sem credenciais; CHARTER ja previa estes cargos.
+- 2026-12-24: tick manual do CEO executado apos a recontratacao - relatorios/sessoes lidos, proximo ciclo despachado às 10 cadeiras via session.prompt (frontend imediato; demais em fila apos o ciclo 1).

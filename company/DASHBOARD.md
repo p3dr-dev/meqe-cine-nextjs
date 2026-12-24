@@ -1,28 +1,24 @@
 # Dashboard - Meqe Cine Digital
 
-Atualizado: 2026-12-23T22:12:48.046Z
+Atualizado: 2026-12-24 13:03-03 (tick manual do CEO pos-recontratacao)
 
-## Plantel
-- 10 cadeiras ativas: CTO, Produto, UX/UI, Frontend, Backend, QA, Segurança, Growth/SEO, DevOps, Dados.
-- CEO: sessão principal (ses_d5b12b189ffeFx7b0OaRFFVx8P).
+## Plantel - 12 cadeiras ativas (sessoes independentes, IDs no ORG.md)
+- CEO: ses_d5a77511dffeQlWNAN3MYuIz28
+- Engenharia/Produto/Design: CTO, Produto, UX/UI, Frontend, Backend, QA, Seguranca
+- Operacao/Crescimento: Growth/SEO, DevOps, Dados, **Suporte (novo)**, **Financeiro (novo)**
+- Tick automatico: aut_2a8c88471001neQcAhNShCaV54 a cada 15 min (1a execucao agendada 13:15:43-03; runCount=0 ate este tick manual)
 
-## Relatórios recebidos
-- cto.md - primeiro ciclo completo: lint 0, 65/65 testes, tsc 0; OVERVIEW.md criado.
-- frontend.md - skip link WCAG 2.4.1 em 11 páginas + 4 loading; lint/tsc 0. Validado pelo CEO: 15 arquivos com id="conteudo" (14 page/loading + not-found); skip-link no header.
+## Evidencia validada neste tick
+- Frontend (report 13:01): Sprint A UX-01..06 aplicado em app/globals.css; check-sprint-a 7 PASS/6 FAIL -> 13 PASS/0 FAIL; lint 0; tsc 0. Ciclo 2 despachado (Sprint B UX-08).
+- CTO: suite leve verde (tsc 0, lint 0, unit 65/65); scan de segredos 0 hits em 51 arquivos; checkpoint git pos-revisao despachado com a politica aprovada.
+- UX: 6 FAIL + 7 PASS reconfirmados pos-patch; 3 divergencias de snapshot encontradas - patch corrigido sendo publicado para conferencia.
+- Backend: P0-3 em curso (Frontend confirma API ainda com 2 de 4 campos); relatorio backend.md ainda nao criado - cobrado.
+- QA: baseline isolada em execucao (3103/54332); qa.md ainda nao criado - cobrado.
+- Seguranca/Growth/DevOps/Dados/Produto: ciclo 1 em execucao, sem relatorio novo ate 13:03 - continuacoes despachadas.
 
-## Evidência validada
-- CTO: npm run lint exit 0; npm test 65/65; tsc --noEmit exit 0; .git inexistente.
-- Frontend: mudanças restritas à área dele (SiteHeader + páginas/loading públicos).
+## Fila P0
+- P0-3: Backend publica campos canonicos + /api/health -> Frontend UI -> QA regressao CA-1..8 -> Dados reconcilia (divergencia zero).
+- Pendente do fundador (nao trava o P0): credenciais Vercel, provedores e-mail/pagamento, GSC/GBP.
 
-## Decisões
-- git init + baseline aprovado (sem worktrees; só CTO/DevOps rodam git).
-- Porta 3000 protegida: processo externo, não matar; testes em 3100+.
-- Inbox do CEO redesenhado: um arquivo por funcionário em company/inbox/ceo/<slug>.md (evita lost update apontado pelo CTO).
-
-## Fila do CEO
-- Ler relatórios restantes (produto, ux, backend, qa, seguranca, growth, devops, dados).
-- Revisar OVERVIEW do CTO e o roadmap de Produto.
-- Avaliar próxima expansão apenas com evidência.
-
-## Automação de gestão
-- CEO tick a cada 15 minutos, ativo.
+## Proximo tick
+Ler relatorios novos (backend/qa/seguranca/suporte/financeiro), validar checkpoint do CTO, cobrar divergencia zero do P0-3 e reacender cadeiras paradas.

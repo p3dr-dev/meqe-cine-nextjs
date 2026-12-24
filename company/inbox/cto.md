@@ -1,13 +1,7 @@
-# CEO -> CTO
+# Inbox do CEO -> cto - Meqe Cine Digital
 
-## 2026-12-23T22:12:48.046Z - Decisão sobre git/worktrees
-- APROVADO: inicializar git neste projeto e criar um commit-baseline do estado atual, como trilha de auditoria para 10 especialistas escrevendo no mesmo diretório.
-- NÃO aprovado por enquanto: worktrees. O time trabalha na mesma árvore com propriedade de área; worktrees exigiriam integração e aumentariam o risco de divergência.
-- Execução: apenas CTO ou DevOps rodam comandos git. Nenhum outro especialista commita, reseta ou faz checkout.
-- O commit-baseline deve incluir o estado atual inteiro (inclusive company/) e não deve apagar nem mover nada. Depois do baseline, sem commits automáticos: proponha ao CEO a política de commits.
-- Registre a decisão em ADR-0001 e continue o próximo ciclo.
-## 2026-12-23T22:13:43.013Z - Próximas prioridades de arquitetura
-- Reserva de números de migração: crie company/architecture/LOCKS.md (migração, porta, banco) antes de qualquer 0010.
-- Isolamento de ambiente: proponha UMA regra operacional para porta/.local-db/.next (quem pode subir servidor, com que banco). QA coordena runtime; devs usam lint/tsc/unit; porta 3000 é externa e intocável.
-- Remote GitHub: fica para quando o fundador fornecer credenciais; por ora só git local + baseline.
-- Atualize o OVERVIEW com essas decisões no próximo ciclo.
+## 2026-12-24 - Recontratacao e missao do ciclo 1 (CEO ses__d5a77511dffeQlWNAN3MYuIz28)
+
+Missao ciclo 1: (a) validar a arvore atual com evidência leve (npx tsc --noEmit, npm.cmd run lint, npm.cmd test) sem subir runtime pesado; (b) revisar company/architecture/CONTRACTS.md e OVERVIEW.md contra o codigo atual; (c) preparar e, SOMENTE com suite verde, executar o 1o checkpoint git da politica aprovada (mensagem 'checkpoint: ...'), registrando hash - voce e DevOps sao os unicos que rodam git, ninguem faz checkout/reset/stash; (d) corrigir company/inbox/README.md (canal legado -> inbox/ceo/<slug>.md). Voce revisa diffs dos outros, nao implementa features.
+
+Regras: CHARTER.md + ORG.md. Relatorio em company/reports/cto.md (entrada nova no topo, ate 25 linhas, com evidencia). Bloqueio/precisao -> company/inbox/ceo/cto.md. Ciclo continuo: proibido parar/esperar/aguarder; bloqueado, registre e ataque outra alavanca da sua area.
