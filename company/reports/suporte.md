@@ -1,5 +1,23 @@
 # Relatorios — Suporte ao Cliente
 
+## 2026-12-24 — INC-1 reconferido (tick repetido): tudo ja despachado/atualizado
+Feito: reconferi sem retrabalho — tabletop CONCLUIDO c/ gaps A-E no inbox, FAQ VERIFICADO AO VIVO pos-S2 sem canal formal (sem whatsapp/mailto), MACROS c/ nota /ajuda+macro10+macro11, roteiro publicado em docs/suporte, M8 gated P1-8 (ausente no codigo, conf. despachos CEO).
+Evidencia: SIMULACAO-INC1 idx CONCLUIDO + GAP A/E; FAQ/MACROS marcadores pos-S2; app/ajuda exists=true.
+Bloqueio: gaps A/C/E D-1 (CEO+bilheteria); canal formal do Pedro.
+Proximo: nenhum despacho novo ate retorno via CEO ou dia real.
+
+## 2026-12-24 — Roteiro final publicado em docs/suporte (tick INC-1)
+Feito: reconferi canonica VERSAO FINAL+mapa+escalas e tabletop CONCLUIDO c/ gaps despachados (D-INC2 Produto/Frontend no inbox); publiquei copia operacional em docs/suporte/ROTEIRO-ABERTURA-OPERACAO.md c/ cabecalho de uso interno. /ajuda ao vivo; FAQ VERIFICADO AO VIVO sem canal formal.
+Evidencia: docs/suporte/ROTEIRO-ABERTURA-OPERACAO.md (header+62l da canonica); sim idx CONCLUIDO; inbox D-INC2-1/2 presentes.
+Bloqueio: gaps A/C/E D-1 (CEO+bilheteria); canal formal do Pedro; M8 gated P1-8.
+Proximo: dia real usa a versao publicada; canonica em company/suporte/ prevalece em divergencia.
+
+## 2026-12-24 — INC-1 reconferido (tick repetido, sem retrabalho)
+Feito: reconferi disco/codigo — tabletop CONCLUIDO c/ gaps A-E despachados ao CEO, M1-M7 localizadas (MyReservations/OrderStatus/AuthForm/AccountPanel), M8 e FAQ-conflito ausentes (gated P1-8), /ajuda ao vivo, FAQ VERIFICADO AO VIVO sem canal formal (sem whatsapp).
+Evidencia: busca normalizada M1-M7 hits acima; SIMULACAO-INC1 idx CONCLUIDO/fechamento; BOARD 20:03Z item (2).
+Bloqueio: gaps A/C/E D-1 (CEO+bilheteria); canal formal do Pedro; M8 gated P1-8.
+Proximo: sem novo despacho ate retorno via CEO ou dia real de abertura.
+
 ## 2026-12-24 — INC-1 fechado: M1-M7 conferidas no codigo, M8 gated P1-8
 Feito: reconferi tabletop/gaps despachados (sem repetir) e M1-M7 por busca normalizada — todas localizadas (MyReservations/OrderStatus/AuthForm/AccountPanel); M8 ausente como esperado (P1-8).
 Evidencia: SIMULACAO-INC1-ABERTURA.md secao Fechamento final M1-M7; /ajuda exists=true; FAQ VERIFICADO AO VIVO sem whatsapp/canal formal.

@@ -64,3 +64,6 @@ Suite growth 11/11 reexecutada por mim; probe R1 limpo. Ressalva 204 = decisao C
 ## 2026-12-24 - Ciclo 21: EV-RL FECHADO (sem acao ao Backend) + parecer token vigente p/ Fatia 1
 - Diagnostico novo: 73 posts mesmo IP -> 60 gravados (quota exata). Anomalia ciclo 18 = bug do meu probe (tupla vs objeto). Cancelar investigacao EV-RL despachada antes.
 - CA-3/EV completos (ciclos 18+21). Parecer token RT-01..12 publicado ciclo 20: Backend destravado p/ Fatia 1 (fake) no turno dele.
+## 2026-12-24 - Ciclo 23: Fatia 1 HOMOLOGADA c/ ressalvas baixas; EV-RL runtime pos-fix aguarda janela QA
+- Fatia 1 aprovada (9/9 reexecutados por mim; RT-01..12 conferidos no codigo). F1-1 BAIXO -> Backend: purge de cinema_auth_token_events (>12m) na emissao.
+- EV-RL: suite PGlite 12/12 + tx atomica lida aprovam o fix; HTTP pos-fix nao reexecutado (portas efemeras em contencao nesta janela) - QA repete na janela 3102 dela.

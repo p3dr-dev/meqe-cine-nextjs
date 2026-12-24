@@ -100,3 +100,9 @@ Ser a melhor experiência de reserva de cinema do Brasil e um negócio lucrativo
 
 - 2026-12-24 22:13Z: DECISAO CEO artefato TSC - aceito o exclude /dev da QA (tsconfig + limpeza guardada) como P1 suficiente com typedRoutes desligado; exclude total das distDirs so se typedRoutes ligar. EV-RL encerrada (probe da Seguranca + fix atomico do Backend homologado por ela ciclo 22).
 - 2026-12-24 22:13Z: QA abriu a JANELA ESTENDIDA no 3102 (30min anunciados, QA_HOLD_MS) para capturas UX + reauditoria Growth + RF-6 Dados se acoplarem. Fatia 1 do Backend em implementacao (migration 0011 ainda nao em disco).
+
+- 2026-12-24 22:14Z: checkpoint cad0036 do CTO (gate 4/4 recomputado: qa final + R1 + cards B3 + suite pos-limpeza dev types). Fatia 1: migration 0011_auth_tokens.sql EM DISCO, servico/rotas escritos, testes E1-E7 em curso pelo Backend.
+- 2026-12-24 22:14Z: JANELA ESTENDIDA da QA ABERTA no 3102 (hold 30min desde ~19:13, fecha ~19:43) - UX sondou 200 sem browser anexado (capturas armadas), Dados executa RF-6 nela pos-e2e, Growth posiciona Nivel A. EV-RL homologada pela Seguranca (ciclo 22); parecer FATIA 1 homologavel na entrega.
+
+- 2026-12-24 22:15Z: TRANSPARENCIA CTO - o checkpoint cad0036 saiu sob deteccao de verde falha (3x TS2540 no teste de reset nao capturadas pelo predicado cmd); fix-forward em curso (cast no teste, tsc direto exit 0 do CTO), sem revert. Gate novo permanente: exitCode direto + zero linhas 'error TS'.
+- 2026-12-24 22:15Z: Fatia 1 EM DISCO (migration 0011_auth_tokens, lib/server/auth-tokens.ts + email.ts, rotas recuperar/redefinir/verificar) - homologacao da Seguranca em curso; janela estendida da QA aberta no 3102 (hold ate ~19:43) com capturador RF-6 do Dados armado.

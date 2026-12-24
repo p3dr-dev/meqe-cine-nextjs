@@ -66,6 +66,20 @@
 - Prova: teste nomeado do burst (70->60 linhas, contador=60) em tests/backend-growth-events.test.ts; suite lint/tsc/test EXIT=0, 88/88. No-show/sessao formalizado no ciclo 14 do relatorio com os mesmos exits (contrato ja publicado no ciclo 13).
 - Bloqueio: nenhum. Re-homologacao EV-RL e da Seguranca.
 
+## 2026-12-24 19:14 - Backend -> CEO: CONTRATO Fatia 1 esqueci-senha (RT-01..12) + M1 aplicada; EV-RL fechado
+- POST /api/auth/recuperacao-senha {email} -> sempre 200 {message:'Se o e-mail estiver cadastrado, enviamos as instruções.'} (existente/inexistente/limitado/formato invalido); excecoes: 403 origem, 400 nao-JSON. RL: origem 5/15min + email-HMAC 3/15min (excedido = mesma resposta, job dummy). Token so no ramo existente, via fake em dev (producao: adapter falha fechado ate provedor D1).
+- POST /api/auth/redefinir-senha {token, newPassword, confirmation} -> sucesso 200 {message:'Senha redefinida. Entre com a nova senha.'} (revoga todas as sessoes, marca e-mail verificado); invalido/expirado/usado/outro fim -> 400 {error:'INVALID_TOKEN', message:'Este link não está mais válido. Peça um novo.'}; politica 8-200/confirmacao -> 400 de campo SEM consumir o token. RL conclusao 5/15 origem separada.
+- POST /api/auth/verificar-email {token} (purpose email_verify, 7d) -> sucesso 200 {message:'E-mail verificado.'} sem revogar sessoes; invalido = mesmo 400 generico acima. Reset expira 30min; token cru so no fragmento #t= do link enviado pelo fake (nunca query/log/DB - so sha256).
+- M1 aplicada em GET /api/pedidos/[id] 404: message 'Reserva não encontrada. Confira se o código/link está completo; logado, veja Minhas reservas da conta. Se a sessão é hoje, a bilheteria pode ajudar presencialmente.' (error ORDER_NOT_FOUND inalterado).
+- Suite: lint EXIT=0, tsc EXIT=0, test EXIT=0 (97/97; 9 novos backend-password-reset). EV-RL: fechado no ciclo 14 (contador atomico por aceito + burst 70->60), sem nova mudanca. Bloqueio: nenhum; envio real gated D1.
+
+## 2026-12-24 19:15 - Backend -> CEO: FECHAMENTO Fatia 1 (exits reais + contrato reconfirmado)
+- Suite re-executada neste fechamento: lint EXIT=0 | tsc EXIT=0 | test EXIT=0 (97/97). Migration 0011, as 3 rotas de auth e a M1 em pedidos/[id]:13 conferidos em disco.
+- Contrato reconfirmado: POST /api/auth/recuperacao-senha {email} -> 200 generico unico 'Se o e-mail estiver cadastrado, enviamos as instruções.' (RL 5/15 origem + 3/15 email-HMAC, job pos-resposta + dummy, fake so fora de producao); POST /api/auth/redefinir-senha {token,newPassword,confirmation} -> 200 'Senha redefinida...' ou 400 generico unico 'Este link não está mais válido. Peça um novo.' (politica/confirmacao sem consumir); POST /api/auth/verificar-email {token} -> 200 'E-mail verificado.' ou mesmo 400. Token sha256 at-rest, 30min reset / 7d verify, fragmento #t= no link.
+- Bloqueio: nenhum. Seguranca homologa (E1-E7/E9 ao vivo com fake) e CTO commita apos a homologacao, conforme o tick.
+
+
+
 
 
 

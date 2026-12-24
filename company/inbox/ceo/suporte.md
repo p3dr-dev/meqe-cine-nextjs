@@ -78,3 +78,12 @@ Rebusca pos-tick: M4 em AccountPanel/AuthForm, M6 e M7 em AccountPanel localizad
 
 ## 2026-12-24 — INC-1 fechado por mim: M1-M7 conferidas, M8 gated P1-8
 Tabletop de abertura concluido c/ gaps A-E despachados (secoes acima). Reconferencia: M1-M7 localizadas no codigo (detalhes na simulacao); M8 nao localizada, na fila P1-8 do Produto via seu despacho. /ajuda ao vivo; FAQ sem canal formal afirmado. Sem novo item p/ despachar neste tick.
+
+## 2026-12-24 — INC-1 reconferido (tick repetido): nada novo a despachar
+Tabletop A-E ja despachado acima; M1-M7 reconferidas no codigo; M8/FAQ-conflito ausentes gated P1-8 (seu despacho). /ajuda ao vivo, FAQ sem canal formal. Registro apenas p/ nao duplicar trabalho.
+
+## 2026-12-24 — Roteiro final publicado (docs/suporte) + INC-1 ja despachado
+Roteiro VERSAO FINAL publicado em docs/suporte/ROTEIRO-ABERTURA-OPERACAO.md (canonica: company/suporte/ROTEIRO-ABERTURA-VENDAS.md). Tabletop INC-1 concluso, gaps A-E e D-INC2 (Produto/Frontend) ja despachados acima — sem novo item neste tick. /ajuda ao vivo; FAQ sem canal formal ate decisao do Pedro.
+
+## 2026-12-24 — INC-1 reconferido: sem item novo (tabletop/FAQ/macros ja no disco)
+Reconferencia: gaps A-E e D-INC2 ja despachados acima; FAQ/macros pos-S2 atualizados sem canal formal; M8 gated P1-8 registrada. Apenas ack p/ nao duplicar despacho.

@@ -412,18 +412,24 @@ Donos: Dados define (esta seção); Backend implementa a extração (endpoint/ca
 - A leitura canônica de retirados do relatório (§11, sem filtro de status) e o recorte no-show (só paid) vão lado a lado rotuladas; nunca derivar no-show de agregados de relógios diferentes (paid_at × checked_in_at).
 - SQL canônica por sessão (janela por starts_at):
 ```sql
+WITH per_order AS (
+  SELECT o.screening_id, o.total_cents, o.checked_in_at, COUNT(i.order_id) AS items
+  FROM cinema_orders o LEFT JOIN cinema_order_items i ON i.order_id=o.id
+  WHERE o.status='paid'
+  GROUP BY o.id, o.screening_id, o.total_cents, o.checked_in_at
+)
 SELECT sc.id, sc.starts_at, sc.seat_capacity,
-  COUNT(DISTINCT o.id) FILTER (WHERE o.status='paid') AS pedidos_pagos_sessao,
-  COUNT(i.seat_code) FILTER (WHERE o.status='paid') AS ingressos_pagos_sessao,
-  COUNT(DISTINCT o.id) FILTER (WHERE o.status='paid' AND o.checked_in_at IS NOT NULL) AS pedidos_retirados_sessao,
-  COUNT(i.seat_code) FILTER (WHERE o.status='paid' AND o.checked_in_at IS NOT NULL) AS ingressos_retirados_sessao,
-  COUNT(DISTINCT o.id) FILTER (WHERE o.status='paid' AND o.checked_in_at IS NULL) AS no_show_pedidos_sessao,
-  COUNT(i.seat_code) FILTER (WHERE o.status='paid' AND o.checked_in_at IS NULL) AS no_show_ingressos_sessao,
-  COALESCE(SUM(o.total_cents) FILTER (WHERE o.status='paid'),0) AS receita_sessao_centavos
+  COUNT(po.screening_id) AS pedidos_pagos_sessao,
+  COALESCE(SUM(po.items),0) AS ingressos_pagos_sessao,
+  COUNT(po.screening_id) FILTER (WHERE po.checked_in_at IS NOT NULL) AS pedidos_retirados_sessao,
+  COALESCE(SUM(po.items) FILTER (WHERE po.checked_in_at IS NOT NULL),0) AS ingressos_retirados_sessao,
+  COUNT(po.screening_id) FILTER (WHERE po.checked_in_at IS NULL) AS no_show_pedidos_sessao,
+  COALESCE(SUM(po.items) FILTER (WHERE po.checked_in_at IS NULL),0) AS no_show_ingressos_sessao,
+  COALESCE(SUM(po.total_cents),0) AS receita_sessao_centavos
 FROM cinema_screenings sc
-LEFT JOIN cinema_orders o ON o.screening_id=sc.id
-LEFT JOIN cinema_order_items i ON i.order_id=o.id
+LEFT JOIN per_order po ON po.screening_id=sc.id
 WHERE sc.starts_at <= NOW() - INTERVAL '2 hours' AND sc.starts_at >= $1::timestamptz AND sc.starts_at < $2::timestamptz
-GROUP BY sc.id ORDER BY sc.starts_at;
+GROUP BY sc.id, sc.starts_at, sc.seat_capacity ORDER BY sc.starts_at;
 ```
+-- Correção 2026-12-24: a receita NÃO pode somar orders.total_cents sobre o JOIN com itens (fan-out por item duplicaria o valor) - o CTE per_order agrega itens por pedido antes, mesmo desenho de getMatureScreeningAttendance (Backend). Taxas: taxa_no_show_pedidos = no_show_pedidos/pedidos_pagos (denominador 0 => n/a); ocupacao_sessao = ingressos_pagos_sessao/seat_capacity.
 - Estado: definição carimbada; extração do Backend e preenchimento do anexo pelo Financeiro pendentes (anexo segue NAO APURADO até números rotulados chegarem - banco/janela/screening_id). Sem números por sessão fabricados a partir dos agregados 431/861 ou 375/750.

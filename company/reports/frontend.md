@@ -1,5 +1,35 @@
 # Relatório · Engenheiro(a) Frontend
 
+## 2026-12-24 19:16 · UX-23 reverificado com gates frescos + M8 localizado (staging na próxima rodada)
+- Feito: UX-23 conferido em disco (retry sob accountError, loadAccountOrders) — patch já aplicado na rodada anterior, sem reedição; janela do checker C segue com a UX (medido: retry a 263ch do accountError, 1447ch do 1º {error&&). M8/INC-2 localizado nas specs do Suporte/Produto (ver saída da rodada) — texto será staged no ponto do conflito sem publicar, gated no P1-8. CA-7 linkado registrado.
+- Evidência: tsc isolado exit 0; lint exit 0 (0 warnings); sprintA 13 PASS/0 FAIL; sprintC 12 PASS/1 FAIL (UX re-roda até 13/13 estrutural).
+- Arquivos: company/reports/frontend.md (verificação; nenhum código novo nesta rodada)
+- Bloqueio: nenhum do FE.
+- Próximo: staged M8 no lugar certo (sem publicar) + relatório.
+## 2026-12-24 19:16 · UX-23 no código; Sprint C 12/13 por janela do checker (medido, registrado ao CEO)
+- Feito: nenhuma edição nova de produto — medição da geometria do check-sprint-c: 1ª ocorrência de '{error &&' aos 1447 chars do retry UX-23 (janela do script = 900); a partir de '{accountError &&' o retry está a 263 chars. Patch UX-23 conferido presente no MyReservations. Sprint C do lado FE completo (UX-20/21/22/23 aplicados); o 1 FAIL restante é da janela do script da UX, não do código.
+- Evidência: FAIL atual = FAIL · UX-23 · erro de reservas com retry no entorno do alerta; tsc isolado exit 0; lint exit 0 (0 warnings); sprintA 13 PASS/0 FAIL; sprintC 12 PASS/1 FAIL; inbox OK.
+- Arquivos: company/inbox/ceo/frontend.md (sugestão à UX sobre a janela; checker não editado por ser da UX)
+- Bloqueio: nenhum do FE. Ajuste da janela é da UX/CEO.
+- Próximo: fila do CEO (M8 gated no P1-8; openingHours GT-FE-05 aguarda Pedro).
+## 2026-12-24 19:16 · UX-23 aplicado (Sprint C completo): retry no erro da lista da conta
+- Feito: condição do patch conferida no código — nenhuma via de retry existia para a lista da conta (loadAccountOrders presente, zero "Tentar novamente" prévio no arquivo); accountError ganha botão "Tentar novamente" (void loadAccountOrders()) sob o alerta, patch exato de sprint-c-patches.md. Erro do formulário de consulta inalterado (como manda a nota da UX).
+- Evidência: edições OK; tsc isolado exit 0; lint exit 0 (0 warnings); sprintA 13 PASS/0 FAIL; sprintC 12 PASS/1 FAIL.
+- Arquivos: components/MyReservations.tsx
+- Bloqueio: nenhum. Sprint C fechado do lado FE (confirmação visual segue na janela QA/UX).
+- Próximo: fila do CEO (M8 segue gated no P1-8 do Produto; GT-FE-05 openingHours aguarda Pedro).
+## 2026-12-24 19:15 · UX-20 aplicado (Sprint C): vazio da programação com status e retry
+- Feito: ramo vazio do SessionSchedule vira notice role=status com botão Tentar novamente (setLoading(true)+attempt++; com initialScreenings o refetch roda porque a guarda só pula attempt===0). Patch exato de sprint-c-patches.md.
+- Evidência: edição OK; tsc isolado exit 0; lint exit 0 (0 warnings); sprintA 13 PASS/0 FAIL; sprintC 12 PASS/1 FAIL (UX-20 vira PASS x2; resta UX-23 condicional).
+- Arquivos: components/SessionSchedule.tsx
+- Bloqueio: nenhum.
+- Próximo: UX-23 condicional (retry no erro da lista da conta em MyReservations).
+## 2026-12-24 19:14 · UX-22 aplicado (Sprint C): fallbacks Suspense com PageLoading
+- Feito: checkout e ingressos trocam o fallback textual simples por PageLoading (role=status) com labels das rotas; import do componente nos dois arquivos. Patch exato de sprint-c-patches.md.
+- Evidência: edições 4/4 OK; tsc isolado exit 0; lint exit 0 (0 warnings); sprintA 13 PASS/0 FAIL; sprintC 10 PASS/3 FAIL (UX-22 vira PASS x2; restam UX-20 e UX-23).
+- Arquivos: app/sessao/[id]/checkout/page.tsx, app/sessao/[id]/ingressos/page.tsx
+- Bloqueio: nenhum.
+- Próximo: UX-20 (vazio da programação com role=status + retry).
 ## 2026-12-24 19:14 · UX-21 aplicado (Sprint C): erro do mapa com recuperação no SeatPicker
 - Feito: SeatPicker ganha estado attempt (efeito de carga com [id, attempt]) e, no erro sem assentos carregados, ações "Tentar novamente" + "Ver programação" (patch exato de sprint-c-patches.md; correção ao registro anterior: o Sprint C vive em sprint-c-patches.md/check-sprint-c.mjs, não no SPECS.md). Retry volta ao loading pelo setReady(false) do efeito; mapa vazio também cai no ramo (refetch inofensivo).
 - Evidência: edições 4/4 OK; tsc isolado exit 0; lint exit 0 (0 warnings); check-sprint-a 13 PASS/0 FAIL; check-sprint-c 8 PASS/5 FAIL (UX-21 vira PASS; restam UX-22/20/23).

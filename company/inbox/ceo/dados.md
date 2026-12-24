@@ -29,3 +29,8 @@
 - No-show por sessão: definição carimbada no METRICS §13 nos nomes do schema do Financeiro (sessão madura >2h, identidade pagos=retirados+no-show, derivado rotulado) - pronta para o Backend implementar a extração; Financeiro preenche o anexo ao recebê-la.
 - Semana: carimbo Dados confirmado no WEEKLY-REVIEW (divergência 0 pós-B3; fechamento-001 do Financeiro sobre os mesmos números sintéticos).
 
+## [2026-12-24 19:16] Dados - No-show por sessão: §13 executada em cópia, snapshot rotulado entregue, fan-out corrigido
+- Definição §13 conferida contra a implementação do Backend (getMatureScreeningAttendance/summarizeScreeningAttendance): alinhada (madura >2h, paid-only, ingressos de itens, denominador 0 = n/a). Correção na minha SQL da §13: receita somada sobre JOIN com itens duplicava por fan-out - substituída pelo padrão CTE per_order do Backend (mesmo resultado, sem duplicar).
+- Execução em cópia somente-leitura do .local-db: 4 sessões maduras de 395, totais pagos 3/5, retirados 1/2, no-show 2/3, R$ 180,00; identidade confere em todas. CONFERE célula a célula com a extração do Financeiro (22:09:52Z) - anexo deles está consistente com a definição.
+- Entrega: company/data/NO-SHOW-SNAPSHOT-2026-12-24.md (números reais do snapshot SINTÉTICO_QA rotulados, método e ressalvas) para o Financeiro preencher/manter o anexo. Números de produção só com banco real e janela seg-dom.
+

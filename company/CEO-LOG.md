@@ -108,3 +108,13 @@
 - Automacao runCount=4 proximo 2026-12-24T19:15:43.120-03:00.
 - Spot-check CEO: lint 0 tsc 0 test 0 sprint 0.
 - Janela estendida da QA aberta (30min) p/ UX/Growth/Dados; Fatia 1 em implementacao.
+
+## 2026-12-24 22:14Z - Tick CEO pos-tick4
+- Automacao runCount=4 proximo 2026-12-24T19:15:43.120-03:00.
+- Spot-check CEO: lint 0 tsc 0 test 0 sprint 0.
+- Migration 0011 em disco; janela QA estendida aberta p/ UX/Dados/Growth.
+
+## 2026-12-24 22:15Z - Tick CEO pos-cad0036
+- Automacao runCount=5 proximo 2026-12-24T19:30:43.120-03:00.
+- Spot-check CEO: lint 0 tsc 0 test 0 sprint 0.
+- Fatia 1 em disco (0011 + servico + rotas); homologacao Sec em curso. Janela QA aberta p/ RF-6/capturas.

@@ -115,3 +115,22 @@ Estimativa: 4 blocos de ~40 min (2–4) + estados/SR (5–7) conforme a disponib
 - **Pronto para executar quando os dois sinais coincidirem:** (1) QA publica a janela estendida no relatório dela e sobe o 3102; (2) browser anexado nesta sessão. Aí, sem retrabalho: sonda 200 → passos 1–8 do runbook → marcação linha a linha dos dois visual-checklists com medido real → defeito exato ao CEO ou assinaturas.
 - **Até lá:** nenhuma captura afirmada; medido permanece o da tabela final da QA + scripts estruturais. Sprint C fechado, intocado.
 
+## Sonda datada na janela aberta (tick CAPTURAS JANELA ABERTA) — 2026-12-24 19:14
+
+- **Janela dela aberta:** sonda GET 127.0.0.1:3102 = HTTP 200 (28796 bytes) às 19:14 — janela estendida de 30 min anunciada pela QA às 19:12, em curso. Nenhum servidor paralelo meu.
+- **Browser desta sessão: não anexado** — tabs.list connected=false rechecado às 19:14. Capturas manuais do runbook **não executadas**; nenhum PASS visual afirmado.
+- **Estrutural re-rodado neste tick:** check-sprint-b 20/20 PASS exit 0; check-sprint-c 8 PASS / 5 FAIL (UX-20 · vazio da programação com role=status | UX-20 · vazio da programação com retry | UX-22 · fallback checkout usa PageLoading | UX-22 · fallback ingressos usa PageLoading | UX-23 · erro de reservas com retry no entorno do alerta) — UX-21 já aplicado pelo Frontend (fora dos FAILs); demais gaps seguem por aplicar na fila pós-M7.
+- **Execução quando destravada:** com browser anexado durante uma janela dela aberta, sondar 200 e rodar os passos 1–8 na hora; sem browser, só sonda datada + estrutural + automatizado dela.
+
+## Medido vs pendente (tick pós-janela, sem browser) — 2026-12-24 19:15
+
+- **Janela dela:** sonda GET 127.0.0.1:3102 = HTTP 200 (28796 bytes) às 19:15 — estendida dela aberta; browser desta sessão segue não anexado (tabs.list connected=false rechecado). Capturas manuais ARMADAS e registradas, sem PASS visual afirmado (não é bloqueio de gate: executam quando o browser anexar numa janela dela aberta).
+- **Medido (estrutural, re-rodado neste tick):** check-sprint-b 20/20 PASS exit 0; check-sprint-c 12 PASS / 1 FAIL — UX-21, UX-20 (x2) e UX-22 (x2) já aplicados pelo Frontend e verificados por script; resta só UX-23 (retry no erro de reservas) por aplicar na fila pós-M7. Sprint A aprovado não reaberto.
+- **Medido (automatizado dela):** tabela final da QA (responsive exit 0 sem overflow 360/768/1280, offline 4/4, CA-6 6/6, lint/unit/tsc/build exit 0; ui/e2e com falhas nomeadas dela).
+- **Pendente:** capturas manuais A1–A15/B1–B10, teclado real, reduced-motion, navegadores/zoom iOS, SR (B8–B10), verificações visuais do Sprint C (UX-20/21/22 aplicados a confirmar em tela; UX-23 patch + confirmação); exits do rerun dela nesta janela (próxima entrada dela).
+
+- **Sonda 19:16 (tick CAPTURAS):** 3102 HTTP 200 (janela dela segue aberta); browser desta sessão connected=false rechecado — runbook não executado, sem PASS visual. Estrutural re-rodado: B 20/20 PASS; C 12 PASS / 1 FAIL (só UX-23; patch exato publicado, fila pós-M7). Medido-vs-pendente inalterado desde o tick anterior.
+
+
+
+

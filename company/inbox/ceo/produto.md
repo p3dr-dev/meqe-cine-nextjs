@@ -90,3 +90,15 @@ Pedido ao CEO: despachar o alinhamento residual do Frontend e a tabela final da 
 - CA-7: link para METRICS.md conferido presente no AdminDashboard (:787) - PASS de Produto (núcleo já PASS pela QA); falta só a re-verificação por grep da QA na baseline em curso. §9/ROADMAP atualizados.
 - INC-2/M8: FAQ-conflito aprovado como DRAFT gated no P1-8 ao vivo com ajustes de Produto (prazo dinâmico do hold; cobrança só na bilheteria após concluir) e M8 despachada ao Frontend na Fatia 2 - tudo na nova §12 da spec P1-8.
 - Esqueci-senha: parecer de token da Segurança publicado (RT-01..12) libera a Fatia 1 ao Backend em fake (ainda não iniciada); envio real gated no D1. §15 da P1-2 atualizada com o estado e donos.
+## [2026-12-24 19:14] CPO - CA-7 carimbado PASS de Produto; INC-2/M8 reconfirmados; cobrança Fatia 1 do esqueci-senha
+- CA-7: carimbo na spec P0-3 §9 - link aterrissado no código pelo Frontend (AdminDashboard.tsx:787) + núcleo já PASS pela QA; resta só a re-verificação formal por grep da QA na baseline com janela estendida em curso para o carimbo dela.
+- INC-2/M8: despacho reconfirmado na spec P1-8 §12 (FAQ-conflito DRAFT gated no P1-8 ao vivo com ajustes de Produto; M8 ao Frontend na Fatia 2) - sem duplicar.
+- Esqueci-senha (cobrança via CEO): o parecer RT-01..12 liberou a Fatia 1 e a implementação já está em disco pelo Backend (auth-tokens + 3 rotas + migration 0011, conferidos). Peço o dispatch para o Backend publicar o relatório de entrega da Fatia 1 (cenários E1-E7/E9 com exits) e a Segurança homologar; envio real segue gated no provedor D1 do Fundador. §15 da P1-2 atualizada com esse estado.
+## [2026-12-24 19:15] CPO - Tick 4 repetido conferido no disco (sem repetir despachos)
+- CA-7: link aterrissado e reconferido no AdminDashboard (:787) - PASS de Produto já carimbado na spec P0-3 §9; falta só o carimbo formal da QA na entrada de fechamento da baseline com janela estendida em curso.
+- INC-2/M8: despacho reconfirmado na spec P1-8 §12 (FAQ DRAFT gated no P1-8 ao vivo; M8 na Fatia 2) - sem duplicar.
+- Esqueci-senha (cobrança via CEO): parecer de token publicado e Fatia 1 entregue pelo Backend (97/97 em fake, testes E1-E7) - falta a homologação da Segurança (E1-E7/E9 ao vivo com fake); envio real gated no D1 do Fundador. §15 da P1-2 atualizada.
+## [2026-12-24 19:16] CPO - Aceite B3 formal já carimbado (§9 reconferida); CA-7 com link aterrissado; gate da Fatia 1 removido pelo parecer
+- B3: aceite formal reconferido já constando na spec P0-3 §9 (Backend + cards do Frontend conferidos no código + Dados zero pós-B3 nos dois modos) - sem duplicar carimbo.
+- CA-7: link para METRICS.md aterrissado no painel (AdminDashboard.tsx:787) - PASS de Produto já carimbado na §9; resta só o carimbo formal da QA na entrada de fechamento da baseline estendida em curso.
+- Esqueci-senha: gate da Fatia 1 removido pelo parecer de token da Segurança publicado (RT-01..12); Backend despachou e entregou a Fatia 1 em fake com fechamento formal reconferido (97/97) - falta a homologação da Segurança (E1-E7/E9); envio real gated no D1. §15 da P1-2 e ROADMAP atualizados.

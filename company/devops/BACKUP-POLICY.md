@@ -41,6 +41,7 @@ Garantir que qualquer perda de dados do Meqe Cine seja recuperável com perda m�
 | Diário | `npm run db:backup` + validar JSON + conferir `ops-status` |
 | Semanal | Cópia protegida do mais recente + limpeza de retenção (após aprovação) |
 | Mensal | Teste de restore no banco descartável + registro no relatório |
+| Proposta | Automação de drill/retenção (dry-run → assistido → agendado) como spec para aprovação do CEO: `company/devops/RESTORE-AUTOMATION-SPEC.md` - nenhuma tarefa agendada sem ordem escrita |
 | Antes de mudança | Backup + validação + (produção) snapshot do provedor |
 
 ## Métricas de operação

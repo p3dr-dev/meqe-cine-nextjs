@@ -38,17 +38,17 @@ test('RT-01/02: link de reset poe o token no fragmento, nunca na query', () => {
 test('RT-10: fake de e-mail so fora de producao (fail-closed em production)', async () => {
   const previous = process.env.NODE_ENV;
   try {
-    process.env.NODE_ENV = 'production';
+    (process.env as Record<string, string | undefined>).NODE_ENV = 'production';
     assert.throws(
       () => getPasswordResetEmailAdapter(),
       (error: unknown) => error instanceof AppError && error.code === 'APP_NOT_CONFIGURED',
     );
-    process.env.NODE_ENV = 'development';
+    (process.env as Record<string, string | undefined>).NODE_ENV = 'development';
     const adapter = getPasswordResetEmailAdapter();
     await adapter.sendPasswordReset({email: 'maria@example.com', resetUrl: '/redefinir#t=x'});
     assert.equal(fakePasswordResetEmailAdapter.sent.at(-1)?.resetUrl, '/redefinir#t=x');
   } finally {
-    process.env.NODE_ENV = previous;
+    (process.env as Record<string, string | undefined>).NODE_ENV = previous;
   }
 });
 
@@ -188,5 +188,6 @@ test('CA-1/E1-E2 estrutura: solicitar nao faz lookup na rota e responde generico
   assert.equal(route.includes('Conta não encontrada'), false);
   const conclusion = readFileSync(new URL('../app/api/auth/redefinir-senha/route.ts', import.meta.url), 'utf8');
   assert.ok(conclusion.includes('Este link não está mais válido. Peça um novo.'));
-  assert.ok(conclusion.indexOf('await hashPassword') < conclusion.indexOf('completePasswordReset(token'));
+  assert.ok(conclusion.indexOf('A nova senha deve ter de 8 a 200 caracteres.') < conclusion.indexOf('completePasswordReset(token'));
+  assert.ok(conclusion.indexOf('As senhas não conferem.') < conclusion.indexOf('completePasswordReset(token'));
 });

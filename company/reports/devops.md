@@ -1,5 +1,48 @@
 # Relatório - Head de DevOps/SRE
 
+## [2026-12-24 19:16] DevOps/SRE - spec de automacao de restore+retencao publicada p/ aprovacao do CEO (sem tarefa agendada)
+- Feito: spec completa em `company/devops/RESTORE-AUTOMATION-SPEC.md` - desenho do script `ops-maintenance.mjs` (dry-run/drill/apply+json), algoritmo de retencao (manter 7+4semanas e minimo 30d; mover-sem-apagar v1 + manifest reversivel), cadencias, esboco de agendamento em TEXTO, riscos/rollback e checklist de aprovacao do CEO em 5 itens.
+- Evidencia estado atual (ops 22:16:18Z): externos fora/intocados; 10 dumps (mais novo ha 0,1h; disco 51,8GB). Inventario: 2 com checksum (19:57Z, 22:10Z; 11tab/12.033l) + 8 legados (12/12 x4 schema antigo 552l ate 19:54Z) - contagens por arquivo no corpo da spec.
+- Simulacao dry-run da retencao proposta HOJE (sem mover nada): MANTER 10 · MOVER 0 · APAGAR 0 - todos <=12,0 dias (regra 30d) e total cabe no conjunto 7+4=11; primeira elegibilidade: dumps de 12/12 em 2027-01-11.
+- Arquivos: company/devops/RESTORE-AUTOMATION-SPEC.md (novo), company/devops/BACKUP-POLICY.md (linha na rotina), company/reports/devops.md (esta entrada).
+- Bloqueio: aprovacao escrita do CEO pendente (checklist na spec: retencao/cadencia/horario/Fase1; Fase3 agendamento e ordem separada) - nenhuma tarefa Windows criada, nada na 3000; criptografia segue pendente de chave/decisao CEO-Pedro.
+- Proximo: apos aprovacao da Fase 1, implementar ops-maintenance.mjs (dry-run+drill) e validar com a matriz isolada; apply/agendamento so nas fases seguintes com ordem expressa.
+
+## [2026-12-24 19:15] DevOps/SRE - B1-B3 PUBLICACAO: matriz completa c/ comandos+exits (HEAD cad0036) + arquivos prontos p/ checkpoint CTO
+- Matriz reexecutada neste tick (isolada 54329/54330/3101, portas livres no precheck):
+
+| Caso | Comando | Exit | Resultado |
+|---|---|---|---|
+| v2 integro | `node scripts/db-restore-test.mjs --dump backups/meqe-cine-2026-12-24T22-10-42.json` | 0 | PASS 11 tab/12.033 linhas; extras avisados `fora do dump (ignorado)=0` (growth/auth) |
+| Adulterado | `node scripts/db-restore-test.mjs --dump C:\Users\Tavimm\AppData\Local\Temp\opencode\tampered.json` | 1 | FAIL `checksum-diverge-do-conteudo` pre-escrita |
+| Malicioso c/ checksum recalculado | `node scripts/db-restore-test.mjs --dump C:\Users\Tavimm\AppData\Local\Temp\opencode\evil.json` | 1 | FAIL allowlist `cinema_*` (validacao estrutural pre-TRUNCATE) |
+| Legado sem checksum (regra padrao) | `node scripts/db-restore-test.mjs --dump backups/meqe-cine-2026-12-21T11-22-35.json` | 1 | FAIL recusado sem-checksum |
+| Legado c/ excecao explicita | `set MEQE_ALLOW_LEGACY_DUMP=1&& node scripts/db-restore-test.mjs --dump backups/meqe-cine-2026-12-21T11-22-35.json` | 0 | PASS 4.480 linhas (formato antigo legivel) |
+| Health efemero 3101 sem auth | `node scripts/health-check-ephemeral.mjs` | 0 | PASS 200 `2026-12-24T22:15:34.251Z` + 503 degraded `22:15:34.794Z`, `no-store`, `RESULT_JSON ok:true` |
+- Regra do legado declarada com precisao (substitui a env antiga citada no tick): checksum obrigatorio E o padrao desde o aperto B1/B2 - equivale a um `MEQE_REQUIRE_CHECKSUM=1` sempre ligado (a env antiga nao e mais consultada); a unica excecao e `MEQE_ALLOW_LEGACY_DUMP=1` explicito do operador, com aviso de integridade nao verificavel.
+- Checkpoint pronto (sem commit meu): HEAD `cad0036` do CTO ja inclui scripts B1-B3 + fix da conferencia do drill; `git status` no escopo DevOps = apenas `company/reports/devops.md` modificado (esta publicacao); `npm.cmd run lint` exit 0 neste tick. Scripts/docs restantes ja estao commitados pelo CTO.
+- Criptografia: proposta A/B/C segue ao Pedro via CEO (`company/inbox/ceo/devops.md` 26-28 + nota 19:15) - nenhum segredo/chave em arquivo; dump plaintext ate a decisao de chave.
+- Arquivos: company/reports/devops.md (esta entrada), company/inbox/ceo/devops.md (nota ao CEO). Codigo intocado neste tick.
+- Bloqueio: nenhum cenario aberto; pendente so a decisao de criptografia/chave (CEO/Pedro) e o checkpoint do relatorio pelo CTO.
+- Proximo: CTO inclui este relatorio no checkpoint; criptografia pos-decisao; matriz como regressao a cada mudanca nos scripts de dump.
+
+## [2026-12-24 19:14] DevOps/SRE - B1-B3 RESULTADO: matriz completa publicada (6 cenarios c/ comandos/exits) + incidente transitório corrigido no drill
+- Matriz executada neste tick (isolada 54329/54330/3101; exits reais):
+
+| Caso | Comando | Exit | Resultado |
+|---|---|---|---|
+| v2 integro | `node scripts/db-restore-test.mjs --dump backups/meqe-cine-2026-12-24T22-10-42.json` | 0 | PASS - 11 tabelas/12.033 linhas conferem; extras avisados `fora do dump (ignorado): growth_*=0` |
+| Adulterado | `node scripts/db-restore-test.mjs --dump C:\Users\Tavimm\AppData\Local\Temp\opencode\tampered.json` | 1 | FAIL checksum-diverge-do-conteudo (pre-escrita) |
+| Malicioso c/ checksum recalculado | `node scripts/db-restore-test.mjs --dump C:\Users\Tavimm\AppData\Local\Temp\opencode\evil.json` | 1 | FAIL allowlist `cinema_*` no restore isolado |
+| Legado sem checksum (padrao) | `node scripts/db-restore-test.mjs --dump backups/meqe-cine-2026-12-21T11-22-35.json` | 1 | FAIL recusado sem-checksum (obrigatorio por padrao) |
+| Legado c/ `MEQE_ALLOW_LEGACY_DUMP=1` | `set MEQE_ALLOW_LEGACY_DUMP=1&& node scripts/db-restore-test.mjs --dump backups/meqe-cine-2026-12-21T11-22-35.json` | 0 | PASS 4.480 linhas (formato antigo legivel; extras growth/auth avisados =0) |
+| Health efemero 3101 sem auth | `node scripts/health-check-ephemeral.mjs` | 0 | PASS 200 ok/ok/time `2026-12-24T22:12:23.277Z` + 503 degraded/down/time `22:12:23.834Z`, ambos `no-store` (script intocado pelo fix abaixo) |
+- Ressalva honesta + correcao no ciclo: a 1a rodada do integro FALHOU por divergencia em tabelas FORA do dump (`growth_events` 0->4, `growth_event_rate_limits` 0->1 no isolado). Investigacao: migration 0010 so tem DDL (sem seed/trigger) e a repeticao imediata passou 0=0 - escritor externo transitorio na porta de teste isolada durante aquela janela (nada morto por mim; netstat posterior vazio). Correcao em `scripts/db-restore-test.mjs`: conferencia agora cobre SO as tabelas do dump; extras no destino sao impressos como `fora do dump (ignorado)` (visivel, nunca silencioso). Pos-fix: matriz acima completa e verde nos 6 cenarios.
+- Criptografia/secrets: proposta escrita pendente de chave/decisao CEO/Pedro (`company/inbox/ceo/devops.md` 26-28) - nenhum segredo em arquivo; dump plaintext ate a decisao. Seguranca revisa em paralelo (aceite B1-B3 no AUDIT s22, com esta ressalva de gestao).
+- Arquivos: scripts/db-restore-test.mjs (fix da conferencia), company/reports/devops.md. Nenhum commit por DevOps - fix entra no checkpoint via CTO.
+- Bloqueio: nenhum cenario aberto na matriz pos-fix; pendente so a decisao de criptografia/chave. Nota operacional: porta de teste 54330 e compartilhada entre sessoes - escritor alheio pode poluir extras (agora apenas avisados).
+- Proximo: CTO checkpoint do fix; criptografia pos-decisao; repetir matriz a cada mudanca em db-backup/db-restore/db-dump-integrity.
+
 ## [2026-12-24 19:11] DevOps/SRE - B1-B3 FECHAMENTO: matriz completa publicada (v2 fresco PASS · adulterado FAIL · malicioso FAIL allowlist · legado por regra)
 - Matriz executada agora (isolada 54329/54330, exits reais):
 

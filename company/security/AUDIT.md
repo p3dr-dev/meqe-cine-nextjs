@@ -502,3 +502,42 @@ aceita; anomalia EV-RL registrada como ressalva nao-bloqueante ao Backend).
   Suite reexecutada: 12/12 PASS incl. 'EV-RL burst 70 -> exatamente 60'.
   Resonance com meu diagnostico do ciclo 21 (60 exatos em runtime).
 - CA-3 PASS (ciclo 18) e GT-SEC-01 sem ressalva de suite (ciclos 17/21) mantidos.
+## 27. Ciclo 23 (2026-12-24) - HOMOLOGACAO Fatia 1 esqueci-senha (RT-01..12)
+Veredito: APROVADO COM RESSALVAS BAIXAS (fake; envio real segue gated D1/Fatia 4).
+Evidencia executada pela Seguranca: tests/backend-password-reset.test.ts 9/9 PASS
+exit 0 (reexecucao propria) + leitura integral de migration 0011, auth-tokens
+(shared/server), email.ts (fake), 3 rotas e RT-05 em accounts.ts:280,313.
+Conformidade por condicao:
+- RT-01 hash-at-rest sha256 UNIQUE + FK CASCADE + purpose CHECK (0011).
+- RT-02 fragmento #t= no link (email.ts passwordResetLink), consumo so via POST body.
+- RT-03 consumo atomico UPDATE...RETURNING em tx unica com lock do usuario,
+  senha+used_at+revogacao+audit juntos (auth-tokens.ts completePasswordReset).
+- RT-04 supersessao na emissao; RT-12 TTL reset 30min/verify 7d + purge >30d.
+- RT-05 invalidacao cruzada tambem na troca logada e no reset assistido (accounts.ts:280,313).
+- RT-06 reset revoga TODAS as sessoes; verify so marca selo.
+- RT-07 pedido 200 generico unico pos-enqueue setImmediate, worker c/ dummy;
+  conclusao 400 generico unico; politica/confirmacao SEM consumir antes da tx.
+- RT-08 RL origem 5/15 + e-mail HMAC 3/15 (hmacRateLimitIdentity security.ts:69) + conclusao 5/15.
+- RT-09 eventos minimos sem PII (tabela propria, user_id NULL em invalido).
+- RT-10 fake fail-closed: adapter lanca 503 em production (email.ts).
+- RT-11 politica 8-200 + confirmacao validadas na rota antes da tx.
+Ressalvas (nao bloqueiam o fake):
+- F1-1 BAIXO Backend: cinema_auth_token_events sem purge (acumula user_id/action
+  para sempre; FK SET NULL anonimiza ao excluir conta). Purge >12m na emissao.
+- F1-2 INFO: em producao c/ fake, worker emite+grava token antes do adapter
+  lancar 503 (token valido nao enviado ate Fatia 3) - sem vazamento, so ruido.
+- F1-3 INFO: cobertura E1-E7/E9 e por camada (servico+estrutura de rota, PGlite
+  real); E2E HTTP com telas e da Fatia 2/QA, como no padrao GT-FE-07.
+EV-RL: fix homologado por suite 12/12 (ciclo 22, teste burst nomeado em PGlite
+com SQLs reais) + leitura da tx atomica; runtime HTTP pos-fix NAO reexecutado
+nesta janela (portas efemeras 3105/54330 em contencao TIME_WAIT/listener
+transitorio de outra sessao; dev-app encerrou apos Ready em 1 tentativa) -
+repetir na janela da QA pos-baseline. Nao afirmo PASS de runtime pos-fix.
+## 28. Ciclo 24 (2026-12-24) - Tick repetido: vereditos reconfirmados sem mudanca em disco
+- Fatia 1 inalterada desde a homologacao do ciclo 23 (Backend ciclo 16 =
+  fechamento formal, sem codigo novo; purge de eventos F1-1 ainda nao aplicado;
+  telas Fatia 2 ainda inexistentes). Veredito do §27 permanece: APROVADO c/ ressalvas baixas.
+- EV-RL encerrado (fix atomico homologado ciclo 22; anomalia original era do
+  meu probe, ciclo 21). CA-3 PASS (ciclo 18). B1-B3 aceite fechado (ciclo 17).
+- Gatilhos de re-homologacao: F1-1 do Backend; Fatia 2 (telas) do Frontend;
+  repeticao EV cruzada na janela da QA (opcional, nao bloqueia).

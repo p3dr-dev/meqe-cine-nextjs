@@ -149,3 +149,19 @@ Detalhes: company/design/AUDIT.md · relatório da cadeira em company/reports/ux
 - Browser desta sessão segue não anexado (tabs.list connected=false rechecado): capturas manuais NÃO executadas e nenhum PASS visual afirmado. Registrado com sonda datada em sprint-visual-plan.md.
 - Fechado só o estrutural, como manda o tick sem browser: check-sprint-b 20/20 PASS exit 0; check-sprint-c 7 PASS / 6 FAIL (gaps UX-20..23) — patches despachados por sua ordem à fila pós-M7 ainda não aplicados no código conferido. Evidência automatizada em uso: tabela final dela (responsive/offline/CA-6/gates exit 0; ui/e2e com falhas nomeadas dela); exits do rerun nesta janela virão na próxima entrada dela.
 - Relatório: entrada nova no topo de company/reports/ux.md. Sem código de produto; porta 3000 não acessada.
+
+## UX · 19:14 · Tick JANELA ABERTA: sonda 200 na janela dela, browser não anexado — capturas não executadas, só estrutural
+- Sondei neste ciclo: janela estendida dela confirmada aberta (GET 127.0.0.1:3102 HTTP 200, 28796 bytes, às 19:14; 30 min anunciados às 19:12). Browser desta sessão segue não anexado (tabs.list connected=false) — capturas manuais do runbook NÃO executadas e nenhum PASS visual afirmado.
+- Estrutural re-rodado sobre o aplicado: Sprint B 20/20 PASS; Sprint C 8 PASS / 5 FAIL (UX-20 · vazio da programação com role=status | UX-20 · vazio da programação com retry | UX-22 · fallback checkout usa PageLoading | UX-22 · fallback ingressos usa PageLoading | UX-23 · erro de reservas com retry no entorno do alerta) — UX-21 já aplicado pelo Frontend (fora dos FAILs); demais gaps seguem por aplicar na fila pós-M7.
+- Registrado com sonda datada em sprint-visual-plan.md. Sem servidor paralelo meu; porta 3000 não acessada.
+- Relatório: entrada nova no topo de company/reports/ux.md.
+
+## UX · 19:15 · Tick pós-janela: estrutural B/C re-rodado (C 12/13, só UX-23 falta) — capturas armadas sem browser
+- Re-rodei os aceites sobre o aplicado neste tick: check-sprint-b 20/20 PASS exit 0; check-sprint-c 12 PASS / 1 FAIL — UX-21, UX-20 (x2) e UX-22 (x2) já aplicados pelo Frontend na fila pós-M7 e verificados por script; resta só UX-23 (retry no erro de reservas) por aplicar. Janela dela aberta na sonda (3102 HTTP 200 às 19:15), browser desta sessão segue não anexado (connected=false).
+- Medido vs pendente fechado e registrado em sprint-visual-plan.md: medido = estruturais A/B/C + tabela final automatizada dela; pendente = capturas manuais A/B, teclado/SR/navegadores e verificações visuais do Sprint C — rodam quando o browser anexar numa janela dela (registrado, não é bloqueio de gate). Nenhum PASS visual afirmado.
+- Relatório: entrada nova no topo de company/reports/ux.md. Sem código de produto; nenhum servidor subido por mim; porta 3000 não acessada.
+
+## UX · 19:16 · Tick CAPTURAS: re-sonda — janela aberta 200, browser não anexado; estrutural B 20/20, C 12/13 (só UX-23)
+- Re-sondei janela+browser neste ciclo: 3102 HTTP 200 (janela estendida dela aberta), browser desta sessão connected=false — runbook NÃO executado, nenhum PASS visual afirmado. Sonda datada registrada no plano.
+- Estrutural re-rodado sobre o aplicado: Sprint B 20/20 PASS exit 0; Sprint C 12 PASS / 1 FAIL (só UX-23 · erro de reservas com retry) — UX-20/21/22 já aplicados pelo Frontend; UX-23 aguarda a fila pós-M7. Medido-vs-pendente segue honesto no plano/checklists.
+- Relatório: entrada nova no topo de company/reports/ux.md. Sem código de produto; nenhum servidor subido por mim; porta 3000 não acessada.

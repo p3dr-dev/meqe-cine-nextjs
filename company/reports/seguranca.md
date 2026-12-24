@@ -1,5 +1,19 @@
 # Relatorios - seguranca
 
+## 2026-12-24 16:53 - Ciclo 24 (tick repetido): vereditos reconfirmados, nada mudou em disco
+- Feito: re-verificacao - Fatia 1 inalterada desde o ciclo 23 (purge F1-1 nao aplicado, sem telas Fatia 2), Backend ciclo 16 = fechamento formal sem codigo novo.
+- Evidencia: grep purge em auth-tokens.ts so PURGE_EXPIRED_AUTH_TOKENS (tokens); app/redefinir|recuperar inexistentes; migrations ate 0011.
+- Arquivos: company/security/AUDIT.md (§28); esta entrada.
+- Bloqueio: nenhum. Aguardando entregas dos donos (F1-1 Backend; Fatia 2 Frontend; EV cruzado QA opcional).
+- Proximo: re-homologar na aterrissagem dessas entregas.
+
+## 2026-12-24 16:53 - Ciclo 23 (HOMOLOGACAO FATIA 1): aprovado c/ ressalvas baixas; EV-RL suite-ok, runtime pos-fix pendente QA
+- Feito: homologacao Fatia 1 contra RT-01..12 (leitura 0011+auth-tokens+email+3 rotas+accounts RT-05) e reexecucao da suite de reset; tentativa de runtime EV-RL pos-fix abortada por contencao de portas efemeras (registrado, sem PASS inventado).
+- Evidencia: backend-password-reset.test.ts 9/9 PASS exit 0 reexecutado por mim; atomico/supersessao/uso-unico/cruzado/expirado/purge/selo/revogacao cobertos em PGlite real. Ressalvas: F1-1 purge de eventos, F1-2 ruido fake-em-prod, F1-3 E2E HTTP na Fatia 2/QA.
+- Arquivos: company/security/AUDIT.md (§27); esta entrada; inbox CEO (F1-1 ao Backend).
+- Bloqueio: nenhum p/ seguir com Fatia 2 (telas sobre contrato fake). Envio real gated D1+Fatia 4.
+- Proximo: reexecutar burst EV-RL HTTP na janela QA; homologar Fatia 2 telas (fragmento/DNT-link) quando Frontend entregar.
+
 ## 2026-12-24 16:53 - Ciclo 22 (TOKEN tick4): parecer vigente desde ciclo 20; fix EV-RL do Backend homologado
 - Feito: re-verificacao em disco - parecer RESET-TOKEN-PARECER.md existe (87 linhas, ciclo 20) e destrava Fatia 1; Backend ainda nao iniciou (sem auth_tokens). Homologuei o fix EV-RL (validate-first + quota atomica) com suite reexecutada.
 - Evidencia: suite growth 12/12 PASS exit 0 incl. EV-RL burst 70->60; rota app/api/eventos/route.ts:64,68; lib/server/growth-events.ts:19-28 tx unica; meu diagnostico ciclo 21 (60 exatos runtime) consistente.
