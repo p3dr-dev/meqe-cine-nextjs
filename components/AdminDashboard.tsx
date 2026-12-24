@@ -784,7 +784,7 @@ export default function AdminDashboard() {
           <span>{dailyReport.paidTickets} ingressos pagos</span>
           <span>{dailyReport.checkedInOrders} pedidos retirados</span>
           <span>{dailyReport.checkedInTickets} ingressos retirados</span>
-          <p className="muted">Pedido = compra de 1 a 10 assentos; ingresso = cada assento; retirado = check-in do pedido inteiro.</p>
+          <span className="muted">Pedido = compra de 1 a 10 assentos; ingresso = cada assento; retirado = check-in do pedido inteiro.</span>{' '}<span><a href="company/data/METRICS.md">Definição canônica</a></span>
           <a className="link-button" href={'/api/admin/relatorio?format=csv&dias=' + reportDays}>Exportar CSV</a>
         </div>
       )}

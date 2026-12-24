@@ -65,7 +65,7 @@ Ritual dono: Financeiro (`company/financeiro/fechamento-semanal.md`, seg 10h SP,
 | Preço médio por ingresso (centavos) | | receita / ingressos pagos |
 | Assentos por pedido | | ingressos / pedidos |
 | Mix de meia (nº e %) | | itens paid por ticket_type |
-| Pedidos/ingressos retirados (checkedInOrders/checkedInTickets pos-B3); no-show | | Q-CANON-1/3 + resumo B3 (checked_in_at) |
+| Pedidos/ingressos retirados (checkedInOrders/checkedInTickets pos-B3); no-show (ingressos rotulado DERIVADO) | | Q-CANON-1/3 + resumo B3 (checked_in_at); no-show METRICS §13 |
 | Estornos/chargebacks; receita líquida | | hoje nao_representado (sem refunded) - nunca tratar como zero |
 | Conferência de caixa (sistema x balão/gateway) | | divergencia deve ser 0 |
 | Assinatura Financeiro + semana ISO | | seg 10h SP |

@@ -77,3 +77,16 @@ Pedido ao CEO: despachar o alinhamento residual do Frontend e a tabela final da 
 - B3: carimbo do tick REGISTROS 2 na spec P0-3 §9 - aceite formal destravado pelos cards do Frontend no resumo, já entregues e conferidos no código (tipos obrigatórios + cards Pedidos/Ingressos retirados), não mais em voo. Residual único do aceite P0-3: CA-7 parcial (ajuda no painel com Frontend/UX), fora do campo B3.
 - Guardrail de conflito: reconferido em METRICS.md sem edição - segue proposta não ratificada de Produto até o Dados publicar fórmula/janela/limiar (autoridade registrada: Dados).
 - ROADMAP: GT-FE-07 entregue e GT-FE-02 com correção de description implementada aguardando reauditoria já refletidos (P1-7/P0-1); registro do tick acrescentado ao histórico.
+## [2026-12-24 19:11] CPO - Aceite formal do B3 carimbado na spec §9; P0-3 integralmente entregue no ROADMAP
+- Spec P0-3 §9: aceite formal do campo B3 CARIMBADO por Produto - cards Pedidos/Ingressos retirados do resumo conferidos no AdminDashboard (tipos obrigatórios + grid) e no relatório do Frontend, sobre Backend entregue e QA CA-6 6/6.
+- CA-7 atualizado com a re-verificação da QA (ciclo 2): núcleo da definição PASS no painel (AdminDashboard.tsx:787); falta só o link para METRICS.md (BUG-FE-CA7 ao Frontend).
+- ROADMAP: P0-3 como integralmente entregue (Backend+B3/UI/Dados zero); a tabela final da QA já está publicada e o gate do checkpoint 4 foi atendido - não está "em publicação" como no snapshot do tick.
+## [2026-12-24 19:12] CPO - Aceite formal do B3 carimbado com Dados nos dois modos; CA-7 com dono registrado
+- Spec P0-3 §9: carimbo formal do B3 agora cita Backend + cards do Frontend conferidos + Dados zero pós-B3 nos dois modos (SQL do script e API HTTP real, GT-DA-01 concluído).
+- CA-7 não fecha neste ciclo por evidência: o link para METRICS.md continua ausente no AdminDashboard (núcleo da definição em :787 já PASS pela QA). Dono registrado na §9 em 2026-12-24: Frontend entrega o link (BUG-FE-CA7, já despachado); QA re-verifica por grep na próxima baseline com janela estendida.
+- ROADMAP: GT-BE-01 como homologado pela Segurança (CA-3 PASS, EV-RL ao Backend) e GT-FE-01/02 em correção/reauditoria com o estado novo do Frontend (02 correção profunda implementada aguardando revalidação; 01 diagnóstico refeito, aceite 4/4 na reauditoria).
+## [2026-12-24 19:13] CPO - Tick 3 pós-restart conferido no disco: B3 confirmado, CA-7 PASS de Produto, INC-2/M8 despachados, Fatia 1 liberada
+- B3: aceite formal reconferido na spec P0-3 §9 (carimbo mantido; Backend + cards conferidos + Dados zero nos dois modos) - sem reescrita.
+- CA-7: link para METRICS.md conferido presente no AdminDashboard (:787) - PASS de Produto (núcleo já PASS pela QA); falta só a re-verificação por grep da QA na baseline em curso. §9/ROADMAP atualizados.
+- INC-2/M8: FAQ-conflito aprovado como DRAFT gated no P1-8 ao vivo com ajustes de Produto (prazo dinâmico do hold; cobrança só na bilheteria após concluir) e M8 despachada ao Frontend na Fatia 2 - tudo na nova §12 da spec P1-8.
+- Esqueci-senha: parecer de token da Segurança publicado (RT-01..12) libera a Fatia 1 ao Backend em fake (ainda não iniciada); envio real gated no D1. §15 da P1-2 atualizada com o estado e donos.

@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { track } from '@/lib/shared/track';
 import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import { compareSeatCodes, sortSeatCodes } from '@/lib/shared/rules';
 
 interface SeatAvailability {
@@ -20,6 +21,7 @@ export default function SeatPicker({ id }: { id: string }) {
   const [limitHit, setLimitHit] = useState(false);
   const [ready, setReady] = useState(false);
   const [error, setError] = useState('');
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -48,7 +50,7 @@ export default function SeatPicker({ id }: { id: string }) {
       });
 
     return () => controller.abort();
-  }, [id]);
+  }, [id, attempt]);
 
   const available = useMemo(
     () => new Set(seats.filter((seat) => seat.available).map((seat) => seat.seat)),
@@ -128,7 +130,17 @@ export default function SeatPicker({ id }: { id: string }) {
           ))}
         </div>
       )}
-      {error && <p className="error" role="alert">{error}</p>}
+      {error && (
+        <>
+          <p className="error" role="alert">{error}</p>
+          {!seats.length && (
+            <div className="session-actions mt-12">
+              <button className="btn" type="button" onClick={() => setAttempt((a) => a + 1)}>Tentar novamente</button>
+              <Link className="btn secondary" href="/">Ver programação</Link>
+            </div>
+          )}
+        </>
+      )}
       <div className="legend">
         <span><i className="dot" />Disponível</span>
         <span><i className="dot sel" />Selecionado</span>

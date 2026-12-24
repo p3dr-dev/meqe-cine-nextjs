@@ -111,6 +111,12 @@ async function main() {
     await sleep(1000);
     await rm(DB_DIR, { recursive: true, force: true }).catch(() => undefined);
     await rm(WRAPPER, { force: true }).catch(() => undefined);
+    // BUG-QA-05: nao deixar arvores dev/ stale (tipos gerados efemeros envenenam o tsc via include).
+    // So limpa se a porta 3000 NAO estiver escutando (dev server externo protegido nunca e tocado).
+    if (await portFree(3000)) {
+      await rm('.next-pglite/dev', { recursive: true, force: true }).catch(() => undefined);
+      await rm('.next/dev', { recursive: true, force: true }).catch(() => undefined);
+    }
   }
   const failed = codes.filter((c) => c !== 0).length;
   console.log('\nRESULTADO QA-BASELINE: ' + (codes.length - failed) + '/' + codes.length + ' etapas verdes (exit codes: ' + codes.join(', ') + ')');

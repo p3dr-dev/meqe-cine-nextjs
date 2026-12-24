@@ -38,6 +38,8 @@
     ".next-pglite/dev/types/**/*.ts"
   ],
   "exclude": [
-    "node_modules"
+    "node_modules",
+    ".next-pglite/dev",
+    ".next/dev"
   ]
 }

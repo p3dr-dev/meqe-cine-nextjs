@@ -1,5 +1,19 @@
 # Relatorios - seguranca
 
+## 2026-12-24 16:53 - Ciclo 22 (TOKEN tick4): parecer vigente desde ciclo 20; fix EV-RL do Backend homologado
+- Feito: re-verificacao em disco - parecer RESET-TOKEN-PARECER.md existe (87 linhas, ciclo 20) e destrava Fatia 1; Backend ainda nao iniciou (sem auth_tokens). Homologuei o fix EV-RL (validate-first + quota atomica) com suite reexecutada.
+- Evidencia: suite growth 12/12 PASS exit 0 incl. EV-RL burst 70->60; rota app/api/eventos/route.ts:64,68; lib/server/growth-events.ts:19-28 tx unica; meu diagnostico ciclo 21 (60 exatos runtime) consistente.
+- Arquivos: company/security/AUDIT.md (§26); esta entrada.
+- Bloqueio: nenhum da Seguranca. Fatia 1 no turno do Backend; envio real gated D1.
+- Proximo: homologar Fatia 1 (E1-E7/E9) na entrega.
+
+## 2026-12-24 16:53 - Ciclo 21 (TOKEN+CA-3 tick4): EV-RL fechado (probe meu estava errado); parecer token vigente
+- Feito: diagnostico EV-RL em runtime efemero novo (73 posts mesmo IP -> 60 gravados, quota=60 exata) - anomalia do ciclo 18 era bug do meu probe (enviei tupla array em vez de objeto; validador descartou certo). CA-3/EV completos.
+- Evidencia: scan page_view=60, quota top event_count=60 janela 22:00Z, limpeza total; parecer RESET-TOKEN-PARECER.md publicado ciclo 20 (RT-01..12) destrava Fatia 1 - Backend ainda nao iniciou (sem cinema_auth_tokens/migrations novas em disco).
+- Arquivos: company/security/AUDIT.md (§25b); esta entrada; inbox CEO (cancela investigacao EV-RL ao Backend).
+- Bloqueio: nenhum. Fatia 1 comeca no turno do Backend pos-despacho; repeticao EV na janela QA segue opcional cruzada.
+- Proximo: homologar Fatia 1 (E1-E7/E9) na entrega com fake.
+
 ## 2026-12-24 16:53 - Ciclo 20 (CA-3+TOKEN): CA-3 concluido carimbado; parecer token destrava Fatia 1
 - Feito: (1) CA-3/EV declarado concluido com a execucao do ciclo 18 em copia efemera propria (100 eventos+adversariais, scan 0/0, DNT ok; EV-RL anomalia ao Backend) - janela QA conferida fechada no ciclo 19; (2) parecer do token publicado em company/security/RESET-TOKEN-PARECER.md respondendo as 6 perguntas do Backend com RT-01..RT-12.
 - Evidencia: spec P1-2 SS14-15 (gate Fatia 1) + desenho Backend inbox/ceo/backend.md 19:10 lidos; decisoes: fragment (nao query), async+dummy anti-oraculo, 200 generico unico, RL 5/15 origem + 3/15 e-mail-HMAC, reset 30min verify 7d, sha256 at-rest, tx atomica uso-unico, fake proibido em producao.

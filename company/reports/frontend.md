@@ -1,5 +1,35 @@
 # Relatório · Engenheiro(a) Frontend
 
+## 2026-12-24 19:14 · UX-21 aplicado (Sprint C): erro do mapa com recuperação no SeatPicker
+- Feito: SeatPicker ganha estado attempt (efeito de carga com [id, attempt]) e, no erro sem assentos carregados, ações "Tentar novamente" + "Ver programação" (patch exato de sprint-c-patches.md; correção ao registro anterior: o Sprint C vive em sprint-c-patches.md/check-sprint-c.mjs, não no SPECS.md). Retry volta ao loading pelo setReady(false) do efeito; mapa vazio também cai no ramo (refetch inofensivo).
+- Evidência: edições 4/4 OK; tsc isolado exit 0; lint exit 0 (0 warnings); check-sprint-a 13 PASS/0 FAIL; check-sprint-c 8 PASS/5 FAIL (UX-21 vira PASS; restam UX-22/20/23).
+- Arquivos: components/SeatPicker.tsx
+- Bloqueio: nenhum.
+- Próximo: UX-22 (fallbacks Suspense com PageLoading em checkout/ingressos).
+## 2026-12-24 19:13 · CA-7 link em padrão span + Sprint C da UX lido (UX-20..23 na fila)
+- Feito: definição da ajuda do Relatório como span muted + link "Definição canônica" em span próprio (mesmo fluxo visual dos spans de métricas), href company/data/METRICS.md (spec P0-3 §3/BUG-FE-CA7). Sprint C lido em SPECS.md — patches UX-20 (retry vazio), UX-21 (recuperação do mapa sem retry), UX-22 (fallbacks sem role=status), UX-23 (condicional reservas) entram um por ciclo a partir da próxima rodada.
+- Evidência: OK   CA-7 link em span (padrao visual dos spans); tsc isolado exit 0; lint exit 0 (0 warnings); check-sprint-a 13 PASS/0 FAIL.
+- Arquivos: components/AdminDashboard.tsx
+- Bloqueio: nenhum.
+- Próximo: UX-20 (retry no estado vazio) conforme SPECS Sprint C.
+## 2026-12-24 19:12 · FE-02 fechado (2 caminhos, prova por contagem) + CA-7 link METRICS + M4/M6+M7 reconferidos
+- Feito: FE-02 — generateMetadata com description top-level nos DOIS caminhos (dinâmico: variável com teto155/piso120, matriz 131-155ch; fallback: 143ch, og espelhando). CA-7 (BUG-FE-CA7 da QA): ajuda do Relatório (AdminDashboard:787) ganha link "Definição canônica" → company/data/METRICS.md (spec P0-3 §3), ao lado da definição já visível. M4 e M6+M7 reconferidos em disco (entregues nas rodadas 19:11/19:12, sem repetição) — lote M1-M7 completo do lado FE.
+- Evidência: FE-02 fallbackTop=true fallbackChars=143 dinamicoTop=true | M4 auth=true panel=true | M6=true M7=true | OK   CA-7 link METRICS.md na ajuda (:787); tsc isolado exit 0; lint exit 0 (0 warnings); check-sprint-a 13 PASS/0 FAIL. Growth/QA revalidam no HTML.
+- Arquivos: components/AdminDashboard.tsx (verificações em assentos/page.tsx, AuthForm, AccountPanel)
+- Bloqueio: nenhum.
+- Próximo: fila do CEO (M8 com P1-8; openingHours GT-FE-05 aguarda Pedro).
+## 2026-12-24 19:12 · M6+M7 aplicados — lote de microcopys M1-M7 fechado (S2+M1-M7 do Suporte)
+- Feito: M7 — loadSessions com erro explícito (resposta não-ok e catch): "Não foi possível listar as sessões agora. Tente atualizar a página." via sessionsError (role=alert já existente); sucesso limpa o erro e "Nenhuma sessão ativa listada" só aparece sem erro (falha ≠ zero). M6 — pós-exclusão mostra "Conta excluída. Você saiu de todas as sessões. Pedidos foram mantidos de forma anonimizada para fins fiscais." (role=status) e redireciona em 4s (botão desabilitado no intervalo). Textos do pacote com acentuação correta.
+- Evidência: edições 6/6 OK; tsc isolado exit 0; lint exit 0 (0 warnings); check-sprint-a 13 PASS/0 FAIL.
+- Arquivos: components/AccountPanel.tsx
+- Bloqueio: nenhum do lote FE (M1-API é do Backend; bloco B da S2 e M8/P1-8 fora deste lote).
+- Próximo: fila do CEO (M8 entra com a implementação do P1-8; GT-FE-05 openingHours aguarda Pedro).
+## 2026-12-24 19:11 · M4 aplicada (falha de conexão genérica — AuthForm/AccountPanel)
+- Feito: todos os catches genéricos 'Falha de conexão. Tente novamente.' de AuthForm e AccountPanel passam ao texto do pacote: "Falha de conexão. Confira sua internet e tente de novo; se persistir, tente mais tarde ou procure a bilheteria." (mesma orientação em login, sessões, perfil, senha e exclusão).
+- Evidência: contagem antes/depois por arquivo no log da rodada; tsc isolado exit 0; lint exit 0 (0 warnings); check-sprint-a 13 PASS/0 FAIL.
+- Arquivos: components/AuthForm.tsx, components/AccountPanel.tsx
+- Bloqueio: nenhum.
+- Próximo: M6+M7 (pós-exclusão com mensagem + falha ao listar sessões) para fechar o pacote.
 ## 2026-12-24 19:11 · FE-02 profundo: description top-level faltava no caminho DINÂMICO (causa real dos 100ch)
 - Diagnóstico em disco: o retorno de sucesso do generateMetadata tinha description SÓ dentro de openGraph — sem campo top-level, o meta description herdava o layout (100ch medidos). O fallback já tinha sido corrigido; o caminho dinâmico não. Fix: campo description top-level nos dois retornos e og do fallback espelhando o top-level (143ch). Ambos os caminhos agora emitem 120-155 (matriz dinâmica 131-155 da rodada 17:02 + fallback 143ch).
 - Evidência: edições 2 OK; tsc isolado exit 0; lint exit 0 (0 warnings); check-sprint-a 13 PASS/0 FAIL. Growth revalida no HTML (build novo).

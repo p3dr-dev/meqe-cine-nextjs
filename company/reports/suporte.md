@@ -1,5 +1,17 @@
 # Relatorios — Suporte ao Cliente
 
+## 2026-12-24 — INC-1 fechado: M1-M7 conferidas no codigo, M8 gated P1-8
+Feito: reconferi tabletop/gaps despachados (sem repetir) e M1-M7 por busca normalizada — todas localizadas (MyReservations/OrderStatus/AuthForm/AccountPanel); M8 ausente como esperado (P1-8).
+Evidencia: SIMULACAO-INC1-ABERTURA.md secao Fechamento final M1-M7; /ajuda exists=true; FAQ VERIFICADO AO VIVO sem whatsapp/canal formal.
+Bloqueio: gaps A/C/E do D-1 (CEO+bilheteria); canal formal do Pedro; M8 gated P1-8.
+Proximo: dia real usa roteiro+card+macro11; retorno M8 so via CEO.
+
+## 2026-12-24 — INC-1 tick: M4/M6/M7 aplicadas; M8 na fila P1-8 (CEO)
+Feito: reconferi tabletop/gaps no disco (sem repetir) e rebusquei microcopys: M4/M6/M7 agora localizadas (AccountPanel/AuthForm); M1 mantida; M8 nao localizada (P1-8). Registrei que M1-API/M8 retornam via CEO/relatorios, nao direto.
+Evidencia: busca normalizada app/components; SIMULACAO-INC1-ABERTURA.md secao Atualizacao pos-tick; BOARD 20:03Z item (2).
+Bloqueio: gaps A/C/E do D-1 (CEO+bilheteria); canal formal do Pedro; M8 gated P1-8.
+Proximo: cobrar retorno so via CEO; no dia real, aplicar roteiro+card+macro11.
+
 ## 2026-12-24 — INC-1 tick4 concluido: M1/M2/M3/M5 no codigo, M4/M6/M7 pendentes
 Feito: fechei o tabletop INC-1 c/stamp CONCLUIDO e despacho A-E ao CEO; verifiquei microcopys no codigo (normalizado): M1 MyReservations, M2 OrderStatus, M3 AuthForm, M5 MyReservations aplicadas; M4/M6/M7 nao localizadas verbatim.
 Evidencia: SIMULACAO-INC1-ABERTURA.md; busca por fragmentos nas arvores app/components; inbox CEO.

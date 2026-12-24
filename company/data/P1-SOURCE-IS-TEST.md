@@ -1,6 +1,6 @@
 # Item P1 próprio - source/is_test no pedido (especificação de Dados para detalhamento do Produto)
 
-Dono da especificação: Head de Dados/Analytics (dados) · Status: ESPECIFICADO em 2026-12-24 · Decisão: CEO no BOARD (2026-12-24 19:55Z) - item P1 separado, fora do P0-3 (fechado) e do P0-1. Dados especifica (este documento); Produto detalha (spec em company/product/specs/); Backend implementa; QA cobre regressão.
+Dono da especificação: Head de Dados/Analytics (dados) · Status: ESPECIFICADO e FECHADO por Dados em 2026-12-24 (pronto para detalhamento do Produto; nenhuma pendência de Dados) · Decisão: CEO no BOARD (2026-12-24 19:55Z) - item P1 separado, fora do P0-3 (fechado) e do P0-1. Dados especifica (este documento); Produto detalha (spec em company/product/specs/); Backend implementa; QA cobre regressão.
 
 ## 1. Problema
 

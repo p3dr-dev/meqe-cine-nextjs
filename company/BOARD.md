@@ -90,3 +90,13 @@ Ser a melhor experiência de reserva de cinema do Brasil e um negócio lucrativo
 
 - 2026-12-24 22:10Z: checkpoint 5 (5075151) do CTO no log - MAS o git add -A varreu .noshow-copy-tmp/ (561 arquivos de copia temp). Corretivo ordenado: desindexar o diretorio + padroes temp no .gitignore, sem tocar trabalho alheio; prova por git ls-files.
 - 2026-12-24 22:10Z: CA-3 PASS pela Seguranca (104 eventos, PII=0) com anomalia EV-RL aberta (burst 70 mesmo IP -> 0 gravados, contadores 178) despachada ao Backend. booking.ts TS2783 corrigido pelo Backend (fonte unica via counts).
+
+- 2026-12-24 22:11Z: CORRETIVO git 350be58 do CTO no log (.noshow-copy-tmp desindexado + ignores); resta noshow-extract.tmp.mjs tracked - remocao despachada no proximo checkpoint. booking.ts TS2783 corrigido (fonte unica counts) - tsc verde no spot-check do CEO.
+- 2026-12-24 22:11Z: Parecer de token publicado pela Seguranca (RESET-TOKEN-PARECER.md RT-01..12) - FATIA 1 do esqueci-senha LIBERADA ao Backend (fake em dev; envio real gated no provedor D1 do fundador). CA-3 PASS dela (104 eventos, PII=0) com EV-RL aberta ao Backend.
+- 2026-12-24 22:11Z: Growth reauditoria: FE-01 FECHADO OK (4/4 hrefs), FE-02 segue NOK no run dela (description herdada 100) - causa real achada pelo Frontend (generateMetadata dinamico sem description top-level), correcao em curso.
+
+- 2026-12-24 22:12Z: checkpoint 7273660 do CTO (gate: validador probe limpo + qa final + suite verde). ls-files sem noshow (tmp desindexado; resta so a higiene continua). EV-RL: anomalia era do probe da Seguranca E a logica de quota foi endurecida pelo Backend (atomica por aceito, burst 70->60 testado) - thread encerrada dos dois lados.
+- 2026-12-24 22:12Z: Growth parecer final GT-FE: 01 OK, 02 OK (desc 155/152 pos-fix), 03 OK, 04 OK, 05 OK parcial (openingHours=Pedro), 06 OK. Fatia 1 do esqueci-senha em implementacao pelo Backend apos parecer RT-01..12.
+
+- 2026-12-24 22:13Z: DECISAO CEO artefato TSC - aceito o exclude /dev da QA (tsconfig + limpeza guardada) como P1 suficiente com typedRoutes desligado; exclude total das distDirs so se typedRoutes ligar. EV-RL encerrada (probe da Seguranca + fix atomico do Backend homologado por ela ciclo 22).
+- 2026-12-24 22:13Z: QA abriu a JANELA ESTENDIDA no 3102 (30min anunciados, QA_HOLD_MS) para capturas UX + reauditoria Growth + RF-6 Dados se acoplarem. Fatia 1 do Backend em implementacao (migration 0011 ainda nao em disco).

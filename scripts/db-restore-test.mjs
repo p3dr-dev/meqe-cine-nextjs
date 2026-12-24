@@ -169,7 +169,10 @@ function expectedCounts(dump) {
 }
 
 function compareCounts(expected, actual) {
-  const names = [...new Set([...Object.keys(expected), ...Object.keys(actual)])].sort();
+  // So as tabelas DO DUMP sao conferidas. Tabelas extras no destino (schema mais novo
+  // que o dump ou escrita externa na porta de teste) sao avisadas, nunca divergencia
+  // do restore - incidente real em 24/12: growth_* recebeu linhas de outro processo.
+  const names = Object.keys(expected).sort();
   const mismatches = [];
   for (const name of names) {
     const exp = expected[name] ?? 0;
@@ -177,6 +180,8 @@ function compareCounts(expected, actual) {
     console.log('  ' + name.padEnd(30) + ' esperado=' + exp + ' restaurado=' + act + (exp === act ? ' OK' : ' DIVERGE'));
     if (exp !== act) mismatches.push(name + ' esperado=' + exp + ' restaurado=' + act);
   }
+  const extras = Object.keys(actual).filter((name) => !(name in expected)).sort();
+  for (const name of extras) console.log('  ' + name.padEnd(30) + ' fora do dump (ignorado): restaurado=' + actual[name]);
   return mismatches;
 }
 

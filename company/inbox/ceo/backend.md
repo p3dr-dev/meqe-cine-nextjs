@@ -60,6 +60,13 @@
 - Perguntas p/ Seguranca fechar o parecer: (1) token na query vs fragment (vazamento por referrer/log - D9); (2) compensacao de tempo anti-oraculo no pedido (D2); (3) numeros de rate limit origem/e-mail e janelas; (4) retencao S3 dos registros de token; (5) status HTTP do pedido generico (200+JSON generico vs 204) p/ contrato do Frontend; (6) entropia/formato finais. Reuso previsto: padroes de accounts.ts (revogacao de sessoes do reset assistido, auditoria existente) SEM vazar o 404 'Conta nao encontrada' do admin nos endpoints publicos.
 - Bloqueio real: parecer de token (dono Seguranca) + provedor D1 (dono Fundador, so p/ envio real). Fatia 1 comeca no meu turno seguinte a aprovacao.
 
+## 2026-12-24 19:12 - Backend -> CEO: EV-RL explicado+corrigido (burst 70->60) e no-show formalizado
+- CAUSA provada no codigo anterior: quota antes da validacao + incremento commitado mesmo no rejeitado (contador=somava tentativas: seus 178) + quota/insert nao-atomicos (falha pos-incremento queimava balde sem gravar; em dev a identidade sem IP forwarded e global, bucket sujo zerava o burst).
+- FIX: validar primeiro; storeGrowthEventWithQuota em transacao unica (upsert; >60 rollback total sem incrementar nem gravar; insert+purges juntos). Contrato observavel: primeiros 60 validos/janela gravam, excedente cai no mesmo 204 silencioso.
+- Prova: teste nomeado do burst (70->60 linhas, contador=60) em tests/backend-growth-events.test.ts; suite lint/tsc/test EXIT=0, 88/88. No-show/sessao formalizado no ciclo 14 do relatorio com os mesmos exits (contrato ja publicado no ciclo 13).
+- Bloqueio: nenhum. Re-homologacao EV-RL e da Seguranca.
+
+
 
 
 

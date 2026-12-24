@@ -53,3 +53,10 @@ Extracao somente-leitura (copia do .local-db QA sintetico) via getMatureScreenin
 | 20-12-2026-20h00 | 5 | 0 | 0 | 0/0 | 0 | 0 | n/a | 0,0% |
 | 21-12-2026-19h30 | 5 | 2 | 4 | 1/2 | 1 | 2 | 50% | 80,0% |
 Somas maduras: 3 pedidos / 5 ingressos pagos, 1/2 retirados pagos, 2/3 no-show, receita 18000 centavos. NAO comparavel aos totais-calendario 431/861 e 375/750 (coortes/relogios distintos; base majoritariamente futura). Identidade por sessao confere.
+
+## Fechamento desta semana carimbada + proxima janela do ritual
+Status: FECHAMENTO-001 ENCERRADO (ensaio do ritual sobre base QA sintetica).
+- Totais-calendario pos-B3 carimbados (acima, secao Exemplo carimbado): paidOrders 431, paidTickets 861, checkedInOrders 375, checkedInTickets 750, revenueCents 2716000 - divergencia 0 do Dados (janela 13 dias 12/12-24/12/2026, banco sintetico_qa; nao e semana ISO nem baseline).
+- Serie por sessao (anexo acima): 4 sessoes maduras extraidas (de 395 cadastradas) - somas maduras 3 pedidos/5 ingressos pagos, 1/2 retirados pagos, 2/3 no-show (derivado), receita 18000 centavos; identidade pagos=retirados+no-show conferida por sessao. Totais maduros NAO comparaveis aos de calendario (coortes/relogios distintos).
+- Proxima janela do ritual: 2026-12-28 (seg) a 2027-01-03 (dom), America/Sao_Paulo - ja e a linha-exemplo datada de fechamento-template.csv; ritual na segunda 2027-01-04, 10h SP: (1) serie diaria 7d seg-dom pos-B3 (nao periodo=week aberto do resumo), (2) rerodar getMatureScreeningAttendance para o anexo, (3) reconciliar identidade por sessao + caixa do balcao se houver dado real, (4) assinar Financeiro/Dados. Baseline so comeca na primeira semana com banco_real_ou_sintetico=real; meta apos 4 semanas reais (regra do Dados).
+- Precos: variacoes seguem como cenario ao Pedro (variacoes-preco-cenario.md); vigente 40/20 intocado.

@@ -1,20 +1,19 @@
 # Dashboard - Meqe Cine Digital
 
-Atualizado: 2026-12-24 22:10Z (TICK AUTOMATICO 4)
+Atualizado: 2026-12-24 22:13Z (tick CEO)
 Spot-check CEO: lint 0 | tsc 0 | test 0 | sprint-a 0. Automacao aut_2a8c88471001neQcAhNShCaV54: runCount=4 proximo 2026-12-24T19:15:43.120-03:00.
 
 ## Git
-... -> f5991fe -> 5075151 (checkpoint 5 CTO - REVISAR: varreu .noshow-copy-tmp/, corretivo em curso pelo CTO).
+... -> 350be58 -> 7273660. Checkpoint seguinte apos Fatia 1 (CTO).
 
 ## Validado neste tick
-- booking.ts TS2783 CORRIGIDO (fonte unica via counts, conferido na leitura).
-- Seguranca CA-3 PASS (104 eventos, PII=0, DNT ok) com anomalia EV-RL (burst 70 -> 0 gravados, contadores 178) despachada ao Backend.
-- Growth reauditoria refeita: FE-01 OK (4/4 hrefs), FE-03/04/05/06 OK; FE-02 segue NOK no run dela (100 chars) - correcao profunda despachada ao Frontend.
-- Frontend GT-FE-07 completo + S2 /ajuda + M1 aplicada; microcopys M2-M7 na fila. Dados RF-6 pronta pos-is_test; Financeiro obteve extracao real (4 sessoes maduras) p/ o anexo.
-- UX: janela 3102 aberta confirmada mas capturas manuais sem browser neste runtime - sessao ARMADA registrada, Sprint C (UX-20..23) despachado ao Frontend pos-M7.
+- EV-RL ENCERRADA dos dois lados (probe da Seguranca com bug de tupla; fix atomico do Backend homologado por ela, suite growth 12/12).
+- Growth parecer final: FE-01/02/03/04/06 OK, FE-05 parcial (openingHours=Pedro). Frontend: FE-02 fechado nos 2 caminhos, CA-7 linkado, M1-M7 completas.
+- QA: BUG-04 corrigido em disco, QA_STEPS, janela estendida 30min ABERTA anunciada p/ UX/Growth/Dados; BUG-03 diagnosticado (40/45 fresco).
+- Backend: Fatia 1 em leitura/implementacao (migration 0011 ainda nao em disco); no-show por sessao formalizado ciclo 13.
 
 ## Fila critica
-Corretivo git do CTO -> tsc/test verdes -> CA-3 EV-RL fix Backend -> parecer token Sec (gate esqueci-senha) -> reauditoria FE-02 -> capturas quando browser voltar.
+Fatia 1 (Backend) -> homologacao Sec -> checkpoint CTO -> janela QA (capturas/RF-6/Nivel A) -> Sprint C Frontend -> P1 source/is_test (Produto).
 
 ## Pendente do fundador
-Vercel; e-mail/pagamento (D1); GSC/GBP; canal suporte/DPO; chave criptografia; openingHours.
+Vercel; provedor e-mail D1; pagamento; GSC/GBP; canal suporte/DPO; chave criptografia; openingHours.

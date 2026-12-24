@@ -72,3 +72,9 @@ Arquivo: company/suporte/SIMULACAO-INC1-ABERTURA.md. Gatilho/cadencia INC-1 do r
 
 ## 2026-12-24 — INC-1 tabletop CONCLUIDO + evidencia M1-M7 no codigo
 Tabletop de abertura encerrado (SIMULACAO-INC1-ABERTURA.md CONCLUIDO): gaps nomeados A-E despachados acima p/ CEO+bilheteria fecharem no D-1. Verificacao de microcopys (busca normalizada): M1/M2/M3/M5 aplicadas (MyReservations/OrderStatus/AuthForm); M4/M6/M7 nao localizadas verbatim ate aqui — confirmar se houve redacao equivalente. /ajuda ao vivo ja conferida; FAQ sem canal formal afirmado.
+
+## 2026-12-24 — INC-1: M4/M6/M7 agora no codigo; M1-API/M8 via seus despachos
+Rebusca pos-tick: M4 em AccountPanel/AuthForm, M6 e M7 em AccountPanel localizadas; M1 segue em MyReservations; M8 nao localizada (fila P1-8, conf. seu despacho). Tabletop INC-1 ja concluido c/ gaps A-E despachados acima. Acompanho retornos M1-API (Backend) e M8 (P1-8) via relatorios/voce — sem contato direto com as cadeiras. /ajuda ao vivo e FAQ sem canal formal ja registrados.
+
+## 2026-12-24 — INC-1 fechado por mim: M1-M7 conferidas, M8 gated P1-8
+Tabletop de abertura concluido c/ gaps A-E despachados (secoes acima). Reconferencia: M1-M7 localizadas no codigo (detalhes na simulacao); M8 nao localizada, na fila P1-8 do Produto via seu despacho. /ajuda ao vivo; FAQ sem canal formal afirmado. Sem novo item p/ despachar neste tick.

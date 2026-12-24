@@ -116,3 +116,29 @@ Código (sonda): {"fe06":true,"fe03":true,"fe01":false,"fe02":false,"fe04":true,
 | GT-FE-04 JSON-LD | OK | home 2/2: Sessão E2E 1797124694421 img:true(200) offers:true status:true org:true | Sessão E2E editada img:true(200) offers:true status:true org:true | Sessão E2E editada img:true(200) offers:true status:true org:true | UI Programação 1797817843970 img:true(200) offers:true status:true org:true; sessão 3/3: Sessão de Sessão E2E 1797124694421 img:true(200) offers:true status:true org:true |
 | GT-FE-05 MovieTheater/NAP | OK parcial (openingHours pendente do Pedro — nomeado) | theaters=[{"telephone":"+55-14-3441-5632","priceRange":"R$ 20–40","hasImage":true,"hasOpeningHours":false}] footerPhone=true — parcial SO por openingHoursSpecification, que aguarda horário oficial do Pedro (nomeado; ausência atual está correta pela spec) |
 | GT-FE-06 noindex | OK | robots='noindex, nofollow' title='Área da equipe | Meqe Cine' |
+
+## Fechamento FE-01/FE-02 2026-12-24T22:12Z
+- Ambiente: copia efemera propria :3106 v4 (encerrada; portas livres={"app3106":true,"db54332":true}). Checklist: company/growth/GT-FE-ACCEPTANCE-CHECKLIST.md. Saída completa: company/growth/reaudit-output.json. Porta 3000 intocada (busy=false). Escopo deste fechamento: GT-FE-01 e GT-FE-02 (demais tickets: parecer anterior com RESULT_JSON).
+| Ticket | Parecer final | Evidência |
+|---|---|---|
+| GT-FE-01 href SSR/sessão aberta | FECHADO OK | hrefs ocorrências=4 únicos=4 futuras=undefined faltantes=[] itensFaltantes=[] amostra=200 (diagnóstico: faltante com availableSeats=0 = lotada sem link) |
+| GT-FE-02 metadata/description | FECHADO OK | t1='Sessão E2E 1797124694421 · 21/01 22:18 | Meqe Cine' t2='Sessão E2E editada · 04/02 08:54 | Meqe Cine' distinct=true le60=true timeStartsAt=true filme=true; desc lens=155/152 descOk=true d1='Sessão de Sessão E2E 17971246944 em Tupã – SP, quinta-feira, 21 de janeiro de 2027. Escolha assentos e garanta sua pré-reserva. Inteira R$ 40 · Meia R$ 20.' d2='Sessão de Sessão E2E editada em Tupã – SP, quinta-feira, 4 de fevereiro de 2027. Escolha assentos e garanta sua pré-reserva. Inteira R$ 40 · Meia R$ 20.'; homeOk=true meiaOk=true |
+| GT-FE-05 (contexto) | OK parcial (openingHoursSpecification ausente — aguarda horario oficial do Pedro, nomeado; nao trava os demais OK) | theaters=[{"telephone":"+55-14-3441-5632","priceRange":"R$ 20–40","hasImage":true,"hasOpeningHours":false}] footerPhone=true |
+
+## Parecer final consolidado GT-FE-01..06 2026-12-24T22:12Z — SEM VEREDITO NOVO
+- Run sem métricas (patch=patched, exit=1, stage=null, err=null). Sem RESULT_JSON com métricas não há parecer novo; vale o último válido com RESULT_JSON (2026-12-24T22:12Z). Nível A: sem sondas de eventos nesta rodada.
+
+## Parecer final consolidado GT-FE-01..06 (rerun RESULT_JSON) 2026-12-24T22:13Z
+- Ambiente: copia efemera propria :3106 v5 corrigido (encerrada; portas livres={"app3106":false,"db54332":false}; 3000 busy=false). Saída completa: company/growth/reaudit-output.json. Supersede o registro SEM VEREDITO desta data (v5 inicial falhou por ERR_MODULE_NOT_FOUND do pg fora do projeto; import corrigido via createRequire da raiz).
+| Ticket | Parecer final | Evidência |
+|---|---|---|
+| GT-FE-01 SSR hrefs | OK | hrefs=4 únicos=4 futuras=undefined faltantes=[] itens=[] amostra=200 |
+| GT-FE-02 metadata/description | OK | t1='Sessão E2E 1797124694421 · 21/01 22:18 | Meqe Cine' t2='Sessão E2E editada · 04/02 08:54 | Meqe Cine' distinct=true le60=true time=true filme=true; desc 155/152 descOk=true d1='Sessão de Sessão E2E 17971246944 em Tupã – SP, quinta-feira, 21 de janeiro de 2027. Escolha assentos e garanta sua pré-reserva. Inteira R$ 40 · Meia R$ 20.' d2='Sessão de Sessão E2E editada em Tupã – SP, quinta-feira, 4 de fevereiro de 2027. Escolha assentos e garanta sua pré-reserva. Inteira R$ 40 · Meia R$ 20.'; homeOk=true meiaOk=true |
+| GT-FE-03 sitemap+robots | OK | locs=8 uniq=8 sessaoLocs=4 ids=4/4 lastmodN=0 lastmodOk=true robotsSitemap=true |
+| GT-FE-04 JSON-LD | OK | home 2/2: Sessão E2E 1797124694421 img:true(200) offers:true status:true org:true | Sessão E2E editada img:true(200) offers:true status:true org:true | Sessão E2E editada img:true(200) offers:true status:true org:true | UI Programação 1797817843970 img:true(200) offers:true status:true org:true; sessão 3/3: Sessão de Sessão E2E 1797124694421 img:true(200) offers:true status:true org:true |
+| GT-FE-05 MovieTheater | OK parcial (openingHours do Pedro — nomeado) | theaters=[{"telephone":"+55-14-3441-5632","priceRange":"R$ 20–40","hasImage":true,"hasOpeningHours":false}] footerPhone=true — parcial só por openingHoursSpecification (horário oficial do Pedro, nomeado; ausência atual conforme spec) |
+| GT-FE-06 noindex | OK | robots='noindex, nofollow' title='Área da equipe | Meqe Cine' |
+
+## Baseline Nível A — sondas de endpoint (só cópia descartável)
+- POST /api/eventos: válido(page_view c/ path /reserva/<uuid> + prop extra order_id)=204 (esperado 204); nome desconhecido=204 (400); corpo >1KB=204 (413); linha gravada=undefined dbErr=dbUrl is not defined.
+- Nível A NÃO fechado por Growth: faltam CA-3 da Segurança como gate formal, E2E de compra da QA (checkout_submit+reservation_created) e reconciliação≤5% de Dados na janela QA. Correção do import pg registrada; nenhuma sonda rodou em banco vivo (só cópia efêmera encerrada).

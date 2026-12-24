@@ -481,3 +481,24 @@ aceita; anomalia EV-RL registrada como ressalva nao-bloqueante ao Backend).
   sha256-at-rest, uso unico atomico em tx, fake proibido em producao.
 - Envio real (Fatia 4) segue gated: provedor D1 do Fundador + aprovacao de
   producao desta Seguranca.
+## 25b. Ciclo 21 (2026-12-24) - EV-RL diagnosticado: anomalia era bug do probe; quota exata
+- Diagnostico em runtime efemero novo (copia isolada, 3105/54330, limpo ao fim):
+  73 POSTs mesmo IP -> 60 page_view gravados; quota event_count=60 na janela.
+  Comportamento CORRETO por desenho (descarta >60 com 204, decisao CEO).
+- Causa do ciclo 18: no burst eu passei a TUPLA valids[0] (array) em vez do
+  objeto {name,path,props}; o validador descartou como nao-objeto - servidor
+  certo, probe errado. EV-RL FECHADO, sem acao ao Backend (cancelar item do ciclo 18).
+- CA-3/EV completos: 100 eventos + adversariais + scan PII 0/0 (ciclo 18),
+  DNT efetivo (ciclo 18), quota 60/15min exata (este ciclo).
+- Token: parecer RT-01..RT-12 publicado no ciclo 20 destrava a Fatia 1 (fake);
+  Backend ainda nao iniciou (sem cinema_auth_tokens em disco ate aqui).
+## 26. Ciclo 22 (2026-12-24) - Parecer token vigente desde o ciclo 20; fix EV-RL homologado
+- Premissa do tick ("falta o parecer") esta atrasada: RESET-TOKEN-PARECER.md
+  publicado no ciclo 20 (87 linhas, RT-01..RT-12) destrava a Fatia 1 (fake).
+  Em disco: sem cinema_auth_tokens/migration nova - Fatia 1 aguarda turno do Backend.
+- EV-RL fix do Backend HOMOLOGADO: rota valida primeiro (route.ts:64) e chama
+  storeGrowthEventWithQuota (route.ts:68) - tx unica upsert-quota -> rollback
+  se >60 -> insert+purges juntos (lib/server/growth-events.ts:19-28).
+  Suite reexecutada: 12/12 PASS incl. 'EV-RL burst 70 -> exatamente 60'.
+  Resonance com meu diagnostico do ciclo 21 (60 exatos em runtime).
+- CA-3 PASS (ciclo 18) e GT-SEC-01 sem ressalva de suite (ciclos 17/21) mantidos.

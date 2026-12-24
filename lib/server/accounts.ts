@@ -5,6 +5,7 @@ import { escapeLike } from '@/lib/shared/search';
 import { query, withTransaction } from './db';
 import { AppError } from './errors';
 import { verifyAdminToken } from './security';
+import { invalidateAllUserTokens } from './auth-tokens';
 
 const scrypt = promisify(scryptCallback) as (password: string, salt: string, keylen: number) => Promise<Buffer>;
 
@@ -276,6 +277,7 @@ export async function resetAccountPassword(actor: string, body: unknown): Promis
     'UPDATE cinema_user_sessions SET revoked_at = NOW() WHERE user_id = $1 AND revoked_at IS NULL',
     [user.id],
   );
+  await invalidateAllUserTokens(user.id); // RT-05: reset assistido tambem invalida tokens vivos
   await recordAccountAudit(actor, user.id, 'password-reset');
   return { user, sessionsRevoked: revoked.rowCount ?? 0 };
 }
@@ -308,6 +310,7 @@ export async function changePassword(request: Request, body: unknown): Promise<{
     'UPDATE cinema_user_sessions SET revoked_at = NOW() WHERE user_id = $1 AND revoked_at IS NULL AND nonce <> $2',
     [user.id, currentNonce ?? ''],
   );
+  await invalidateAllUserTokens(user.id); // RT-05: troca logada tambem invalida tokens vivos
   return { changed: true };
 }
 

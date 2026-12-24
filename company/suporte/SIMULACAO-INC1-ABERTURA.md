@@ -31,3 +31,9 @@ Escala INC-1 do roteiro esta correta no gatilho e na cadencia; os buracos sao or
 
 ## CONCLUIDO (tick INC-1 CEO 4, 2026-12-24)
 Tabletop encerrado: gaps nomeados A-E despachados ao CEO (inbox/ceo/suporte.md). Evidencia: M1 (MyReservations.tsx), M2a/M2b (OrderStatus.tsx), M3 (AuthForm.tsx), M5 (MyReservations.tsx) localizadas no codigo; M4/M6/M7 nao localizadas verbatim nesta data.
+
+## Atualizacao pos-tick INC-1 (2026-12-24)
+Rebusca normalizada no codigo: M4 'Confira sua internet' (AccountPanel+AuthForm), M6 'Conta excluida' (AccountPanel) e M7 'listar as sessoes agora' (AccountPanel) agora localizadas — superam a nota anterior de nao-localizadas. M8 nao localizada (esperado: fila P1-8, despacho CEO). M1-API despachada pelo CEO ao Backend; retorno acompanhado via relatorios/CEO, sem contato direto. Gaps A-E do tabletop seguem despachados ao CEO.
+
+## Fechamento final M1-M7 (2026-12-24, tick CEO)
+Reconferencia normalizada: M1 MyReservations, M2 OrderStatus, M3 AuthForm, M4 AccountPanel/AuthForm, M5 MyReservations, M6+M7 AccountPanel — todas localizadas; M8 ausente (gated P1-8/Produto, conf. CEO). Tabletop INC-1 concluso c/ gaps A-E despachados ao CEO anteriormente; nada novo a despachar neste tick alem deste registro.

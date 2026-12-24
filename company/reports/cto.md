@@ -1,5 +1,23 @@
 # Relatório - CTO
 
+## [2026-12-24 19:12] CTO - ARTEFATO TSC: veredito + proposta definitiva ao CEO (sem checkpoint)
+- Feito: diagnostiquei o tsc exit 2 do spot-check do CEO como artefato de tipos gerados stale (tsconfig inclui .next/types + .next/dev/types + .next-pglite/types + .next-pglite/dev/types, linhas 33-38; distDir alterna por MEQE_LOCAL_PGLITE em next.config.ts:13; HEAD exclui so node_modules; residuos dev em disco de janela efemera encerrada). Escrevi veredito + proposta definitiva em company/inbox/ceo/cto.md: P1 exclude das distDirs inteiras no tsconfig (dono Backend — amplia o diff /dev ja em voo), P2 teardown dos tipos dev nos harnesses efemeros (DevOps+QA), P3 script typecheck opcional. Sem checkpoint neste tick (regra CEO: nao commitar com a arvore viva em estado de artefato; fix e do dono, CTO revisa e re-roda o aceite).
+
+- Evidencia: npx tsc --noEmit do CTO exit 0 nesta rodada COM o exclude /dev em voo presente no working tree (e exit 2 no spot-check do CEO sem ele); git diff tsconfig.json mostra o exclude parcial em voo; .next-pglite/dev/types com 4 arquivos (mais novo 2026-12-24T22:11Z); typedRoutes ausente do next.config.ts (tipos gerados nao sao consumidos pelo fonte).
+
+- Arquivos: company/inbox/ceo/cto.md, company/reports/cto.md (esta). Nenhum codigo tocado pelo CTO.
+
+- Bloqueio: implementacao P1/P2 pelos donos (despacho do CEO). Ate la, tsc pode oscilar exit 2 conforme residuos de janelas efemeras — leituras verdes isoladas nao sao evidencia de correcao definitiva.
+
+- Proximo: Backend amplia o exclude p/ .next/.next-pglite -> CTO roda o aceite (tsc exit 0 com stale presente + pos-build) -> proximo checkpoint; DevOps/QA aplicam P2 nos teardowns.
+
+## [2026-12-24 19:11] CTO - GATE CHECKPOINT atendido: validador probe limpo + qa.md final; checkpoint 7273660
+- Feito: fechei o gate do proximo checkpoint com evidencia primaria — (1) probe do CTO no validador de eventos: legit ok; __proto__/constructor/prototype em props => null; Object.prototype.polluted=undefined (lib/shared/growth-events.ts:48-53,:81,:87,:89-98; fix RESOLVIDO, superando o "passam" do tick); (2) qa.md FINAL vigente (baseline 17:01 tabela completa CA-6 6/6 + ciclo 2 19:10 BUG-QA-04/CA-7-nucle PASS; residuais BUG-FE-CA7 e BUG-QA-03 nomeados, nao-gate); (3) revisao GT-BE-01+B1-B3 vigente (tick anterior) e homologacao carimbada. Par de retirados no KPI do resumo: fora por spec F3 — nao cobrado como defeito (decisao Produto via CEO). Commit executado SOMENTE com suite verde rodada por mim; codigo em voo nao revisado (booking.ts/MyReservations.tsx/OrderStatus.tsx) ficou fora do add.
+- Evidencia: suite do CTO nesta rodada — tsc exit 0, lint exit 0, test pass 87 fail 0; probe tsx do validador (saidas null/ok acima, arquivo temporario removido); checkpoint HEAD 7273660c33ff31d6efa6e948515e0e58efbfd150; anterior 350be58; excluidos do add: next-env.d.ts, .qa-baseline-server.cmd, booking.ts, MyReservations.tsx, OrderStatus.tsx.
+- Arquivos: company/inbox/ceo/cto.md, company/reports/cto.md (esta) + arvore staged conferida (docs + scripts QA + codigo ja revisado).
+- Bloqueio: nenhum para este checkpoint. Abertas registradas: anomalia EV-RL da quota (Backend investigar, BAIXA/MEDIA fail-closed), BUG-FE-CA7 (Frontend), BUG-QA-03 (QA), execucoes CA-3/EV de terceiros.
+- Proximo: revisar booking.ts/MyReservations/OrderStatus quando aterrissarem; nota de excecao 204 no CONTRACTS C; reruns QA (BUG-QA-02/03) quando publicados.
+
 ## [2026-12-24 19:10] CTO - Correcao pos-checkpoint 5075151 (tmp de banco fora da arvore) 350be58
 - Feito: o checkpoint 5075151 incluiu .noshow-copy-tmp/ (copia PGlite temporaria de script em voo) via git add -A — erro de higiene do CTO detectado na saida do commit. Desindexei o diretorio (git rm -r --cached; arquivos de trabalho intocados), adicionei .noshow-copy-tmp/ e wrappers .qa-*.cmd ao .gitignore e commitei a correcao apos rerodar a suite verde (tsc/lint exit 0, test pass 87 fail 0). HEAD corretivo 350be58c8371d9e6868284c020a371c144266710; conteudo revisado do 5075151 (docs/codigo) nao muda — so sai o lixo binario.
 - Evidencia: staged da correcao = apenas delecoes de .noshow-copy-tmp/** + .gitignore; log -3 com o corretivo apos 5075151.

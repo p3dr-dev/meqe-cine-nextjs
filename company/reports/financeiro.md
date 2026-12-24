@@ -1,5 +1,11 @@
 # Relatorio Financeiro - Meqe Cine Digital (append-only, novo no topo)
 
+## 2026-12-24 - RITUAL: fechamento-001 encerrado com serie por sessao; proxima janela 28/12-03/01 registrada
+- Semana carimbada pos-B3 encerrada como ensaio nº001 (QA sintetico, 13d): calendario 431/861 pagos, 375/750 retirados, 2716000 centavos, divergencia 0 (Dados); serie por sessao madura anexada (4 sessoes, somas 3/5-1/2-2/3, R$180,00, identidade conferida).
+- Proxima janela: 2026-12-28 a 2027-01-03 (seg-dom SP), ritual segunda 2027-01-04 10h SP reexecutando serie diaria pos-B3 + extracao por sessao + reconciliacao/caixa; baseline so com semana real (sintetico_qa nao conta), meta apos 4 semanas reais.
+- Precos: variacoes seguem ao Pedro; vigente 40/20 intocado. Sem troca de preco/gateway nesta cadeira.
+
+
 ## 2026-12-24 - NO-SHOW por sessao: anexo PREENCHIDO com extracao real do snapshot (Backend implementou)
 - Entrega Backend conferida em disco: getMatureScreeningAttendance (booking.ts:397-464, sessoes maduras >2h, recorte paid-only documentado:403-404), taxas puras em lib/shared/attendance.ts (denominador 0 = n/a), teste tests/backend-screening-attendance.test.ts (s1: pagos2/3, retirados1/2, no-show1/1, receita12000).
 - Extracao executada pelo Financeiro em COPIA somente-leitura do .local-db (metodo do reconcile do Dados; banco vivo nao aberto, copia e script temporarios removidos) em 2026-12-24T22:09:52Z: 4 sessoes maduras de 395.

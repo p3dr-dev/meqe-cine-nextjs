@@ -52,7 +52,7 @@ export function assertSameOrigin(request: Request): void {
   }
 }
 
-export function getRateLimitIdentity(request: Request): string {
+function resolveRateLimitSecret(): string {
   const configuredSecret = process.env.RATE_LIMIT_SECRET;
   const secret = configuredSecret && Buffer.byteLength(configuredSecret) >= 32
     ? configuredSecret
@@ -62,6 +62,16 @@ export function getRateLimitIdentity(request: Request): string {
   if (!secret) {
     throw new AppError('A proteção contra abuso não está configurada.', 'APP_NOT_CONFIGURED', 503);
   }
+  return secret;
+}
+
+/** Identidade HMAC rotulada (ex.: e-mail normalizado do reset, RT-08) sem gravar o valor em claro. */
+export function hmacRateLimitIdentity(label: string, value: string): string {
+  return createHmac('sha256', resolveRateLimitSecret()).update(label + ':' + value).digest('hex');
+}
+
+export function getRateLimitIdentity(request: Request): string {
+  const secret = resolveRateLimitSecret();
 
   const trustedIp = process.env.VERCEL
     ? request.headers.get('x-vercel-forwarded-for')

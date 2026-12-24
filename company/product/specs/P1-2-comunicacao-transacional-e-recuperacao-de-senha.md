@@ -168,11 +168,11 @@ A spec está FECHADA para dispatch (status no cabeçalho); o que falta é implem
 
 | Falta | Dono | Entrada que destrava |
 |---|---|---|
-| Aprovar desenho de token (hash, finalidade, anti-replay, retenção) | Segurança | Revisão de D2/D3/D8 com a S3 de retenção |
-| Fatia 1: token + endpoints com fake | Backend | Aprovação acima |
+| Aprovar desenho de token (hash, finalidade, anti-replay, retenção) | Segurança — FEITO (parecer RESET-TOKEN-PARECER RT-01..12, aprovado com condições: fragment, job anônimo+dummy, RL 5/15 origem e 3/15 e-mail, purge 30d, 200 genérico, sha256 at-rest) | Fatia 1 liberada em fake |
+| Fatia 1: token + endpoints com fake | Backend — liberada pelo parecer; ainda não iniciada (sem cinema_auth_tokens na conferência da Segurança) | Parecer publicado; ordem do CEO (BOARD 20:03Z) cumprida |
 | Fatia 2: telas /entrar, nova senha, selo em /conta | Frontend (microcópias com Suporte) | Contrato fake da Fatia 1 |
 | Fatia 3: adapter/fila e matriz transacional com fake | Backend | Fatias 1-2 em fake |
 | QA dos cenários E1-E10 com fake | QA | Fatias 1-3 em fake |
 | Envio real e rollout (playbook/FAQ/macro 4, medição no REGISTRO) | Suporte (rollout) + Backend (provedor) | D1 provedor de e-mail do Fundador/Pedro + aprovação de Segurança para produção |
 
-Registro de ciclo (2026-12-24, Ciclo 14 de Produto): lacunas acima nomeadas com dono e entrada; decisão do CEO (BOARD 20:03Z) reafirma a ordem dos portões - Fatia 1 do Backend somente após parecer de token da Segurança, envio real gated no provedor D1 do Fundador. Reavaliação deste registro no ciclo em que a Segurança aprovar o desenho ou o Fundador decidir o D1, o que ocorrer primeiro; nenhuma lacuna de desenho de Produto em aberto.
+Registro de ciclo (2026-12-24, Ciclo 14 de Produto): lacunas acima nomeadas com dono e entrada; decisão do CEO (BOARD 20:03Z) reafirma a ordem dos portões - Fatia 1 do Backend somente após parecer de token da Segurança, envio real gated no provedor D1 do Fundador. Reavaliação deste registro no ciclo em que a Segurança aprovar o desenho ou o Fundador decidir o D1, o que ocorrer primeiro; nenhuma lacuna de desenho de Produto em aberto. Atualização (Ciclo 18 de Produto, 2026-12-24): parecer da Segurança publicado e Fatia 1 liberada ao Backend em fake (envio real segue gated no D1); reavaliação passa a ser por entrega da Fatia 1 + homologação da Segurança (E1-E7/E9, CA-1 a CA-3 e CA-11) e pela decisão D1 para o envio real.

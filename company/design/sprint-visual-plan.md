@@ -91,6 +91,21 @@ Estimativa: 4 blocos de ~40 min (2–4) + estados/SR (5–7) conforme a disponib
 - Browser desta sessão segue não anexado (tabs.list connected=false rechecado neste tick): capturas manuais continuam **armadas, não executadas** — rodam quando o browser voltar durante uma janela dela aberta.
 - Enquanto isso, o executável sem browser avançou: patches exatos do Sprint C (UX-20..23) em sprint-c-patches.md, para a fila pós-M7 do Frontend sob ordem do CEO.
 
+## Sonda datada (tick JANELA) — 2026-12-24 19:12
+
+- **Registro da QA conferido:** no ciclo 2 (19:10) ela registrou a janela estendida — na próxima baseline abre o 3102 com QA_HOLD_MS de 30–45 min **antes** das etapas, com log JANELA ABERTA/FECHADA com timestamp, propósito capturas/runbook da UX; a abertura será anunciada na entrada dessa rodada. Janela **fechada agora** (sonda somente-leitura em 127.0.0.1:3102 = ECONNREFUSED neste tick).
+- **Browser desta sessão:** tabs.list connected=false de novo — sem anexar, não há captura manual; uso a evidência automatizada dela sem afirmar PASS visual.
+- **Evidência automatizada atualizada dela:** tabela final (responsive exit 0 sem overflow 360/768/1280; offline 4/4; CA-6 6/6; lint/unit/tsc/build exit 0) + ui-only em servidor fresco **40/45, exit 1, 67,2s** (login OK, hipótese de rate-limit refutada, strict locator resolvido). ui segue **não-PASS**; os 5 fails restantes não estão detalhados no trecho publicado dela.
+- **Execução:** continua ARMADA para a próxima baseline dela — quando a entrada dessa rodada anunciar JANELA ABERTA, sondar 200 e, havendo browser anexado, rodar os passos 1–8 na hora; sem browser, registrar a sonda datada de novo e ficar com o automatizado dela. Nenhum servidor paralelo meu.
+
+## Sonda datada na janela aberta (tick CAPTURAS JANELA) — 2026-12-24 19:12
+
+- **Janela dela ABERTA agora:** a QA anunciou ANTES de rodar (entrada dela das 19:12) baseline em background com QA_HOLD_MS=1800000 (30 min), logando JANELA ABERTA com timestamp, segurando para UX/Growth/Dados acoplarem; roda e2e→ui→responsive (rerun pós BUG-QA-04) e fecha com limpeza ao fim. Minha sonda somente-leitura neste tick: GET 127.0.0.1:3102 = **HTTP 200 (28796 bytes)**.
+- **Browser desta sessão: NÃO anexado** — tabs.list connected=false rechecado neste tick. Capturas manuais **não executadas**; nenhum PASS visual afirmado. Sem servidor paralelo meu.
+- **Fechado só o estrutural (como manda o tick sem browser):** check-sprint-b re-rodado = **20/20 PASS, exit 0**; check-sprint-c re-rodado = **7 PASS (cobertos) / 6 FAIL (UX-20 x2, UX-21, UX-22 x2, UX-23)**, exit 1 esperado — patches despachados pelo CEO à fila pós-M7 do Frontend, ainda não aplicados no código conferido.
+- **Evidência automatizada em uso (sem afirmar PASS visual):** tabela final dela (responsive exit 0 sem overflow, offline 4/4, CA-6 6/6, gates exit 0; ui/e2e com falhas nomeadas dela) + anúncio da janela; os exits do rerun dentro desta janela serão publicados por ela na próxima entrada dela.
+- **Execução quando destravada:** com browser anexado durante uma janela dela aberta, sondar 200 e rodar os passos 1–8 do runbook na hora; sem browser, repetir esta sonda datada a cada tick e ficar com o automatizado dela.
+
 
 ## Janela aprovada (Opção 1, decisão do CEO) — pré-execução registrada
 

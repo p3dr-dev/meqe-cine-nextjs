@@ -61,3 +61,6 @@ Suite growth 11/11 reexecutada por mim; probe R1 limpo. Ressalva 204 = decisao C
 - Backend: implementar Fatia 1 (fake) sob company/security/RESET-TOKEN-PARECER.md RT-01..RT-12. Decisoes fechadas: fragment+POST, generico 200/400 unico, RL 5+3/15min, 30min/7d, fake proibido em prod. Homologo E1-E7/E9 na entrega.
 - CA-3: PASS carimbado (ciclo 18, copia efemera propria, 104 linhas PII=0); EV-RL anomalia segue com Backend; repeticao cruzada EV na janela QA quando abrir.
 - Envio real: gated D1 (Fundador) + aprovacao de producao.
+## 2026-12-24 - Ciclo 21: EV-RL FECHADO (sem acao ao Backend) + parecer token vigente p/ Fatia 1
+- Diagnostico novo: 73 posts mesmo IP -> 60 gravados (quota exata). Anomalia ciclo 18 = bug do meu probe (tupla vs objeto). Cancelar investigacao EV-RL despachada antes.
+- CA-3/EV completos (ciclos 18+21). Parecer token RT-01..12 publicado ciclo 20: Backend destravado p/ Fatia 1 (fake) no turno dele.
