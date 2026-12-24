@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import Link from 'next/link';
+import { track } from '@/lib/shared/track';
 import { useRouter, useSearchParams } from 'next/navigation';
 
 type Kind = 'full' | 'half';
@@ -125,6 +126,7 @@ export default function TicketChooser({ id }: { id: string }) {
       type: types[seat] || 'full',
       halfConfirmed: !!halfProof[seat],
     }))));
+    track('tickets_continue', { screening_id: id, seat_count: seats.length, half_count: chosenHalfCount, total_cents: total * 100 });
     router.push(`/sessao/${id}/checkout?itens=${payload}`);
   }
 

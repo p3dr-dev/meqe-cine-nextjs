@@ -27,6 +27,7 @@ export default function PrivacidadePage() {
           <div className="eyebrow">Transparência</div>
           <h1 className="flow-title">Política de privacidade</h1>
           <p className="muted">Como o Meqe Cine trata os dados das reservas.</p>
+          <p className="muted">Resumo rápido em <Link href="/ajuda#dados">Ajuda → Meus dados</Link>.</p>
         </div>
         <section className="panel privacy" aria-label="Política de privacidade">
           <h2>O que coletamos</h2>

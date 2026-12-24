@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { rememberOrder } from '@/lib/shared/saved-orders';
+import { track } from '@/lib/shared/track';
 
 interface PublicOrder {
   id: string;
@@ -33,6 +34,7 @@ export default function OrderStatus({ id }: { id: string }) {
   const [loading, setLoading] = useState(true);
   const [copied, setCopied] = useState(false);
   const copyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const viewedRef = useRef<string | null>(null);
 
   async function copyCode() {
     if (!order) return;
@@ -79,6 +81,14 @@ export default function OrderStatus({ id }: { id: string }) {
   useEffect(() => () => {
     if (copyTimer.current) clearTimeout(copyTimer.current);
   }, []);
+
+  useEffect(() => {
+    if (!order) return;
+    const key = order.id + ':' + order.status;
+    if (viewedRef.current === key) return;
+    viewedRef.current = key;
+    track('reservation_view', { status: order.status });
+  }, [order]);
 
   if (loading && !order) return <div className="panel" role="status">Carregando a reserva…</div>;
   if (error && !order) return (

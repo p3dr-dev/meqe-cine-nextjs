@@ -6,7 +6,7 @@ export default function SiteFooter() {
       <div className="wrap footer-grid">
         <div>
           <strong>Meqe Cine</strong>
-          <p>Rua Caingangs, 326 – Centro<br />Tupã – SP · CEP 17600-070</p>
+          <p>Rua Caingangs, 326 – Centro<br />Tupã – SP · CEP 17600-070<br />(14) 3441-5632</p>
         </div>
         <div>
           <strong>Funcionamento</strong>
@@ -25,6 +25,7 @@ export default function SiteFooter() {
             <Link href="/reserva">Minhas reservas</Link><br />
             <Link href="/meia-entrada">Meia-entrada</Link><br />
             <Link href="/privacidade">Política de privacidade</Link><br />
+            <Link href="/ajuda">Ajuda</Link><br />
             <Link href="/admin">Área da equipe</Link>
           </p>
         </div>

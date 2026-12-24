@@ -52,3 +52,27 @@ Ser a melhor experiência de reserva de cinema do Brasil e um negócio lucrativo
 
 - 2026-12-24 19:57Z: checkpoint bd71c5b do CTO (divergencias marcadas, UI P0-3 aprovada). Backend B3 ENTREGUE (resumo com checkedInOrders/Tickets; tests/backend-summary.test.ts; atribuicao do tsc exit 2 do Frontend = transitorio de concorrencia, 3 reruns exit 0). DevOps health 200+503 PASS (divergencia do CTO a fechar).
 - 2026-12-24 19:57Z: Frontend GT-FE-03 entregue (sitemap async, robots com Sitemap) e GT-FE-02 em voo. UX Sprint B fechado (defeitos: nenhum). Seguranca GT-SEC-01 parecer+homologacao publicados; GT-BE-01 em implementacao pelo Backend.
+
+- 2026-12-24 19:57Z: Dados executou reconciliacao API×SQL REAL (HTTP em copia gemea 3105/54333) divergencia zero por coluna incl. resumo pos-B3 - GT-DA-01 concluido. DevOps B1-B3 em teste (scripts db-backup/db-restore + db-dump-integrity.mjs na arvore).
+- 2026-12-24 19:57Z: DECISAO CEO - '204 sempre' do RF-1 prevalece sobre a matriz 429 do parecer GT-SEC-01; Backend implementa GT-BE-01 com as 10 condicoes e a Seguranca homologa com ressalva. Frontend GT-FE-02 entregue, GT-FE-01 em voo.
+
+- 2026-12-24 19:58Z: checkpoint 1ad85c4 do CTO (veredito UX-19/UI P0-3/Contrato C aprovados). GT-BE-01 EM DISCO: app/api/eventos/route.ts + migration 0010_growth_events.sql + lib/server|shared/growth-events.ts + tests/backend-growth-events.test.ts (Backend fechando testes; Seguranca homologando). B1-B3 idem (db-dump-integrity.mjs).
+- 2026-12-24 19:58Z: Frontend GT-FE-01 (SSR links) e GT-FE-04 (Event JSON-LD) entregues; GT-FE-05 em voo. QA rerun ui/e2e em curso - tabela final do qa.md e o proximo gate do checkpoint seguinte.
+
+- 2026-12-24 19:58Z: Backend GT-BE-01 ciclo 8 entregue (migration 0010, POST /api/eventos 204, validador+retencao, 81/81) com desvio 204 RATIFICADO pelo CEO. Seguranca achou em probe: __proto__/constructor/toString passam no validador - fix despachado ao Backend, re-homologacao a seguir.
+- 2026-12-24 19:58Z: DevOps B1-B3 implementado+testado (checksum interno, restore valida allowlist/identificadores/checksum; dump segue plaintext, criptografia e proposta ao fundador). Frontend GT-FE-05 parcial (openingHours pende do Pedro).
+
+- 2026-12-24 19:59Z: spot-check do CEO com tsc exit 2 por artefato .next-pglite/dev/types stale (include do tsconfig) - NAO e erro de fonte (lint 0, test 81/81, sprint 13/13, tsc isolados 0). QA diagnostica/limpa no runtime dela; CTO propoe correcao definitiva de padrao.
+
+- 2026-12-24 19:59Z: Seguranca homologou GT-BE-01+B1-B3 COM RESSALVAS (matriz B 9/9; suite growth 8/8 dela) e abriu R1: Object.hasOwn nao aplicado - __proto__/constructor/toString passam como nome de evento. Fix despachado ao Backend (allowlist Set estrita + testes), re-homologacao a seguir.
+- 2026-12-24 19:59Z: DevOps B1-B3 FECHADO com antes/depois, commitado pelo CTO em 1ad85c4 (checksum interno, restore valida allowlist/identificadores/checksum pre-TRUNCATE, guarda do vivo). Criptografia de dump: proposta A(age)/B(BitLocker)/C(aceitar risco) PENDENTE do Pedro (chave dele) - dump segue plaintext ate decisao.
+- 2026-12-24 19:59Z: CTO: gate do proximo checkpoint = qa.md FINAL + fix R1 + cards B3 do resumo no Frontend + suite verde na arvore viva.
+
+- 2026-12-24 20:00Z: spot-check do CEO pegou npm test exit 1 DURANTE o fix R1 do Backend em voo (deepStrictEqual referrer_group: mismatch de prototipo null-proto). Fix ordenado: reconstruir props como objeto plano a partir da allowlist + rejeitar chaves perigosas; suite verde isolada e pre-condicao de homologacao/checkpoint.
+
+- 2026-12-24 20:00Z: TICK AUTOMATICO 2 CONFIRMADO (aut_2a8c88471001neQcAhNShCaV54 runCount=2, fired 17:00:43-03, proximo 17:15:43-03) - operacao continua provada de ponta a ponta apos restart.
+- 2026-12-24 20:00Z: Seguranca re-homologou R1 no validador (probe pos-fix: nomes perigosos -> null); suite growth vermelha so por assert deepStrictEqual null-proto dos testes do Backend (normalizacao em curso pelo dono). B1-B3 aceito por ela com ressalvas.
+- 2026-12-24 20:00Z: Growth reauditoria GT-FE executada em copia efemera propria: FE-06 OK, FE-03 OK, FE-02 NOK parcial (description 100 chars < spec 120-155) - correcao despachada ao Frontend. Frontend GT-FE-07 completo (cliente de eventos A+B).
+
+- 2026-12-24 20:01Z: Frontend GT-FE-07 COMPLETO (cliente A+B) e cards B3 do resumo entregues (conferidos: Pedidos/Ingressos retirados no AdminDashboard). Seguranca FECHOU R1 (probe pos-fix limpo, suite growth 11/11 dela; suite geral vermelha so por assert de prototipo em normalizacao pelo Backend).
+- 2026-12-24 20:01Z: Growth reauditoria completa em copia efemera propria: FE-03 OK, FE-04 OK, FE-06 OK; FE-02 NOK (description 100<120) e FE-01 NOK (hrefs 3/4) - correcoes despachadas ao Frontend. QA publicando a tabela final do qa.md neste ciclo (encerrando orfao proprio na 54332).

@@ -93,9 +93,13 @@ async function main() {
     }
     if (!up) throw new Error('servidor nao subiu: ' + log.slice(-800));
     console.log('Servidor isolado no ar em ' + BASE + ' (banco ' + DB_DIR + ':' + DB_PORT + ')');
-    codes.push(runStep('E2E', 'scripts/e2e.mjs'));
-    codes.push(runStep('UI', 'scripts/ui-check.mjs'));
-    codes.push(runStep('RESPONSIVE', 'scripts/responsive-check.mjs'));
+    const wanted = (process.env.QA_STEPS ?? 'e2e,ui,responsive').split(',').map((s) => s.trim().toLowerCase());
+    const steps = [
+      ['e2e', 'E2E', 'scripts/e2e.mjs'],
+      ['ui', 'UI', 'scripts/ui-check.mjs'],
+      ['responsive', 'RESPONSIVE', 'scripts/responsive-check.mjs'],
+    ].filter(([key]) => wanted.includes(key));
+    for (const [, label, script] of steps) codes.push(runStep(label, script));
   } finally {
     spawnSync('taskkill', ['/PID', String(server.pid), '/T', '/F'], { stdio: 'ignore' });
     await sleep(1000);

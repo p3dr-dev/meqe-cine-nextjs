@@ -31,4 +31,4 @@ Dono do ritual: Financeiro. Dono das definicoes: Dados. Correcoes de sistema: Ba
 - Sem custos (aluguel, folha, distribuicao, impostos) o fechamento e de receita bruta, nao de lucro. Pedir planilha de custos ao CEO/Pedro.
 
 ## 5. Template operacional (ciclo 2, compartilhado com Dados)
-Use fechamento-template.md + fechamento-template.csv (uma linha por semana seg-dom, centavos). Alinhado ao METRICS do Dados atualizado 2026-12-24 16:54 (secao 11/Q-CANON): divergencia esperada pre-P0-3 nos retirados = -375 no benchmark QA (375 pedidos vs 750 ingressos canonicos); meta zero apos Backend expor os campos canonicos.
+Use fechamento-template.md + fechamento-template.csv (uma linha por semana seg-dom, centavos). Alinhado ao METRICS do Dados (secao 11/Q-CANON) e ao resumo pos-B3: o fechamento sai direto do painel via AdminSummary checkedInOrders/checkedInTickets + paidOrders/paidTickets/revenueCents (booking.ts:330-341,388-392), somando a serie diaria dos 7 dias seg-dom (periodo=week e a semana corrente aberta, booking.ts:355-360 - nao usar na segunda para a semana fechada). Divergencia historica pre-P0-3 (-375 no benchmark QA) nao se repete pos-B3; meta zero.

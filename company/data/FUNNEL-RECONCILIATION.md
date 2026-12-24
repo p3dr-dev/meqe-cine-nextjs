@@ -1,0 +1,58 @@
+# Reconciliação do funil P0-1 (GT-DA-01/02) - eventos x pedidos (RF-6)
+
+Dono: Head de Dados/Analytics (dados) · Área: company/data/ · Status: DEFINIDA em 2026-12-24, pronta para executar quando o Backend entregar POST /api/eventos (GT-BE-01) e o Frontend o cliente (GT-FE-07).
+Fontes normativas: spec P0-1 (RF-6 linha 31, CA-4), docs/growth/MEASUREMENT-SPEC.md (reconciliação >5%), docs/growth/EVENT-CONTRACT.md (contrato do painel), company/data/G01-VALIDATION.md (plano de validação do endpoint).
+
+## 1. Definições canônicas
+
+- eventos (E) = COUNT(*) em cinema_growth_events com name = 'reservation_created' e created_at na janela. O evento dispara no sucesso da criação da pré-reserva (CheckoutForm, EVENT-CONTRACT), ou seja, no hold criado - NÃO no pagamento.
+- pedidos (P) = COUNT(*) em cinema_orders com created_at na janela, qualquer status no momento da leitura (held/paid/expired/cancelled): o par do evento é o pedido CRIADO, não o pago.
+- Janela (America/Sao_Paulo): [início, início + intervalo), início à meia-noite SP. Formas padrão: dia SP, últimos 7 dias, semana seg-dom. Os dois lados usam o MESMO relógio (created_at) e a mesma janela - paid_at/checked_in_at nunca entram aqui.
+- diff = E - P. diffPct = ABS(diff) / P * 100. Denominador = pedidos (a verdade operacional); evento sem pedido correspondente e pedido sem evento contam nos dois sentidos dentro do diff líquido - por isso o diagnóstico (§4) abre por dia antes de culpar o agregado.
+- Casos-limite: P=0 e E=0 => diffPct 0 (aceite trivial da janela vazia). P=0 e E>0 => alerta (diffPct tratado como 100): evento órfão em janela sem nenhum pedido é falha de tracking ou de escrita, nunca silêncio.
+- Volume baixo: com P < 20 na janela, o percentual é volátil (1 evento em 10 pedidos = 10%). Publicar sempre E, P e diffPct juntos e marcar volume_baixo; a marca não suprime o alerta, só impede ler ruído de contagem pequena como tendência.
+
+## 2. Regra de alerta RF-6 (aceite)
+
+- diffPct <= 5% => reconciliação aceita (CA-4 da spec P0-1).
+- diffPct > 5% => ALERTA RF-6 no painel + incidente registrado por Dados (mesmo regime do §9 do METRICS: divergência não é arredondamento). O número do funil não é publishado como oficial enquanto o alerta estiver aberto; publica-se E, P, diffPct e o estado do incidente.
+- A_métrica oficial do funil (conversão entre etapas) só vale com reconciliação aceita na mesma janela.
+
+## 3. SQL canônica
+
+Parâmetros: $1 = início da janela (meia-noite SP, ex. '2026-12-24T00:00:00-03:00'); $2 = dias.
+
+Por dia e total (série diária da reconciliação):
+SELECT to_char(d.dia AT TIME ZONE 'America/Sao_Paulo','YYYY-MM-DD') AS data,
+  (SELECT COUNT(*) FROM cinema_growth_events e WHERE e.name='reservation_created' AND e.created_at>=d.dia AND e.created_at<d.dia+INTERVAL '1 day') AS eventos,
+  (SELECT COUNT(*) FROM cinema_orders o WHERE o.created_at>=d.dia AND o.created_at<d.dia+INTERVAL '1 day') AS pedidos
+FROM generate_series($1::timestamptz, $1::timestamptz + make_interval(days=>$2::int) - INTERVAL '1 day', INTERVAL '1 day') AS d(dia) ORDER BY d.dia;
+
+Totais da janela = soma da série (conferir com as contagens diretas sobre [$$1, $$1+intervalo) antes de publicar).
+
+## 4. Diagnóstico quando RF-6 alerta (ordem de checagem)
+
+1. Por dia: o desvio concentra em dias/horas específicos (deploy, outage) ou é uniforme?
+2. Tracking ausente em algum caminho de criação (checkout novo, bilheteria/admin, retry que cria pedido sem disparar evento)?
+3. Duplicidade: mesmo sucesso disparando 2x (multi-aba sem session_id anônimo - decisão aberta G01-VALIDATION item 5)?
+4. Perdas conhecidas e quantificáveis: clientes com DoNotTrack=1 (excluídos por desenho, viés documentado), falha de rede no POST do evento, rate-limit descartando rajada legítima.
+5. Janela/relógio: evento carimbado por NOW() do servidor no insert vs created_at do pedido - mesmo instante; divergência de borda só afeta virada de dia e some no agregado de 7 dias.
+6. Canais sem evento: pedidos criados fora do fluxo web instrumentado (quando source existir - item P1 SOURCE-IS-TEST - segmentar a reconciliação por origem antes de concluir).
+
+## 5. Contrato esperado do painel (Backend/Frontend)
+
+Payload da reconciliação por período (campos do EVENT-CONTRACT + alerta):
+reconciliation: { eventsCreated, ordersCreated, diff, diffPct, alert (bool), volumeBaixo (bool), windowStart, windowEnd }
+Série diária com os mesmos campos por dia. Sem esses campos, o aceite do GT-DA-01 não é verificável pela API - só pelo SQL do script (§6).
+
+## 6. Automação (GT-DA-01)
+
+- Script: company/data/reconcile-funnel.mjs (cópia do banco, nunca o .local-db vivo; comando no cabeçalho do script).
+- Saída: FUNNEL_RESULT com E, P, diff, diffPct (+ volume_baixo quando P<20) e FUNNEL_ACEITE SIM/NAO. Exit 0 = aceite (<=5%); exit 1 = alerta RF-6; exit 2 = pré-condição ausente (tabela cinema_growth_events ainda não existe - GT-BE-01 pendente; nesse caso imprime só pedidos da janela, sem fingir reconciliação).
+- Estado em 2026-12-24: executado sobre cópia do .local-db => FUNNEL_AGUARDANDO_GT_BE_01 (exit 2), pedidos_criados=1712 na janela padrão de 7 dias - lado SQL pronto; lado eventos aguarda GT-BE-01 + GT-FE-07.
+
+## 7. GT-DA-02 - baseline (gate E-00)
+
+- Nível A (técnico, QA/Dados): compra completa E2E gera checkout_submit + reservation_created e reconciliação <=5% no ambiente isolado. Não é baseline de negócio.
+- Nível B (7 dias de tráfego real): após GT-BE-01 + GT-FE-07 no ar em produção, registrar 7 dias seg-dom completos com E, P, diffPct por dia e o veredito RF-6 de cada dia. Só então a baseline do funil existe; antes disso, nenhum experimento E-01..E-03 se mede (EXPERIMENTS.md).
+- Registro da baseline (append-only, um bloco por ciclo de 7 dias): janela SP | eventos | pedidos | diffPct | dias em alerta | veredito. Preencher a partir da primeira janela real completa - nunca com dado sintético/e2e.

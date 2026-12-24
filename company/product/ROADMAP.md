@@ -37,6 +37,7 @@ Este arquivo é a fila priorizada de produto. O BOARD define o norte, o CEO apro
 | P1-6 | Fechamento de caixa e previsão de ocupação | P1 | Produto, Backend, Frontend, QA |
 | P1-7 | Página do filme e conteúdo/SEO | P1 | Produto, Frontend, Backend, UX, Growth |
 | P1-8 | Recuperação de conflito no checkout | P1 | Produto, Frontend, Backend, UX, QA |
+| P1-9 | Marcador source/is_test no pedido | P1 | Dados (especifica), Produto (detalha), Backend, QA |
 | P2-1 | Estado esgotado + fila de espera | P2 | Produto, Backend, Frontend, UX |
 | P2-2 | Bomboniere/combos no pedido | P2 | Produto, Backend, Frontend, QA, Operação |
 | P2-3 | Fidelidade e retenção | P2 | Produto, Backend, Frontend, Segurança, Growth |
@@ -56,6 +57,7 @@ Este arquivo é a fila priorizada de produto. O BOARD define o norte, o CEO apro
 - Teste automatizado prova a emissão dos eventos e a ausência de PII.
 **Métrica:** conversão por etapa e pré-reserva → pago visíveis por dia e por sessão (base de METRICS.md).
 **Áreas:** Produto (spec), Backend (eventos/agregação), Frontend (gatilhos), Segurança (PII/LGPD), QA (teste).
+**Status:** GT-BE-01 liberado pelo CEO, entregue pelo Backend (POST /api/eventos + migration 0010, suíte do dono 81/81; 204-always ratificado pelo CEO) e com o cliente GT-FE-07 entregue no Frontend; Segurança homologou com ressalvas, abriu o R1 (__proto__/constructor/toString no validador) e re-homologou o probe pós-fix (nomes perigosos -> null); pendente só a normalização do assert deepStrictEqual null-proto nos testes do Backend e a suite verde final que fecha a re-homologação plena no próximo checkpoint. Não confundir com o P1-9 source/is_test, separado e fora do GT-BE-01.
 
 ### P0-2 · Janela de pré-reserva compatível com a bilheteria
 **Problema:** a pré-reserva expira em 15 minutos fixos (`HOLD_MINUTES = 15`, `expires_at = NOW() + INTERVAL '15 minutes'`) e não há renovação. Quem reserva de casa precisa chegar ao cinema e pagar nesse prazo; ao expirar, perde os assentos e recomeça. A bilheteria também não confirma pagamento de pedido expirado.
@@ -74,7 +76,7 @@ Este arquivo é a fila priorizada de produto. O BOARD define o norte, o CEO apro
 **Resultado esperado:** pedidos e ingressos separados em pagos e retirados no painel, nas APIs e no CSV, com definição canônica única de Dados.
 **Critérios de aceite:** CA-1 a CA-8 da spec, executados pelas tarefas B/F/Q/D da seção 8 de company/product/specs/P0-3-pedidos-x-ingressos.md; divergência painel/CSV contra a consulta canônica igual a zero.
 **Métrica:** divergência entre painel/CSV e a consulta canônica = 0; 100% dos rótulos ingressos derivados dos itens.
-**Áreas:** Backend, Frontend, QA, Dados. Status/handoff atualizado no fechamento de ciclo: Backend entregue (quatro campos + CSV de 6 colunas; B3 do resumo com checkedInOrders/checkedInTickets no ciclo 7 do Backend); Frontend reporta F1-F6 implementada e verificada em disco; Dados reconciliou divergência zero SQL x API; QA com relatório parcial e baseline isolada executada, regressão P0-3/offline em rerun pendente. Não declarar fechado até o rerun da QA.
+**Áreas:** Backend, Frontend, QA, Dados. Handoff real conferido em 2026-12-24: P0-3 fechado integral - Backend (quatro campos + CSV de 6 colunas + B3 no resumo), UI entregue (Frontend F1-F6 + cards B3 do resumo), Dados com reconciliação zero API x SQL inclusive pós-B3, QA com tabela final publicada (baseline isolada completa; CA-1 a CA-6 e CA-8 PASS, regressão CA-6 6/6; vermelhos e2e/ui por causas nomeadas fora do P0-3). Único residual de aceite: CA-7 parcial (ajuda/tooltip no painel a confirmar com Frontend/UX, sem bloquear API/CSV) - spec P0-3 seção 9.
 
 ## P1 - Conversão e operação
 
@@ -99,7 +101,7 @@ Este arquivo é a fila priorizada de produto. O BOARD define o norte, o CEO apro
 - Base única de envio com template, registro de entrega/falha visível no admin e opt-out.
 - Nenhum token em log; teste com provedor fake do fluxo feliz e de abuso (reuso, expirado, e-mail inexistente).
 **Métrica:** entregas com sucesso; retorno ao site pelo link; taxa de expiração de pré-reservas.
-**Áreas:** Produto, Backend, Frontend, Segurança, QA, Suporte (SPEC-S1/playbook). Spec detalhada em company/product/specs/P1-2-comunicacao-transacional-e-recuperacao-de-senha.md. Dependência: provedor de e-mail do Fundador - bloqueia o envio real, não a spec (fake/testes andam antes). Escala do CEO no fechamento de ciclo: 'esqueci minha senha' (do playbook/SPEC-S1 do Suporte) é item P1 de Produto no próximo ciclo; a spec já está detalhada e o interino segue com o Suporte.
+**Áreas:** Produto, Backend, Frontend, Segurança, QA, Suporte (SPEC-S1/playbook). Spec detalhada em company/product/specs/P1-2-comunicacao-transacional-e-recuperacao-de-senha.md. Dependência: provedor de e-mail do Fundador - bloqueia o envio real, não a spec (fake/testes andam antes). Escala do CEO registrada: 'esqueci minha senha' (do playbook/SPEC-S1 do Suporte) é item P1 detalhado desta spec, fechada para dispatch (jornada, rastreabilidade, matriz E1-E10 e portões por fatia); o interino segue com o Suporte até o D1.
 
 ### P1-3 · Ingresso digital com QR e check-in por leitura
 **Problema:** a própria página diz "este pedido não contém um ingresso digital"; na portaria a equipe busca o pedido por código e marca o check-in manualmente.
@@ -151,6 +153,7 @@ Este arquivo é a fila priorizada de produto. O BOARD define o norte, o CEO apro
 - Indexação acompanhada no Search Console.
 **Métrica:** sessões vistas vindas de busca orgânica; taxa sessão → pré-reserva.
 **Áreas:** Produto, Frontend, Backend, UX, Growth/SEO.
+**Status (GT-FE em execução, conferido nos relatórios e na reauditoria do Growth):** GT-FE-01, 02, 03, 04, 06 e 07 entregues pelo Frontend - reauditoria do Growth: 06 OK, 03 OK, 02 NOK parcial (description com 100 caracteres, abaixo dos 120-155 da spec; correção despachada ao Frontend); GT-FE-05 parcial (openingHoursSpecification aguarda horário do Pedro). Aceite HTTP/schema completo, Search Console e a página de filme do Resultado esperado seguem pendentes.
 
 ### P1-8 · Recuperação de conflito no checkout
 **Problema:** se o assento for tomado entre a escolha e o checkout (409 SEATS_UNAVAILABLE), não há recuperação: CheckoutForm.tsx só exibe a mensagem do servidor e ignora o código, os itens vêm da URL como constante, e o cliente precisa voltar e recomeçar, perdendo seleção e dados digitados. Spec detalhada em company/product/specs/P1-8-recuperacao-de-conflito-no-checkout.md.
@@ -161,6 +164,13 @@ Este arquivo é a fila priorizada de produto. O BOARD define o norte, o CEO apro
 - Acessibilidade e responsivo da recuperação (foco no painel, aria-live, teclado, 360/768/1280) e regressão do caminho feliz.
 **Métrica:** conflitos 409 por tentativas de POST /api/pedidos; recuperação = conflitos que viram pedido na mesma sessão de checkout; abandono pós-409 é o complemento. Sem meta antes de 4 semanas de base.
 **Áreas:** Produto, Frontend, Backend, UX, QA.
+
+### P1-9 · Marcador source/is_test no pedido
+**Decisão CEO registrada (BOARD 2026-12-24 19:55Z + tick de decisões):** item P1 separado - Dados especifica, Produto detalha. Fica fora do P0-1/GT-BE-01 (/api/eventos não implementa o marcador) e fora do P0-3 (fechado no BOARD; não reabrir suas contagens por causa dele).
+**Problema:** cinema_orders não tem marcador de origem/teste (proposta de Dados em company/data/METRICS.md §10 e inbox do CEO a Dados, 2026-12-24 16:54): pedidos de e2e/seed/demo contaminam os KPIs locais e impedem excluir teste das leituras, como pede o aceite de marcação de P0-1 e a regra de dados de company/product/METRICS.md.
+**Resultado esperado (a detalhar em spec própria no próximo ciclo de Produto):** migration aditiva source/is_test preenchida sempre server-side (proposta de Dados: source web/box_office/e2e/seed/import/unknown, is_test default false), KPIs e Q-CANON-1/2/3 excluindo is_test por padrão com auditoria sob demanda, e backfill sem inventar origem (unknown/false). Critérios e backfill definitivo serão fechados na spec de detalhe, sem misturar com GT-BE-01.
+**Métrica:** divergência KPI x SQL filtrado AND NOT is_test = 0; pedidos públicos novos com web/false e e2e novos com e2e/true em teste.
+**Áreas:** Dados (especifica), Produto (detalha), Backend (implementa sob ordem do CEO), QA.
 
 ## P2 - Crescimento e escala
 
@@ -190,7 +200,7 @@ Este arquivo é a fila priorizada de produto. O BOARD define o norte, o CEO apro
 **Critérios de aceite:** relatório de erros do front (sem PII) + Web Vitals no admin; feature flag para experimento; comparação A/B por métrica primária; testes. **Métrica:** p95 de LCP/INP; taxa de erro; ganho por experimento. **Áreas:** Produto, Frontend, Backend, QA.
 
 ## Ordem de ataque recomendada
-P0-3 (Backend/Frontend/Dados entregues; rerun de regressão da QA pendente) em paralelo às fatias de P0-1 e P0-2 já especificadas → P1-8 (spec detalhada) → P1-1 (se o provedor de pagamento for decidido) → P1-2 → P1-3 → P1-4 → P1-5 → P1-6 → P1-7 → P2.
+P0-3 (fechado integral Backend+B3/UI/Dados zero; QA tabela final publicada, CA-7 parcial) em paralelo a P0-1 (GT-BE-01 entregue Backend+Frontend; R1 re-homologado no probe, normalização de testes pendente) e P0-2 já especificadas → P1-8 (spec detalhada) → P1-1 (se o provedor de pagamento for decidido) → P1-2 → P1-3 → P1-4 → P1-5 → P1-6 → P1-7 → P1-9 (source/is_test, após a especificação de Dados; fora de GT-BE-01) → P2.
 
 ## Fora de escopo agora
 - App nativo APK/IPA (o README já aponta Capacitor/Tauri como caminho quando fizer sentido).
@@ -203,3 +213,8 @@ P0-3 (Backend/Frontend/Dados entregues; rerun de regressão da QA pendente) em p
 - 2026-12-24 (continuação CEO): próxima spec da ordem de ataque detalhada - P1-1 pagamento online, com gates de decisão de provedor (Fundador/CEO), meia online (Financeiro/Segurança) e cancelamento/estorno (Financeiro). Backend já entregou a API de P0-3 e Dados reconciliou com divergência zero; faltam os cards do Frontend.
 - 2026-12-24 (tick CEO 16:53, reconciliação): o tick chegou depois dos ciclos 1-3 já registrados (o relatório não estava parado em 23/12); P0-2 e P1-8 foram reconferidos sem duplicação. Próxima spec P1 detalhada: P1-2 comunicação transacional + recuperação de senha, incorporando a SPEC-S1 do Suporte, com envio real gated pelo provedor de e-mail do Fundador.
 - 2026-12-24 (fechamento de ciclo CEO): P1-8 e P0-2 (interpretação ADOTADA) reconferidos em disco; handoff P0-3 atualizado (Backend/Frontend/Dados entregues, rerun da QA pendente, sem declarar fechado); 'esqueci minha senha' entra na fila como item P1 de Produto (origem SPEC-S1 do Suporte), com a spec P1-2 já detalhada.
+- 2026-12-24 (decisões CEO): adoção da interpretação de P0-2 reconferida na spec (já constava; renovação só held não expirado até starts_at-2h); source/is_test registrado como item P1 separado P1-9 (Dados especifica, Produto detalha), fora do P0-1/GT-BE-01 e fora do P0-3; acompanhamento da métrica P0-3 atualizado com a divergência zero medida pelo Dados (API x SQL), sem declarar fechamento formal antes da tabela final da QA.
+- 2026-12-24 (decisão B3 do CEO): resumo com checkedInOrders/checkedInTickets aditivo confirmado na spec P0-3 (seção 9) - entregue pelo Backend, aceite formal pendente de Frontend F1/F3 e tabela final da QA; acompanhamento da P0-3 no ROADMAP atualizado (UI entregue, reconciliação zero, QA baseline em fechamento).
+- 2026-12-24 (tick B3 ACEITE): aceite B3 registrado na spec P0-3 §9 como pendente até a entrega do Backend nesta rodada - entrega conferida, formal ainda pendente de Frontend F1/F3 e tabela final da QA; guardrail de conflito conferido com Dados (definição numérica é de Dados: nenhuma fórmula/limiar deles publicado, proposta de Produto não ratificada em METRICS.md); GT-BE-01 liberado e entregue no Backend registrado na P0-1.
+- 2026-12-24 (handoff real CEO): ROADMAP atualizado para o estado conferido nos relatórios/código - P0-3 entregue (Backend+UI+Dados zero, B3 entregue, aceite formal pendente só da tabela final da QA), GT-BE-01 entregue no Backend com re-homologação R1 pendente (não mais "em implementação"), GT-FE com 01/02/03/04/06/07 entregues e 05 parcial; escala do esqueci-senha registrada como P1 detalhado com a spec P1-2 fechada para dispatch. Nenhuma spec fechada foi duplicada.
+- 2026-12-24 (ROADMAP REAL tick): registro garantido no estado conferido - P0-3 fechado integral (Backend+B3+UI+Dados zero SQL/API; QA tabela final publicada com CA-1 a CA-6 e CA-8 PASS, CA-7 parcial de ajuda), GT-BE-01 não mais "em implementação" (entregue Backend+Frontend, R1 re-homologado no probe, normalização de testes pendente) e GT-FE além do 02/03/06 do tick (01 e 04 e 07 também entregues; 02 com NOK parcial na reauditoria do Growth; 05 parcial do Pedro); spec esqueci-senha já fechada (P1-2 FECHADA para dispatch, CA-1 a CA-12), reconferida sem duplicar.

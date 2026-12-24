@@ -2,7 +2,7 @@
 
 VERSAO FINAL (handoff CEO, 2026-12-24): este arquivo e o pacote unico. CHECKLIST-FRONTEND-POS-P0-3.md e SPEC-S2-AJUDA-CONTATO.md ficam como fontes/historico; em divergencia, vale este pacote + FAQ.md.
 
-Para: Frontend (via CEO). De: Suporte ao Cliente. Data: 2026-12-24. Posicao na fila: apos GT-FE (BOARD 19:55Z: UX-19 -> UI P0-3 -> GT-FE SEO -> S2 /ajuda bloco A). Nao furar a fila; nao depende do canal formal (pendente do Pedro).
+Para: Frontend (via CEO). De: Suporte ao Cliente. Data: 2026-12-24. Posicao na fila: apos GT-FE-07 (refinado no tick ABERTURA CEO; base BOARD 19:55Z: UX-19 -> UI P0-3 -> GT-FE SEO -> S2 /ajuda bloco A). Nao furar a fila; nao depende do canal formal (pendente do Pedro).
 Fontes (nao reescrever): SPEC-S2-AJUDA-CONTATO.md, docs/suporte/FAQ.md, AUDIT-TEXTOS-ERRO-RESERVA-CONTA.md, CHECKLIST-FRONTEND-POS-P0-3.md. Retorno: relatorio do Frontend -> CEO -> Suporte atualiza playbook/FAQ/macros. S1 (Produto) e S3 (Seguranca) fora deste pacote; retorno deles tambem so via CEO.
 
 ## 1) S2 — /ajuda bloco A (publicar assim)

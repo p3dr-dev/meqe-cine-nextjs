@@ -5,6 +5,7 @@ import { connection } from 'next/server';
 import { DM_Sans, Playfair_Display } from 'next/font/google';
 import InstallPrompt from '@/components/InstallPrompt';
 import RouteAnnouncer from '@/components/RouteAnnouncer';
+import PageViewTracker from '@/components/PageViewTracker';
 import ServiceWorkerRegister from '@/components/ServiceWorkerRegister';
 import './globals.css';
 
@@ -61,6 +62,8 @@ const movieTheater = {
     addressCountry: 'BR',
   },
   sameAs: ['https://www.instagram.com/meqecine/', 'https://www.facebook.com/meqecine/'],
+  telephone: '+55-14-3441-5632',
+  priceRange: 'R$ 20–40',
 };
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
@@ -74,9 +77,10 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         <script
           type="application/ld+json"
           nonce={nonce}
-          dangerouslySetInnerHTML={{ __html: JSON.stringify({ ...movieTheater, url: baseUrl }) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify({ ...movieTheater, url: baseUrl, image: baseUrl + '/brand/logo-meqe.png' }) }}
         />
         {children}
+        <PageViewTracker />
         <RouteAnnouncer />
         <InstallPrompt />
         <ServiceWorkerRegister />

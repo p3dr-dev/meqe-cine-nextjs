@@ -72,6 +72,26 @@ Pedido ao CEO: despachar aos inboxes somente os itens PENDENTE acima.
 ## 2026-12-24T19:57Z - Ciclo GT-FE aceite: checklist curl/grep exato entregue
 - company/growth/GT-FE-ACCEPTANCE-CHECKLIST.md (comando+esperado por GT-FE-01..07) p/ FE usar já; reauditoria com QA após GT-FE entrar. EXPERIMENTS.md por ticket: GT-FE-06 entregue (tsc exit 2 em diagnóstico FE), demais por sonda de código (2/7). Sem código.
 
+## 2026-12-24T19:57Z - Ciclo reauditoria GT-FE: FE-06=NOK FE-03=NOK (FE-02 em voo)
+- Parecer HTTP por ticket em company/growth/REVIEWS.md (checklist executável company/growth/GT-FE-ACCEPTANCE-CHECKLIST.md); EXPERIMENTS.md por ticket entregue atualizado. Servidor QA respondeu; se build preceder merge, repito na tabela final. Sem código.
+
+## 2026-12-24T19:59Z - Ciclo reauditoria GT-FE-02/03/06: FE-06=NÃO EXECUTADA FE-03=NÃO EXECUTADA FE-02=NÃO EXECUTADA
+- Parecer por ticket com evidência em company/growth/REVIEWS.md; EXPERIMENTS.md atualizado. Ambiente: copia efemera propria :3106 (copia isolada de .local-db + dev-app; encerrada ao fim: null). Porta 3000 intocada.
+
+## 2026-12-24T19:59Z - Correcao reauditoria GT-FE-02/03/06: FE-06 OK, FE-03 OK, FE-02 NOK parcial
+- Reauditoria HTTP em copia efemera propria :3106 (encerrada, portas livres, 3000 intocada): FE-06 OK, FE-03 OK, FE-02 NOK parcial (titulos OK; description 100 chars vs spec 120-155 - ajuste do FE). Parecer em company/growth/REVIEWS.md; EXPERIMENTS.md atualizado. A tentativa anterior falhou por quoting e foi descartada.
+
+## 2026-12-24T20:01Z - Ciclo reauditoria GT-FE-01/02/03/04/06: FE-01=NOK FE-02=NOK FE-03=OK FE-04=OK FE-06=OK
+- Parecer por ticket com evidência em company/growth/REVIEWS.md (href SSR, sitemap locs, robots, noindex, JSON-LD); EXPERIMENTS.md atualizado. Ambiente: cópia efêmera própria :3106 (encerrada; portas livres={"app3106":true,"db54332":true}). Porta 3000 intocada.
+
+## 2026-12-24T20:02Z - Ciclo reauditoria GT-FE-01..06: 01=NOK 02=NOK 03=OK 04=OK 05=OK 06=OK
+- Parecer por ticket com evidencia em company/growth/REVIEWS.md; EXPERIMENTS.md atualizado. Ambiente: cópia efêmera própria :3106 (encerrada; portas livres={"app3106":true,"db54332":true}). GT-FE-07 apos cliente FE. Sem codigo.
+
+
+
+
+
+
 
 
 

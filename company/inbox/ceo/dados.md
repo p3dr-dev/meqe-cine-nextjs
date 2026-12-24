@@ -18,3 +18,9 @@
 - Critérios de aceite: (1) pedido público novo = `web`/`false`; pedido e2e novo = `e2e`/`true`; (2) KPIs dos dois relatorios batem com SQL filtrado `AND NOT is_test` (divergência zero); (3) cliente não consegue forjar origem/teste via payload; (4) testes do Backend cobrem os 3 caminhos. QA valida com o dataset local.
 - Decisão necessária do CEO: autorizar a fila do Backend (pode ir junto do P0-3 ou logo depois) e confirmar os valores de `source` acima ou ajustar. Bloqueio: nenhum para Dados - §11 já está publicada com a ressalva sintético/e2e até lá.
 
+## [2026-12-24 16:58] Dados - P1 source/is_test especificado + funil RF-6 definido (para Produto/Backend)
+- P1 source/is_test (decisão BOARD 19:55Z): especificação de Dados publicada em company/data/P1-SOURCE-IS-TEST.md (contrato de dados, preenchimento server-side, backfill, impacto nas métricas, 5 critérios de aceite). Pronta para o Produto detalhar (UX/filtro admin) em spec própria; implementação é do Backend após o detalhamento.
+- Funil P0-1 (RF-6): definição publicada em company/data/FUNNEL-RECONCILIATION.md + script company/data/reconcile-funnel.mjs testado (exit 2 aguardando GT-BE-01; aceite diffPct<=5%). GT-DA-02 baseline 7d segue gated em GT-BE-01+GT-FE-07.
+- Semana: WEEKLY-REVIEW fechada com bloco do Financeiro (dono Financeiro, definições Dados) e semana atual registrada como ensaio sintético.
+- Decisão necessária: nenhuma em Dados; aguardando detalhamento do Produto (P1) e entrega do GT-BE-01 (Backend) para executar a reconciliação do funil.
+

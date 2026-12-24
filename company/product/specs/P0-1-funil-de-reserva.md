@@ -65,6 +65,6 @@ Medir a jornada de reserva de ponta a ponta, sem PII e sem cookies de rastreamen
 - **D - QA + Segurança:** E2E, marcação de teste, auditoria de PII e de cookies.
 
 ## 10. Aberto (não bloqueia a fatia A)
-- Marcador `source`/`is_test` no pedido (lacuna apontada por Dados; entra em P0-3).
+- Marcador `source`/`is_test` no pedido (lacuna apontada por Dados; decisão do CEO em 2026-12-24: item P1 separado P1-9 no ROADMAP, fora do P0-1/GT-BE-01 e fora do P0-3 - Dados especifica, Produto detalha em spec própria).
 - Mínimo de 5 eventos por célula no painel (privacidade, proposto pelo Growth).
 - Search Console/Google Business Profile dependem do Pedro para atribuição orgânica; não bloqueia.

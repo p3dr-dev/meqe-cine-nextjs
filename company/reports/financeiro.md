@@ -1,5 +1,32 @@
 # Relatorio Financeiro - Meqe Cine Digital (append-only, novo no topo)
 
+## 2026-12-24 - NO-SHOW por sessao FECHADO no template (definicao Dados); snapshot carimbado so como referencia
+- Template: anexo renomeado definicao fechada/dados pendentes; duas leituras por sessao madura - pedidos (canonico Dados: pagos x retirados x no-show >2h) e ingressos derivados (pagos-itens x retirados-itens x diferenca, taxa_no_show_ingressos_derivada rotulada).
+- Snapshot: 431/375 pedidos e 861/750 ingressos (fechamento-001, QA sintetico 13d, divergencia 0) referenciado como total reconciliado - explicitamente NAO e taxa por sessao e nao preenche o anexo.
+- Anexo segue NAO APURADO por sessao ate extracao screening_id (Backend/Dados, ordem CEO); nenhum numero fabricado. Detalhe: no-show-por-sessao.md.
+- Preco: variacoes seguem como cenario ao Pedro, vigente 40/20 intocado.
+
+
+## 2026-12-24 - TEMPLATE FINAL: exemplo carimbado pos-B3 confirmado; anexo no-show por sessao no template
+- Carimbo: fechamento-001-2026-12-12-13dias.md com nomes finais AdminSummary (paidOrders=431, paidTickets=861, checkedInOrders=375, checkedInTickets=750, revenueCents=2716000), divergencia 0 do Dados, base sintetico_qa rotulada (janela 13d QA, nao semana ISO real nem baseline).
+- Template: fechamento-template.md ganha Anexo no-show por sessao (derivados do check-in por pedido checked_in_at + itens; sessao madura >2h do Dados; identidade pagos=retirados+no-show; agregado = soma de maduras). Anexo NAO APURADO (tabela vazia) ate extracao por screening_id - nenhum numero por sessao fabricado dos agregados.
+- Detalhe da alavanca: company/financeiro/no-show-por-sessao.md. Proximo ritual so com dados novos/extracao por sessao sob ordem do CEO.
+
+
+## 2026-12-24 - TEMPLATE POS-B3: exemplo carimbado (431/861, 375/750); alavanca no-show por sessao especificada
+- Verificado: fechamento-template.md ja amarrado a paidOrders/paidTickets/checkedInOrders/checkedInTickets/revenueCents (pos-B3); fechamento-001 ganhou bloco Exemplo carimbado pos-B3 com os 5 campos finais (431/861, 375/750, 2716000) e divergencia 0 do Dados como referencia direto do painel.
+- Proxima alavanca: company/financeiro/no-show-por-sessao.md - definicoes por sessao madura (starts_at <= now-2h): pagos/retirados/no-show em pedidos e ingressos (derivado), taxa_no_show, identidade pagos=retirados+no-show, template 1 linha/sessao. Sem numeros por sessao ainda (agregados nao derivam taxa - extracao Backend/Dados sob ordem CEO, AC-F03 da spec).
+- Variacoes de preco seguem como cenario ao Pedro (sem tocar vigente); proximo ritual so com dados novos.
+
+
+## 2026-12-24 - Template amarrado ao resumo pos-B3 (checkedInOrders/Tickets); minuta mantida sem reenvio
+- Evidencia codigo: AdminSummary booking.ts:330-341 (paidOrders:334, paidTickets:336, checkedInOrders:338, checkedInTickets:340, revenueCents:341), mapeamento SQL 388-392 (checked_in_orders/tickets contados de itens, 374-378); serie diaria idem 257-263/292-296; CSV csv.ts:50-54,65; painel diario exibe retirados AdminDashboard.tsx:785-786 (cards KPI 795-797 so pedidos/ingressos/receita).
+- Template: fechamento-template.md ganha Fonte direta do painel (tabela campo->resumo->serie->painel) e fontes atualizadas; fechamento-semanal.md e spec-automacao (delta pos-B3) alinhados.
+- Janela critica: periodo=week = date_trunc('week',NOW() SP) aberto sem teto (booking.ts:355-360) - segunda 10h aponta p/ semana nova; fechamento usa soma 7d seg-dom da serie diaria. Automacao deve aceitar janela explicita (ja na spec).
+- Minuta MP/Stripe: mantida na linha 25 de company/inbox/ceo/financeiro.md aguardando Pedro - SEM reenvio neste ciclo.
+- Proximo: ordem do CEO p/ Backend implementar janela explicita+snapshot (spec); ritual so com dados novos.
+
+
 ## 2026-12-24 - CENARIOS (tick CEO): variacoes publicadas com premissas explicitas P1-P6
 - Confirmado: company/financeiro/variacoes-preco-cenario.md (atual 40/20 vs alternativas) ja publicado; adicionada secao Premissas explicitas do modelo (P1-P6) e corrigidos rotulo do corte A e typo de elasticidade.
 - Modelo: cap.60, meia 50%, cota 40%; Tabela 1 com demanda/mix inalterados (A 50%occ/mix20%: manter R$ 1.080, +20% R$ 1.296, premium R$ 1.350) + liquido Pix MP 0,99%; elasticidade a parte (secao 2).

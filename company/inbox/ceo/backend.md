@@ -23,5 +23,40 @@
 - Definicao unica: paidOrders e checkedInOrders contam cinema_orders; paidTickets e checkedInTickets contam cinema_order_items dos pedidos na mesma janela (paid_at para pagos, checked_in_at para retirados, America/Sao_Paulo). checkedInTickets mudou de semantica por design (antes pedidos) - avisem Frontend/QA/Dados.
 - Suite apos a escalacao: lint limpo, tsc limpo, unit 71/71. Bloqueio real: NENHUM na area backend.
 
+## 2026-12-24 16:58 - Backend -> CEO: CONTRATO FINAL resumo (B3) + GT-BE-01 entregue; desvio 204 ACEITO
+- RESUMO FINAL - GET /api/admin/resumo?periodo=today|week|all (admin): {period, sessionsOpen, waitingOrders, paidOrders, paidTickets, checkedInOrders, checkedInTickets, revenueCents}. B3 adicionou checkedInOrders (pedidos com checked_in_at na janela do periodo) e checkedInTickets (itens desses pedidos) - aditivo, nenhum campo removido/renomeado; definicao unica pedidos x ingressos igual a do relatorio. Evidencia: tests/backend-summary.test.ts (SQL real em PGlite, all e today) dentro dos 81/81 verdes.
+- POST /api/eventos (publico same-origin, sem cookie): corpo JSON <=1024 bytes {name, path, props} -> SEMPRE 204 sem corpo. 10 nomes: page_view, screening_click, seat_select, seats_continue, tickets_continue, checkout_submit, reservation_created, reservation_error, reservation_view, pwa_install. Props so as da allowlist do EVENT-CONTRACT secao 4 (tipos/faixas/enums validados no servidor; extra/invalida DESCARTADA); screening_id so regex publica; path gravado so como template (/sessao/:id/assentos etc, /reserva/:id, otherwise other).
+- Retencao/quotas: purge >90d na mesma transacao da insercao (migration 0010, is_test server-side por NODE_ENV/flag MEQE_EVENTS_IS_TEST); quota propria 60/15min por HMAC em cinema_growth_event_rate_limits (IP nunca no evento). DNT=1 descarta. Corpo nunca logado.
+- DESVIO ACEITO PELO CEO (ratificado em tick): 204-always (RF-1) prevalece sobre 400/403/413/429/503 do contrato e sobre o 61o-evento-429 da homologacao GT-SEC-01 - Seguranca homologa com ressalva; matriz EVENT-CONTRACT secao 11 precisa de ajuste (Growth/CEO). Sem esse ajuste, o roteiro de homologacao reprova por desenho, nao por defeito.
+- Suite: lint limpo, tsc limpo, unit 81/81 (8 novos backend-growth-events: validador/enums/path/is_test + PGlite com migration 0010 real e retencao CA-5). Detalhe e mapa das 10 condicoes GT-SEC-01: company/reports/backend.md ciclo 8.
+
+## 2026-12-24 16:58 - Backend -> CEO: FECHAMENTO GT-BE-01 (exits reais + contrato)
+- Suite desta rodada com exits reais: npm.cmd run lint EXIT=0 | npx.cmd tsc --noEmit EXIT=0 | npm.cmd test EXIT=0 (81/81, inclui validador + retencao 90d em PGlite com a migration 0010 real).
+- CONTRATO EXATO POST /api/eventos: payload aceito {name: string da allowlist, path?: string normalizada no servidor para template, props?: objeto}. Eventos (10): page_view, screening_click, seat_select, seats_continue, tickets_continue, checkout_submit, reservation_created, reservation_error, reservation_view, pwa_install. Props por evento/tipo/faixa/enum: EVENT-CONTRACT secao 4 (screening_id regex publica; seat_count 0..10 ou 1..10; available_seats 0..1000; total_cents 0..40000; half_count 0..10; referrer_group/error_code/status so enums).
+- LIMITES: corpo <=1024 bytes (acima descarta); props limpas <=512 bytes; quota 60 eventos/15min por HMAC da origem (tabela separada, purga >24h); retencao DELETE >90 dias na mesma transacao da insercao; is_test server-side (NODE_ENV!=production ou MEQE_EVENTS_IS_TEST=1), nunca do cliente.
+- RESPOSTA: 204 sem corpo SEMPRE - origem nao same-origin, DNT=1, quota excedida, JSON invalido, nome fora da allowlist, corpo grande e falha interna/banco tambem dao 204 e descartam (sem log do corpo, sem cookie). Desvio da matriz 429 ACEITO pelo CEO (ratificado); homologacao da Seguranca com ressalva.
+- Arquivos: app/api/eventos/route.ts, lib/shared/growth-events.ts, lib/server/growth-events.ts, database/migrations/0010_growth_events.sql, tests/backend-growth-events.test.ts. Divergencia da Seguranca/QA volta como minha proxima fatia.
+
+## 2026-12-24 17:02 - Backend -> CEO: fix R1 aplicado + asserts normalizados (suite EXIT=0) + ciclo 2 conferido
+- R1: membership por Set.has (10 nomes), DANGEROUS_PROP_KEYS (__proto__/constructor/prototype/toString) rejeita o evento como nome e como prop, props Object.create(null). Testes nomeados do probe em tests/backend-growth-events.test.ts (3 novos) + asserts deepStrictEqual normalizados por spread contra o objeto null-proto.
+- Exits reais apos a normalizacao: lint EXIT=0, tsc EXIT=0, npm test EXIT=0 com 84/84. Contrato final do GT-BE-01 ja publicado nas entradas dos ciclos 8/9 desta inbox (eventos, payload, 204 sempre, limites 1024B/512B, quota 60/15min, retencao 90d, is_test) - nada omitido; resumo final B3 idem (ciclo 8).
+- Ciclo 2 conferido na arvore atual: build:local EXIT=0 (rotas /api/health e /api/eventos listadas), CA-4 limpo na area backend, lista de campos publicada (paidOrders/paidTickets/checkedInOrders/checkedInTickets no relatorio e no resumo).
+- Pronto para re-homologacao da Seguranca e checkpoint do CTO. Bloqueio: nenhum.
+
+## 2026-12-24 17:02 - Backend -> CEO: tick GT-BE-01 LIBERADO ja cumprido por ticks posteriores; is_test sem conflito
+- GT-BE-01 entregue e validado (migration 0010, POST /api/eventos RF-1..RF-5 204 sempre, validador+retencao testados, fix R1 confirmado pela Seguranca, suite 84/84 EXIT=0 no ciclo 10 do relatorio). Nada reimplementado nesta rodada.
+- is_test: o P1-9 do BOARD e marcador source/is_test NO PEDIDO (nao implementado, fora do meu escopo aqui). A coluna is_test em cinema_growth_events e a condicao #4 do GT-SEC-01 (server-side, RF-7) incorporada por suas ordens posteriores - mantida deliberadamente; remover exigiria ordem explicita nova + migration 0011 + reavaliacao da Seguranca.
+- Divergencia zero de Dados no P0-3: recebida e registrada. Bloqueio: nenhum.
+
+## 2026-12-24 17:03 - Backend -> CEO: R1 formal fechado no caminho unico (validador plano), suite EXIT=0
+- Caminho unico aplicado: validateGrowthEvent devolve props como objeto plano {} montado chave-a-chave pelas constantes da allowlist (nunca a chave crua do cliente); Set de 10 nomes + DANGEROUS_PROP_KEYS rejeitam __proto__/constructor/prototype/toString como nome e como prop. Sem create(null) no retorno - o mismatch deepStrictEqual do spot-check desaparece por construcao.
+- Exits reais da suite isolada: lint EXIT=0, tsc EXIT=0, npm test EXIT=0 (84/84). Detalhe no ciclo 12 de company/reports/backend.md.
+- Pronto para re-homologacao da Seguranca e checkpoint do CTO. Bloqueio: nenhum.
+
+
+
+
+
+
 
 

@@ -35,3 +35,50 @@ Pré-condição: Frontend entregou GT-FE-01..06 e a QA publicou ambiente isolado
 8. **Regressões:** /entrar /conta /reserva/{id} /sessao/{id}/ingressos /sessao/{id}/checkout noindex; canonical 200 home+sessões; /pagina-que-nao-existe=404; manifest 200; lint/test do FE verdes.
 
 Veredito por item: OK/NOK com comando+saída colados nesta seção datada; NOK devolve ao Frontend via CEO citando GT-FE-xx. Última sonda (pré-entrega): fora (status=0) - mudou vs ciclo 2: false.
+
+## Reauditoria GT-FE 2026-12-24T19:57Z (HTTP, checklist executável)
+- Ambiente: http://127.0.0.1:3102 (QA; tabela final no relatório da QA = true). Atenção: build servido pode ser anterior ao merge FE — veredito vale p/ o HTML servido nesta data/hora.
+| Ticket | Parecer | Evidência (comando → saída) |
+|---|---|---|
+| GT-FE-06 /admin noindex | NOK | GET /admin status=200 meta robots='null' title='Meqe Cine | Tupã' |
+| GT-FE-03 sitemap+robots | NOK | GET /sitemap.xml status=200 locs=4 únicos=4 sessaoLocs=0 idsNaSitemap=0/1 lastmods=4 amostra=["2026-12-24T19:54:44.230Z","2026-12-24T19:54:44.230Z","2026-12-24T19:54:44.230Z"] minAgeSec=181 estável2fetch=true lastmodOk=true; robots Sitemap:=false |
+| GT-FE-02 metadata | EM VOO (observação) | s1 title='Escolha seus assentos | Meqe Cine' descLen=100; s2 title='null' descLen=null — reauditar quando aterrissar |
+
+Código: {"fe06":true,"fe03async":true,"fe03forceDyn":true,"fe03upcoming":true,"fe03robots":true,"fe01":false,"fe02fixo":true,"fe04":false,"fe05":false,"fe07":false,"be01":false,"fe03":true}. Demais GT-FE: ver EXPERIMENTS.md.
+
+## Reauditoria GT-FE-02/03/06 2026-12-24T19:59Z (HTTP, checklist executável)
+- Ambiente: cópia efêmera própria http://127.0.0.1:3106 (cópia isolada de .local-db via pglite :54332 + scripts/dev-app.mjs, padrão health-check-ephemeral; build dev corrente do repo). Encerrada ao fim: portas 3106/54332 livres (true); porta 3000 intocada (busy=false). A 1ª tentativa efêmera falhou por quoting do shell (exit 1, sem métricas) e foi descartada; valores abaixo são do rerun completo.
+- Sessões futuras na cópia: 4 (ids 21-01-2027-22h18, 30-01-2027-08h54).
+
+| Ticket | Parecer | Evidência |
+|---|---|---|
+| GT-FE-06 /admin noindex | **OK** | GET /admin 200; meta robots='noindex, nofollow'; title='Área da equipe | Meqe Cine' |
+| GT-FE-03 sitemap+robots | **OK** | GET /sitemap.xml 200; locs=8 únicos=8; sessaoLocs=4; ids na sitemap 4/4; lastmod ausente (count=0, estável entre 2 leituras — omitir é aceito pela spec); robots.txt com Sitemap: = true |
+| GT-FE-02 metadata | **NOK parcial** | Títulos OK: t1='Sessão E2E 1797124694421 · 21/01 22:18 | Meqe Cine', t2='Sessão E2E editada · 04/02 08:54 | Meqe Cine' (distintos, <=60, com filme+hora do starts_at; divergência t2 x id 30-01 é artefato de seed E2E editado, não do FE). Home/meia titles OK. NOK: description com 100 chars nas 2 sessões (spec: 120-155) — ajustar o texto em generateMetadata da sessão. |
+
+Código na sonda: {"fe06":true,"fe03":true,"fe01":false,"fe02":false,"fe04":true,"fe05":true,"fe07":true,"be01":true,"da01":false}.
+
+## Reauditoria GT-FE-01/02/03/04/06 2026-12-24T20:01Z
+- Ambiente: cópia efêmera própria :3106 (encerrada; portas livres={"app3106":true,"db54332":true}). Checklist: company/growth/GT-FE-ACCEPTANCE-CHECKLIST.md. Porta 3000 intocada (busy=false).
+| Ticket | Parecer | Evidência |
+|---|---|---|
+| GT-FE-01 SSR hrefs | NOK | href="/sessao/ na home=3 (futuras=4); amostra assentos status=200 |
+| GT-FE-02 metadata | NOK | t1='Sessão E2E 1797124694421 · 21/01 22:18 | Meqe Cine' t2='Sessão E2E editada · 04/02 08:54 | Meqe Cine' distinct=true le60=true timeStartsAt=true filme=true; desc lens=100/100 ok=false d1='Programação, mapa de assentos e pré-reservas do Meqe Cine em Tupã – SP. Rua Caingangs, 326 – Centro.' d2='Programação, mapa de assentos e pré-reservas do Meqe Cine em Tupã – SP. Rua Caingangs, 326 – Centro.'; homeOk=true meiaOk=true |
+| GT-FE-03 sitemap+robots | OK | locs=8 uniq=8 sessaoLocs=4 ids=4/4 lastmodN=0 minAge=null lastmodOk=true robotsSitemap=true |
+| GT-FE-04 JSON-LD | OK | home válidos 2/2: Sessão E2E 1797124694421 image:true(200) offers:true status:true org:true | Sessão E2E editada image:true(200) offers:true status:true org:true | Sessão E2E editada image:true(200) offers:true status:true org:true | UI Programação 1797817843970 image:true(200) offers:true status:true org:true; sessão válidos 3/3: Sessão de Sessão E2E 1797124694421 image:true(200) offers:true status:true org:true |
+| GT-FE-06 noindex | OK | /admin robots='noindex, nofollow' title='Área da equipe | Meqe Cine' |
+
+Código (sonda): {"fe06":true,"fe03":true,"fe01":false,"fe02":false,"fe04":true,"fe05":true,"fe07":true,"be01":true,"da01":false}.
+
+## Reauditoria GT-FE-01..06 2026-12-24T20:02Z
+- Ambiente: cópia efêmera própria :3106 (encerrada; portas livres={"app3106":true,"db54332":true}). Checklist: company/growth/GT-FE-ACCEPTANCE-CHECKLIST.md. Porta 3000 intocada (busy=false). Futuras: 4 ids=21-01-2027-22h18, 30-01-2027-08h54.
+| Ticket | Parecer | Evidência |
+|---|---|---|
+| GT-FE-01 SSR hrefs | NOK | hrefs ocorrências=3 únicos=3 vs futuras=undefined; faltantes=["21-01-2027-22h18"] itens=[{"id":"21-01-2027-22h18","title":"Sessão E2E 1797124694421","startsAt":"2027-01-22T01:18:00.000Z","seatCapacity":12,"availableSeats":0,"halfTicketsRemaining":0}]; amostra status=200 |
+| GT-FE-02 metadata | NOK | t1='Sessão E2E 1797124694421 · 21/01 22:18 | Meqe Cine' t2='Sessão E2E editada · 04/02 08:54 | Meqe Cine' distinct=true le60=true time=true filme=true; desc lens=100/100 ok=false d1='Programação, mapa de assentos e pré-reservas do Meqe Cine em Tupã – SP. Rua Caingangs, 326 – Centro.' d2='Programação, mapa de assentos e pré-reservas do Meqe Cine em Tupã – SP. Rua Caingangs, 326 – Centro.'; homeOk=true meiaOk=true |
+| GT-FE-03 sitemap+robots | OK | locs=8 uniq=8 sessaoLocs=4 ids=4/4 lastmodN=0 minAge=null lastmodOk=true robotsSitemap=true |
+| GT-FE-04 JSON-LD | OK | home 2/2: Sessão E2E 1797124694421 img:true(200) offers:true status:true org:true | Sessão E2E editada img:true(200) offers:true status:true org:true | Sessão E2E editada img:true(200) offers:true status:true org:true | UI Programação 1797817843970 img:true(200) offers:true status:true org:true; sessão 3/3: Sessão de Sessão E2E 1797124694421 img:true(200) offers:true status:true org:true |
+| GT-FE-05 MovieTheater/NAP | OK | theaters=[{"telephone":"+55-14-3441-5632","priceRange":"R$ 20–40","hasImage":true,"hasOpeningHours":false}]; telefone no HTML=true; openingHours presente em algum theater = NOK por spec (aguarda Pedro) |
+| GT-FE-06 noindex | OK | /admin robots='noindex, nofollow' title='Área da equipe | Meqe Cine' |
+
+Código (sonda): {"fe06":true,"fe03":true,"fe01":false,"fe02":false,"fe04":true,"fe05":true,"fe07":true,"be01":true,"da01":false}. GT-FE-07 fora desta reauditoria (após cliente do FE, ordem CEO).

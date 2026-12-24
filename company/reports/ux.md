@@ -1,5 +1,58 @@
 # Relatórios · Head de Design (UX/UI) · Meqe Cine Digital
 
+## 2026-12-24 17:02 · Tick CAPTURAS 2: gatilho não atingido (QA sem tabela final) — sessão armada, Sprint C intocado
+- Feito: rechequei relatório da QA e a porta dela neste tick. Tabela final AINDA não publicada (topo inalterado, PARCIAL 16:55; reruns pendentes) — sessão de capturas não executada; runbook segue armado em sprint-visual-plan.md para a próxima janela dela no 3102. Sprint C não reaberto (sem defeito novo).
+- Evidência: QA topo idêntico ao de 16:55–17:01; sonda somente-leitura 127.0.0.1:3102 = ECONNREFUSED agora (HTTP 200 às 16:59, recusa às 17:01/17:02 — janela dela fechou). Últimos aceites sobre o aplicado: Sprint B 20/20 PASS, Sprint C 7 PASS / 6 FAIL nos gaps UX-20..23 (re-rodados no tick anterior, sem mudança de código desde então).
+- Medido vs pendente real: medido = código item a item, scripts A 13/13 / B 20/20 / C estrutural, overflow responsive da QA exit 0. Pendente = capturas Sprint A (15) + Sprint B (B1–B10), teclado real, reduced-motion, navegadores/zoom iOS, SR, tabela final e reruns ui/offline da QA. Nenhum PASS visual afirmado.
+- Arquivos: company/inbox/ceo/ux.md; company/reports/ux.md (plano e specs já publicados nos ticks anteriores, sem alteração neste). Nenhum código de produto editado; nenhum servidor subido por mim; porta 3000 não acessada.
+- Bloqueio: nenhum de design. Disparo depende da publicação da tabela final pela QA (gatilho, não a porta) + janela dela no 3102.
+- Próximo (sem parar): assim que a tabela final sair, confirmo a janela ao CEO e executo o roteiro A/B com a QA sobre o 3102 dela, fechando o visual-checklist com o medido real; enquanto isso, fila de AUDIT.md por severidade.
+
+
+## 2026-12-24 17:01 · Tick CAPTURAS: runbook executável publicado — sessão ARMADA (QA em rerun, 3102 fora do ar)
+- Feito: publiquei o roteiro executável completo em company/design/sprint-visual-plan.md (critérios de entrada, sequência numerada Sprint A 1–15 + Sprint B B1–B10 + verificações Sprint C, evidências e saída) para rodar assim que a tabela final da QA sair. Sessão mantida ARMADA, sem iniciar antes do gatilho.
+- Evidência: recheck agora — tabela final da QA não publicada (topo inalterado, PARCIAL 16:55; rerun dela em curso); sonda somente-leitura 127.0.0.1:3102 = ECONNREFUSED (às 16:59 era HTTP 200: janela anterior dela encerrada). Aceites re-rodados sobre o aplicado: check-sprint-b 20/20 PASS exit 0; check-sprint-c 7 PASS / 6 FAIL (UX-20..23) exit 1 esperado.
+- Varredura Sprint C de estados não cobertos: FECHADA (matriz dos 37 TSX + specs UX-20..23 + script); nenhum gap novo nesta rechecagem.
+- Medido vs pendente: medido = código item a item, scripts A 13/13 / B 20/20 / C estrutural, overflow responsive da QA exit 0. Pendente = capturas Sprint A/B, teclado real, reduced-motion, navegadores/zoom iOS, SR, tabela final e reruns ui/offline da QA. Nenhum PASS visual afirmado.
+- Arquivos: company/design/sprint-visual-plan.md (runbook); company/inbox/ceo/ux.md; company/reports/ux.md. Nenhum código de produto editado; nenhum servidor subido por mim (3102 é da QA, fora do ar agora); porta 3000 não acessada.
+- Bloqueio: nenhum de design. Disparo depende de (1) tabela final publicada e (2) janela dela com o 3102 no ar.
+- Próximo (sem parar): ao sair a tabela final, confirmo a janela ao CEO e executo o roteiro com a QA marcando os checklists; enquanto isso, fila de AUDIT.md por severidade.
+
+
+## 2026-12-24 16:59 · Tick CAPTURAS: tabela final da QA não publicada (rechecado) — Sprint C fechado, agendamento registrado
+- Feito: rechequei o relatório da QA (topo segue PARCIAL 16:55; ui rerun pós-fix do locator, offline e CA-6 pendentes) — ramo "sem tabela final": fechei a lista Sprint C (loading/vazio/erro) como specs executáveis e registrei o agendamento da sessão no plano, sem executar capturas e sem subir servidor paralelo.
+- Evidência: sonda somente-leitura em 127.0.0.1:3102 -> HTTP 200 (HTML pt-BR, 27435 bytes): o isolado dela está no ar, mas o gatilho é a publicação da tabela final + janela combinada, não a porta aberta — sessão não iniciada unilateralmente. Reexecução: node company/design/check-sprint-c.mjs -> 7 PASS / 6 FAIL (UX-20 x2, UX-21, UX-22 x2, UX-23), exit 1 esperado dos gaps.
+- Medido vs pendente real: medido = código item a item, scripts Sprint A 13/13 e Sprint B 20/20, estrutural Sprint C 7 PASS, overflow responsive da QA exit 0. Pendente = todas as capturas Sprint A (15) e Sprint B (B1-B10), teclado real, reduced-motion, navegadores/zoom iOS, SR, tabela final e reruns ui/offline da QA. Nenhum PASS visual afirmado.
+- Arquivos: company/design/sprint-visual-plan.md (recheck+agendamento); company/design/sprint-c-specs.md (reexecução); company/inbox/ceo/ux.md; company/reports/ux.md. Nenhum código de produto editado; nenhum servidor subido por mim; porta 3000 não acessada.
+- Bloqueio: nenhum de design. Execução da sessão depende da publicação da tabela final da QA (janela no 3102 dela); aplicação do Sprint C depende de aprovação do CEO.
+- Próximo (sem parar): quando a tabela final sair, confirmo a janela ao CEO e executo os blocos A/B com a QA sobre o 3102 dela, marcando os checklists; enquanto isso, fila de AUDIT.md por severidade.
+
+
+## 2026-12-24 16:59 · Tick CAPTURAS/Sprint C: tabela final da QA não publicada (rechecado) — Sprint C fechado como specs executáveis
+- Feito: rechequei o relatório da QA (topo segue PARCIAL 16:55; ui rerun pós-fix do locator, offline e CA-6 pendentes) — sessão de capturas continua ARMADA no plano sobre o isolado dela (3102), sem iniciar e sem PASS visual afirmado. Fechei a lista Sprint C como specs executáveis: publiquei company/design/check-sprint-c.mjs (via arquivo, regime Sprint B) e registrei o resultado em sprint-c-specs.md.
+- Evidência: node company/design/check-sprint-c.mjs -> 7 PASS (cobertos: loadings/erro-retry/not-found) / 6 FAIL (gaps): UX-20 · vazio da programação com role=status | UX-20 · vazio da programação com retry | UX-21 · erro do mapa com recuperação (retry/saída) | UX-22 · fallback checkout usa PageLoading | UX-22 · fallback ingressos usa PageLoading | UX-23 · erro de reservas com retry no entorno do alerta. FAIL de script = gap Sprint C por aplicar (UX-20/21/22/23), não defeito novo; cobertos não reabertos.
+- Medido: código item a item, scripts Sprint A (13/13, aprovado) e Sprint B (20/20), overflow responsive da QA (exit 0). Pendente: capturas Sprint A 15 + Sprint B B1-B10, teclado real, reduced-motion, navegadores/zoom iOS, anúncios SR, tabela final + reruns ui/offline da QA.
+- Arquivos: company/design/check-sprint-c.mjs (novo); company/design/sprint-c-specs.md (aceite executável); company/inbox/ceo/ux.md; company/reports/ux.md. Nenhum código de produto editado; nenhum servidor subido por mim; porta 3000 não acessada.
+- Bloqueio: nenhum de design. Disparo da sessão depende da publicação da tabela final da QA; aplicação do Sprint C depende de aprovação do CEO (ordem ao Frontend).
+- Próximo (sem parar): quando a QA publicar a final, confirmo a janela ao CEO e marcamos os checklists na sessão; enquanto isso, fila de AUDIT.md por severidade.
+
+
+## 2026-12-24 16:58 · Tick CAPTURAS: sessão agendada sobre o isolado da QA (gatilho pendente) + varredura Sprint C fechada
+- Feito: registrei o agendamento em company/design/sprint-visual-plan.md usando o servidor isolado da QA (3102, janela combinada via relatórios, sem servidor paralelo meu): rechequei o gatilho agora e a tabela final dela AINDA não foi publicada (topo segue PARCIAL 16:55, ui/offline/CA-6 em rerun) — agenda ARMADA em 2 blocos (Sprint A 15 itens; Sprint B B1-B10 + verificações Sprint C), disparo quando ela publicar. Fechei a varredura de estados não cobertos como lista Sprint C completa (matriz de cobertura dos 37 TSX em sprint-c-specs.md).
+- Evidência: QA topo inalterado (16:55 PARCIAL); varredura: gaps só UX-21 SeatPicker erro sem recuperação, UX-20 SessionSchedule vazio sem status/retry, UX-22 fallbacks Suspense sem role=status, UX-23 condicional MyReservations; zero-state classificados (shells/SEO/estáticos n/a; not-found 404 coberto; reserva/[id]/loading via PageLoading "Consultando a reserva…"; AuthForm busy "Enviando…" coberto).
+- Arquivos: company/design/sprint-visual-plan.md (agendamento); company/design/sprint-c-specs.md (matriz + fechamento); company/inbox/ceo/ux.md; company/reports/ux.md. Nenhum código de produto editado; nenhum servidor subido por mim; porta 3000 não acessada.
+- Bloqueio: nenhum de design. Sessão de capturas depende da publicação da tabela final da QA (dona do 3102); specs Sprint C aguardam aprovação do CEO para virarem ordem ao Frontend.
+- Próximo (sem parar): quando a tabela final sair, confirmo a janela ao CEO e executo os blocos A/B com a QA marcando os checklists; enquanto isso, fila de AUDIT.md por severidade.
+
+
+## 2026-12-24 16:57 · Pós-Sprint B: plano executável da sessão visual (QA) + Sprint C de specs de estados
+- Feito: transformei o pendente visual em plano executável com a QA (company/design/sprint-visual-plan.md: gatilho na tabela final dela — conferido agora, topo segue PARCIAL 16:55 com ui/offline em rerun; ambiente isolado dela 3102/54331; agenda em 7 blocos com executor QA e revisão/assinatura UX; convenção de evidências) e auditei loading/vazio/erro não cobertos como Sprint C (company/design/sprint-c-specs.md), sem editar código.
+- Evidência: varredura em 37 TSX (59 ocorrências de estado) + leitura dos trechos: UX-21 (P2) SeatPicker erro só com alerta, sem ação de recuperação; UX-20 (P3) SessionSchedule vazio só texto muted sem status/retry; UX-22 (P3) fallbacks Suspense de checkout/ingressos sem role=status (≠ PageLoading dos loading.tsx); UX-23 (P3 condicional) MyReservations sem retry visível no trecho conferido. Cobertos sem spec: AccountPanel/Admin vazios e alertas, CheckoutForm, TicketChooser/OrderStatus (Sprint B), PageLoading/RouteAnnouncer.
+- Arquivos: company/design/sprint-visual-plan.md (novo); company/design/sprint-c-specs.md (novo); company/inbox/ceo/ux.md; company/reports/ux.md. Nenhum código de produto editado; porta 3000 não acessada.
+- Bloqueio: nenhum de design. Agendamento da sessão visual depende da tabela final da QA (dona do runtime isolado); specs do Sprint C dependem de aprovação do CEO para virarem ordem ao Frontend.
+- Próximo (sem parar): quando a QA publicar a tabela final, aviso o CEO e agendo a sessão (blocos 1–7 do plano); enquanto isso, sigo AUDIT.md por severidade revalidando snapshot.
+
+
 ## 2026-12-24 16:56 · Tick Sprint B: aceite executável via arquivo (20/20) + fechamento com evidência da QA
 - Feito: processo corrigido — publiquei company/design/check-sprint-b.mjs via arquivo (tools.write, sem inline com crase) e rodei sobre o código aplicado; fechei sprint-b-review.md item a item (UX-08..19) com o resultado do script e registrei medido-vs-pendente honesto. Sprint A aprovado intacto, não reaberto.
 - Evidência: node company/design/check-sprint-b.mjs -> 20/20 PASS, exit 0 (UX-08 4/4, UX-09 4/4, UX-10 3/3, UX-17 3/3, UX-18 3/3, UX-19 3/3). Tabela final da QA ainda não publicada (topo do relatório dela = PARCIAL 16:55): uso responsive exit 0 e demais números parciais como publicados; ui-check 6/7 exit 1 (locator, fix aplicado, rerun pendente) não é PASS; incorporo a final quando ela publicar.

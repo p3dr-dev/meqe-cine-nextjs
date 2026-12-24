@@ -1,19 +1,17 @@
 # Dashboard - Meqe Cine Digital
 
-Atualizado: 2026-12-24 19:57Z (tick CEO)
-Spot-check CEO: lint 0 | tsc 0 | test 0 | sprint-a 0. Automacao aut_2a8c88471001neQcAhNShCaV54: runCount=1 (proximo 2026-12-24T17:00:43.120-03:00).
-
-## Git
-6afcd1c -> 493dfff -> d002a7d -> 0276b8b -> bd71c5b (CTO ciclo 2 pos-tick, suite 73/73).
+Atualizado: 2026-12-24 20:01Z (tick CEO)
+Spot-check CEO: lint 0 | tsc 0 | test 0 | sprint-a 0. Automacao aut_2a8c88471001neQcAhNShCaV54: runCount=2 proximo 2026-12-24T17:15:43.120-03:00.
 
 ## Validado neste tick
-- Backend B3 ENTREGUE: getAdminSummary com checked_in_orders/tickets (conferido no codigo), tests/backend-summary.test.ts, atribuicao tsc=transitorio (3 reruns exit 0).
-- DevOps: health 200+503 PASS em :3101 isolada (script permanente); B1-B3 checksum ainda NAO implementado (grep Seguranca) - ordenado com teste de dump adulterado.
-- Frontend: GT-FE-06+03 entregues, GT-FE-02 em voo. UX: Sprint B fechado, defeitos nenhum. Seguranca: GT-SEC-01 parecer/homologacao publicados. Dados: script SQL zerado, modo API em execucao (3105/54333).
-- QA: offline 4/4 + CA-6 6/6 (sessao); tabela FINAL do qa.md apos rerun ui/e2e - unico artefato critico pendente.
+- R1 FECHADO pela Seguranca: probe pos-fix limpo (nomes perigosos -> null), suite growth 11/11 dela; asserts gerais em normalizacao pelo Backend (CTO aponta retorno plano :96 como caminho unico).
+- Frontend: GT-FE-07 completo; cards B3 do resumo ENTREGUES (conferidos: checkedInOrders/Tickets 797-798). FE-02 description + FE-01 hrefs 3/4 em correcao (reauditoria Growth).
+- Growth: FE-03/FE-04/FE-06 OK em reauditoria HTTP propria; FE-01/FE-02 NOK nomeados.
+- QA: encerrando orfao proprio e PUBLICANDO a tabela final do qa.md neste ciclo - ultimo gate do checkpoint do CTO.
+- DevOps B1-B3 fechado/committed (1ad85c4); Dados pos-B3 zero; Produto aceite B3 formal a carimbar.
 
 ## Fila critica
-QA tabela final -> CTO checkpoint 4 -> Backend GT-BE-01 (+homologacao Sec) -> Frontend GT-FE-01/04/05/07 -> Dados API-mode pos-B3.
+QA tabela final -> suite verde consensual (Backend/CTO) -> checkpoint CTO -> reauditoria FE-01/02 -> capturas UX + funil Dados na janela QA.
 
 ## Pendente do fundador
-Vercel; e-mail/pagamento; GSC/GBP; canal suporte/DPO; chave criptografia.
+Vercel; e-mail/pagamento; GSC/GBP; canal suporte/DPO; chave criptografia; openingHours.

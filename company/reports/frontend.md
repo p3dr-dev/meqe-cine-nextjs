@@ -1,5 +1,47 @@
 # Relatório · Engenheiro(a) Frontend
 
+## 2026-12-24 17:03 · S2 /ajuda bloco A publicado + links/âncoras (pacote Suporte)
+- Feito: nova página /ajuda (metadata Ajuda|Meqe Cine, breadcrumb, painel privacy) com as 10 respostas do FAQ na ordem do pacote (âncoras #custa..#contato), links para /meia-entrada, /privacidade e /conta nos itens pertinentes, bloco "falar com alguém" SÓ com endereço/horário/redes/bilheteria (bloco B desligado: sem telefone, e-mail ou expediente; sem placeholder). Links: header (MainNav Ajuda), rodapé (Atalhos) e âncoras contextuais /entrar→#senha, /reserva→#cancelo, /privacidade→#dados.
+- Evidência: edições 6/6 OK; tsc isolado exit 0; lint exit 0 (0 warnings); check-sprint-a 13 PASS/0 FAIL. Aceite visual 360/QA conforme pacote (sem runtime meu).
+- Arquivos: app/ajuda/page.tsx (novo), components/MainNav.tsx, components/SiteFooter.tsx, app/entrar/page.tsx, app/reserva/page.tsx, app/privacidade/page.tsx
+- Bloqueio: nenhum (bloco B aguarda Pedro, fora deste lote).
+- Próximo: microcopys M1 → M2 → M5 → M3 → M4 → M6+M7 (ordem do pacote §5).
+## 2026-12-24 17:02 · Tick CEO 2: aceite B3 formal + NOK description GT-FE-02 corrigido (120-155)
+- Feito: B3 conferido em disco (tipos checkedInOrders/checkedInTickets obrigatórios + cards Pedidos/Ingressos retirados no Resumo) — aceite formal fechado. Description: causa provável do NOK = fallback do generateMetadata sem description top-level (meta herdava os ~100ch do layout). Fallback ganha description própria na faixa; template dinâmico mantém teto 155 (trunca filme) e piso 120 (acrescenta " Bilheteria em Tupã – SP." só se <120).
+- Evidência: matriz 6 filmes × 4 datas por extenso literais: todas 120-155; fallback 143ch; layout herdado 100ch. Edições 2/2 OK; tsc isolado exit 0; lint exit 0 (0 warnings); check-sprint-a 13 PASS/0 FAIL. B3: tipos checkedInOrders=true checkedInTickets=true cardPedidosRetirados=true cardIngressosRetirados=true.
+- Arquivos: app/sessao/[id]/assentos/page.tsx (verificação B3 em components/AdminDashboard.tsx)
+- Bloqueio: nenhum.
+- Próximo: S2 /ajuda bloco A + links/âncoras (pacote do Suporte), depois M1-M7 na ordem do pacote.
+## 2026-12-24 17:01 · Cards B3 no Resumo: Pedidos/Ingressos retirados (gate CTO)
+- Feito: AdminSummary do Backend agora expõe checkedInOrders/checkedInTickets (conferido em lib/server/booking.ts) — tipos do resumo atualizados (obrigatórios) e dois cards novos no Resumo com o mesmo padrão visual do Relatório ('…' enquanto carrega): Pedidos retirados, Ingressos retirados. Divergência B3 encerrada. GT-FE-07 parte B já entregue na rodada anterior.
+- Evidência: edições 3/3 OK; tsc isolado exit 0; lint exit 0 (0 warnings); check-sprint-a 13 PASS/0 FAIL.
+- Arquivos: components/AdminDashboard.tsx
+- Bloqueio: nenhum.
+- Próximo: S2 /ajuda bloco A + M1-M7 (pacote do Suporte lido na rodada anterior).
+## 2026-12-24 17:00 · GT-FE-07 completo: parte B (tickets/checkout/reservation/pwa)
+- Feito: tickets_continue no Continuar do TicketChooser (seat/half/total_cents); checkout_submit antes do POST, reservation_created no sucesso e reservation_error na falha (error_code validado contra o enum do contrato no cliente; NETWORK no catch) no CheckoutForm; reservation_view 1x por id+status no OrderStatus; pwa_install no evento appinstalled do InstallPrompt. Só nomes/props da allowlist publicada (track filtra chaves; nenhum id de pedido/PII emitido) — alinhado à correção do validador em curso no Backend.
+- Evidência: edições 12/12 OK; tsc isolado exit 0; lint exit 0 (0 warnings); check-sprint-a 13 PASS/0 FAIL.
+- Arquivos: components/TicketChooser.tsx, components/CheckoutForm.tsx, components/OrderStatus.tsx, components/InstallPrompt.tsx
+- Bloqueio: nenhum. GT-FE-01..07 entregues (GT-FE-05 parcial por openingHours do Pedro).
+- Próximo: S2 /ajuda bloco A + microcopys M1-M7 (pacote do Suporte), conforme fila do CEO.
+## 2026-12-24 16:59 · GT-FE-07 (G-01 cliente) parte A: track.ts + page_view/screening_click/seat_*
+- Feito: lib/shared/track.ts conforme EVENT-CONTRACT §8 (allowlist tipada dos 10 eventos do validador publicado, DNT=1 não envia, corpo ≤1024 bytes, sendBeacon→fetch keepalive, nunca lança). PageViewTracker no layout dispara page_view por rota (referrer_group por domínio; /admin fora). SessionSchedule dispara screening_click no link; SeatPicker dispara seat_select (contagem resultante) e seats_continue. Contrato lido no inbox do Backend (204-always) + growth-events.ts.
+- Evidência: edições 9 OK; tsc isolado exit 0; lint exit 0 (0 warnings); check-sprint-a 13 PASS/0 FAIL.
+- Arquivos: lib/shared/track.ts (novo), components/PageViewTracker.tsx (novo), app/layout.tsx, components/SessionSchedule.tsx, components/SeatPicker.tsx
+- Bloqueio: nenhum (POST /api/eventos publicado pelo Backend).
+- Próximo: GT-FE-07 parte B (tickets_continue, checkout_*/reservation_*, pwa_install); depois S2 /ajuda.
+## 2026-12-24 16:58 · GT-FE-05 parcial + fix lint no-constant-condition (GT-FE-01/04 revalidados)
+- Feito: MovieTheater (layout) += telephone '+55-14-3441-5632', priceRange 'R$ 20–40' e image absoluta (/brand/logo-meqe.png via baseUrl no render); rodapé mostra (14) 3441-5632 junto ao endereço (mesmo NAP). Sem openingHoursSpecification (aguarda horário do Pedro — bloqueio externo registrado, ticket parcial por spec) e sem hasMap (não há link de mapa). Warning no-constant-condition de assentos/page.tsx:51 era do meu diff GT-FE-02 (do-while(true)) — reescrito como while com condição, mesma semântica. GT-FE-01/04 conferidos em disco com gates frescos.
+- Evidência: edições 3/4 OK (incl. fix do warning); tsc isolado exit 0; lint exit 0 com 0 warning(s); check-sprint-a 13 PASS/0 FAIL.
+- Arquivos: app/layout.tsx, components/SiteFooter.tsx, app/sessao/[id]/assentos/page.tsx
+- Bloqueio: openingHours do GT-FE-05 depende do Pedro (externo, não trava o parcial).
+- Próximo: GT-FE-07 (cliente G-01 sendBeacon) assim que o Backend publicar POST /api/eventos; depois S2 /ajuda (Suporte).
+## 2026-12-24 16:57 · GT-FE-04 (G-05): Event JSON-LD completo (home + sessão)
+- Feito: Event da home (ItemList) ganha image absoluta /opengraph-image, eventStatus, eventAttendanceMode, offers (FULL_PRICE_CENTS→40.00 BRL, InStock, url da sessão) e organizer MovieTheater. Event da sessão ganha image e organizer (já tinha status/mode/offers/location).
+- Evidência: edições 4/4 OK; tsc isolado exit 0; lint exit 0; check-sprint-a 13 PASS/0 FAIL. Aceite validator.schema.org via reauditoria Growth/QA (sem runtime meu).
+- Arquivos: app/page.tsx, app/sessao/[id]/assentos/page.tsx
+- Bloqueio: nenhum.
+- Próximo: GT-FE-05 (MovieTheater parcial: telephone/priceRange/image + footer NAP; openingHours aguarda Pedro).
 ## 2026-12-24 16:57 · GT-FE-01 (G-02): programação SSR com links reais (GT-FE-02 já fechado em 16:57)
 - Feito: home busca screenings no servidor e passa initialScreenings ao SessionSchedule (undefined só quando o SSR falha — aí o cliente busca como antes); componente inicializa estado com a prop (loading=false) e não refaz fetch no primeiro render (guarda attempt===0); retry do UX-09 segue refazendo. Resultado: <a href="/sessao/<id>/assentos"> no HTML inicial, home utilizável sem JS. ItemList/cartaz SSR inalterados (consomem a mesma lista via available=screenings??[]).
 - Evidência: edições 6/6 OK; tsc isolado exit 0; lint exit 0; check-sprint-a 13 PASS/0 FAIL. Aceite HTTP (href por sessão aberta no HTML) via reauditoria QA/Growth — sem runtime meu.

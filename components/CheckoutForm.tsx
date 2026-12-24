@@ -6,6 +6,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import CinemaCelebration from '@/components/CinemaCelebration';
 import { prefillBuyerFields, type AccountContact, type BuyerFields } from '@/lib/shared/buyer-prefill';
 import { formatPhone } from '@/lib/shared/rules';
+import { track } from '@/lib/shared/track';
 
 type Item = { seat: string; type: 'full' | 'half'; halfConfirmed: boolean };
 
@@ -19,6 +20,17 @@ function localDateTime(value: string) {
     dateStyle: 'full',
     timeStyle: 'short',
   }).format(new Date(value));
+}
+
+const ERROR_CODES = [
+  'INVALID_REQUEST', 'INVALID_SEATS', 'SEATS_UNAVAILABLE', 'HALF_QUOTA_EXCEEDED',
+  'SALES_CLOSED', 'RESERVATION_EXPIRED', 'RATE_LIMITED', 'APP_NOT_CONFIGURED', 'NETWORK', 'UNKNOWN',
+] as const;
+
+function errorCodeOf(value: unknown): (typeof ERROR_CODES)[number] {
+  return typeof value === 'string' && (ERROR_CODES as readonly string[]).includes(value)
+    ? (value as (typeof ERROR_CODES)[number])
+    : 'UNKNOWN';
 }
 
 function readItems(value: string | null): Item[] {
@@ -79,6 +91,7 @@ export default function CheckoutForm({ id, title, startsAt }: { id: string; titl
 
     setBusy(true);
     idempotencyKey.current ??= crypto.randomUUID();
+    track('checkout_submit', { screening_id: id, seat_count: items.length, total_cents: totalCents });
     try {
       const response = await fetch('/api/pedidos', {
         method: 'POST',
@@ -95,11 +108,14 @@ export default function CheckoutForm({ id, title, startsAt }: { id: string; titl
       });
       const result = await response.json();
       if (!response.ok) {
+        track('reservation_error', { screening_id: id, error_code: errorCodeOf(result.code) });
         setError(result.message ?? 'Não foi possível criar a pré-reserva.');
         return;
       }
+      track('reservation_created', { screening_id: id, total_cents: totalCents });
       setCelebration(result.id);
     } catch {
+      track('reservation_error', { screening_id: id, error_code: 'NETWORK' });
       setError('Falha de conexão. Tente novamente; sua solicitação pode ser repetida com segurança.');
     } finally {
       setBusy(false);

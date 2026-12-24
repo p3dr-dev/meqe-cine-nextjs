@@ -37,12 +37,12 @@ if (checksum.present && !checksum.ok) {
   console.error('Dump recusado: checksum SHA256 diverge do conteudo (' + checksum.reason + '). Nenhuma escrita foi feita.');
   process.exit(1);
 }
-if (!checksum.present && process.env.MEQE_REQUIRE_CHECKSUM === '1') {
-  console.error('Dump legado sem checksum recusado (MEQE_REQUIRE_CHECKSUM=1).');
+if (!checksum.present && process.env.MEQE_ALLOW_LEGACY_DUMP !== '1') {
+  console.error('Dump recusado: sem checksum interno (obrigatorio no restore desde B1/B2). Dump legado formato 1 antigo so restaura com MEQE_ALLOW_LEGACY_DUMP=1 explicito do operador, ciente do risco.');
   process.exit(1);
 }
 if (!checksum.present) {
-  console.warn('Aviso: dump legado sem checksum interno - integridade nao verificavel por dentro (formato 1 antigo).');
+  console.warn('Aviso: MEQE_ALLOW_LEGACY_DUMP=1 - dump legado sem checksum interno; integridade nao verificavel por dentro.');
 }
 
 // B2: guarda do banco vivo local - restore nele exige confirmacao explicita do operador (e backup previo, ver BACKUP-POLICY.md).

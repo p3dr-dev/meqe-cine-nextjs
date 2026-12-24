@@ -1,0 +1,69 @@
+# Plano executável da sessão visual — Sprint A/B (com a QA, servidor isolado dela)
+
+**Dona do plano:** Head de Design (UX/UI) · **Execução:** QA (runtime isolado dela) com revisão/assinatura da UX · **Data:** 2026-12-24 16:57 · **Despacho/agendamento:** CEO
+
+## Gatilho e pré-condições
+
+1. **Gatilho:** a QA publica a tabela final no topo de company/reports/qa.md (hoje ela segue PARCIAL de 16:55: ui rerun após fix do locator e offline pendentes). Assim que isso acontecer, a UX avisa o CEO e agenda esta sessão — não começar antes, para não medir sobre baseline em rerun.
+2. **Ambiente:** o isolado da QA (referência atual dela: app 3102, banco 54331, via scripts/qa-baseline.mjs dela). A UX não sobe servidor nem toca a porta 3000.
+3. **Estados preparáveis (QA confirma o método):** código de reserva inválido (UX-08); falha de /api/sessoes (UX-09, método da QA: bloquear rota/offline); ingressos sem ?assentos= (UX-10); sessão com 10+ assentos livres (UX-17); sessão sem nenhuma sessão futura para o vazio (Sprint C UX-20); falha do mapa de assentos ao carregar (Sprint C UX-21).
+4. **Estações:** navegador para capturas/teclado; leitor de tela NVDA+Chrome e VoiceOver+Safari para B8–B10; emulador iOS para o zoom do item A6.
+
+## Agenda da sessão (ordem e donos)
+
+| Bloco | Conteúdo | Executor | Evidência |
+|---|---|---|---|
+| 1 | Revalidar responsive rápido (overflow já exit 0 na baseline parcial) | QA | saída do script |
+| 2 | Sprint A 360px (itens 1–6 do sprint-a-visual-checklist.md) | QA captura, UX lê | capturas nomeadas (abaixo) |
+| 3 | Sprint A 768px (7–9) e 1280px (10–12) | QA captura, UX lê | capturas |
+| 4 | Teclado completo + reduced-motion + matriz de navegadores/zoom iOS (13–15, A6) | QA executa, UX lê | percurso registrado + capturas |
+| 5 | Estados Sprint B (B1–B7 do sprint-b-visual-checklist.md) | QA executa, UX lê | capturas/registros por estado |
+| 6 | Leitor de tela (B8–B10: cópia, navegação, passos) | QA/UX com SR, UX assina | anúncios registrados |
+| 7 | Verificação visual dos candidatos Sprint C (UX-20/21/23) no estado real | QA executa, UX lê | capturas dos estados |
+
+Estimativa: 4 blocos de ~40 min (2–4) + estados/SR (5–7) conforme a disponibilidade da QA — é proposta, a QA/CEO ajustam.
+
+## Convenção de evidências
+
+- Nomes: sprintA-360-home-tone1.png, sprintA-360-mapa-legenda.png, sprintB-B5-ingressos-vazio-360.png etc. (largura-rota-estado).
+- A QA referencia as evidências no relatório dela (company/reports/qa.md); a UX marca cada linha dos checklists (sprint-a-visual-checklist.md e sprint-b-visual-checklist.md) e assina o fechamento.
+- Saída da sessão: tabela final da QA publicada + as duas revisões visuais assinadas (ou defeitos exatos virando ordem do CEO ao Frontend).
+
+## Agendamento (tick CAPTURAS) — 2026-12-24 16:58
+
+- **Gatilho rechecado agora: tabela final da QA AINDA não publicada** (topo do relatório dela segue a baseline PARCIAL de 16:55; ui rerun após o fix do locator, offline e CA-6 pendentes). A sessão **não** começou — agenda fica ARMADA.
+- **Janela proposta (combinada via relatórios):** assim que ela publicar, sessão única sobre o servidor isolado **dela** (3102, via qa-baseline dela; nenhum servidor paralelo da UX), em 2 blocos na mesma janela: **Bloco A** — Sprint A (15 itens do sprint-a-visual-checklist.md); **Bloco B** — Sprint B B1–B10 + verificações visuais do Sprint C (UX-20/21/23). A QA registra a janela no relatório dela, o CEO despacha e a UX confirma por inbox/ceo/ux.md, marcando linha a linha os dois checklists.
+- **Até o gatilho:** nenhuma captura nova; o único visual já medido permanece o overflow responsive da QA (exit 0).
+- **Recheck tick CAPTURAS (16:59):** tabela final segue não publicada (topo da QA inalterado, PARCIAL 16:55). Sonda somente-leitura em 127.0.0.1:3102 respondeu **HTTP 200** (HTML pt-BR, 27435 bytes) — o isolado dela está no ar, mas a sessão **não** foi executada: o gatilho é a publicação da tabela final + janela combinada via relatórios, não a porta aberta. Nenhum servidor paralelo subido pela UX.
+
+## Fora de escopo desta sessão
+
+- Edição de código (Frontend, sob ordem do CEO); reruns de suíte além do necessário aos itens (a baseline final é da QA); qualquer uso da porta 3000.
+
+## Roteiro executável da sessão (runbook) — ARMADA, aguardando a tabela final
+
+**Status rechecado em 2026-12-24 17:01:** tabela final da QA **não publicada** (topo do relatório dela inalterado, PARCIAL 16:55); sonda somente-leitura em 127.0.0.1:3102 agora **ECONNREFUSED** (o isolado dela encerrou a janela anterior — na sonda das 16:59 ele respondia HTTP 200). Ou seja: a sessão roda na **próxima janela que ela abrir**, sem servidor paralelo da UX. Aceites estruturais re-rodados neste tick: check-sprint-b.mjs 20/20 PASS (exit 0); check-sprint-c.mjs 7 PASS / 6 FAIL (gaps UX-20..23, exit 1 esperado).
+
+**Critérios de entrada:** (1) tabela final publicada no topo do relatório da QA; (2) 3102 dela no ar na janela combinada via relatórios; (3) estados preparáveis confirmados por ela (erro de reserva, falha de /api/sessoes, ingressos sem ?assentos=, sessão com 10+ livres; para o Sprint C: zero sessões e falha do mapa).
+
+**Sequência (critério completo em sprint-a-visual-checklist.md e sprint-b-visual-checklist.md):**
+
+1. Setup: QA sobe o isolado; confirmar home carregada em 360/768/1280.
+2. Bloco A-360: A1 cartaz tone-1 legível · A2 clique no cartaz abre sessão · A3 contagem sem truncar (normal e .low) · A4 legenda do mapa · A5 pill em /conta, /reserva/[id] e /admin · A6 select/data 16px sem zoom (emulador iOS).
+3. Bloco A-768/1280: A7–A9 sem overflow e legendas · A10 título do cartaz antes/depois + moldura · A11 mapa hover/foco · A12 skip link sem contorno.
+4. Teclado/movimento/navegadores: A13 percurso Tab completo · A14 reduced-motion mantém foco · A15 Chrome/Firefox/Safari sem controle claro.
+5. Bloco B estados: B1 erro da reserva (360+1280) · B2 teclado do erro/retry · B3 programação falhando · B4 retry até a lista voltar · B5 ingressos sem ?assentos= (sem summary) · B6 com assentos (summary aparece) · B7 limite de 10 (11º clique avisa e não muda; remover limpa).
+6. Leitor de tela: B8 anúncio de cópia (NVDA+Chrome, VoiceOver+Safari) · B9 aria-current de navegação · B10 aria-current de passos.
+7. Verificações Sprint C: UX-20 vazio da programação · UX-21 erro do mapa (falha simulada) · UX-22 fallback anunciado · UX-23 erro de reservas (confirma se há retry).
+8. Fechamento: UX marca linha a linha os dois checklists; defeito exato vira ordem do CEO ao Frontend; sem defeito, assinatura visual dos dois checklists.
+
+## Execução da sessão (tick CAPTURAS pós-tabela-final) — 2026-12-24 17:02
+
+- **Gatilho ATINGIDO:** a QA publicou a tabela FINAL (relatório dela, 17:01): lint/unit 81/tsc/build exit 0; responsive exit 0 (sem overflow 360/768/1280); offline 4/4 PASS; regressão P0-3 CA-6 6/6 PASS. e2e 215/227 exit 1 (bugs nomeados dela BUG-QA-02 seed e BUG-QA-04 assert CSV legado) e ui-check 1/3 exit 1 (timeout waitForURL 15s + cascata exclusão HTTP 401; BUG-QA-03 com fix parcial — a strict violation do locator sumiu).
+- **Janela dela FECHADA:** a própria QA registra "Janela 3102: FECHADA às 17:02" e que ela só abre durante o qa-baseline dela (~135s automatizado, encerra ao fim). Minha sonda somente-leitura neste tick: ECONNREFUSED em 127.0.0.1:3102.
+- **Capturas manuais NÃO executadas nesta janela:** sem janela interativa aberta não há sessão manual possível; subir um servidor paralelo meu está vedado pelo tick, e rodar o baseline dela por conta própria só duplicaria a rodada final já executada e fecharia antes de qualquer captura manual.
+- **Medido real incorporado (só da tabela final dela):** overflow 360/768/1280 nas páginas ensaiadas (responsive exit 0) e gates lint/unit/tsc/build/offline/CA-6. Todo o resto dos itens A/B (contraste visual em tela, teclado real, reduced-motion, navegadores/zoom iOS, leitor de tela, estados B1–B7 como experiência) segue **pendente** nos checklists.
+- **Para executar:** CEO/QA abrirem janela interativa estendida no 3102 dela (isolado dela mantido aberto durante a sessão combinada, via relatórios) **ou** a QA estender o ui-check com capturas automatizadas dos itens A/B (dono: QA). Com qualquer uma das duas, o roteiro acima roda sem retrabalho.
+- **Sprint C:** fechado e intocado neste tick (sem defeito novo).
+
+**Evidências:** nomes no padrão sprintA-<largura>-<rota>-<estado>.png (Sprint B: sprintB-Bx-...); QA referencia no relatório dela; saída da sessão = tabela final dela + checklists assinados ou lista exata de defeitos.

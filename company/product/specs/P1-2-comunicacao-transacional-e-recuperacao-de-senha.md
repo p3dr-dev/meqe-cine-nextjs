@@ -1,6 +1,6 @@
 # Spec P1-2 - Comunicação transacional e recuperação de senha
 
-Status: detalhada em 2026-12-24 (tick CEO 16:53); envio real condicionado ao provedor de e-mail do Fundador · Autor: Head de Produto (CPO)
+Status: detalhada e FECHADA para dispatch em 2026-12-24 (escala do CEO a partir da SPEC-S1 do Suporte; jornada, rastreabilidade, matriz E1-E10 e portões por fatia); envio real condicionado ao provedor de e-mail do Fundador e à aprovação de Segurança · Autor: Head de Produto (CPO)
 Prioridade: P1 · Roadmap: P1-2 (próxima spec P1 após P1-8/P1-1) · Entrada obrigatória incorporada: company/suporte/SPEC-S1-ESQUECI-SENHA-P1.md (Suporte, ciclo 2)
 Áreas: Produto, Backend, Frontend, Segurança, QA, Suporte (playbook e interino), Dados (métricas)
 
@@ -43,6 +43,15 @@ Cliente resolve sozinho duas coisas: recuperar o acesso esquecido e receber os a
 4. Token inválido/expirado/usado: mensagem genérica única ("Este link não está mais válido. Peça um novo."), sem dizer se o motivo foi expiração, uso ou inexistência.
 5. Sucesso: troca a senha, marca e-mail verificado (D5), encerra todas as sessões, volta ao login com mensagem clara. Suporte recebe apenas o tema no registro diário, nunca dado do fluxo.
 
+### Jornada detalhada por estado (inclui o "esqueci minha senha" como item P1 de Produto)
+
+- D9. Canal único na v1: link enviado ao e-mail (código digitável fica fora; Segurança pode exigir revisão se o provedor ou o abuso recomendarem outro desenho). O token nunca aparece em log, métrica, mensagem de suporte nem referrer de analytics; o mecanismo concreto é decisão de Segurança no B1.
+- Pedido recebido (com ou sem conta): texto genérico de D2, sem enviar nada quando a conta não existe ou o limite estourou; a pessoa pode repetir o pedido depois do intervalo do limite, recebendo sempre o mesmo texto.
+- Link aberto e válido: tela pede nova senha e confirmação; respostas divergentes ou fora da política (8-200) mostram erro de campo sem consumir o token, que segue válido até o prazo de 30 min.
+- Token inválido, expirado ou já usado: texto único "Este link não está mais válido. Peça um novo.", com ação de voltar ao pedido; nenhum detalhe do motivo.
+- Sucesso, inclusive com sessão aberta no mesmo aparelho: senha trocada, todas as sessões encerradas (a atual também), e-mail marcado verificado, retorno ao login com mensagem clara; a pessoa entra de novo com a senha nova.
+- Interino até D1: nenhum estado acima é prometido na tela; vale a macro 4 presencial do Suporte, com texto honesto de que o fluxo online está em tratativa, sem data.
+
 ## 6. Transacional (matriz mínima da v1)
 
 | Evento | Quando | Conteúdo obrigatório | Não enviar quando |
@@ -60,7 +69,7 @@ Idempotência de envio por transição do pedido (mesma transição não envia d
 Backend:
 - B1. Tokens por finalidade: criação, hash, expiração, uso único, substituição e invalidação em troca de senha; endpoints públicos de pedido (resposta única de D2) e de conclusão, com rate limits existentes por origem. Aceite: CA-1 a CA-5.
 - B2. Adapter de envio com fake para teste/dev e interface para o provedor de D1; fila com retries limitados e registro de entrega/falha sem token nem corpo sensível em log. Aceite: CA-6 a CA-9, CA-11.
-- B3. Eventos da matriz da seção 6 ligados às transições atuais de pedido, com chave de idempotência por transição e expoção do estado verificado do e-mail da conta. Aceite: CA-5 a CA-8.
+- B3. Eventos da matriz da seção 6 ligados às transições atuais de pedido, com chave de idempotência por transição e exposição do estado verificado do e-mail da conta. Aceite: CA-5 a CA-8.
 - B4. Revogação total de sessões na redefinição (padrão de resetAccountPassword) e auditoria sem dado sensível. Aceite: CA-3, CA-11.
 
 Frontend (com Suporte nas microcópias):
@@ -110,3 +119,45 @@ QA:
 - Fatia 2 (Frontend/Suporte): F1+F2 e microcópias da S1; interino D1 permanece publicado.
 - Fatia 3 (Backend): B2+B3 (matriz transacional) com fake.
 - Fatia 4 (QA/Segurança/Dados): Q1+Q2, aprovação de Segurança para o envio real quando D1 fechar, e leituras da seção 9.
+
+## 12. Rastreabilidade com a SPEC-S1 do Suporte (conferida em 2026-12-24)
+
+| SPEC-S1 (Suporte) | Onde está nesta spec | CA |
+|---|---|---|
+| 1. Link em /entrar, passo próprio acessível/mobile | Seção 5 passo 1 e jornada por estado; F1 | CA-4 |
+| 2. Resposta sempre a mesma, sem enumeração por texto/tempo/status | D2 (inclui compensação de tempo definida pela Segurança) | CA-1 |
+| 3. Token opaco hash, uso único, validade curta da Segurança | D3; mais restritivo que a sugestão da S1: redefinição em até 30 min, nunca acima | CA-2 |
+| 4. Nova senha com confirmação e política vigente, sem vazar existência | D4; erro de campo não consome o token (jornada por estado) | CA-3, CA-4 |
+| 5. Sucesso troca a senha, encerra sessões, volta ao login | D4/D5 e jornada: encerra todas inclusive a atual (mais forte que a troca logada, paridade com o reset assistido) | CA-3 |
+| 6. Rate-limit reutilizando o atual, mensagem genérica | D2 (por origem e por e-mail em hash) | CA-1 |
+| 7. Auditoria sem e-mail/senha/token; suporte nunca recebe | D4/B4; Suporte só vê o tema no REGISTRO | CA-3, CA-11 |
+| 8. Acessibilidade de auth com foco e aria-live | F1 e seção 5 | CA-4 |
+| Interino macro 4 e rollout (playbook/FAQ/macro ao liberar) | D1 e tarefa S1 do Suporte; opcao B da S1 nao adotada sem decisão Produto+Segurança registrada | CA-12 |
+
+Divergência de formato registrada: a S1 admite link ou código; a D9 desta spec fixa link único na v1. Em qualquer conflito futuro não listado aqui, vale a regra mais restritiva (seção 3).
+
+## 13. Matriz de cenários de aceite do esqueci-senha (avança a S1 para QA)
+
+Decisão D10 (interino): até o D1 liberar, não se abre canal novo de reset assistido (opção B da S1 não adotada); vale a macro 4 presencial e o reset interno de admin existente só dentro do processo presencial definido por Suporte+Segurança, nunca como promessa na tela nem por DM/telefone.
+
+| Cenário | Dado / quando | Então (observável) | CA |
+|---|---|---|---|
+| E1 e-mail existente | Pedido dentro do limite | Tela genérica de D2 e exatamente 1 envio no fake | CA-1 |
+| E2 e-mail inexistente | Pedido idêntico a E1 | Mesma tela, mesmo texto e mesmo status de E1; 0 envios | CA-1 |
+| E3 limite excedido | Pedidos repetidos por origem/e-mail | Resposta genérica de limite, sem token novo e sem envio além do limite | CA-1, CA-11 |
+| E4 segundo pedido | Novo pedido antes de usar o link | Link anterior inválido com texto genérico; link novo funciona | CA-2 |
+| E5 erro de campo | Senhas divergentes ou fora de 8-200 no link válido | Erro de campo sem consumir o token; corrigir e concluir no mesmo link dentro dos 30 min | CA-3, CA-4 |
+| E6 token inválido | Expirado, reusado, inexistente ou de outra finalidade | Texto único de inválido, sem distinguir o motivo; token de redefinição não verifica e-mail e vice-versa | CA-2 |
+| E7 já logado | Link válido aberto com sessão ativa no aparelho | Sucesso encerra todas as sessões inclusive a atual e volta ao login | CA-3 |
+| E8 conta nunca verificada | Redefinição com sucesso | E-mail vira verificado e o selo acende em /conta; antes disso o login não era bloqueado | CA-5 |
+| E9 outro aparelho | Sessão antiga aberta em outro dispositivo | Após a troca, a sessão antiga é recusada e a senha antiga não entra; a nova entra | CA-3 |
+| E10 interino humano | Pedido por DM/telefone antes do D1 | Suporte orienta à macro 4 presencial, sem coletar senha/token e sem prometer data do fluxo online | CA-12 |
+
+## 14. Portões de entrada e saída por fatia (pronto para dispatch)
+
+| Fatia | Não começa antes de | Saída verificável |
+|---|---|---|
+| 1 Backend token (fake) | Segurança aprovar desenho de token (D2/D3: hash, finalidade, anti-replay, retenção) | E1-E7 e E9 pela API com fake; CA-1 a CA-3 e CA-11 |
+| 2 Frontend telas | Contrato do passo de pedido/conclusão da Fatia 1 em fake | E1, E5, E6 e E8 na UI, teclado e leitor de tela; CA-4, CA-5 |
+| 3 Transacional (fake) | Adapter fake e matriz da seção 6 com idempotência por transição | Contagens exatas por evento; falha não desfaz pedido/pagamento; CA-6 a CA-10 |
+| 4 Envio real e rollout | D1 provedor do Fundador + aprovação de Segurança para produção | E10 substituído pelo fluxo online; Suporte atualiza playbook/FAQ/macro 4 no mesmo ciclo e passa a medir o tema no REGISTRO; CA-12 |

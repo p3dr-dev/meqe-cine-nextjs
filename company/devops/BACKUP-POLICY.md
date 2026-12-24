@@ -25,9 +25,9 @@ Garantir que qualquer perda de dados do Meqe Cine seja recuperável com perda m�
 
 ### Verificação
 - **Frescor**: checado a cada ciclo - `node scripts/ops-status.mjs` (WARN acima de 24 h, FAIL acima de 72 h).
-- **Integridade**: todo dump novo deve abrir como JSON com `formato = 1` e conter as tabelas `cinema_*` esperadas.
+- **Integridade**: todo dump novo abre como JSON com `formato = 1`, contem o campo `checksum` (SHA-256 do payload canonico, `scripts/db-dump-integrity.mjs`) e so tabelas da allowlist `cinema_*`. O restore verifica estrutura, identificadores contra o schema do destino, linhas x colunas, limite de 256 MiB e checksum **antes** de qualquer TRUNCATE; dumps sem checksum sao recusados por padrao (legado formato 1 antigo so com `MEQE_ALLOW_LEGACY_DUMP=1` explicito do operador). Restore no PGlite vivo local (`:54328`) exige `MEQE_ALLOW_LIVE_RESTORE=1` explicito do operador. Checksum nao e criptografia nem HMAC: quem le o dump pode recalcula-lo - sigilo continua pendente de decisao de chave (CEO/Pedro).
 - **Restore testado**: 1x por mês num banco descartável (`.local-db-restore-test-*`, porta de teste), seguindo o runbook; registrar data e resultado no relatório. Comando local: `node scripts/db-restore-test.mjs --from-local-db-copy` (backup da cópia + migrate/restore isolados + conferência de contagens; nunca no banco vivo).
-- **Último teste**: 24/12/2026 16:54 (-03:00) PASS - dump fresco `meqe-cine-2026-12-24T19-54-28.json` (11 tabelas, 12.033 linhas) restaurado em PGlite isolado vazio com contagens idênticas por tabela (hash SHA256 no relatório DevOps); ensaios anteriores 13:08 PASS 2x + dump de 23/12 PASS; diretórios de teste sempre removidos.
+- **Último teste**: 24/12/2026 16:58 (-03:00) PASS - dump fresco com checksum `meqe-cine-2026-12-24T19-57-34.json` (11 tabelas, 12.033 linhas) restaurado isolado; negativos no mesmo ciclo: dump adulterado recusado por checksum, dump com injecao em nome de tabela recusado por allowlist (mesmo com checksum recalculado), legado de 21/12 PASS (4.480 linhas). SHA-256 do arquivo no relatorio DevOps; diretorios de teste sempre removidos.
 - Um backup que nunca foi restaurado é considerado **não verificado**.
 
 ### Responsabilidade

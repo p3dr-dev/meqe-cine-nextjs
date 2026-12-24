@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
+import { track } from '@/lib/shared/track';
 import { useRouter } from 'next/navigation';
 import { compareSeatCodes, sortSeatCodes } from '@/lib/shared/rules';
 
@@ -79,10 +80,12 @@ export default function SeatPicker({ id }: { id: string }) {
     setSelected((previous) => previous.includes(seat)
       ? previous.filter((item) => item !== seat)
       : [...previous, seat]);
+    track('seat_select', { screening_id: id, seat_count: selected.includes(seat) ? selected.length - 1 : selected.length + 1 });
   }
 
   function next() {
     if (!selected.length) return;
+    track('seats_continue', { screening_id: id, seat_count: selected.length });
     router.push(`/sessao/${id}/ingressos?assentos=${encodeURIComponent(sorted.join(','))}`);
   }
 

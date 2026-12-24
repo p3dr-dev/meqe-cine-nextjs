@@ -100,3 +100,8 @@ Pre-condicao extra: duas contas cliente A e B (seed), um pedido de B conhecido d
 - ID-09: ids malformados (nao-UUID) em /api/pedidos/<x>, /api/admin/contas/<x>,
   /api/minhas-reservas/<x> -> 404, sem distinguir "malformado" de "inexistente".
 Ordem: executar apos baseline da suite; gates ID-01/02/03/07 primeiro.
+
+## EV - Eventos G-01 (adendo homologacao ciclo 14, pos-baseline)
+- EV-01: 61o POST /api/eventos mesma origem/janela -> 204 sem gravar (decisao CEO 204-sempre; quota 60/15min proprio).
+- EV-02: com DNT=1 no navegador (GT-FE-07): nenhum request; header DNT=1 direto na rota: 204 sem gravar.
+- EV-03: payload com props de PII (email/order_id): 204 e linha gravada SEM essas chaves; path com UUID gravado como template.

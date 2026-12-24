@@ -33,6 +33,9 @@ Formulário completo em `sprint-a-visual-checklist.md`. Resumo do pendente: **36
 
 ## Registro medido vs. pendente — 2026-12-24 (tick do CEO)
 
+- **Medido real (tabela FINAL da QA, 17:01):** responsive exit 0 sem overflow em 360/768/1280 nas páginas ensaiadas (cobre **só** o aspecto overflow de A7–A9/B1/B3/B5 — não contraste, foco ou SR); offline 4/4; lint/unit 81/tsc/build exit 0. O ui-check final foi **1/3 exit 1** (timeout waitForURL 15s + cascata de exclusão HTTP 401; BUG-QA-03 com fix parcial): **não** é PASS e não cobre B1–B10 como verdes.
+- **Pendente real:** capturas manuais A1–A15/B1–B10 — a janela 3102 da QA fechou às 17:02 e só abre ~135s durante o baseline automatizado dela; teclado real, reduced-motion, navegadores/zoom iOS e SR (B8–B10) aguardam janela interativa estendida dela ou capturas automatizadas via ui-check estendido (decisão do CEO).
+
 - **Medido (estrutural, novo):** node company/design/check-sprint-b.mjs sobre o código aplicado -> 20/20 PASS, exit 0 (UX-08..19). Não é medição visual nem com leitor de tela — esses itens seguem pendentes abaixo.
 
 - **Medido:** overflow horizontal em 360/768/1280 — responsive-check da QA em ambiente isolado (3102), **exit 0** (relatório da QA, 16:55). Código/contraste/aceite já verificados nas revisões A e B.

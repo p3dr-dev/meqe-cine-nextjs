@@ -32,3 +32,14 @@ CEO tick: numeros solicitados 431/861, 375/750, R$ 27.160,00 em 13 dias - confer
 Financeiro (fechamento 001 preenchido): 2026-12-24
 Dados (carimbo divergencia zero): relatorio 24/12/2026 16:54
 banco_real_ou_sintetico: sintetico_qa
+
+## Exemplo carimbado pos-B3 (campos finais do resumo AdminSummary)
+Valores do resumo (periodo all na base QA desta janela de 13 dias) - mesmos numeros do fechamento, agora com os nomes finais da API (booking.ts:330-341,388-392):
+| Campo AdminSummary | Valor | Leitura no template |
+|---|---:|---|
+| paidOrders | 431 | pedidos_pagos |
+| paidTickets | 861 | ingressos_pagos |
+| checkedInOrders | 375 | pedidos_retirados |
+| checkedInTickets | 750 | ingressos_retirados (canonico=API pos-B3) |
+| revenueCents | 2716000 | receita_realizada_centavos |
+Divergencia zero carimbada pelo Dados (24/12 16:54, diffs=0 celula a celula). Uso: este bloco e o EXEMPLO DE REFERENCIA para preencher o template direto do painel - proximas semanas reais copiam os 5 campos do resumo/serie diaria (7d seg-dom somados) sem SQL manual. Banco segue sintetico_qa (base QA do Dados); nao e semana seg-dom nem baseline.

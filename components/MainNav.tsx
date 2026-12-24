@@ -20,6 +20,7 @@ export default function MainNav({ back, userFirstName }: MainNavProps) {
       <a href="/#sessoes" aria-current={current('/')}>Programação</a>
       <Link href="/reserva" aria-current={inSection('/reserva')}>Minhas reservas</Link>
       <Link href="/admin" aria-current={inSection('/admin')}>Equipe</Link>
+      <Link href="/ajuda" aria-current={current('/ajuda')}>Ajuda</Link>
       {back && (
         <Link className="nav-back" href={back.href}>
           <span aria-hidden="true">← </span>{back.label}

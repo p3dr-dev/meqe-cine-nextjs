@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { track } from '@/lib/shared/track';
 
 interface Screening {
   id: string;
@@ -95,6 +96,7 @@ export default function SessionSchedule({ initialScreenings }: { initialScreenin
                   className={'btn session-btn' + (screening.availableSeats <= 10 ? ' low' : '')}
                   key={screening.id}
                   href={`/sessao/${screening.id}/assentos`}
+                  onClick={() => track('screening_click', { screening_id: screening.id, available_seats: screening.availableSeats })}
                 >
                   <span className="session-time">{localTime(screening.startsAt)}</span>
                   <span className="session-seats">
@@ -103,7 +105,15 @@ export default function SessionSchedule({ initialScreenings }: { initialScreenin
                   </span>
                 </a>
               ) : (
-                <button className="btn" disabled key={screening.id}>Sessão lotada</button>
+                <a
+                  className="btn"
+                  key={screening.id}
+                  href={`/sessao/${screening.id}/assentos`}
+                  aria-disabled="true"
+                  onClick={(event) => event.preventDefault()}
+                >
+                  Sessão lotada
+                </a>
               )
             ))}
           </div>

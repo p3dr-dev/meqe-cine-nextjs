@@ -861,7 +861,7 @@ try {
   check(
     'Relatório CSV com uma linha por dia',
     reportCsv.status === 200 && (reportCsv.headers.get('content-type') ?? '').includes('text/csv') &&
-      reportLines[0] === 'data;receita_centavos;pedidos_pagos;ingressos_retirados' && reportLines.length === 8,
+      reportLines[0] === 'data;receita_centavos;pedidos_pagos;ingressos_pagos;pedidos_retirados;ingressos_retirados' && reportLines.length === 8,
     'HTTP ' + reportCsv.status + ', linhas=' + reportLines.length + ', primeira=' + (reportLines[1] ?? '-'),
   );
   const reportCsvNoAuth = await call('/api/admin/relatorio?format=csv');

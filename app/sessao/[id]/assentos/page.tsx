@@ -22,6 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const url = '/sessao/' + id + '/assentos';
   const fallback: Metadata = {
     title: 'Escolha seus assentos | Meqe Cine',
+    description: 'Mapa de assentos e pré-reserva do Meqe Cine em Tupã – SP. Inteira R$ 40 · Meia R$ 20; pagamento presencial na bilheteria. Escolha seus lugares.',
     alternates: { canonical: url },
     openGraph: {
       title: 'Escolha seus assentos | Meqe Cine',
@@ -42,13 +43,15 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
       : screening.title;
     const title = filmTitle + suffix;
     const dateLong = new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', dateStyle: 'full' }).format(startsAt);
+    const describe = (film: string) =>
+      `Sessão de ${film} em Tupã – SP, ${dateLong}. Escolha assentos e garanta sua pré-reserva. Inteira R$ ${FULL_PRICE_CENTS / 100} · Meia R$ ${HALF_PRICE_CENTS / 100}.`;
     let filmDesc = screening.title;
-    let description = '';
-    do {
-      description = `Sessão de ${filmDesc} em Tupã – SP, ${dateLong}. Escolha assentos e garanta sua pré-reserva. Inteira R$ ${FULL_PRICE_CENTS / 100} · Meia R$ ${HALF_PRICE_CENTS / 100}.`;
-      if (description.length <= 155 || filmDesc.length <= 8) break;
+    let description = describe(filmDesc);
+    while (description.length > 155 && filmDesc.length > 8) {
       filmDesc = filmDesc.slice(0, -1).trimEnd();
-    } while (true);
+      description = describe(filmDesc);
+    }
+    if (description.length < 120) description += ' Bilheteria em Tupã – SP.';
     return {
       title,
       alternates: { canonical: url },
@@ -79,6 +82,7 @@ export default async function SeatsPage({ params }: { params: Promise<{ id: stri
     startDate: screening.startsAt,
     eventStatus: 'https://schema.org/EventScheduled',
     eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+    image: baseUrl + '/opengraph-image',
     location: {
       '@type': 'MovieTheater',
       name: 'Meqe Cine',
@@ -98,6 +102,7 @@ export default async function SeatsPage({ params }: { params: Promise<{ id: stri
       availability: 'https://schema.org/InStock',
       url: baseUrl + '/sessao/' + id + '/assentos',
     },
+    organizer: { '@type': 'MovieTheater', name: 'Meqe Cine' },
   };
 
   return (

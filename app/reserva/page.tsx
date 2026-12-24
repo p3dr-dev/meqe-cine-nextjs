@@ -28,6 +28,7 @@ export default function MyOrdersPage() {
           <div className="eyebrow">Painel do cliente</div>
           <h1 className="flow-title">Minhas reservas</h1>
           <p className="muted">Consulte uma reserva pelo código e veja as que foram salvas neste aparelho.</p>
+          <p className="muted"><Link href="/ajuda#cancelo">Como cancelar ou recuperar o código</Link></p>
         </div>
         <MyReservations />
       </main>

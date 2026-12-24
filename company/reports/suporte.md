@@ -1,5 +1,47 @@
 # Relatorios — Suporte ao Cliente
 
+## 2026-12-24 — INC-2 FORMAL despachado (textos integrais no inbox CEO)
+Feito: garanti no inbox do CEO os textos integrais D-INC2 (FAQ-conflito p/ Produto aprovar pos-P1-8; M8 titulo/corpo/botao p/ Frontend via Produto; intake macro10 p/ CEO/QA). Simulacao 409 ja concluida; roteiro VERSAO FINAL/mapa mantidos.
+Evidencia: company/inbox/ceo/suporte.md secao INC-2 FORMAL; SIMULACAO-INC2-CONFLITO-ASSENTO.md CONCLUSAO.
+Bloqueio: P1-8 nao ao vivo; canal formal do Pedro.
+Proximo: retorno via CEO; c/ P1-8 ao vivo, publicar FAQ-conflito e atualizar macro10.
+
+## 2026-12-24 — INC-2 tick2 concluido + despacho D-INC2 ao CEO
+Feito: fechei a simulacao 409 c/ veredito por etapa do roteiro e despacho formal D-INC2-1/2/3 (Produto: FAQ-conflito pos-P1-8; Frontend via Produto: microcopy M8; CEO/QA: intake macro10) com textos propostos datados.
+Evidencia: SIMULACAO-INC2-CONFLITO-ASSENTO.md secao CONCLUSAO; inbox/ceo/suporte.md despacho; macro10+registro ja aplicados; mapa de abertura publicado mantido.
+Bloqueio: P1-8 nao ao vivo (Produto/Frontend via CEO); canal formal do Pedro.
+Proximo: aguardar retorno via CEO; ao vivo, publicar FAQ-conflito e repetir tabletop INC-1.
+
+## 2026-12-24 — Simulacao INC-2 conflito de assento x roteiro (gaps G1-G6)
+Feito: tabletop sem dados reais contra ROTEIRO/escalas e Playbook 9; base P1-8 (409 "Atualize o mapa e escolha outros", booking:521) e CheckoutForm hoje. Gatilho INC-2 (3 iguais/1h) e cadencia passaram; coleta, fala de bilheteria e metrica falharam.
+Evidencia: company/suporte/SIMULACAO-INC2-CONFLITO-ASSENTO.md; macro10 em MACROS.md; temas novos no REGISTRO-MODELO.md; gaps+M8 ao CEO em company/inbox/ceo/suporte.md. FAQ intocada (sem afirmar nao verificado).
+Bloqueio: recuperacao em tela e P1-8/Produto+Frontend via CEO; canal formal do Pedro.
+Proximo: publicar FAQ-conflito so com P1-8 ao vivo; repetir tabletop INC-1 (site fora em sessao do dia).
+
+## 2026-12-24 — ABERTURA (tick CEO): mapa publicado + fila GT-FE-07
+Feito: roteiro ja VERSAO FINAL c/ mapa+escalas — adicionei linha de fechamento/publicacao do mapa; FAQ/PACOTE fila corrigida p/ apos GT-FE-07 (tick CEO). Titulos reconferidos: home/meia inalterados; /ajuda exists=false, FAQ nao afirma metadata/pagina nao verificada.
+Evidencia: ROTEIRO-ABERTURA-VENDAS.md (mapa+escalas+fechamento); app/page.tsx:10, app/meia-entrada/page.tsx:7; FAQ.md status nao-ao-vivo mantido.
+Bloqueio: canal formal do Pedro; GT-FE-07 e do Frontend (S2 depois dele).
+Proximo: dia de abertura usa o mapa; publicar S2 destrava remover status de rascunho do FAQ.
+
+## 2026-12-24 — ABERTURA: roteiro fechado (playbook x abertura) + FAQ GT-FE-02
+Feito: fechei o roteiro do dia c/ VERSAO FINAL e mapa Playbook 1-10 x casos de abertura x macros x INC; reconferi titulos ao vivo (home/meia inalterados) e /ajuda exists=false.
+Evidencia: ROTEIRO-ABERTURA-VENDAS.md (final+mapa+escalas INC-1..4); FAQ.md sem afirmar /ajuda ao vivo (fila apos GT-FE-05/07); PACOTE fila refinada.
+Bloqueio: canal formal do Pedro; S2 apos GT-FE-05/07 pelo Frontend.
+Proximo: aplicar no dia de abertura; registrar temas/INC no REGISTRO e fechar o dia no report.
+
+## 2026-12-24 — GT-FE-02: FAQ sem afirmar nao-ao-vivo + escalas no roteiro
+Feito: reconferi titulos GT-FE-02 no codigo (home/meia como na revisao; BOARD GT-FE-02 entregue); /ajuda exists=false. FAQ ganhou status explicito de rascunho nao publicado; roteiro de abertura ganhou escalas INC-1..4 do dia c/ gatilhos, cadencia e saida.
+Evidencia: app/page.tsx:10, app/meia-entrada/page.tsx:7, app/ajuda exists=false; ROTEIRO-ABERTURA-VENDAS.md secao ESCALAS; FAQ.md carimbo GT-FE-02.
+Bloqueio: canal formal do Pedro; titulo home "ingressos" segue como tema a medir (REVISAO-POS-GTFE.md).
+Proximo: no dia de abertura, aplicar escalas e registrar temas; ao publicar S2, remover status de rascunho do FAQ.
+
+## 2026-12-24 — Pos-handoff: revisao pos-GT-FE + roteiro abertura de vendas
+Feito: reli titulos/metadados pos-GT-FE (home/meia mudaram; rotas/H1 inalterados) e conferi preco/prazo/meia no site; preparei roteiro D-1/abertura/casos especiais/encerramento p/ operar com a bilheteria.
+Evidencia: company/suporte/REVISAO-POS-GTFE.md (R$40/R$20 rodape:13/meia:57; 15min Checkout:158; cota40% meia:52; sem renovar na UI) e ROTEIRO-ABERTURA-VENDAS.md; FAQ/macros vivos c/ carimbo+macro9.
+Bloqueio: canal formal do Pedro; titulo home "ingressos" pode gerar expectativa online — registrar tema e escalar via CEO se recorrente (dono Growth/Frontend).
+Proximo: usar roteiro no dia de abertura; medir temas no REGISTRO e ajustar FAQ/macros.
+
 ## 2026-12-24 — HANDOFF FINAL S2 (pacote canonico pos-GT-FE)
 Feito: marquei PACOTE-S2-M1-M7-FRONTEND.md como versao final unica (S2-A + checklist incorporado c/ ordem de execucao) e escrevi epilogo datado do ciclo 4 no fim deste relatorio.
 Evidencia: PACOTE (VERSAO FINAL) + BOARD 19:55Z ordem ...->GT-FE SEO->S2; fontes SPEC-S2/CHECKLIST/FAQ/AUDIT conferidas no disco.

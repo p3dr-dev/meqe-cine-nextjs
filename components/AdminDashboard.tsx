@@ -150,7 +150,7 @@ export default function AdminDashboard() {
   const [seatCols, setSeatCols] = useState(10);
   const [includePcd, setIncludePcd] = useState(true);
   const [kpiPeriod, setKpiPeriod] = useState<KpiPeriod>('all');
-  const [kpiSummary, setKpiSummary] = useState<{ sessionsOpen: number; waitingOrders: number; paidOrders: number; paidTickets: number; revenueCents: number } | null>(null);
+  const [kpiSummary, setKpiSummary] = useState<{ sessionsOpen: number; waitingOrders: number; paidOrders: number; paidTickets: number; checkedInOrders: number; checkedInTickets: number; revenueCents: number } | null>(null);
   const [dailyReport, setDailyReport] = useState<DailyReport | null>(null);
   const [reportDays, setReportDays] = useState(1);
   const [resetEmail, setResetEmail] = useState('');
@@ -353,7 +353,7 @@ export default function AdminDashboard() {
 
   const loadSummary = useCallback(async () => {
     try {
-      setKpiSummary(await apiJson<{ sessionsOpen: number; waitingOrders: number; paidOrders: number; paidTickets: number; revenueCents: number }>(
+      setKpiSummary(await apiJson<{ sessionsOpen: number; waitingOrders: number; paidOrders: number; paidTickets: number; checkedInOrders: number; checkedInTickets: number; revenueCents: number }>(
         '/api/admin/resumo?periodo=' + kpiPeriod,
       ));
     } catch (reason) {
@@ -794,6 +794,8 @@ export default function AdminDashboard() {
         <div className="kpi"><strong>{kpiSummary?.waitingOrders ?? '…'}</strong><span>Pedidos aguardando pagamento</span></div>
         <div className="kpi"><strong>{kpiSummary?.paidOrders ?? '…'}</strong><span>Pedidos pagos</span></div>
         <div className="kpi"><strong>{kpiSummary?.paidTickets ?? '…'}</strong><span>Ingressos pagos</span></div>
+        <div className="kpi"><strong>{kpiSummary?.checkedInOrders ?? '…'}</strong><span>Pedidos retirados</span></div>
+        <div className="kpi"><strong>{kpiSummary?.checkedInTickets ?? '…'}</strong><span>Ingressos retirados</span></div>
         <div className="kpi"><strong>{kpiSummary ? money(kpiSummary.revenueCents) : '…'}</strong><span>Recebido na bilheteria</span></div>
       </div>
 

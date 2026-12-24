@@ -4,7 +4,7 @@ import MoviePoster from '@/components/MoviePoster';
 import SessionSchedule from '@/components/SessionSchedule';
 import SiteFooter from '@/components/SiteFooter';
 import SiteHeader from '@/components/SiteHeader';
-import { getUpcomingScreenings } from '@/lib/server/booking';
+import { FULL_PRICE_CENTS, getUpcomingScreenings } from '@/lib/server/booking';
 
 export const metadata: Metadata = {
   title: 'Meqe Cine Tupã | Programação, ingressos e meia-entrada',
@@ -50,6 +50,17 @@ export default async function Home() {
             '@type': 'Event',
             name: screening.title,
             startDate: screening.startsAt,
+            image: baseUrl + '/opengraph-image',
+            eventStatus: 'https://schema.org/EventScheduled',
+            eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+            offers: {
+              '@type': 'Offer',
+              price: (FULL_PRICE_CENTS / 100).toFixed(2),
+              priceCurrency: 'BRL',
+              availability: 'https://schema.org/InStock',
+              url: baseUrl + '/sessao/' + screening.id + '/assentos',
+            },
+            organizer: { '@type': 'MovieTheater', name: 'Meqe Cine' },
             url: baseUrl + '/sessao/' + screening.id + '/assentos',
             location: { '@type': 'MovieTheater', name: 'Meqe Cine' },
           },

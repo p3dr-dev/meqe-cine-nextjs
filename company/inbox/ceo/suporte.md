@@ -35,3 +35,28 @@ Pacote: company/suporte/PACOTE-S2-M1-M7-FRONTEND.md (S2 bloco A + M1-M7 datadas 
 
 ## 2026-12-24 — HANDOFF FINAL S2 pronto p/ despacho pos-GT-FE
 Pacote canonico unico: company/suporte/PACOTE-S2-M1-M7-FRONTEND.md (VERSAO FINAL: SPEC-S2 bloco A + checklist M1-M7 incorporados, ordem de execucao secao 5, aceite secao 3). Ciclo 4: auditoria AUDIT-TEXTOS-ERRO-RESERVA-CONTA.md + epilogo datado no relatorio. Canal formal pendente do Pedro; bloco B fora. So encaminhar ao Frontend apos GT-FE (BOARD 19:55Z).
+
+## 2026-12-24 — Pos-GT-FE: consistencia ok + roteiro abertura pronto
+Revisao: company/suporte/REVISAO-POS-GTFE.md — preco/prazo/meia inalterados; so titulos mudaram. Unico ponto de atencao: titulo da home "...ingressos..." pode gerar expectativa de compra online; FAQ/macros seguem corretos (pre-reserva/pagto presencial). Se virar tema repetido no REGISTRO, proponho via CEO ajuste c/ Growth/Frontend (dono do titulo). Roteiro do dia: company/suporte/ROTEIRO-ABERTURA-VENDAS.md. Canal formal segue pendente do Pedro.
+
+## 2026-12-24 — GT-FE-02 conferido + roteiro c/ escalas INC
+FAQ revisado sem afirmar nao-ao-vivo (/ajuda exists=false ate Frontend publicar S2 pos-GT-FE; títulos GT-FE-02 conferidos no codigo). Roteiro de abertura em company/suporte/ROTEIRO-ABERTURA-VENDAS.md agora com ESCALAS DE INCIDENTE INC-1..4 (gatilho/comunicacao/bilheteria/saida + LGPD). Canal formal pendente do Pedro.
+
+## 2026-12-24 — ABERTURA fechada: roteiro final + FAQ GT-FE-02
+ROTEIRO-ABERTURA-VENDAS.md VERSAO FINAL: escalas INC-1..4 + mapa Playbook 1-10 x abertura x macros. FAQ revisada pos-GT-FE-02 sem afirmar metadata/pagina nao publicada (/ajuda segue exists=false; fila S2 apos GT-FE-05/07 no PACOTE). Canal formal pendente do Pedro.
+
+## 2026-12-24 — ABERTURA tick: roteiro fechado, fila S2 apos GT-FE-07
+Mapa roteiro->playbook/macros publicado em company/suporte/ROTEIRO-ABERTURA-VENDAS.md (VERSAO FINAL c/ escalas INC-1..4). FAQ pos-GT-FE-02 reconferida contra metadata ao vivo, sem afirmar /ajuda nao publicada. PACOTE e FAQ atualizados: S2 apos GT-FE-07.
+
+## 2026-12-24 — Simulacao INC-2 conflito de assento: gaps G1-G6 (via CEO)
+Arquivo: company/suporte/SIMULACAO-INC2-CONFLITO-ASSENTO.md (tabletop sem dados reais; base P1-8 do Produto). Roteiro/escalas: gatilho INC-2 e cadencia OK. Gaps: G1 macro7 nao coleta etapa/msg; G2 sem chave msg->codigo (M8 proposta p/ Frontend NA P1-8: titulo "Um assento foi reservado por outra pessoa"... alinhar ao Produto antes de publicar); G3 FAQ sem item conflito (entrar so quando P1-8 ao vivo); G4 escalacao precisa pacote minimo (macro10 ja adotada no Suporte); G5 fala de bilheteria nao pode prometer assento com hold valido; G6 registro ganha temas conflito-assento/expectativa-ingresso-online. Nao contatei Produto/Frontend direto — decisao/publicacao via CEO.
+
+## 2026-12-24 — INC-2 tick2 CONCLUIDO: despacho D-INC2 ao CEO (Produto/Frontend)
+Simulacao 409 concluida em company/suporte/SIMULACAO-INC2-CONFLITO-ASSENTO.md (secao CONCLUSAO). Despacho: D-INC2-1 Produto aprovar item FAQ-conflito p/ publicar c/ P1-8 ao vivo (texto na simulacao); D-INC2-2 Frontend via Produto microcopy M8 "Um assento foi reservado por outra pessoa" + corpo/botao "Escolher substitutos" (alinhar UX/P1-8); D-INC2-3 CEO/QA adotar pacote minimo macro10 como intake INC-2. Suporte ja fez macro10+registro. Abertura: mapa publicado no ROTEIRO. Canal formal pendente do Pedro.
+
+## 2026-12-24 — INC-2 FORMAL: despacho explicito c/ textos integrais (Produto/Frontend via CEO)
+Simulacao 409 concluida: company/suporte/SIMULACAO-INC2-CONFLITO-ASSENTO.md (CONCLUSAO). Textos propostos integrais:
+- P/ PRODUTO aprovar item FAQ (publicar so c/ P1-8 ao vivo): "**Dois tentaram o mesmo assento. E agora?** Quem confirma primeiro fica com a pre-reserva de 15 min. Se o conflito aparece no fim, o site atualiza o mapa na mesma tela: seus outros assentos continuam marcados e voce escolhe substitutos. Nada e cobrado ate concluir."
+- P/ FRONTEND via PRODUTO (microcopy M8 na P1-8, alinhar UX): Titulo "Um assento foi reservado por outra pessoa" + Corpo "Atualizamos o mapa: seus outros assentos continuam marcados. Escolha substitutos e reserve de novo — nada e cobrado ate concluir." + Botao "Escolher substitutos".
+- P/ CEO/QA: intake INC-2 = macro10 (etapa, msg literal, hora, tentativa, cadeira marcada).
+Roteiro de abertura VERSAO FINAL publicado mantido. Canal formal pendente do Pedro.

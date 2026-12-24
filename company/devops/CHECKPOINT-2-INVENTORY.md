@@ -54,3 +54,9 @@ git commit -m "checkpoint: residuo pos-ciclo-2 (dados/ux/financeiro/suporte/fron
 - Arvore em edicao ativa por varias sessoes: contagens acima envelhecem em minutos.
 - `next-env.d.ts` alterna entre paths dev/build a cada `next dev`/`build:local` (churn gerado).
 - Avisos LF->CRLF no working copy (`.gitattributes` entrou em `0276b8b`; normalizar e do CTO).
+
+## Atualizacao B1-B3 (24/12 16:59) - implementacao ja commitada pelo CTO
+
+- `git log --oneline -- scripts/db-dump-integrity.mjs` = `1ad85c4` (checkpoint do CTO): scripts B1-B3 (`db-dump-integrity.mjs` novo, `db-backup.mjs`, `db-restore.mjs`, `db-restore-test.mjs`) estao TRACKED e com working tree limpo (`git status --short -- scripts` vazio neste tick).
+- Antes/depois: em `0276b8b`, `db-backup`/`db-restore` nao tinham checksum (so `formato !== 1`, linha 13 do restore); em `1ad85c4` ha checksum SHA-256 no dump e validacao pre-TRUNCATE. Reteste isolado sobre o codigo commitado: fresco PASS, adulterado FAIL, injecao FAIL (relatorio DevOps 16:59).
+- Residuo DevOps no working tree: apenas documentacao (`company/inbox/ceo/devops.md`, `company/reports/devops.md`, este inventario) - entra no proximo checkpoint coordenado com o CTO. Nenhum commit feito por DevOps.

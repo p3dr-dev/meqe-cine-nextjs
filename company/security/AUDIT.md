@@ -283,3 +283,153 @@ Riscos (scripts sao do DevOps; correcao via CEO):
   cliente (A2) tambem no modo local.
 Homologacoes GT-SEC-01 (P0-1) e B1-B3 seguem nao entregues ate nova verificacao;
 roteiro GT-SEC-01-HOMOLOGACAO.md e criterios B1-B3 (§10/§15) armados.
+## 18. Ciclo 13 (2026-12-24) - HOMOLOGACAO GT-SEC-01 + aceite B1-B3 (com ressalvas)
+### GT-SEC-01 / GT-BE-01: APROVADO COM RESSALVAS (assinado pela Seguranca)
+Decisao CEO ratificada: RF-1 "204 sempre" prevalece - registrada como ressalva
+de desenho aceita, NAO bloqueio. app/api/eventos/route.ts: catch-all -> 204
+no-store; origem/DNT-header/quota/corpo/JSON/validador/falha interna apenas
+descartam; corpo nunca logado; nenhum cookie lido/emitido.
+Evidencia executada pela Seguranca: tests/backend-growth-events.test.ts 8/8 PASS
+(node --import tsx --test, exit 0), incluindo retencao >90d na insercao (CA-5),
+is_test server-side, path template e descarte de PII conhecida.
+Conformidades: validador RECONSTROI por allowlist (lib/shared/growth-events.ts
+faixas/enums/screening_id; probe: order_id descartado, /reserva/<uuid>?query ->
+/reserva/:id); migration 0010 sem FK/coluna de identidade; retencao DELETE >90d
+na mesma tx (lib/server/growth-events.ts); RL proprio 60/15min em tabela
+separada com purge 24h; is_test = NODE_ENV!=production ou flag server-side.
+Ressalvas:
+- R1 BAIXO (Backend): nomes da cadeia prototype passam como evento aceito
+  (__proto__/constructor/toString -> {name,path:other,props:{}}; probe executado
+  via tsx). Impacto: poluicao analitica, sem bypass de PII (props vazias).
+  Correcao 1 linha: Object.hasOwn(GROWTH_EVENT_PROPS, name) + teste.
+- R2 INFO: cliente GT-FE-07 (lib/shared/track.ts) ainda inexistente - funil nao
+  emite ate o Frontend; CA-2 E2E pendente de FE/QA. Servidor homologado.
+- R3 INFO: quota consumida antes da validacao (anti-flood, ok); descartes sao
+  silenciosos (sem contador interno) - observabilidade futura sem PII.
+### B1-B3 (DevOps): ACEITO COM RESSALVAS
+- B1 integridade ACEITO: SHA-256 canonico embutido no dump (scripts/
+  db-dump-integrity.mjs), modo 0o600 + icacls restritivo no Windows.
+  RESSALVA: nao e HMAC nem criptografia (doc do modulo honesto) - dump segue
+  plaintext; cifragem aguarda decisao de chave CEO/Pedro. ACL falhar so avisa.
+- B2 ACEITO: validateDumpStructure (allowlist cinema_*, identificadores,
+  duplicatas, chaves==colunas) + conferencia dump x schema real pre-TRUNCATE +
+  quoteIdentifier em TRUNCATE/INSERT + checksum verificado ANTES de escrever
+  (divergencia -> recusa sem escrita) + guarda :54328 exige MEQE_ALLOW_LIVE_RESTORE=1.
+  RESSALVA: dump legado sem checksum e aceito com aviso salvo
+  MEQE_REQUIRE_CHECKSUM=1 - virar padrao apos expirar dumps pre-B1 (>30d/policy).
+- B3 ACEITO PARCIAL: limite 256MiB via stat antes de ler. RESSALVA: migrate.mjs
+  segue sem checksum de migration aplicada (migChecksum=false).
+- Sem testes unitarios dedicados de db-dump-integrity (grep tests/) - QA/DevOps
+  adicionar casos (adulterado, tabela fora allowlist, legado, >256MiB).
+## 19. Ciclo 14 (2026-12-24) - Execucao GT-SEC-01-HOMOLOGACAO + matriz B1-B3 (independente)
+GT-BE-01 (pos-ratificacao 204-sempre CEO):
+- Suite do Backend reexecutada pela Seguranca: tests/backend-growth-events.test.ts
+  8/8 PASS (allowlist rebuild, PII descartada, enums, path template, is_test
+  server-side, CA-5 retencao >90d em PGlite com migration 0010 real).
+- Varredura PII executada em copia do .local-db via PGlite: tabela
+  cinema_growth_events AUSENTE neste DB (migration 0010 nao aplicada aqui,
+  0 eventos p/ varrer) - scan SQL do roteiro pronto; protecao evidenciada
+  pelos testes que gravam via validador+SQL reais e conferem a linha limpa.
+- DNT: rota checa header dnt e descarta (204); cliente GT-FE-07 (track.ts)
+  ainda inexistente -> DNT de navegador e CA-2/E2E seguem pendentes FE/QA.
+- Rate limit proprio: quota 60/15min HMAC em tabela separada existe no codigo
+  (lib/server/growth-events.ts) e a rota descarta com 204 ao exceder (decisao
+  CEO); probe HTTP do 61o evento nao executado ao vivo (sem servidor novo
+  levantado por mim) - fica no plano de abuso EV-01 p/ QA pos-baseline.
+- R1 BAIXO segue ABERTO: Object.hasOwn nao aplicado (lib/shared/growth-events.ts
+  lookup direto); re-teste apos fix do Backend.
+Matriz B (probe independente executado, 9/9 PASS via scripts/db-dump-integrity.mjs):
+- valido: checksum confere + estrutura limpa.
+- adulterado (linha trocada, checksum velho): verify -> diverge (restore recusa antes de escrever).
+- malicioso (tabela com injecao) com checksum RECALCULADO: checksum passaria,
+  allowlist cinema_* barra na estrutura - barreira correta comprovada.
+- tabela fora de cinema_* idem; coluna invalida e linha com chave extra barradas.
+- legado sem checksum: present=false -> regra atual aviso (ou recusa com
+  MEQE_REQUIRE_CHECKSUM=1), conforme BACKUP-POLICY.
+Aceites §18 mantidos; nada rebaixado. Refs:
+- app/api/eventos/route.ts:2 import { consumeGrowthEventQuota, storeGrowthEvent } from '@/lib/server/growth-events';
+- app/api/eventos/route.ts:3 import { assertSameOrigin, getRateLimitIdentity } from '@/lib/server/security';
+- app/api/eventos/route.ts:7 function noContent(): Response {
+- app/api/eventos/route.ts:8 return new Response(null, { status: 204, headers: { 'Cache-Control': 'no-store' } });
+- app/api/eventos/route.ts:49 /** POST /api/eventos: funil anonimo first-party (RF-1..RF-5). Responde 204 SEMPRE (decisao do CEO):
+- app/api/eventos/route.ts:54 assertSameOrigin(request);
+- app/api/eventos/route.ts:55 if (request.headers.get('dnt') === '1') return noContent();
+- app/api/eventos/route.ts:57 if (!(await consumeGrowthEventQuota(identity))) return noContent();
+- app/api/eventos/route.ts:59 if (text === null) return noContent();
+- app/api/eventos/route.ts:64 return noContent();
+- app/api/eventos/route.ts:67 if (!event) return noContent();
+- app/api/eventos/route.ts:68 await storeGrowthEvent(event);
+- app/api/eventos/route.ts:72 return noContent();
+- lib/shared/growth-events.ts:26 export const GROWTH_EVENT_PROPS: Record<string, Record<string, PropRule>> = {
+- lib/shared/growth-events.ts:52 export function normalizeGrowthPath(value: unknown): string {
+- lib/shared/growth-events.ts:70 export function validateGrowthEvent(input: unknown): GrowthEvent | null {
+- lib/shared/growth-events.ts:74 const allowed = GROWTH_EVENT_PROPS[body.name];
+- lib/shared/growth-events.ts:88 return { name: body.name, path: normalizeGrowthPath(body.path), props };
+- lib/shared/growth-events.ts:92 export function growthEventIsTest(nodeEnv: string | undefined, explicitFlag: string | undefined): boolean {
+- lib/server/growth-events.ts:5 export const DELETE_OLD_GROWTH_EVENTS_SQL = `DELETE FROM cinema_growth_events WHERE created_at < NOW() - INTERVAL '90 da
+- lib/server/growth-events.ts:7 export const GROWTH_EVENT_RATE_LIMIT_PER_WINDOW = 60;
+- lib/server/growth-events.ts:12 export async function storeGrowthEvent(event: GrowthEvent): Promise<void> {
+- lib/server/growth-events.ts:16 await client.query(DELETE_OLD_GROWTH_EVENTS_SQL);
+- lib/server/growth-events.ts:21 export async function consumeGrowthEventQuota(identityHash: string): Promise<boolean> {
+- lib/server/growth-events.ts:35 return result.rows[0].event_count <= GROWTH_EVENT_RATE_LIMIT_PER_WINDOW;
+- scripts/db-dump-integrity.mjs:10 export const TABLE_ALLOWLIST = /^cinema_[a-z0-9_]+$/;
+- scripts/db-dump-integrity.mjs:33 export function computeDumpChecksum(dump) {
+- scripts/db-dump-integrity.mjs:37 export function verifyDumpChecksum(dump) {
+## 20. Ciclo 15 (2026-12-24) - RE-HOMOLOGACAO pos-fix R1 + aceite final B1-B3
+### GT-SEC-01: R1 CORRIGIDO E CONFIRMADO por probe pos-fix (tsx, executado)
+- lib/shared/growth-events.ts:81 Set GROWTH_EVENT_NAMES.has (l.50) substitui o
+  lookup em Record; :53 DANGEROUS_PROP_KEYS; :89 props = Object.create(null).
+- Probe: __proto__/constructor/toString/hasOwnProperty/valueOf -> null (todos);
+  evento valido reconstruido com email descartado. R1 FECHADO.
+- Nuance de probe: __proto__ como chave via literal JS nao e own-key; via
+  JSON.parse (HTTP real) e own-key e cai na regra :87 (descarta o evento
+  inteiro - mais estrito que o contrato "descarta a prop"; aceito, ver nota).
+- RESSALVA NOVA (testes do Backend, nao do validador): suite growth VERMELHA
+  exit 1 - assert.deepStrictEqual compara props null-prototype (l.89) com
+  objeto literal plain (tests/backend-growth-events.test.ts:67 etc).
+  Comportamento do validador esta correto; Backend ajusta os asserts
+  (ex.: {...event.props}). Ate la a suite nao esta verde neste arquivo.
+- Veredito GT-SEC-01 mantido: APROVADO COM RESSALVAS (204-sempre CEO; R1
+  fechado; GT-FE-07/E2E/CA-3 pendentes FE/QA; HTTP 61o/DNT-navegador na QA EV).
+### B1-B3: ACEITE FINAL com ressalvas do §18
+- Matriz publicada do DevOps (reports/devops.md 16:58) confere com meu probe
+  independente 9/9 (ciclo 14): fresco PASS (checksum interno conferido no
+  drill), adulterado FAIL checksum-diverge sem abrir servidor, malicioso com
+  checksum recalculado FAIL allowlist, legado 21/12 PASS 4.480 linhas com
+  aviso de integridade nao verificavel.
+- Ressalvas vigentes: criptografia segue decisao CEO/Pedro; MEQE_REQUIRE_CHECKSUM
+  virar padrao apos legados expirarem; checksum de migrate (B3 residual) e
+  testes unitarios de db-dump-integrity pendentes dos donos.
+## 21. Ciclo 16 (2026-12-24) - RE-HOMOLOGACAO R1: ACEITE FINAL do fix
+- Probe completo pos-fix (tsx, executado pela Seguranca): nomes __proto__,
+  constructor, toString, prototype, hasOwnProperty, valueOf -> null;
+  JSON {"props":{"__proto__":{...}}} -> null (evento inteiro, linha 87);
+  Object.prototype nao poluido (polluted=undefined); props Object.create(null)
+  (getPrototypeOf=null); evento valido reconstruido sem email.
+- Suite tests/backend-growth-events.test.ts reexecutada: 11/11 PASS exit 0
+  (incl. 3 testes novos do fix: nomes rejeitados, chave perigosa sem poluicao,
+  props sem prototipo - testes:111-131). Ressalva de suite do ciclo 15 RESOLVIDA.
+- Veredito R1: ACEITO/FECHADO. GT-SEC-01 segue APROVADO COM RESSALVAS
+  restantes: 204-sempre (decisao CEO), GT-FE-07 cliente + CA-3/E2E (FE/QA),
+  probes HTTP EV-01..03 (QA pos-baseline).
+- B1-B3: aceite do ciclo 15 mantido + evidencia residual conferida: DevOps
+  commitou checksum/validacao (1ad85c4) e retestou isolado - drill PASS
+  11 tab/12.033 linhas, adulterado FAIL checksum, injecao FAIL allowlist.
+  Bate com meu probe independente 9/9. Aceite final mantido.
+## 22. Ciclo 17 (2026-12-24) - RE-HOMOLOGACAO FINAL: GT-SEC-01 sem ressalva de suite; B1-B3 fechado
+- Suite growth REEXECUTADA pela Seguranca: 11/11 PASS exit 0 (asserts
+  normalizados pelo Backend). Probe R1 reexecutado: 6 nomes prototype -> null,
+  valido ok, sem poluicao. Ressalva de suite do ciclo 15: RESOLVIDA.
+- GT-SEC-01 veredito final: APROVADO. Ressalva unica restante e a decisao do
+  CEO ("204 sempre" RF-1 sobre a matriz 400/403/413/429) - aceita, nao bloqueia.
+  Pendencias fora do GT-BE-01: GT-FE-07 cliente + CA-3/E2E (FE/QA) e probes
+  HTTP EV-01..03 do plano de abuso (QA pos-baseline).
+- B1-B3 veredito final: ACEITE FECHADO com ressalvas de gestao. Matriz final
+  do DevOps publicada (reports/devops.md 16:59, commit 1ad85c4) confere com
+  meu probe independente 9/9: fresco PASS drill, adulterado FAIL
+  checksum-diverge sem escrita, malicioso c/ checksum recalculado FAIL
+  allowlist, legado conforme regra (aviso / MEQE_REQUIRE_CHECKSUM=1).
+  Ressalvas nao bloqueantes: criptografia aguarda escolha A/B/C do CEO/Pedro
+  (proposta em inbox/ceo/devops.md:26-28; dump segue plaintext ate decisao);
+  MEQE_REQUIRE_CHECKSUM virar padrao apos legados; checksum de migrate e
+  testes unitarios de dump-integrity como backlog dos donos.

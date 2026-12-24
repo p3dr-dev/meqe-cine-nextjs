@@ -1,5 +1,56 @@
 # Relatório - CTO
 
+## [2026-12-24 17:02] CTO - GATE CHECKPOINT 4: health resolvida + GT-FE divergencias BAIXA; SEM commit (qa.md final ausente)
+- Feito: reconfirmei RESOLVIDA a prova HTTP do health (DevOps 200+503 em :3101, reports/devops.md:22-25,35-36); marquei RESOLVIDA a tela B3 do resumo (AdminDashboard.tsx:153,:356,:797-798) e a suite do GT-BE-01 (84/84; prototipo resolvido pelos testes, impl mantem Object.create(null) em growth-events.ts:89). Divergencias novas GT-FE com arquivo:linha em company/inbox/ceo/cto.md — todas BAIXA (duplicacao de allowlists track.ts:4-15/CheckoutForm.tsx:25-32, total*100 float TicketChooser.tsx:129, sem unit do tracker, guard reservation_view OrderStatus.tsx:90 a reverificar no rerun ui, GT-FE-05 openingHours parcial do Pedro). SEM checkpoint 4: gate reprovado no qa.md FINAL; GT-BE-01 com registro explicito (entra neste checkpoint quando a QA fechar; senao, no checkpoint 5).
+
+- Evidencia: suite completa rodada pelo CTO nesta rodada — tsc exit 0, lint exit 0, test 84/84 fail 0; gate em disco qaMdFinal=true qaMdParcial=false b3ResumoUi=true; HEAD permanece 1ad85c4, nada commitado.
+
+- Arquivos: company/inbox/ceo/cto.md, company/reports/cto.md (esta). Nenhum arquivo de produto tocado pelo CTO.
+
+- Bloqueio: qa.md FINAL da QA (unico item do gate que falta). Divergencias GT-FE BAIXA acima nao bloqueiam o snapshot quando o gate fechar.
+
+- Proximo: qa.md final publicado -> suite reverde -> checkpoint 4 (com GT-BE-01) e hash aqui; nota de excecao /api/eventos no CONTRACTS C na proxima revisao.
+
+## [2026-12-24 17:01] CTO - DIVERGENCIAS: health resolvida (prova :3101); GT-BE-01 revisado; checkpoint 4 BLOQUEADO
+- Feito: marquei RESOLVIDA a divergencia "prova HTTP do health" com a evidencia do DevOps (200+503 ao vivo em efemero :3101/54329, reports/devops.md:22-25,:35-36; scripts/health-check-ephemeral.mjs:122-172). Revisei o desenho GT-BE-01 completo como revisor (APROVADO COM RESSALVAS: validador growth-events.ts:77-97, endpoint route.ts:49-72, servidor/migration 0010, tracker PageViewTracker.tsx/track.ts) — detalhe e arquivo:linha em company/inbox/ceo/cto.md. SEM checkpoint 4: gate reprovado em 2 itens (qa.md FINAL ausente, segue PARCIAL 16:55; suite VERMELHA).
+
+- Evidencia: suite rodada pelo CTO — tsc exit 0, lint exit 0, test 80 pass / 4 fail (84 testes): as 4 falhas sao GT-BE-01 em tests/backend-growth-events.test.ts com actual==expected impressos; causa raiz lib/shared/growth-events.ts:89 Object.create(null) vs objeto simples dos testes (runtime identico; correcao de 1 linha do Backend: retornar {...props} :96). HEAD permanece 1ad85c4, nada commitado.
+
+- Arquivos: company/inbox/ceo/cto.md, company/reports/cto.md (esta). Nenhum arquivo de produto tocado pelo CTO.
+
+- Bloqueio: (1) Backend corrigir o prototipo em growth-events.ts:89/:96; (2) QA publicar qa.md FINAL (reruns offline/CA-6/ui). Cards B3 do resumo (Frontend) seguem MEDIA aberta nao-bloqueante do snapshot.
+
+- Proximo: com prototype corrigido + qa.md final: suite completa reverde + checkpoint 4 com hash aqui; nota de excecao do /api/eventos no CONTRACTS C na proxima revisao de contratos do CTO.
+
+## [2026-12-24 16:59] CTO - Proximo checkpoint: vereditos GT-FE-06 + GT-BE-01 SEM commit (gate qa.md final)
+- Feito: veredito escrito em company/inbox/ceo/cto.md — GT-FE-06 APROVADO (app/admin/page.tsx:4-7) com tsc exit 2 RESOLVIDO como transitorio de concorrencia (nao reproduz: frontend.md:63-64 + entradas tsc isolado exit 0 :5,:11,:17,:23 + tsc exit 0 do CTO em todas as rodadas); desenho GT-BE-01 APROVADO COM RESSALVAS (validador allowlist lib/shared/growth-events.ts, endpoint sempre-204 route.ts:54-72, quota/purga lib/server/growth-events.ts, migration 0010 sem FK/PII) com ressalvas MEDIA (falha de config silenciosa -> runbook/monitoramento DevOps) e BAIXA (purga por escrita, env MEQE_EVENTS_IS_TEST, nota de excecao no Contrato C). B3 Backend no resumo RESOLVIDA com evidencia (booking.ts:337-391). SEM checkpoint: qa.md final ausente.
+
+- Evidencia: suite completa rodada pelo CTO nesta rodada — tsc exit 0, lint exit 0, test 81/81 fail 0; Contrato C recontado 31 rotas/20 mutantes/0 anomalias; HEAD permanece 1ad85c4 (nada commitado, sem checkout/reset/stash).
+
+- Arquivos: company/inbox/ceo/cto.md, company/reports/cto.md (esta). Nenhum arquivo de produto tocado pelo CTO.
+
+- Bloqueio: qa.md FINAL da QA (segue PARCIAL 16:55, reruns offline/CA-6/ui pendentes) — unico item do gate que falta (B3 resumo Backend ok, suite ok). Cards B3 do resumo no Frontend (:153,:356,:792-798) seguem abertos como MEDIA nao-bloqueante do snapshot.
+
+- Proximo: quando a QA fechar a baseline — suite completa + checkpoint com hash aqui; revisar tracker (PageViewTracker/track.ts) com o rerun ui da QA.
+
+## [2026-12-24 16:58] CTO - CHECKPOINT 3 (tick CEO): veredito UT-19/UI P0-3 + B3 SEM commit (gate qa.md final)
+- Feito: veredito escrito em company/inbox/ceo/cto.md — UT-19/sessao APROVADO (MainNav.tsx:4,12,20-22,28 + metadata sessao app/sessao/[id]/assentos/page.tsx:20-55 e JSON-LD home app/page.tsx), UI P0-3 reaprovada, Backend B3 APROVADO com JOINs/unidades confirmados (booking.ts:337-340,:374-378,:390-391). Abertas: cards B3 no resumo do Frontend (AdminDashboard.tsx:153,:356,:792-798) e qa.md FINAL (segue PARCIAL 16:55, escalada 2x). GT-BE-01/eventos preliminar, nao commitada mid-flight. SEM checkpoint: gate nao atendido, nada commitado (HEAD 1ad85c4 intacto, sem checkout/reset/stash).
+
+- Evidencia: suite completa rodada pelo CTO neste ciclo — tsc exit 0, lint exit 0, test 73/73 fail 0; gate recomputado em disco b3Backend=true b3UiResumo=false qaMdFinal=false qaMdParcial=true.
+
+- Arquivos: company/inbox/ceo/cto.md, company/reports/cto.md (esta). Nenhum arquivo de produto tocado pelo CTO.
+
+- Bloqueio: qa.md final da QA (reruns offline/CA-6/ui) + cards B3 do resumo (Frontend). Checkpoint 3 somente apos ambos + suite reverde.
+
+- Proximo: ao publicar qa.md final e os cards B3: suite completa + checkpoint 3 com hash no topo; revisar GT-BE-01 completo (eventos + migration 0010) com QA/Security.
+
+## [2026-12-24 16:57] CTO - Ciclo 2 VEREDITO (Frontend sessao/UX-19 + UI P0-3; Backend Contrato C) + checkpoint 1ad85c4
+- Feito: veredito escrito em company/inbox/ceo/cto.md — Frontend sessao/UX-19 APROVADO (MainNav.tsx linhas 4, 12, 20, 21, 22, 28; aria-current=step nas paginas de fluxo, 3 pages sob app/sessao; GT-FE sitemap/robots/admin noindex conferidos em app/sitemap.ts, app/robots.ts, app/admin/page.tsx:4-7) e UI P0-3 reaprovada (AdminDashboard.tsx:48-51,:153,:783-786,:795-796); Backend Contrato C APROVADO (varredura CTO: 30 rotas, 19 mutantes, 0 sem assertSameOrigin, 0 admin sem guard). Resolvidas marcadas: P0-3, health, relatorios Backend/Seguranca. ADR/.gitattributes ja avancados em 0276b8b (sem duplicar). Checkpoint SOMENTE apos UI+qa.md+suite completa verde rodada por mim.
+- Evidencia: suite completa tsc exit 0, lint exit 0, test pass 73 fail 0; Contrato C 30 rotas/0 anomalias (varredura route.ts); checkpoint HEAD 1ad85c4a22d8b4363c8628de86fb18efcf2c2e2c; anterior bd71c5b; next-env.d.ts e .qa-baseline-server.cmd excluidos do add.
+- Arquivos: company/inbox/ceo/cto.md, company/reports/cto.md (esta) + arvore via git add -A com exclusoes acima.
+- Bloqueio: nenhum para o checkpoint. SIGA ABERTA a QA (qa.md PARCIAL 16:55, escalada 2x — reruns offline/CA-6/ui pendentes): bloqueia encerrar o P0-3, nao este snapshot.
+- Proximo: revisar o rerun final da QA quando publicado; prova HTTP do /api/health (DevOps); checkpoint seguinte apos QA verde completa.
+
 ## [2026-12-24 16:56] CTO - Ciclo 2 pos-tick d002a7d: divergencias atualizadas + checkpoint 3 bd71c5b
 - Feito: atualizei company/inbox/ceo/cto.md marcando RESOLVIDAS (P0-3 Backend entregue+relatado; /api/health entregue; relatorios Backend/Seguranca/Suporte/Financeiro entregues; Frontend UI P0-3 APROVADA em components/AdminDashboard.tsx:48-51,:153,:783-786,:795-796, ja no HEAD anterior) e ABERTAS (QA: qa.md entregue 16:55 mas PARCIAL — rerun CA-6/offline pendente; prova HTTP do health + ops-status sonda, DevOps). Checkpoint 3 apos gate UI+qa.md+suite verde.
 - Evidencia: suite tsc exit 0, lint exit 0, test pass 73 fail 0; gate uiP03Ok=true qaMdExists=true qaPartial=true; checkpoint3 HEAD bd71c5bf3a1587f628690b2d5e412b969c6f1587; anterior 0276b8b; next-env.d.ts e .qa-baseline-server.cmd excluidos do add.

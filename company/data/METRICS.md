@@ -221,7 +221,7 @@ Execução somente leitura via PGlite sobre `.local-db`: 395 sessões, 1.989 ped
 - **Convergência**: `company/product/METRICS.md` (CPO) define a mesma métrica-norte - "ingressos pagos por semana", mesma fórmula e mesmo fuso. Sem conflito.
 - **Divergência a resolver - conversão de pré-reserva**: Produto usa `pagos / criados` da coorte semanal, mantendo ativos no denominador e ajustando uma semana depois; aqui uso `pagos / (pagos + expirados + cancelados)` de coorte madura (≥ 1 dia). A madura é comparável entre semanas sem ajuste retroativo; a corrente mostra fricção na hora. Decisão proposta: publicar as duas com nomes distintos - `conversao_corrente` e `conversao_madura` - em vez de escolher uma.
 - **Divergência a resolver - ocupação**: Produto diz "assentos pagos / capacidade das sessões já realizadas, ponderado por sessão"; aqui uso `SUM(assentos vendidos) / SUM(capacidade)` (ponderada por capacidade). A ponderada por capacidade responde "quanto da sala encheu"; a média por sessão responde "quão cheia é a sessão típica". Publicar as duas com sufixos `_capacidade` e `_sessao_media`.
-- **Lacuna comum**: Produto pede excluir pedidos de teste/E2E, mas `cinema_orders` não tem marcador de origem/teste e o e2e compartilha o banco local com o desenvolvimento. Sem marcador, qualquer número local é contaminado. Proposta: coluna `source`/`is_test` no pedido (Backend), preenchida por ambiente.
+- **Lacuna comum**: Produto pede excluir pedidos de teste/E2E, mas `cinema_orders` não tem marcador de origem/teste e o e2e compartilha o banco local com o desenvolvimento. Sem marcador, qualquer número local é contaminado. Proposta: coluna `source`/`is_test` no pedido (Backend), preenchida por ambiente. **Decisão CEO (BOARD 2026-12-24 19:55Z): item P1 próprio** - especificação de Dados em `company/data/P1-SOURCE-IS-TEST.md`; detalhamento com o Produto no próximo ciclo.
 - **Dependência**: guardrails de Produto (409 por 100 reservas, 5xx, p95) só existem quando houver instrumentação de eventos - cobertos pelas lacunas G2/G10 deste documento.
 
 ## 11. Reconciliação canônica P0-3 - pedidos x ingressos (2026-12-24)
@@ -289,7 +289,7 @@ SELECT
 -- Variante "tudo" (resumo all): remover os limites de janela das 5 subconsultas.
 ```
 
-### 11.5 Q-CANON-3 - resumo do painel (today/week/all) com paidTickets
+### 11.5 Q-CANON-3 - resumo do painel (today/week/all) com paidTickets e retirados (B3)
 
 ```sql
 WITH period AS (
@@ -301,6 +301,10 @@ SELECT
     WHERE status='paid' AND (period.start IS NULL OR paid_at >= period.start)) AS pedidos_pagos,
   (SELECT COUNT(*) FROM cinema_orders o JOIN cinema_order_items i ON i.order_id=o.id, period
     WHERE o.status='paid' AND (period.start IS NULL OR o.paid_at >= period.start)) AS ingressos_pagos,
+  (SELECT COUNT(*) FROM cinema_orders, period
+    WHERE checked_in_at IS NOT NULL AND (period.start IS NULL OR checked_in_at >= period.start)) AS pedidos_retirados,
+  (SELECT COUNT(*) FROM cinema_orders o JOIN cinema_order_items i ON i.order_id=o.id, period
+    WHERE o.checked_in_at IS NOT NULL AND (period.start IS NULL OR o.checked_in_at >= period.start)) AS ingressos_retirados,
   (SELECT COALESCE(SUM(total_cents),0) FROM cinema_orders, period
     WHERE status='paid' AND (period.start IS NULL OR paid_at >= period.start)) AS receita_centavos;
 ```
@@ -341,12 +345,31 @@ SELECT
 
 ### 11.9 Reconciliação automatizada (GT-DA-01) - script e aceite
 
+**Status: FECHADA em 2026-12-24.** Modos SQL, API e UI executados pós-B3 com divergência zero (saídas reais abaixo). Reabrir só por mudança de SQL/API/UI do Backend/Frontend ou para rerun de rotina na janela da QA (comando pronto no bullet Modo API). Nada foi executado na porta 3000 nem no banco vivo.
+
 - Script: `company/data/reconcile-p03.mjs` (Node, sem dependência nova além do PGlite já no projeto). Compara célula a célula, na mesma janela SP: série diária (Q-CANON-1 x SQL do Backend em `getReportSeries`, embutido verbatim - se o Backend mudar o SQL, atualizar a constante `BACKEND_SERIES`/`BACKEND_RESUMO` no script, e a divergência encontrada é o alarme), agregado (Q-CANON-2), resumo `all`/`week`/`today` (Q-CANON-3) e Q-CANON-4. Sai com `RECON_ACEITE SIM` e exit 0 só com divergência zero em tudo; qualquer célula != 0 lista a divergência e sai 1.
 - Modo SQL (padrão, já executado): exige `--db-copy <copia>`; recusa a cópia apontando para o `.local-db` vivo com instrução de cópia. Rodar:
   `robocopy .local-db <temp>\dados-p03-copy /E && node company/data/reconcile-p03.mjs --db-copy <temp>\dados-p03-copy --dia AAAA-MM-DD --dias N` (sem `--dia`, usa do menor dia com movimento até hoje SP, teto 31 dias). Apagar a cópia ao fim.
-- Modo API (pronto para rodar quando houver ambiente): `--api-base http://127.0.0.1:3100` + cookie admin só via env `MEQE_ADMIN_COOKIE` (nunca em arquivo/log; porta 3000 recusada pelo script). Compara ainda o CSV de `/api/admin/relatorio` (header + linhas), o JSON agregado do relatório e `/api/admin/resumo` (3 períodos) contra o SQL canônico do mesmo snapshot. Autenticação aceita Bearer (`MEQE_ADMIN_TOKEN`) ou cookie (`MEQE_ADMIN_COOKIE`) apenas via env. **Executado em 2026-12-24** (ver §11.10) em servidor efêmero próprio 3105 sobre cópia do banco, com token Bearer efêmero não registrado em arquivo/log.
+- Modo API (pronto para rodar quando houver ambiente): `--api-base http://127.0.0.1:3100` + Bearer (`MEQE_ADMIN_TOKEN`) ou cookie admin só via env (nunca em arquivo/log; porta 3000 recusada pelo script). Compara ainda o CSV de `/api/admin/relatorio` (header + linhas), o JSON agregado do relatório e `/api/admin/resumo` (3 períodos) contra o SQL canônico do mesmo snapshot. Autenticação aceita Bearer (`MEQE_ADMIN_TOKEN`) ou cookie (`MEQE_ADMIN_COOKIE`) apenas via env. **Executado em 2026-12-24** (ver §11.10) em servidor efêmero próprio 3105 sobre cópia do banco, com token Bearer efêmero não registrado em arquivo/log.
+- Janela QA (comando pronto, aceite = exit 0): com o servidor isolado da QA no ar (padrão atual app 3102 + banco `.local-db-qa-e2e`), copiar o banco dela para snapshot SQL somente-leitura FORA de janela de escrita do e2e, definir `MEQE_ADMIN_TOKEN` só via env da sessão (token do ambiente QA, nunca em arquivo/log) e rodar `node company/data/reconcile-p03.mjs --db-copy <copia-do-banco-qa> --api-base http://127.0.0.1:3102 --ui-check`. Aceite: `RECON_ACEITE SIM` (CSV+JSON+resumo pós-B3 = canônico) e `UI_LABELS OK`. Em 2026-12-24 ~17h a QA não estava com servidor escutando (netstat sem 310x; relatório QA parcial de 16:55) - comando deixado pronto conforme o tick; a execução equivalente já ocorreu no servidor efêmero próprio do ciclo 8 (3105, saída abaixo).
 - Estado: Backend declarou o P0-3 verde (ciclos 1-4, suíte verde, Contrato C; BOARD 2026-12-24 19:54Z). Modo SQL executado em 2026-12-24 sobre cópia do `.local-db`: `RECON_ACEITE SIM divergencia=0`, totais 431/861, 375/750, 2.716.000 centavos (13 dias) - aceite do GT-DA-01 na parte de reconciliação; a parte de funil/eventos segue o plano `G01-VALIDATION.md` e depende de GT-BE-01 (`POST /api/eventos`). GT-DA-02 (baseline 7d) depende de GT-FE-07 (`company/growth/EXPERIMENTS.md`).
 - Decisão do CEO (BOARD, 2026-12-24 19:55Z): `source`/`is_test` vira item P1 separado (Dados especifica - proposta já na inbox do CEO; Produto detalha), fora do P0-3 encerrado e do P0-1. Aprovado, aplicar `AND NOT is_test` a Q-CANON-1/2/3 e ao script.
+
+
+**Saída real (2026-12-24, pós-B3; cópias somente-leitura, servidor efêmero próprio 3105/54333, nada na 3000):**
+
+```
+UI_LABELS OK 4/4 rotulos corretos
+UI_AVISO resumo (kpiSummary) ainda sem checkedInOrders/checkedInTickets - cards de retirados no Resumo ausentes (API B3 ja entrega)
+RECON_RESULT janela=2026-12-12+13d SP serie_dias=13 api_http=sim
+RECON_TOTAIS pedidos_pagos=431 ingressos_pagos=861 pedidos_retirados=375 ingressos_retirados=750 receita_centavos=2716000
+RECON_INTEGRIDADE pagos_sem_itens=0 pagos_total_diverge_itens=0 retirados_nao_pagos=0
+RECON_ACEITE SIM divergencia=0
+```
+
+- Resumo pós-B3 (campos novos checkedInOrders/checkedInTickets, cmp explícito por campo no script): canônico = API HTTP nos 3 períodos - all pedidos_retirados=375 ingressos_retirados=750; week 256/512; today 0/0 (divergência 0). Rerun confirmatório do tick API em 2026-12-24 ~17:01 SP: servidor efêmero próprio 3105/54333 (cópias gêmeas), health 200, `RECON_ACEITE SIM divergencia=0` com `api_http=sim`, encerrado com pós-check de portas livres e 3000 desocupada/intocada.
+- Modo SQL rerodado pós-B3 na mesma janela/cópia: mesma saída com `api_http=nao`, aceite SIM (o resumo canônico agora inclui retirados - §11.5; o script compara também `checkedInOrders`/`checkedInTickets` do resumo HTTP).
+- **CA-4 visual (protocolo):** `--ui-check` lê `components/AdminDashboard.tsx` e exige os pares rótulo<->variável na mesma linha: `paidOrders`->pedidos pagos, `paidTickets`->ingressos pagos, `checkedInOrders`->pedidos retirados, `checkedInTickets`->ingressos retirados; rótulo de ingresso ligado a variável de pedidos é divergência. A leitura de runtime (ui-check da QA com navegador) complementa: no relatório da QA em disco (24/12 16:55, parcial) o rerun do ui-check seguia pendente - quando a QA publicar o resultado, ele entra como evidência visual ao lado desta saída; o BOARD já registra CA-6 coletado pela QA. UI atualizada pelo Frontend em 2026-12-24 17:00: Resumo com os 4 cards (linhas 795-798, incl. retirados B3) e Relatório com os 4 spans (783-786) - `--ui-check` sem aviso nesta rodada.
 
 ### 11.10 Resultado da reconciliação P0-3 (2026-12-24, tick CEO) - divergência zero por coluna
 

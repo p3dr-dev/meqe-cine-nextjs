@@ -1,5 +1,40 @@
 # Relatorios - seguranca
 
+## 2026-12-24 16:53 - Ciclo 17 (RE-HOMOLOGACAO FINAL): GT-SEC-01 aprovado sem ressalva de suite; B1-B3 fechado
+- Feito: reexecucao suite growth (11/11 PASS exit 0) + probe R1 completo (6 nomes -> null, valido ok, sem poluicao); conferencia da matriz final do DevOps publicada (16:59, commit 1ad85c4) contra meu probe independente 9/9.
+- Evidencia: suite 11/11 exit 0 nesta rodada; probe tsx exit 0; DevOps: drill fresco PASS 11tab/12033, adulterado FAIL checksum-diverge, injecao FAIL allowlist - identico ao meu probe cicloc14/16.
+- Arquivos: company/security/AUDIT.md (§22 vereditos finais); esta entrada.
+- Bloqueio: nenhum. Ressalva 204-sempre = decisao CEO aceita. Restam so execucoes de terceiros: GT-FE-07/CA-3/E2E (FE+QA), EV pos-baseline (QA), criptografia B1 (decisao CEO/Pedro).
+- Proximo: CA-3 quando FE emitir; revisar ABUSE-PLAN executado pela QA; nada pendente de homologacao da Seguranca.
+
+## 2026-12-24 16:53 - Ciclo 16 (RE-HOMOLOGACAO R1): fix aceito, suite 11/11 - R1 FECHADO
+- Feito: probe completo pos-fix executado por mim (6 nomes prototype -> null; JSON __proto__ -> null sem poluicao; valido ok) + suite backend-growth-events reexecutada.
+- Evidencia: probe tsx exit 0 linhas acima; suite 11/11 PASS exit 0 (3 testes novos do fix em tests/backend-growth-events.test.ts:111-131); fix em lib/shared/growth-events.ts:50,53,81,87,89. B1-B3: evidencia residual conferida - commit 1ad85c4 + reteste isolado do DevOps (drill PASS, adulterado FAIL, injecao FAIL allowlist), consistente com meu probe 9/9.
+- Arquivos: company/security/AUDIT.md (§21 veredito R1); esta entrada.
+- Bloqueio: nenhum p/ R1. Restam ressalvas GT-SEC-01: GT-FE-07/CA-3/E2E (FE/QA) e probes HTTP EV (QA pos-baseline); 204-sempre e decisao CEO vigente.
+- Proximo: CA-3 (100 eventos) quando GT-FE-07 emitir; executar/revisar ABUSE-PLAN pos-baseline.
+
+## 2026-12-24 16:53 - Ciclo 15 (RE-HOMOLOGACAO): R1 corrigido+confirmado; suite growth vermelha por assert; B1-B3 aceite final
+- Feito: re-probe pos-fix do validador (tsx) apos Backend aplicar Set allowlist (lib/shared/growth-events.ts:50,81) + Object.create(null) (:89) + DANGEROUS_PROP_KEYS (:53,87); reexecucao da suite growth; conferencia matriz DevOps 16:58 x meu probe 9/9.
+- Evidencia: probe pos-fix __proto__/constructor/toString/hasOwnProperty/valueOf -> null, valido ok; suite backend-growth-events exit 1 por deepStrictEqual null-prototype x literal (tests/backend-growth-events.test.ts:67) - validador correto, asserts do Backend a ajustar. B1-B3: fresco/adulterado/malicioso/legado batem nos dois lados.
+- Arquivos: company/security/AUDIT.md (§20 carimbos finais); esta entrada; inbox CEO (ajuste de asserts ao Backend).
+- Bloqueio: nenhum p/ veredito; suite verde do arquivo growth depende do Backend; CA-3/E2E dependem GT-FE-07+QA.
+- Proximo: reexecutar suite apos ajuste de asserts do Backend e fechar GT-SEC-01 sem ressalva de suite; CA-3 quando FE emitir.
+
+## 2026-12-24 16:53 - Ciclo 14 (homologacao executada): GT-SEC-01 runtime + matriz B 9/9; R1 aberto
+- Feito: executei GT-SEC-01-HOMOLOGACAO.md ate onde o ambiente permite sem levantar servidor novo: suite growth reexecutada (8/8), varredura PII em copia PGlite do .local-db (tabela ausente = 0 eventos), e matriz B independente com 9 casos (valido/adulterado/malicioso-recalculado/fora-allowlist/legado/coluna/chave-extra).
+- Evidencia: probe B 9/9 PASS (log no §19 do AUDIT com arquivo:linha); backend-growth-events 8/8 PASS exit 0; R1 Object.hasOwn segue nao aplicado em lib/shared/growth-events.ts.
+- Arquivos: company/security/AUDIT.md (§19); ABUSE-TEST-PLAN.md (+EV-01..03); esta entrada.
+- Bloqueio: nenhum p/ carimbo; HTTP-ao-vivo (61o evento/DNT navegador/E2E) depende de GT-FE-07 + QA pos-baseline; R1 com Backend.
+- Proximo: re-testar R1 pos-fix; varredura CA-3 quando FE emitir; QA executa EV/SR/RL/ID apos baseline.
+
+## 2026-12-24 16:53 - Ciclo 13 (RATIFICACAO CEO): GT-SEC-01 homologado + B1-B3 aceito, ambos com ressalvas
+- Feito: homologacao GT-BE-01 executada (leitura rota/validador/server/migration 0010 + suite do Backend rodada por mim 8/8 + probe tsx) e revisao B1-B3 (db-backup/db-restore/db-dump-integrity.mjs). Decisao CEO '204 sempre' registrada como ressalva aceita, nao bloqueio.
+- Evidencia: tests/backend-growth-events.test.ts 8/8 PASS exit 0; probe: page_view ok (order_id descartado, path /reserva/:id sem query) MAS __proto__/constructor/toString ACEITOS como evento (R1 BAIXO, correcao Object.hasOwn). B1: sha256 no dump+0o600+icacls (sem cifragem); B2: allowlist+schema-check+quoteIdentifier+checksum pre-TRUNCATE+guarda 54328; B3: stat 256MiB, migrate sem checksum (migChecksum=false); sem testes dedicados de dump-integrity.
+- Arquivos: company/security/AUDIT.md (§18 - carimbos); esta entrada; company/inbox/ceo/seguranca.md (R1 ao Backend).
+- Bloqueio: nenhum para homologacao; pendencias sao ressalvas (GT-FE-07 cliente, cifragem B1 decisao CEO/Pedro, MEQE_REQUIRE_CHECKSUM padrao futuro).
+- Proximo: re-testar R1 apos fix Backend; varredura CA-3 (100 eventos) quando GT-FE-07 emitir; executar ABUSE-PLAN pos-baseline QA.
+
 ## 2026-12-24 16:53 - Ciclo 12: auditoria dev-app/serve-local (segredos/LAN) + homologacoes seguem armadas
 - Feito: leitura integral de scripts/dev-app.mjs e scripts/serve-local.mjs; rechecagem de entregas GT-BE-01/B1-B3 neste tick.
 - Evidencia: recusa de DB nao-local, randomBytes(32) por boot sem gravar em disco p/ token/rate-limit, erros sem credencial; riscos D1 bind 0.0.0.0+LAN forcada (dev-app MEQE_DEV_LAN=1, hosts de rede ampliados), D2 token impresso em claro no console. eventos=false backupNovo=false.

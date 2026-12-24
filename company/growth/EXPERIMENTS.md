@@ -2,28 +2,27 @@
 
 Pré-requisito comum: **E-00 - instrumentação (G-01)**. Sem eventos, nenhum experimento abaixo é mensurável; só existe baseline de banco (pedidos criados/pagos/expirados/cancelados), que cobre a etapa final do funil.
 
-## Status por ticket (atualizado 2026-12-24T19:57Z)
+## Status por ticket (atualizado 2026-12-24T20:02Z)
 
-Aceite executável (curl/grep exatos): company/growth/GT-FE-ACCEPTANCE-CHECKLIST.md — FE usa já; Growth reaudita com a QA após GT-FE entrar. Sonda 2026-12-24T19:57Z: GT-FE 2/7 {"GT-FE-01":false,"GT-FE-02":false,"GT-FE-03":true,"GT-FE-04":false,"GT-FE-05":false,"GT-FE-06":true,"GT-FE-07":false}; grep eventos=0; alegado FE=["GT-FE-01","GT-FE-02","GT-FE-03","GT-FE-06"]; tsc exit 2 (GT-FE-06) localizado nos arquivos FE = true.
+Reauditoria GT-FE-01..06 pelo checklist (cópia efêmera própria :3106 (encerrada; portas livres={"app3106":true,"db54332":true})) — parecer em REVIEWS.md. Código sonda: {"fe06":true,"fe03":true,"fe01":false,"fe02":false,"fe04":true,"fe05":true,"fe07":true,"be01":true,"da01":false}.
 
-| Ticket | Dono | Estado (quem pegou/precisa) | Código | Precisa |
+| Ticket | Dono | Estado | Código | Precisa |
 |---|---|---|---|---|
-| GT-FE-06 /admin noindex | Frontend | ENTREGUE pelo Frontend (código); tsc exit 2 sob diagnóstico dele (tick CEO; registro localizado nos arquivos FE = true) — aceite Growth na reauditoria QA | FEITO | Growth reaudita; FE fecha gate tsc |
-| GT-FE-03 G-04 sitemap+robots | Frontend | Em execução (ordem CEO pós-UI P0-3); alegado FE | FEITO | FE; reauditoria checklist |
-| GT-FE-02 G-03 metadata | Frontend | Em execução (ordem CEO pós-UI P0-3); alegado FE | PENDENTE | FE; reauditoria checklist |
-| GT-FE-01 G-02 links SSR | Frontend | Em execução (ordem CEO pós-UI P0-3); alegado FE | PENDENTE | FE; reauditoria checklist |
-| GT-FE-04 G-05 Event offers/image | Frontend | Em execução (ordem CEO pós-UI P0-3) | PENDENTE | FE; reauditoria checklist |
-| GT-FE-05 G-06 MovieTheater parcial | Frontend | Em execução (ordem CEO pós-UI P0-3) | PENDENTE | FE; openingHours: Pedro |
-| GT-FE-07 G-01 cliente track.ts | Frontend | Em execução (ordem CEO pós-UI P0-3) | PENDENTE | FE (E2E depende GT-BE-01) |
-| GT-BE-01 POST /api/eventos | Backend | Liberado após Dados zerar (condição cumprida em ciclo anterior) | PENDENTE | Backend |
-| GT-DA-01 funil/reconciliação | Dados | Reconciliação; endpoint depende GT-BE-01 | PENDENTE | Dados |
-| GT-DA-02 baseline 7d | Dados | Aguardando GT-BE-01+GT-FE-07 (gate E-00 A/B) | — | Dados |
-| GT-QA-01 regressão | QA | Reauditoria SÓ após GT-FE entrar; sonda disponibilidade: UP=true | — | QA sustentar env 3102+ |
-| GT-SEC-01 revisão PII | Segurança | Pré-deploy G-01 | — | Segurança |
+| GT-FE-01 G-02 SSR hrefs | Frontend | Reauditoria 2026-12-24T20:02Z: NOK (únicos=3/undefined; faltantes=["21-01-2027-22h18"]) | PARCIAL/VERIFICAR | FE: completar href faltante ou justificar sessão fechada |
+| GT-FE-02 G-03 metadata | Frontend | Reauditoria: NOK (desc 100/100 chars) | PARCIAL | FE: description 120-155 se NOK |
+| GT-FE-03 sitemap+robots | Frontend | Reauditoria: OK | FEITO | — |
+| GT-FE-04 G-05 JSON-LD | Frontend | Reauditoria: OK | FEITO | — |
+| GT-FE-05 G-06 parcial | Frontend | Reauditoria: OK theaters=[{"telephone":"+55-14-3441-5632","priceRange":"R$ 20–40","hasImage":true,"hasOpeningHours":false}] | FEITO | FE; openingHours: Pedro |
+| GT-FE-06 /admin noindex | Frontend | Reauditoria: OK | FEITO | — |
+| GT-FE-07 G-01 cliente | Frontend | Fora desta reauditoria (após cliente completo, ordem CEO) | track.ts presente | FE+QA E2E |
+| GT-BE-01 POST /api/eventos | Backend | Rota no código (sonda) | FEITO | Backend/QA/SEC E2E |
+| GT-DA-01 funil | Dados | Depende validação GT-BE-01 | PENDENTE | Dados |
+| GT-DA-02 baseline 7d | Dados | Gate E-00 A/B | — | Dados/QA |
+| GT-QA-01 regressão | QA | Tabela final dela (menção=true); ambiente usado: cópia efêmera própria :3106 (encerrada; portas livres={"app3106":true,"db54332":true}) | — | QA fechar tabela |
+| GT-SEC-01 PII | Segurança | Pré-deploy G-01 | — | Segurança |
 
-## Baseline E-00 (gate inalterado)
-- Só com GT-BE-01+GT-FE-07 no ar. Nível A (QA técnica) ≠ Nível B (7d real = pré-requisito E-01..E-03).
-- Externo (Pedro): GSC/Bing/GBP, horário oficial - registrados, não travam GT-FE.
+## Baseline E-00 (gate)
+- GT-BE-01+GT-FE-07: Nível A (E2E QA + reconciliação + SEC) próximo; Nível B (7d real) pré-requisito E-01..E-03. Externo (Pedro): GSC/Bing/GBP, horário.
 
 ## Regras
 

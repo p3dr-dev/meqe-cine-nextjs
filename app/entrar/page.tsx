@@ -19,6 +19,7 @@ export default function EntrarPage() {
           <div className="eyebrow">Sua conta</div>
           <h1 className="flow-title">Entrar ou criar conta</h1>
           <p className="muted">Acompanhe suas reservas e agilize o atendimento na bilheteria.</p>
+          <p className="muted">Esqueceu sua senha? <a href="/ajuda#senha">Veja como agir</a>.</p>
         </div>
         <AuthForm />
       </main>

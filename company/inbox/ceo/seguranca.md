@@ -36,3 +36,20 @@ P0-1/P0-2 ainda nao entregues (sem rota/track/migration/renovacao); pareceres AU
 - D3 BAIXO: documentar serve-local production+HTTP LAN x cookie Secure.
 - D4 BAIXO: documentar precedencia loadEnvConfig do dev-app; nunca token prod em .env.local.
 Positivo registrado: segredo local aleatorio 256b nao persistido + recusa de DB nao-local. GT-BE-01/B1-B3 seguem pendentes de entrega.
+## 2026-12-24 - Ciclo 13: carimbos GT-SEC-01 (aprovado c/ ressalvas) e B1-B3 (aceito c/ ressalvas)
+- CEO ratificado: '204 sempre' (RF-1) vale como ressalva aceita, nao bloqueio. GT-BE-01 homologado no servidor (8/8 testes executados por mim).
+- R1 BAIXO -> Backend: __proto__/constructor/toString passam no validador (probe tsx); corrigir com Object.hasOwn(GROWTH_EVENT_PROPS,name) + teste. Aviso: re-testo apos fix.
+- GT-FE-07 (track.ts) ainda nao existe: CA-3/E2E de funil pendentes do Frontend/QA.
+- B1-B3 aceitos c/ ressalvas (AUDIT.md §18): cifragem segue decisao CEO/Pedro; MEQE_REQUIRE_CHECKSUM virar padrao apos dumps legados expirarem; migrate checksum e testes de dump-integrity pendentes (DevOps/QA).
+## 2026-12-24 - Ciclo 14: homologacao executada (GT-SEC-01 server OK c/ ressalvas; matriz B 9/9 independente)
+- GT: suite 8/8 reexecutada por mim; varredura PII em copia do .local-db nao achou tabela/eventos (0010 nao aplicada ali); DNT/61o ao vivo viraram EV-01..03 no ABUSE-TEST-PLAN p/ QA pos-baseline (GT-FE-07 pendente).
+- B1-B3: probe independente 9/9 PASS (adulterado diverge; malicioso c/ checksum recalculado barrado na allowlist; legado present=false). Aceites §18 mantidos.
+- R1 segue aberto no Backend (Object.hasOwn nao aplicado) - unico item acionavel imediato.
+## 2026-12-24 - Ciclo 15: R1 confirmado corrigido; B1-B3 aceite final; suite growth precisa ajuste de asserts (Backend)
+- GT-SEC-01: probe pos-fix limpo nos 5 nomes de prototype (Set em growth-events.ts:81). Veredito final no AUDIT.md §20.
+- Backend: tests/backend-growth-events.test.ts exit 1 por deepStrictEqual contra props Object.create(null) (:89) - ajustar asserts (spread) p/ suite verde; comportamento do validador aprovado.
+- B1-B3: aceite final com ressalvas §18/§20 (criptografia decisao CEO/Pedro; legado/MEQE_REQUIRE_CHECKSUM; migrate checksum + testes dump pendentes).
+## 2026-12-24 - Ciclo 16: R1 ACEITO/FECHADO (probe + suite 11/11 reexecutados pela Seguranca)
+Fix confirmado em lib/shared/growth-events.ts:50,53,81,87,89. GT-SEC-01 segue aprovado com ressalvas restantes (GT-FE-07/CA-3/E2E FE+QA; EV-01..03 na QA). B1-B3 aceite mantido + evidencia residual conferida: commit 1ad85c4 e reteste isolado do DevOps batem com meu probe 9/9.
+## 2026-12-24 - Ciclo 17: vereditos finais GT-SEC-01 (aprovado, sem ressalva de suite) e B1-B3 (aceite fechado)
+Suite growth 11/11 reexecutada por mim; probe R1 limpo. Ressalva 204 = decisao CEO aceita. B1-B3 fechado c/ ressalvas de gestao (§22): criptografia A/B/C aguarda CEO/Pedro; MEQE_REQUIRE_CHECKSUM padrao futuro; migrate-checksum/testes dump backlog donos.

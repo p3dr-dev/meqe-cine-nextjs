@@ -8,7 +8,7 @@ Fora de escopo desta spec: integracao de gateway (decisao do Pedro pendente), UI
 Gerar, sob demanda do admin toda segunda, o fechamento da semana seg-dom (America/Sao_Paulo) com os MESMOS numeros do template manual: receita x vendidos x retirados x no-show, reconciliado API x SQL com tolerancia zero, exportavel em CSV identico ao template.
 
 ## 2. Contrato funcional proposto (Backend desenha a rota final no padrao admin existente)
-- Entrada: semana ISO (data inicial seg) ou dias=7 equivalente; formato json|csv; janelas explicitas devolvidas na resposta (inicio/fim SP e parametros das queries).
+- Entrada: semana ISO (data inicial seg) ou dias=7 equivalente; formato json|csv; janelas explicitas devolvidas na resposta (inicio/fim SP e parametros das queries). Delta pos-B3: os campos ja existem no AdminSummary (paidOrders/paidTickets/checkedInOrders/checkedInTickets/revenueCents, booking.ts:330-341,388-392) e na serie diaria/CSV - a automacao adiciona janela fechada explicita seg-dom (periodo=week atual e aberto, booking.ts:355-360), snapshot e caixa; nao precisa criar campo novo de retirada.
 - Saida json: objeto fechamento com campos do template (secao 3) + metadados (gerado_em, gerado_por admin, fonte SQL, divergencias[]).
 - Saida csv: header EXATAMENTE igual a fechamento-template.csv (ordem das colunas nao muda sem avisar Financeiro/Dados).
 - Auth: somente admin autenticado (mesmo padrao de /api/admin/resumo e /relatorio); sem dados pessoais (sem nome/telefone/email de comprador - so agregados).
