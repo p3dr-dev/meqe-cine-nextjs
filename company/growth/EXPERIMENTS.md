@@ -2,35 +2,27 @@
 
 Pré-requisito comum: **E-00 - instrumentação (G-01)**. Sem eventos, nenhum experimento abaixo é mensurável; só existe baseline de banco (pedidos criados/pagos/expirados/cancelados), que cobre a etapa final do funil.
 
-## Status por ticket (atualizado 2026-12-24T22:24Z)
+## Status por ticket (atualizado 2026-12-27T23:26Z)
 
-Posição do Nível A na janela QA: AGUARDANDO (janela sem eventos/pedidos na leitura) — ver seção própria abaixo (antes de ## Regras). FE-01..06 OK/parcial conforme pareceres com RESULT_JSON; FE-05 parcial nomeado (openingHours do Pedro).
+FE-07 linha gravada (leitura complementar coordenada, somente-leitura): SEM VEREDITO (nenhum DB legivel na leitura). Nível A: AGUARDANDO (sem leitura de DB disponivel) — RF-6 (DB lido) eventos7d=- pedidos7d=- diff=null% (aceite≤5%: false); sinais Dados=["## [2026-12-25 08:36] Dados/Analytics - Ciclo 28 (JANELA INVERTIDA QA): capturador rearmeado p/ fase pós-steps, sondagem 0/0 inicial","- Feito: a QA reabriu a janela em formato INVERTIDO (anuncio dela 08:36: etapas PRIMEIRO em foreground com QA_KEEP_DB=1 gerando compras/eventos no .local-db-qa-e2e; depois hold pos-steps de 30min reabrindo o mesmo banco "]; CA-3=["- Proximo: re-checar F2-1 apos fix FE; CA-3 HTTP cruzado na janela QA quando abrir.","## 2026-12-24 16:53 - Ciclo 21 (TOKEN+CA-3 tick4): EV-RL fechado (probe meu estava errado); parecer token vigente"].
 
 | Ticket | Dono | Estado | Código | Precisa |
 |---|---|---|---|---|
+| GT-FE-07 cliente/eventos | Frontend+Backend | Parecer complementar 2026-12-27T23:26Z: SEM VEREDITO (nenhum DB legivel na leitura); sanitizada=false totalEventos=0 RF-6diff=null% (DB porta null) | endpoint presente | QA/Dados formais p/ Nível A |
 | GT-FE-01 G-02 SSR hrefs | Frontend | OK (pareceres anteriores com RESULT_JSON) | FEITO | — |
 | GT-FE-02 G-03 metadata | Frontend | OK fechado (meta+OG 120-155) | FEITO | — |
 | GT-FE-03 sitemap+robots | Frontend | OK | FEITO | — |
 | GT-FE-04 G-05 JSON-LD | Frontend | OK | FEITO | — |
 | GT-FE-05 G-06 parcial | Frontend | OK parcial (openingHours do Pedro — nomeado) | FEITO | openingHours: Pedro |
 | GT-FE-06 /admin noindex | Frontend | OK | FEITO | — |
-| GT-FE-07 cliente/eventos | Frontend+Backend | AGUARDANDO (janela sem eventos/pedidos na leitura) (contagens na Posição abaixo; grep cliente=0) | endpoint presente | QA E2E + Dados RF-6 formais |
-| GT-BE-01 POST /api/eventos | Backend | Endpoint presente; contrato divergente registrado nas sondas | FEITO (código) | Backend/QA/SEC |
-| GT-DA-01 funil/RF-6 | Dados | RF-6 medido na janela QA nesta rodada (ver Posição) ou aguardando | leitura ok | Dados publicar aceite formal |
-| GT-DA-02 baseline 7d | Dados | Nível B só com tráfego real | — | Dados/QA |
-| GT-QA-01 regressão | QA | Janela/hold dela usada em leitura; tabela final no relatório dela | — | QA |
-| GT-SEC-01 PII/CA-3 | Segurança | CA-3 nas fontes (Posição); cruzamento pendente no relatório da QA | — | Segurança/QA |
-
-## Posição Nível A 2026-12-24T22:24Z — AGUARDANDO (janela sem eventos/pedidos na leitura)
-
-- **Janela QA:** probe robots 3102 status=200 (segue no ar=true); leitura somente-leitura no DB isolado dela (54331 em escuta=true), sem POSTs e sem tocar a baseline dela. Porta 3000 intocada (busy=false).
-- **Medido (se houver):** contagens por nome={} totalEventos=0; RF-6 7d eventos=0 pedidos=0 diff=null% (aceite Dados ≤5%: não atendido/sem base); PII scan=0; cliente grep hits=0.
-- **CA-3 cruzado (fontes):** ["- Proximo: re-checar F2-1 apos fix FE; CA-3 HTTP cruzado na janela QA quando abrir.","## 2026-12-24 16:53 - Ciclo 21 (TOKEN+CA-3 tick4): EV-RL fechado (probe meu estava errado); parecer token vigente","- Feito: diagnostico EV-RL em runtime efemero novo (73 posts mesmo IP -> 60 gravados, quota=60 exata) - anomalia do ciclo 18 era bug do meu probe (enviei tupla array em vez de objeto; validador descartou certo)","## 2026-12-24 16:53 - Ciclo 20 (CA-3+TOKEN): CA-3 concluido carimbado; parecer token destrava Fatia 1"].
-- **Sinais das donas:** QA=["## [2026-12-24 19:23] QA - JANELA 3102 REABERTA (anunciada antes das etapas; hold 30min) + BUG-QA-03 instrumentado; BUG-FE-LINT registrado","- Feito: o job da janela anterior morreu no restart do harness (hold nao concluido, sem JANELA FECHADA daquela rodada). REABERTA esta rodada com anuncio previo: baseline em background QA_HOLD_MS=1800000 (3102/."] Dados=["## [2026-12-24 19:24] Dados/Analytics - Ciclo 26 (RF-6 JANELA tick): sondagem datada em hold (0/0), comando pronto, capturadores ativos","- Feito: executei a sondagem da janela estendida da QA (reaberta 19:23, hold de 30min ANTES das etapas): health 3102=200; consulta unica em transacao READ ONLY na 54331 => eventos reservation_created nao-teste "].
-- **Uso:** sem eventos/pedidos reais na janela na leitura desta rodada — estado AGUARDANDO; ensaios sintéticos anteriores seguem rotulados e não contam como baseline. Nível B (7d tráfego real, GT-DA-02) segue gate para E-01..E-03. GSC/GBP/openingHours com o Pedro (registrado).
+| GT-BE-01 POST /api/eventos | Backend | Endpoint presente; contrato de status divergente registrado | FEITO (código) | Backend/QA/SEC |
+| GT-DA-01 funil/RF-6 | Dados | Veredito RF-6 formal sobre a janela (sinais acima) | — | Dados publicar aceite formal |
+| GT-DA-02 baseline 7d | Dados | Nível B só com tráfego real | — | Dados/QA/SEC |
+| GT-QA-01 regressão | QA | Janela invertida dela; tabela final no relatório dela | — | QA |
+| GT-SEC-01 PII/CA-3 | Segurança | CA-3 cruzado: ver sinais acima | — | Segurança/QA |
 
 ## Baseline E-00 (gate)
-- Nível A formal fecha com RF-6 do Dados + CA-3 cruzado registrados pelas donas sobre a janela QA com eventos reais de browser. Medições sintéticas de Growth não contam. Nível B (7d real) pré-requisito E-01..E-03. Externo (Pedro): GSC/Bing/GBP, horário.
+- Nível A formal fecha com RF-6 do Dados (aceite ≤5% publicado) + CA-3 cruzado registrado + linha FE-07 sanitizada na mesma janela/demo. Leituras Growth são somente-leitura e não substituem os registros das donas. Nível B (7d real) segue gate de E-01..E-03. Externo (Pedro): GSC/Bing/GBP, horário.
 
 ## Regras
 

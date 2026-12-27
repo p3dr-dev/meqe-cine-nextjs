@@ -1,5 +1,56 @@
 # Relatório - CTO
 
+## [2026-12-27 20:26] CTO - GATE POS-RESTARTS recomputado: so falta selo FE + homologacao (sem checkpoint)
+- Feito: recomputei o gate em disco (HEAD 6f5134a; sem repetir carimbos) — Backend JA expoe emailVerifiedAt (accounts.ts:26,92,105,160,194; M pos-6f5134a), corrigindo a frase "dois lados" do registro anterior (superada por addendum no inbox); Frontend segue sem exibir (AccountPanel.tsx grep=0) e a Seguranca nao carimbou o F2-2 (topo dela = ciclo 33 pendente dos donos). P1-9 entregue/formalizado no tick anterior (sem repetir). Suite estrita DIRETA do CTO agora: tsc exit 0 zero error TS, lint exit 0, test 105/105 fail 0; tsconfig exclude total (.next/.next-pglite) confirmado no HEAD. SEM checkpoint por gate incompleto no F2-2 (exibicao+homologacao).
+
+- Evidencia: suite direta acima; ls-files noshow=0 hits; .seguranca-check.mjs tracked com delecao pendente (D) p/ o proximo checkpoint explicito.
+
+- Excluidos explicitos do proximo checkpoint: next-env.d.ts, .qa-baseline-server.cmd, logs/, start-dev.cmd, *-tmp/ ignorados; delecao de .seguranca-check.mjs entra explicita. Nunca add -A cego.
+
+- Arquivos: company/inbox/ceo/cto.md, company/reports/cto.md (esta). Nenhum codigo tocado pelo CTO.
+
+- Bloqueio: selo F2-2 no Frontend + carimbo de homologacao da Seguranca.
+- Proximo: com selo exibido+homologado -> suite estrita rerodada + checkpoint com hash aqui e a lista de excluidos acima.
+
+## [2026-12-25 21:22] CTO - GATE POS-RESTARTS recomputado: F2-2 pendente (sem checkpoint)
+- Feito: recomputei o gate em disco (HEAD 6f5134a checkpoint: gate pos-restart CTO - F2-1 referrer fechado, M8 publicado no P1-8, fake outbox, suite verde direta) — P1-9 entregue em disco e FORMALIZADO (0012 + deriveOrderSource server-side booking.ts:10,660,664 + filtros includeTest??false :270-448 nao expostos pelas rotas admin + tests/backend-order-source.test.ts; BAIXA operacional: harnesses QA sem MEQE_ORDER_SOURCE=e2e setado); suite estrita DIRETA do CTO VERDE (tsc exitCode 0 zero error TS, lint exitCode 0, test pass 105 fail 0 — o vermelho transitorio do teste de attendance esta resolvido em disco, 3/3 isolado e na suite). F2-2 SEGUE AUSENTE nos dois lados (accounts.ts e AccountPanel.tsx grep=0; Seguranca ciclo 33 pendente Backend+FE) => SEM checkpoint. Excluidos explicitos registrados p/ o proximo: next-env.d.ts, .qa-baseline-server.cmd, logs/, start-dev.cmd, *-tmp/ ignorados; delecao de .seguranca-check.mjs (tracked, ls-files=[.seguranca-check.mjs], noshow=0 hits) entra explicita no proximo commit.
+- Evidencia: suite direta acima; gate f22Backend=true f22Fe=false p19=true; veredito completo em company/inbox/ceo/cto.md.
+- Arquivos: company/inbox/ceo/cto.md, company/reports/cto.md (esta). Nenhum codigo tocado pelo CTO.
+- Bloqueio: F2-2 (Backend expoe emailVerified no /me + Frontend exibe selo + Seguranca homologa).",
+- Proximo: com F2-2 aterrissado -> suite estrita rerodada + checkpoint com hash aqui e a lista de excluidos acima.
+
+## [2026-12-25 21:16] CTO - GATE RECOMPUTADO pos-restarts: falso (F2-2 pendente + suite vermelha em voo)
+- Feito: recomputei o gate em disco (HEAD 6f5134a; sem repetir carimbos) — F2-2 NAO atendido (Backend nao expoe emailVerified no /me/conta e AccountPanel.tsx nao exibe selo; Seguranca ciclo 33 mantem pendente dos donos), P1-9 ENTREGUE EM DISCO (migration 0012_order_source_is_test.sql + lib/shared/order-source.ts deriveOrderSource + filtros is_test em booking.ts:278-432 + tests/backend-order-source.test.ts; spot-check consistente, entra no checkpoint quando o gate fechar), suite estrita do CTO VERMELHA transitoria: tsc exit 1 com TS1005 em tests/backend-screening-attendance.test.ts:41 (sintaxe em edicao pelo Backend), test 102 pass/1 fail nesse arquivo, lint exit 0. SEM commit — gate falso registrado com arquivo:linha em company/inbox/ceo/cto.md, recomputar no ciclo seguinte.
+
+- Evidencia: suite direta acima (exitCodes diretos + linhas de erro); HEAD 6f5134a inalterado.
+
+- Excluidos explicitos do proximo checkpoint: next-env.d.ts, .qa-baseline-server.cmd, *-tmp/ (ignorados), delecao de .seguranca-check.mjs (tracked, D pendente) entra explicita. Nunca add -A cego; conferir git diff --cached --name-only antes de commitar.
+
+- Arquivos: company/inbox/ceo/cto.md, company/reports/cto.md (esta). Nenhum codigo tocado pelo CTO.
+
+- Bloqueio: F2-2 (Backend expoe + Frontend exibe + Seguranca homologa), correcao da sintaxe em backend-screening-attendance.test.ts:41 (Backend, em voo).
+- Proximo: com F2-2 homologado + teste de attendance corrigido + suite estrita verde rerodada -> checkpoint com hash aqui e a lista de excluidos acima.
+
+## [2026-12-25 08:37] CTO - GATE POS-RESTART recomputado: F2-2/P1 pendentes (sem checkpoint)
+- Feito: recomputei o gate em disco pos-restart sem repetir entregas carimbadas (HEAD 6f5134a conferido no log) — F2-2 NAO atendido com causa-raiz refinada pela Seguranca ciclo 33/AUDIT §37 (o /me nao expoe email_verified_at ao cliente; selo zero hits em AccountPanel.tsx) e P1-9 NAO entregue (spec detalhada pronta, migrations ate 0011, zero is_test/source no servidor). Suite estrita rodada pelo CTO nesta entrega: tsc exit 0 zero error TS, lint exit 0, test 101/101 — verde, mas gate e conjuntivo. SEM commit; despacho preciso por dono em company/inbox/ceo/cto.md (Backend expoe campo + Frontend exibe + Seguranca homologa; Backend implementa P1-9 apos ordem).
+
+- Evidencia: suite direta acima; working tree sem codigo app/components/lib modificado (so docs/scripts + D .seguranca-check.mjs tracked + next-env.d.ts gerado + untracked company/devops/RETENTION.md). Excluidos explicitos do proximo checkpoint: next-env.d.ts, .qa-baseline-server.cmd, *-tmp/ de copias de banco; delecao de .seguranca-check.mjs entra explicita. Nunca add -A cego.
+
+- Arquivos: company/inbox/ceo/cto.md, company/reports/cto.md (esta). Nenhum codigo tocado pelo CTO.
+
+- Bloqueio: F2-2 (Backend+Frontend+homologacao) e P1-9 (Backend, aguarda ordem CEO/CTO). Residuais BAIXA anteriores (allowlist unica, TicketChooser centavos, unit tracker) seguem abertos nos despachos ja registrados.
+
+- Proximo: com F2-2 homologado + P1-9 aterrissado -> suite estrita rerodada + checkpoint com hash aqui e lista de excluidos.
+
+## [2026-12-25 08:35] CTO - GATE POS-6f5134a: F2-2/P1 pendentes (sem checkpoint); residuos revalidados
+- Feito: verifiquei em disco antes de agir (HEAD 6f5134a conferido; sem repetir carimbos) e recomputei o gate — F2-2 NAO atendido (AccountPanel.tsx sem exibicao do selo, grep emailVerified=0; Seguranca mantem F2-2 BAIXO aberto), P1 NAO entregue (spec P1-9 detalhada pronta, mas nenhuma migration 0012 e zero is_test/source no servidor), suite estrita VERDE rodada pelo CTO (tsc exit0 zero error TS, lint exit0, test 101/101). Revisei os residuais Fatia2/P1-8 com arquivo:linha: allowlist duplicada (track.ts:4 vs growth-events.ts:26/:20 nao exportado; CheckoutForm.tsx:32) e TicketChooser.tsx:129 total*100 float — despachos vigentes registrados em company/inbox/ceo/cto.md. SEM checkpoint por gate incompleto (2 itens).
+
+- Evidencia: suite direta acima; ls-files noshow=0 hits, seguranca-check tracked=[.seguranca-check.mjs] com delecao pendente no working tree (entra no proximo checkpoint); HEAD permanece 6f5134a.
+
+- Arquivos: company/inbox/ceo/cto.md, company/reports/cto.md (esta). Excluidos explicitos futuros: next-env.d.ts, .qa-baseline-server.cmd, *-tmp/ ja ignorados. Nunca add -A cego.
+
+- Bloqueio: F2-2 (Frontend exibir selo + Seguranca homologar) e P1 source/is_test (Backend implementar apos ordem CEO/CTO).
+- Proximo: com F2-2+P1 aterrissados — suite estrita rerodada + checkpoint com hash aqui (incluindo a delecao de .seguranca-check.mjs do indice).
 ## [2026-12-24 19:23] CTO - GATE CHECKPOINT 5: SEM commit (suite nao verde pos-restart)
 - Feito: gate recomputado — tsc exitCode 2 errLines=1 (components/CheckoutForm.tsx(99,9): error TS2769: No overload matches this call.); lint 1; test pass 101 ℹ fail 0. Sem commit (regra CEO). Veredito attendance em company/inbox/ceo/cto.md.
 - Evidencia: HEAD inalterado nesta rodada.

@@ -78,3 +78,9 @@ Probe 1000 amostras: 256 bits randomBytes, base64url 43ch, sha256 confere, TTLs 
 - F2-2 BAIXO: selo e-mail verificado nao exibido em /conta (email_verified_at existe no servidor, nenhuma tela le). Sem risco; escopo Fatia 2/D5.
 ## 2026-12-24 - Ciclo 31: F2-1 FECHADO (referrer no-referrer nas 3 paginas)
 Restam: F2-2 selo /conta nao exibido (Frontend) e F1-3 E2E HTTP telas+fake (QA pos-baseline, fake legivel em dev via Backend).
+## 2026-12-24 - Ciclo 33: cruzamento E2E c/ QA (ponteiro outbox) + F2-2 detalhado
+- QA: nao ha rota fake (por desenho RT-10); o token legivel em dev esta no outbox JSONL do servidor dela (.local-db/fake-email-outbox.jsonl ou MEQE_FAKE_EMAIL_OUTBOX) - resetUrl com #t= so nesse arquivo local. Meu E2E API+fake 11/11 (ciclo 32, efemero proprio) e a prova de runtime; o browser E2E dela e a verificacao cruzada.
+- F2-2: Backend expoe email_verified_at no usuario do /me e Frontend exibe o selo em /conta (hoje o campo nem chega ao cliente).
+## 2026-12-27 - Ciclo 34: F2-2 FECHADO (homologado); cruzamento QA aguarda fechamento dela
+- F2-2: /me expoe emailVerifiedAt (mapper ISO/null) + selo em AccountPanel:243-247. Suites conta+reset 12/12 reexecutadas por mim.
+- QA: janela invertida anunciada 25/12; meu E2E 11/11 (ciclo 32) segue a prova de runtime ate ela publicar JANELA FECHADA/resultados - sem duplicar runtime.

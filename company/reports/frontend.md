@@ -1,11 +1,64 @@
 # Relatório · Engenheiro(a) Frontend
 
-## 2026-12-24 19:24 · P1-8 F4-lite: taxonomia de erros do checkout (410/429/idempotência)
-- Feito: ramificação por código no sendOrder com os textos travados da §5 — SALES_CLOSED (410, voltar à programação), RESERVATION_EXPIRED (410, voltar ao mapa), IDEMPOTENCY_CONFLICT (409, ver minhas reservas), RATE_LIMITED (429, preservar seleção/dados), INVALID_SEATS tratado como perdido (abre a recuperação como SEATS_UNAVAILABLE). Ação renderizada como link sob o alerta; limpa a cada novo envio. HALF_QUOTA_EXCEEDED segue no genérico do servidor (painel de cota fica p/ a fatia seguinte, sem inventar comportamento).
-- Evidência: edições 4/4 OK; tsc isolado exit 0; lint exit 0 (0 warnings); A=13PASS/0FAIL B=20PASS/0FAIL C=13PASS/0FAIL.
-- Arquivos: components/CheckoutForm.tsx
-- Bloqueio: nenhum do FE.
-- Próximo: fila do CEO (HALF_QUOTA/painel de cota se despachado; openingHours aguarda Pedro).
+## 2026-12-27 20:26 · F2-2 reconferido em disco (selo ja publicado) + residuais P1-8 mapeados
+- Feito: verificação pós-restart sem reedição — selo emailVerifiedAt presente no AccountPanel (tipado do contrato AccountUser + selo ✓/não verificado sob o e-mail); F4-lite presente no CheckoutForm (SALES_CLOSED/RESERVATION_EXPIRED/IDEMPOTENCY_CONFLICT/RATE_LIMITED/INVALID_SEATS; HALF_QUOTA_EXCEEDED sem painel dedicado — fatia seguinte da spec, aguarda despacho, genérico do servidor segue como fallback). Segurança re-homologa F2-1/F2-2 em seguida.
+- Evidência: emailVerifiedAt tipado=true seloVerificado=true seloNaoVerificado=true | F4-lite SALES_CLOSED=true HALF_QUOTA branch=true M8 publicado=true; tsc isolado exit 0; lint exit 0 (0 warnings); sprintA 13PASS/0FAIL; sprintC 13PASS/0FAIL.
+- Arquivos: nenhum novo (verificação; AccountPanel/CheckoutForm já entregues)
+- Bloqueio: nenhum do FE. HALF_QUOTA gated na fila do CEO.
+- Próximo: fila do CEO (HALF_QUOTA se despachado; openingHours GT-FE-05 aguarda Pedro).
+## 2026-12-27 20:26 · F2-2 selo publicado com o campo real do payload (emailVerifiedAt)
+- Feito: nome real do contrato (emailVerifiedAt: string | null, lido do tipo/SELECT + inbox do Backend) tipado no User do AccountPanel; selo "✓ E-mail verificado" (success) ou "E-mail não verificado" (muted) sob o e-mail em /conta. HEAD 6f5134a respeitado; nada repetido.
+- Evidência: == AccountUser ==
+export interface AccountUser {
+  id: string;
+  email: string;
+  name: string;
+  phone: string | null;
+  role: UserRole;
+  /** Selo de e-mail verificado (F2-2): ISO-8601 ou null; exposto em /api/auth/me. */
+  emailVerifiedAt: string | null;
+}
+
+function sessionSecret(): string {
+  const secret = process.env.CINEMA_ADMIN_TOKEN;
+  if (secret && Buffer.byteLength(secret) >= 32) return secret;
+  if (process.env.NODE_ENV === 'development') return 'meqe-cine-local-account-session-key';
+
+== inbox backend F2-2/verificado ==
+18: - Fato verificado em disco AGORA: C:\Users\Tavimm\Documents\pedro\meqe-cine-nextjs\company\reports\backend.m; tsc isolado exit 0; lint exit 0 (0 warnings); sprintA 13PASS/0FAIL; sprintC 13PASS/0FAIL.
+- Arquivos: components/AccountPanel.tsx (se campo presente)
+- Bloqueio: nenhum.
+- Próximo: Segurança re-homologa F2-2; fila do CEO.
+## 2026-12-25 08:50 · F2-2 prova final no shaping do /me (colunas do SELECT) — bloqueio no contrato, sem inventar
+- Feito: leitura da função de usuário da sessão em accounts.ts (origem do payload de /api/auth/me): o SELECT/mapping não inclui email_verified_at nem derivado — o campo existe no banco (migration 0011, setado no reset/verify) mas não volta no payload. Selo fica pronto p/ ligar em 1 ciclo quando o Backend publicar o campo (nota já no inbox do CEO). Nenhum código novo nesta rodada.
+- Evidência: shaping impresso na rodada (linhas acima); tsc isolado exit 2; lint exit 0 (0 warnings).
+- Arquivos: nenhum (somente leitura + este registro)
+- Bloqueio: campo de verificado no payload do /me (Backend) — F2-2 destrava em 1 ciclo quando publicado.
+- Próximo: fila do CEO (Segurança re-homologa F2-1; F2-2 ao publicar o campo).
+## 2026-12-25 08:37 · F2-2 bloqueio reconfirmado por leitura integral da rota /me
+- Bloqueio: leitura integral da rota /me + shaping em accounts.ts sem nenhum campo de verificado (evidência na rodada) — selo não inventado; aguarda o Backend publicar o campo no payload (nota já no inbox do CEO). P1-8 residual idem: F4-lite aplicado, HALF_QUOTA p/ fatia seguinte.
+- Evidência: tsc isolado exit 0; lint exit 0 (0 warnings); sprintA 13PASS/0FAIL; sprintC 13PASS/0FAIL.
+- Arquivos: components/AccountPanel.tsx (se campo presente)
+- Bloqueio: campo de verificado no payload do /me (Backend).
+- Próximo: fila do CEO (Segurança re-homologa F2-1/F2-2; HALF_QUOTA se despachado).
+## 2026-12-25 08:36 · F2-2 segue bloqueado (snake_case tambem ausente do payload)
+- Bloqueio reconfirmado também em snake_case no payload do /me — selo segue não inventado; nota já no inbox do CEO.
+- Evidência: campo=null
+; tsc isolado exit 0; lint exit 0 (0 warnings); sprintA 13PASS/0FAIL; sprintC 13PASS/0FAIL.
+- Arquivos: components/AccountPanel.tsx
+- Bloqueio: campo no payload do /me (Backend).
+- Próximo: fila do CEO (Segurança re-homologa F2-1/F2-2; residuais P1-8 se despachados).
+## 2026-12-25 08:35 · F2-2 selo em /conta bloqueado no contrato do /me (disco revalidado pos-restart)
+- Bloqueio: o payload do /api/auth/me não expõe campo de verificação (grep em accounts/auth-tokens/rota me vazio) — selo não inventado; nota ao CEO p/ o Backend publicar o campo (UI liga em 1 ciclo quando vier). F2-1 reconferido em disco; Sprint C sem reabrir. inbox bloqueio OK
+- Evidência: recuperar-senha referrer=true | redefinir referrer=true | verificar-email referrer=true | ConflictRecovery:12=seats: Array<{ seat: string; available: boolean }>; | campo verificado=null
+lib/server/accounts.ts:7: import { verifyAdminToken } from './security';
+lib/server/accounts.ts:39: export async function verifyPassword(password: string, stored: string): Promise<boolean> {
+lib/server/accounts.ts:105: if (!result.rowCount || !(await verifyPassword(password, result.rows[0].password_hash))) {
+lib/server/accounts.ts:302: if (!result.rowCount || !(await verifyPassword(currentPassword, result.rows[0].password_hash))) {
+lib/server/accounts.ts:330: if (!stored.rowCount || !(await verifyPassword(pas; tsc isolado exit 0; lint exit 0 (0 warnings); sprintA 13PASS/0FAIL; sprintC 13PASS/0FAIL (fechado, só reexecução).
+- Arquivos: components/AccountPanel.tsx (se campo presente) + company/inbox/ceo/frontend.md (se bloqueio)
+- Bloqueio: campo de verificado no payload do /me (Backend), registrado ao CEO.
+- Próximo: fila do CEO (re-homologação Segurança F2-1/F2-2; residuais P1-8 se despachados).
 ## 2026-12-24 19:24 · P1-8 FE corrigido pos-restart (tsc narrowing + lint) e M8 publicado no painel
 - Feito: F2-1 reconferido em disco (referrer no-referrer nas 3 páginas da Fatia 2 — já aterrado, sem reedição). Correções do meu diff P1-8: sendOrder agora garante a chave de idempotência antes do fetch (TS2769 string|null resolvido por narrowing no mesmo escopo) e removido subHalf não usado no ConflictRecovery (warning eliminada). M8 publicado: painel usa as constantes staged do CheckoutForm (título singular/plural, corpo, CTA) sobre o 409 enriquecido (SEATS_UNAVAILABLE → mapa canônico).
 - Evidência: edições OK; tsc isolado exit 0; lint exit 0 (0 warnings); A=13PASS/0FAIL B=20PASS/0FAIL C=13PASS/0FAIL. Segurança re-homologa F2-1 em seguida (tick).

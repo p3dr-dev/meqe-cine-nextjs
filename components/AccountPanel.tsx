@@ -8,6 +8,7 @@ import { formatPhone } from '@/lib/shared/rules';
 interface User {
   name: string;
   email: string;
+  emailVerifiedAt: string | null;
   phone: string | null;
   role: 'admin' | 'customer';
 }
@@ -239,6 +240,11 @@ export default function AccountPanel() {
     <div className="panel">
       <h2 className="mt-0">{user.name}</h2>
       <p className="muted">{user.email}{user.phone ? ' · ' + user.phone : ''}</p>
+      {user.emailVerifiedAt ? (
+        <p className="success">✓ E-mail verificado</p>
+      ) : (
+        <p className="muted">E-mail não verificado</p>
+      )}
       <p className="pill">{user.role === 'admin' ? 'EQUIPE DO CINEMA' : 'CLIENTE'}</p>
       <div className="session-actions mt-18">
         <Link className="btn secondary" href="/reserva">Minhas reservas</Link>

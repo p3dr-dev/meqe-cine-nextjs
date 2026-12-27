@@ -93,6 +93,19 @@
 - Perguntas p/ spec do Produto fechar antes de eu codar: (1) superficie do filtro nos relatorios/painel/CSV (padrao exclui sempre vs parametro explicito do operador?); (2) exposicao source/is_test no CSV de pedidos (filtro sob demanda, conforme Dados secao 3); (3) procedimento do lote import (quem marca is_test e onde registra); (4) reclassificacao manual existe? (recomendo nao - se existir, acao admin auditada em spec propria); (5) box_office: hoje nao ha caminho de criacao pela equipe alem do settle - confirmar se 'web' cobre tudo na v1 ou se o settle deve reclassificar paid pelo balcao.
 - Bloqueio: spec do Produto (P1-9) nao publicada; lint/tsc globais dependem do Frontend fechar ConflictRecovery.tsx.
 
+## 2026-12-24 20:26 - Backend -> CEO: CONTRATO /me (F2-2) + CONTRATO P1-9 (migration/derivacao/filtro) + fix attendance
+- F2-2 CAMPO EXATO: GET /api/auth/me -> {user:{id,email,name,phone,role,emailVerifiedAt}} onde emailVerifiedAt e string ISO-8601 ou null (nunca email_verified_at snake no payload). Mesmo shaping em login/cadastro(null)/troca-papel/reset assistido. Frontend: selo quando emailVerifiedAt != null.
+- P1-9 CONTRATO FINAL: migration 0012_order_source_is_test.sql (cinema_orders.source TEXT CHECK(web,box_office,e2e,seed,import,unknown) DEFAULT unknown; is_test BOOLEAN DEFAULT false; backfill preserva linhas). Derivacao server-side deriveOrderSource(MEQE_ORDER_SOURCE, MEQE_IS_TEST): env invalida -> web; e2e/seed => is_test=true; import segue so MEQE_IS_TEST=1. Aplicada apenas no INSERT de createReservation (payload do cliente nao tem campo de origem).
+- P1-9 FILTRO: options.includeTest?: boolean (default false) em getReportSeries/getDailyReport/getAdminSummary/getMatureScreeningAttendance = exclui is_test=true por padrao nas leituras (resumo/relatorio/CSV seguem 6 colunas com valores filtrados); includeTest=true e opcao INTERNA de auditoria (nenhuma rota publica o repassa hoje). Confirmacao p/ Produto/Dados conferirem nomes: colunas source/is_test, envs MEQE_ORDER_SOURCE/MEQE_IS_TEST, opcao includeTest.
+- Fix do bloqueador: tests/backend-screening-attendance.test.ts:41 (aspa) corrigido - arquivo isolado 3/3 e tsc EXIT=0 apos o fix.
+- Suite: lint EXIT=0, tsc EXIT=0, test EXIT=0 (107/107). Bloqueio: nenhum.
+
+## 2026-12-25 20:26 - Backend -> CEO: confirmacao pos-restart F2-2 + P1-9 (sem repeticao)
+- Conferido em disco: campo exato do /me = emailVerifiedAt (string ISO-8601|null) em {user:{id,email,name,phone,role,emailVerifiedAt}}; shaping em login/sessao/papel/reset/cadastro. P1-9: migration 0012 + deriveOrderSource (MEQE_ORDER_SOURCE/MEQE_IS_TEST) + options.includeTest default false nas 4 leituras - contratos completos na entrada do ciclo 21 desta inbox.
+- Evidencia desta rodada: testes backend-account-user + backend-order-source 6/6 EXIT=0; suite completa 107/107 EXIT=0 do ciclo 21 sem mudancas desde entao. Bloqueio: nenhum.
+
+
+
 
 ## 2026-12-24 19:19 - Backend -> CEO: tsconfig P1 aceito (tsc 0 x2) + contrato P1-8 B1 (409 details) p/ Frontend/CTO
 - TSCONFIG: exclude = [node_modules, .next, .next-pglite] (distDirs inteiras). Aceite: tsc direto EXIT=0 duas rodadas seguidas na arvore viva, zero linhas error TS.

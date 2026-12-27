@@ -18,7 +18,7 @@ async function fixtureDb() {
   const db = new PGlite();
   await db.exec(`
     CREATE TABLE cinema_screenings (id TEXT PRIMARY KEY, title TEXT, starts_at TIMESTAMPTZ, seat_capacity INT, sales_enabled BOOLEAN);
-    CREATE TABLE cinema_orders (id TEXT PRIMARY KEY, screening_id TEXT, status TEXT, total_cents INT, paid_at TIMESTAMPTZ, checked_in_at TIMESTAMPTZ, expires_at TIMESTAMPTZ);
+    CREATE TABLE cinema_orders (id TEXT PRIMARY KEY, screening_id TEXT, status TEXT, total_cents INT, paid_at TIMESTAMPTZ, checked_in_at TIMESTAMPTZ, expires_at TIMESTAMPTZ, source TEXT DEFAULT 'web', is_test BOOLEAN DEFAULT FALSE);
     CREATE TABLE cinema_order_items (order_id TEXT, screening_id TEXT, seat_code TEXT, ticket_type TEXT, price_cents INT);
     INSERT INTO cinema_screenings VALUES ('s1', 'Filme', NOW() + INTERVAL '1 day', 100, TRUE);
     INSERT INTO cinema_orders VALUES
@@ -38,7 +38,7 @@ async function fixtureDb() {
 test('B3: resumo all separa pedidos de ingressos pagos e retirados', async () => {
   const db = await fixtureDb();
   try {
-    const result = await db.query<Record<string, string>>(summarySql(), ['all']);
+    const result = await db.query<Record<string, string>>(summarySql(), ['all', false]);
     const row = result.rows[0];
     assert.equal(Number(row.paid_orders), 3);
     assert.equal(Number(row.paid_tickets), 6);
@@ -50,7 +50,7 @@ test('B3: resumo all separa pedidos de ingressos pagos e retirados', async () =>
 test('B3: resumo today aplica a mesma janela a pedidos e ingressos retirados', async () => {
   const db = await fixtureDb();
   try {
-    const result = await db.query<Record<string, string>>(summarySql(), ['today']);
+    const result = await db.query<Record<string, string>>(summarySql(), ['today', false]);
     const row = result.rows[0];
     assert.equal(Number(row.paid_orders), 2);
     assert.equal(Number(row.paid_tickets), 3);

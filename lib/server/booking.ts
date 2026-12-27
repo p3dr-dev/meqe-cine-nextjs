@@ -7,6 +7,7 @@ import { spDayStart, spNextDayStart } from '@/lib/shared/day-range';
 import { summarizeOrderCounts } from '@/lib/shared/order-counts';
 import { summarizeScreeningAttendance } from '@/lib/shared/attendance';
 import { unavailableSeatCodes } from '@/lib/shared/seat-availability';
+import { deriveOrderSource } from '@/lib/shared/order-source';
 import type { KpiPeriod } from '@/lib/shared/kpi';
 import { escapeLike } from '@/lib/shared/search';
 
@@ -266,7 +267,7 @@ export interface ReportDay {
 }
 
 /** Uma linha por dia da janela, mesmo dias sem movimentação. */
-export async function getReportSeries(day?: string, days = 1): Promise<ReportDay[]> {
+export async function getReportSeries(day?: string, days = 1, options: { includeTest?: boolean } = {}): Promise<ReportDay[]> {
   const { start } = reportWindow(day, days);
   const result = await query<{
     dia: string; paid_count: string; paid_tickets_count: string; revenue_cents: string;
@@ -274,20 +275,20 @@ export async function getReportSeries(day?: string, days = 1): Promise<ReportDay
   }>(
     `SELECT to_char(dias.dia AT TIME ZONE 'America/Sao_Paulo', 'YYYY-MM-DD') AS dia,
        (SELECT COUNT(*) FROM cinema_orders AS orders
-         WHERE orders.status = 'paid' AND orders.paid_at >= dias.dia AND orders.paid_at < dias.dia + INTERVAL '1 day') AS paid_count,
+         WHERE orders.status = 'paid' AND orders.paid_at >= dias.dia AND orders.paid_at < dias.dia + INTERVAL '1 day' AND ($3::boolean OR NOT orders.is_test)) AS paid_count,
        (SELECT COUNT(*) FROM cinema_orders AS orders
          JOIN cinema_order_items AS item ON item.order_id = orders.id
-         WHERE orders.status = 'paid' AND orders.paid_at >= dias.dia AND orders.paid_at < dias.dia + INTERVAL '1 day') AS paid_tickets_count,
+         WHERE orders.status = 'paid' AND orders.paid_at >= dias.dia AND orders.paid_at < dias.dia + INTERVAL '1 day' AND ($3::boolean OR NOT orders.is_test)) AS paid_tickets_count,
        (SELECT COALESCE(SUM(orders.total_cents), 0) FROM cinema_orders AS orders
-         WHERE orders.status = 'paid' AND orders.paid_at >= dias.dia AND orders.paid_at < dias.dia + INTERVAL '1 day') AS revenue_cents,
+         WHERE orders.status = 'paid' AND orders.paid_at >= dias.dia AND orders.paid_at < dias.dia + INTERVAL '1 day' AND ($3::boolean OR NOT orders.is_test)) AS revenue_cents,
        (SELECT COUNT(*) FROM cinema_orders AS orders
-         WHERE orders.checked_in_at >= dias.dia AND orders.checked_in_at < dias.dia + INTERVAL '1 day') AS checked_orders_count,
+         WHERE orders.checked_in_at >= dias.dia AND orders.checked_in_at < dias.dia + INTERVAL '1 day' AND ($3::boolean OR NOT orders.is_test)) AS checked_orders_count,
        (SELECT COUNT(*) FROM cinema_orders AS orders
          JOIN cinema_order_items AS item ON item.order_id = orders.id
-         WHERE orders.checked_in_at >= dias.dia AND orders.checked_in_at < dias.dia + INTERVAL '1 day') AS checked_tickets_count
+         WHERE orders.checked_in_at >= dias.dia AND orders.checked_in_at < dias.dia + INTERVAL '1 day' AND ($3::boolean OR NOT orders.is_test)) AS checked_tickets_count
      FROM generate_series($1::timestamptz, $1::timestamptz + make_interval(days => $2::int) - INTERVAL '1 day', INTERVAL '1 day') AS dias(dia)
      ORDER BY dias.dia`,
-    [start, days],
+    [start, days, options.includeTest ?? false],
   );
   return result.rows.map((row) => ({
     date: row.dia,
@@ -299,24 +300,24 @@ export async function getReportSeries(day?: string, days = 1): Promise<ReportDay
   }));
 }
 
-export async function getDailyReport(day?: string, days = 1) {
+export async function getDailyReport(day?: string, days = 1, options: { includeTest?: boolean } = {}) {
   const { reference, start } = reportWindow(day, days);
   const result = await query<{
     paid_count: string; paid_tickets_count: string; revenue_cents: string;
     checked_orders_count: string; checked_tickets_count: string;
   }>(
     `SELECT
-       COUNT(*) FILTER (WHERE status = 'paid' AND paid_at >= $1::timestamptz AND paid_at < $1::timestamptz + make_interval(days => $2::int)) AS paid_count,
+       COUNT(*) FILTER (WHERE status = 'paid' AND paid_at >= $1::timestamptz AND paid_at < $1::timestamptz + make_interval(days => $2::int) AND ($3::boolean OR NOT is_test)) AS paid_count,
        (SELECT COUNT(*) FROM cinema_orders AS orders
          JOIN cinema_order_items AS item ON item.order_id = orders.id
-         WHERE orders.status = 'paid' AND orders.paid_at >= $1::timestamptz AND orders.paid_at < $1::timestamptz + make_interval(days => $2::int)) AS paid_tickets_count,
-       COALESCE(SUM(total_cents) FILTER (WHERE status = 'paid' AND paid_at >= $1::timestamptz AND paid_at < $1::timestamptz + make_interval(days => $2::int)), 0) AS revenue_cents,
-       COUNT(*) FILTER (WHERE checked_in_at >= $1::timestamptz AND checked_in_at < $1::timestamptz + make_interval(days => $2::int)) AS checked_orders_count,
+         WHERE orders.status = 'paid' AND orders.paid_at >= $1::timestamptz AND orders.paid_at < $1::timestamptz + make_interval(days => $2::int) AND ($3::boolean OR NOT orders.is_test)) AS paid_tickets_count,
+       COALESCE(SUM(total_cents) FILTER (WHERE status = 'paid' AND paid_at >= $1::timestamptz AND paid_at < $1::timestamptz + make_interval(days => $2::int) AND ($3::boolean OR NOT is_test)), 0) AS revenue_cents,
+       COUNT(*) FILTER (WHERE checked_in_at >= $1::timestamptz AND checked_in_at < $1::timestamptz + make_interval(days => $2::int) AND ($3::boolean OR NOT is_test)) AS checked_orders_count,
        (SELECT COUNT(*) FROM cinema_orders AS orders
          JOIN cinema_order_items AS item ON item.order_id = orders.id
-         WHERE orders.checked_in_at >= $1::timestamptz AND orders.checked_in_at < $1::timestamptz + make_interval(days => $2::int)) AS checked_tickets_count
+         WHERE orders.checked_in_at >= $1::timestamptz AND orders.checked_in_at < $1::timestamptz + make_interval(days => $2::int) AND ($3::boolean OR NOT orders.is_test)) AS checked_tickets_count
      FROM cinema_orders`,
-    [start, days],
+    [start, days, options.includeTest ?? false],
   );
   return {
     date: reference,
@@ -344,7 +345,7 @@ export interface AdminSummary {
 }
 
 /** Resumo do painel agregado no banco; o período é recortado nos dias de São Paulo. */
-export async function getAdminSummary(period: KpiPeriod = 'all'): Promise<AdminSummary> {
+export async function getAdminSummary(period: KpiPeriod = 'all', options: { includeTest?: boolean } = {}): Promise<AdminSummary> {
   const result = await query<{
     sessions_open: string;
     waiting_orders: string;
@@ -367,20 +368,20 @@ export async function getAdminSummary(period: KpiPeriod = 'all'): Promise<AdminS
        (SELECT COUNT(*) FROM cinema_orders AS orders
          JOIN cinema_screenings AS screening ON screening.id = orders.screening_id, period
          WHERE orders.status = 'held' AND orders.expires_at > NOW()
-           AND (period.start IS NULL OR screening.starts_at >= period.start)) AS waiting_orders,
+           AND (period.start IS NULL OR screening.starts_at >= period.start) AND ($2::boolean OR NOT orders.is_test)) AS waiting_orders,
        (SELECT COUNT(*) FROM cinema_orders, period
-         WHERE status = 'paid' AND (period.start IS NULL OR paid_at >= period.start)) AS paid_orders,
+         WHERE status = 'paid' AND (period.start IS NULL OR paid_at >= period.start) AND ($2::boolean OR NOT is_test)) AS paid_orders,
        (SELECT COUNT(*) FROM cinema_order_items AS item
          JOIN cinema_orders AS orders ON orders.id = item.order_id, period
-         WHERE orders.status = 'paid' AND (period.start IS NULL OR orders.paid_at >= period.start)) AS paid_tickets,
+         WHERE orders.status = 'paid' AND (period.start IS NULL OR orders.paid_at >= period.start) AND ($2::boolean OR NOT orders.is_test)) AS paid_tickets,
        (SELECT COUNT(*) FROM cinema_orders, period
-         WHERE checked_in_at IS NOT NULL AND (period.start IS NULL OR checked_in_at >= period.start)) AS checked_in_orders,
+         WHERE checked_in_at IS NOT NULL AND (period.start IS NULL OR checked_in_at >= period.start) AND ($2::boolean OR NOT is_test)) AS checked_in_orders,
        (SELECT COUNT(*) FROM cinema_order_items AS item
          JOIN cinema_orders AS orders ON orders.id = item.order_id, period
-         WHERE orders.checked_in_at IS NOT NULL AND (period.start IS NULL OR orders.checked_in_at >= period.start)) AS checked_in_tickets,
+         WHERE orders.checked_in_at IS NOT NULL AND (period.start IS NULL OR orders.checked_in_at >= period.start) AND ($2::boolean OR NOT orders.is_test)) AS checked_in_tickets,
        (SELECT COALESCE(SUM(total_cents), 0) FROM cinema_orders, period
-         WHERE status = 'paid' AND (period.start IS NULL OR paid_at >= period.start)) AS revenue_cents`,
-    [period],
+         WHERE status = 'paid' AND (period.start IS NULL OR paid_at >= period.start) AND ($2::boolean OR NOT is_test)) AS revenue_cents`,
+    [period, options.includeTest ?? false],
   );
   const row = result.rows[0];
   return {
@@ -416,7 +417,7 @@ export interface ScreeningAttendance {
 
 /** No-show por sessao madura (starts_at ha >2h): pagos x retirados agrupados por screening,
  *  somente leitura; ingressos sempre derivados dos itens (anexo do Financeiro, sem rota nova). */
-export async function getMatureScreeningAttendance(): Promise<ScreeningAttendance[]> {
+export async function getMatureScreeningAttendance(options: { includeTest?: boolean } = {}): Promise<ScreeningAttendance[]> {
   const result = await query<{
     screening_id: string; starts_at: Date; seat_capacity: number;
     paid_orders: string; paid_tickets: string;
@@ -428,7 +429,7 @@ export async function getMatureScreeningAttendance(): Promise<ScreeningAttendanc
          COUNT(item.order_id) AS items
        FROM cinema_orders AS orders
        LEFT JOIN cinema_order_items AS item ON item.order_id = orders.id
-       WHERE orders.status = 'paid'
+       WHERE orders.status = 'paid' AND ($1::boolean OR NOT orders.is_test)
        GROUP BY orders.id, orders.screening_id, orders.total_cents, orders.checked_in_at
      )
      SELECT screening.id AS screening_id, screening.starts_at, screening.seat_capacity,
@@ -444,6 +445,7 @@ export async function getMatureScreeningAttendance(): Promise<ScreeningAttendanc
      WHERE screening.starts_at <= NOW() - INTERVAL '2 hours'
      GROUP BY screening.id, screening.starts_at, screening.seat_capacity
      ORDER BY screening.starts_at ASC, screening.id ASC`,
+    [options.includeTest ?? false],
   );
   return result.rows.map((row) => {
     const counts = {
@@ -655,14 +657,15 @@ export async function createReservation(input: ReservationRequest, rateLimitIden
       0,
     );
     const orderId = randomUUID();
+    const orderOrigin = deriveOrderSource(process.env.MEQE_ORDER_SOURCE, process.env.MEQE_IS_TEST);
     const created = await client.query<{ expires_at: Date }>(
       `INSERT INTO cinema_orders
         (id, idempotency_key, request_hash, screening_id, buyer_name, buyer_phone,
-         buyer_email, data_notice_accepted_at, status, payment_method, total_cents, expires_at, user_id)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, NOW(), 'held', 'counter', $8, NOW() + INTERVAL '15 minutes', $9)
+         buyer_email, data_notice_accepted_at, status, payment_method, total_cents, expires_at, user_id, source, is_test)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, NOW(), 'held', 'counter', $8, NOW() + INTERVAL '15 minutes', $9, $10, $11)
        RETURNING expires_at`,
       [orderId, input.idempotencyKey, requestHash, input.screeningId, input.buyerName,
-        input.buyerPhone, input.buyerEmail, totalCents, userId],
+        input.buyerPhone, input.buyerEmail, totalCents, userId, orderOrigin.source, orderOrigin.isTest],
     );
     const expiresAt = created.rows[0].expires_at;
 

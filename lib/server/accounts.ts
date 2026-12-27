@@ -6,6 +6,7 @@ import { query, withTransaction } from './db';
 import { AppError } from './errors';
 import { verifyAdminToken } from './security';
 import { invalidateAllUserTokens } from './auth-tokens';
+import { toShapedAccountUser, type AccountUserRow } from '@/lib/shared/account-user';
 
 const scrypt = promisify(scryptCallback) as (password: string, salt: string, keylen: number) => Promise<Buffer>;
 
@@ -21,6 +22,8 @@ export interface AccountUser {
   name: string;
   phone: string | null;
   role: UserRole;
+  /** Selo de e-mail verificado (F2-2): ISO-8601 ou null; exposto em /api/auth/me. */
+  emailVerifiedAt: string | null;
 }
 
 function sessionSecret(): string {
@@ -86,7 +89,7 @@ export async function createAccount(body: unknown, allowedRoles: UserRole[] = ['
     'INSERT INTO cinema_users (id, email, name, phone, password_hash, role) VALUES ($1, $2, $3, $4, $5, $6)',
     [id, input.email, input.name, input.phone, await hashPassword(input.password), input.role],
   );
-  return { id, email: input.email, name: input.name, phone: input.phone, role: input.role };
+  return { id, email: input.email, name: input.name, phone: input.phone, role: input.role, emailVerifiedAt: null };
 }
 
 export async function loginAccount(body: unknown): Promise<AccountUser> {
@@ -98,15 +101,14 @@ export async function loginAccount(body: unknown): Promise<AccountUser> {
   const password = typeof value.password === 'string' ? value.password : '';
   if (!EMAIL.test(email) || !password) throw new AppError('E-mail ou senha inválidos.', 'INVALID_CREDENTIALS', 401);
 
-  const result = await query<AccountUser & { password_hash: string }>(
-    'SELECT id, email, name, phone, role, password_hash FROM cinema_users WHERE email = $1',
+  const result = await query<AccountUserRow & { password_hash: string }>(
+    'SELECT id, email, name, phone, role, email_verified_at, password_hash FROM cinema_users WHERE email = $1',
     [email],
   );
   if (!result.rowCount || !(await verifyPassword(password, result.rows[0].password_hash))) {
     throw new AppError('E-mail ou senha inválidos.', 'INVALID_CREDENTIALS', 401);
   }
-  const { password_hash: _ignored, ...user } = result.rows[0];
-  return user;
+  return toShapedAccountUser(result.rows[0]);
 }
 
 function sign(payload: string): string {
@@ -154,14 +156,14 @@ export async function getUserFromCookieValue(cookie: string | undefined): Promis
   const payload = expiresAtText + '.' + nonce + '.' + userId;
   if (!safeEqual(signature, sign(payload))) return null;
 
-  const result = await query<AccountUser>(
-    `SELECT users.id, users.email, users.name, users.phone, users.role
+  const result = await query<AccountUserRow>(
+    `SELECT users.id, users.email, users.name, users.phone, users.role, users.email_verified_at AS email_verified_at
      FROM cinema_user_sessions AS sessions
      JOIN cinema_users AS users ON users.id = sessions.user_id
      WHERE sessions.nonce = $1 AND sessions.user_id = $2 AND sessions.revoked_at IS NULL AND sessions.expires_at > NOW()`,
     [nonce, userId],
   );
-  return result.rows[0] ?? null;
+  return result.rows[0] ? toShapedAccountUser(result.rows[0]) : null;
 }
 
 export async function updateProfile(request: Request, body: unknown): Promise<AccountUser> {
@@ -188,16 +190,17 @@ export async function changeAccountRole(actor: string, userId: string, role: unk
   if (actor === userId) {
     throw new AppError('Você não pode alterar o próprio papel.', 'SELF_ROLE_CHANGE', 409);
   }
-  const found = await query<AccountUser>(
-    'SELECT id, email, name, phone, role FROM cinema_users WHERE id = $1',
+  const found = await query<AccountUserRow>(
+    'SELECT id, email, name, phone, role, email_verified_at FROM cinema_users WHERE id = $1',
     [userId],
   );
   if (!found.rowCount) throw new AppError('Conta não encontrada.', 'ACCOUNT_NOT_FOUND', 404);
-  if (found.rows[0].role === role) return found.rows[0];
+  const current = toShapedAccountUser(found.rows[0]);
+  if (current.role === role) return current;
 
   await query('UPDATE cinema_users SET role = $2 WHERE id = $1', [userId, role]);
   await recordAccountAudit(actor, userId, role === 'admin' ? 'role-promoted' : 'role-demoted');
-  return { ...found.rows[0], role };
+  return { ...current, role };
 }
 
 /** Encerra todas as sessões de uma conta (logout forçado); registra na auditoria. */
@@ -265,12 +268,12 @@ export async function resetAccountPassword(actor: string, body: unknown): Promis
     throw new AppError('A nova senha deve ter de 8 a 200 caracteres.', 'INVALID_REQUEST', 400);
   }
 
-  const found = await query<AccountUser>(
-    'SELECT id, email, name, phone, role FROM cinema_users WHERE email = $1',
+  const found = await query<AccountUserRow>(
+    'SELECT id, email, name, phone, role, email_verified_at FROM cinema_users WHERE email = $1',
     [email],
   );
   if (!found.rowCount) throw new AppError('Conta não encontrada.', 'ACCOUNT_NOT_FOUND', 404);
-  const user = found.rows[0];
+  const user = toShapedAccountUser(found.rows[0]);
 
   await query('UPDATE cinema_users SET password_hash = $2 WHERE id = $1', [user.id, await hashPassword(newPassword)]);
   const revoked = await query(

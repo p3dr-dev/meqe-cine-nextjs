@@ -1,5 +1,12 @@
 # Relatório - QA
 
+## [2026-12-25 8:36] QA - JANELA 3102 INVERTIDA anunciada (etapas primeiro, hold 30min pos-steps depois); lint restaurado
+- Feito: sequencia invertida por decisao do CEO (hold-antes morreu 2x nos restarts sem gerar coorte): scripts/qa-baseline.mjs agora roda e2e->ui->responsive PRIMEIRO e so entao segura a janela (QA_HOLD_MS pos-steps, log JANELA ABERTA/FECHADA com timestamp ISO). Plano desta rodada em 2 fases: (A) etapas em foreground com QA_KEEP_DB=1 gerando compras/eventos no .local-db-qa-e2e; (B) janela pos-steps em background reabrindo o MESMO banco por 30min p/ UX (capturas)/Growth (FE-07/Nivel A)/Dados (RF-6) se acoplarem, fechando com limpeza. BUG-04 entra em execucao real na fase A; BUG-03 ja instrumentado com waitForResponse.
+- Evidencia: lint exit 0 apos o Frontend corrigir components/ConflictRecovery.tsx:12 (BUG-FE-LINT encerrado por verificacao em disco — linha limpa); node --check do runner OK; portas 3102/54331/3000 livres antes da rodada.
+- Arquivos: scripts/qa-baseline.mjs (hold pos-steps + QA_KEEP_DB), company/reports/qa.md.
+- Bloqueio: nenhum.
+- Proximo: entrada de resultados da fase A (exits reais) e, ao fim do hold da fase B, JANELA FECHADA + portas livres; BUG-QA-02 (seed) segue backlog nomeado.
+
 ## [2026-12-24 19:23] QA - JANELA 3102 REABERTA (anunciada antes das etapas; hold 30min) + BUG-QA-03 instrumentado; BUG-FE-LINT registrado
 - Feito: o job da janela anterior morreu no restart do harness (hold nao concluido, sem JANELA FECHADA daquela rodada). REABERTA esta rodada com anuncio previo: baseline em background QA_HOLD_MS=1800000 (3102/.local-db-qa-e2e:54331; loga JANELA ABERTA com timestamp ISO) — segura 30min p/ UX (capturas)/Growth (FE-07/Nivel A)/Dados (RF-6) sondarem, roda e2e->ui->responsive (BUG-QA-04 em execucao real) e fecha com limpeza + guard de dev/ (so com 3000 livre). BUG-QA-03: sleep(700) dos filtros de contas trocado por waitForResponse('/api/admin/contas', 5s) em 4 pontos do ui-check + catch com slice(0,800)+url p/ diagnosticar o locator restante. Fatia 2 (fake dev): NAO localizada em disco nesta rodada (app/api sem rota fake; pedidos/booking sem match) — checks HTTP adiados ate o Backend expor a caixa fake (nomeado).
 - Evidencia: node --check scripts/ui-check.mjs OK; lint exit 1 SO por components/ConflictRecovery.tsx:12:52 (caracteres espurios 'го' em Array<{...}> — arquivo do Frontend em edicao alheia; registrado como BUG-FE-LINT, nao editado por mim).

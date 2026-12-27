@@ -1,5 +1,21 @@
 # Relatorios - Backend (Meqe Cine Digital)
 
+## 2026-12-25 20:26 - Ciclo 22 (confirmacao pos-restart: F2-2 + P1-9 em disco, sem repeticao)
+- Verificacao em disco: F2-2 presente (accounts.ts emailVerifiedAt:26, shaping lib/shared/account-user.ts, SELECTs com email_verified_at); P1-9 presente (0012_order_source_is_test.sql 364 bytes, deriveOrderSource, includeTest em serie/diaria/resumo/no-show). Nenhuma entrega repetida, nenhum codigo alterado nesta rodada.
+- Evidencia: node --import tsx --test tests/backend-account-user.test.ts tests/backend-order-source.test.ts EXIT=0 (6/6) nesta rodada; suite completa do ciclo 21 segue valida sem mudancas de codigo desde entao (lint/tsc/test EXIT=0, 107/107) - HEAD 6f5134a confere com o estado.
+- Contrato /me reconfirmado p/ o Frontend: {user:{...,emailVerifiedAt:string|null}}; selo quando != null. Contrato P1-9 reconfirmado na entrada do ciclo 21 do inbox.
+- Bloqueio: nenhum. Aguardando selo do Frontend e re-homologacao da Seguranca.
+- Proximo: B3 do P1-9 (filtro/colunas CSV da Bilheteria) quando despachada com a Fatia 2.
+
+## 2026-12-24 20:26 - Ciclo 21 (fix attendance + F2-2 /me emailVerifiedAt + P1-9 formalizado)
+- Fix TS1005 (bloqueador do checkpoint): tests/backend-screening-attendance.test.ts:41 aspa simples dentro de string SQL corrigida (segmento em aspas duplas); arquivo isolado 3/3 EXIT=0 e tsc EXIT=0 apos o fix.
+- F2-2 Backend: GET /api/auth/me devolve user com emailVerifiedAt (camelCase, ISO-8601 ou null) via toShapedAccountUser (lib/shared/account-user.ts); SELECTs de sessao/login/papel/reset leem email_verified_at (migration 0011) e createAccount nasce null. Reset assistido tambem moldado (gap fechado nesta rodada).
+- P1-9 formalizado (spec do Produto localizada em company/product/specs/P1-source-is-test.md): migration 0012 aditiva (source CHECK + is_test, backfill unknown/false); deriveOrderSource server-side (MEQE_ORDER_SOURCE validada no enum, default web; MEQE_IS_TEST=1 ou e2e/seed => teste) aplicado SOMENTE no INSERT de createReservation; filtro parametrizado options.includeTest (default false = exclui is_test) em getReportSeries/getDailyReport/getAdminSummary/getMatureScreeningAttendance - parametro interno de funcao, nunca payload do cliente (rotas nao o repassam; API publica segue excluindo).
+- Evidencia (exits reais): npm.cmd run lint EXIT=0; npx.cmd tsc --noEmit EXIT=0; npm.cmd test EXIT=0, 107/107 pass (backend-order-source: derivacao pura + backfill CA-1 + filtro CA-4 em PGlite com SQLs reais; backend-account-user: shaping F2-2). Suite do CTO (105 na contagem dele) consistente com a arvore.
+- Arquivos: tests/backend-screening-attendance.test.ts (fix), lib/shared/account-user.ts, lib/server/accounts.ts (SELECTs/shaping), database/migrations/0012_order_source_is_test.sql, lib/shared/order-source.ts, lib/server/booking.ts (insert+filtros), tests/backend-order-source.test.ts, tests/backend-account-user.test.ts, tests/backend-summary.test.ts + backend-screening-attendance.test.ts (fixtures com colunas 0012).
+- Bloqueio: nenhum na area backend. B3 do P1-9 (filtro/colunas CSV da Bilheteria) fica p/ a proxima fatia com o Frontend (F2-2 selo ja tem o campo).
+- Proximo: divergencias CTO/Seguranca sobre o 409 details seguem sem postagem ate agora; respondo quando vierem.
+
 ## 2026-12-24 19:23 - Ciclo 20 (outbox fake p/ QA + estado lint/tsc + desenho source/is_test sem codar)
 - Outbox fake DEV entregue: FakePasswordResetEmailAdapter grava JSONL {email, resetUrl, at} em .local-db/fake-email-outbox.jsonl (gitignored) ou MEQE_FAKE_EMAIL_OUTBOX; guarda dupla fail-closed (getAdapter e o proprio send lancam 503 em production, nada grava); memoria `sent` mantida p/ testes. Protocolo completo no inbox p/ a QA capturar o link #t= no E2E da Fatia 2.
 - Suite nesta rodada: npm test EXIT=0 101/101 (inclui teste novo do outbox); oxlint escopado lib+app EXIT=0. Lint/tsc da arvore INTEIRA estao vermelhos por components/ConflictRecovery.tsx:12 (sintaxe quebrada em edicao do Frontend - arquivo fora da minha area, nao toquei): oxlint erro em 12:52 e tsc TS1005/TS1109 no mesmo arquivo. Meu codigo nao tem erro (tsc estava EXIT=0 no ciclo 19 antes desse arquivo).

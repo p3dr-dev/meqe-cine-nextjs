@@ -150,3 +150,35 @@
 ## 2026-12-24 22:23Z - Tick CEO pos-restart4
 - Automacao runCount=5 proximo 2026-12-24T19:30:43.120-03:00.
 - Spot-check CEO: lint 0 tsc 0 test 0 sprint 0 (vermelho = ConflictRecovery/CheckoutForm em voo do Frontend).
+
+## 2026-12-25 11:34Z - Tick CEO pos-restarts (runCount=19)
+- Spot-check CEO: lint 0 tsc 0 test 0 sprint 0.
+- Todas as cadeiras reacendidas com verificacao em disco; janela QA invertida ordenada.
+
+## 2026-12-25 11:35Z - Tick CEO pos-restarts em cadeia
+- Automacao runCount=19 proximo 2026-12-25T08:45:43.120-03:00. Spot-check CEO: lint/tsc/test verdes (101).
+- Janela invertida ordenada a QA; F2-2 e P1-9 em curso pelos donos.
+
+## 2026-12-25 11:48Z - Tick CEO: prioridade demo do prototipo
+- Automacao runCount=35 proximo 2026-12-25T21:15:43.120-03:00.
+- Spot-check CEO: lint 0 tsc 1 test 1 sprint 0.
+- DevOps ordenado a subir servidor demo (WMI) + smoke; F2-2 split Backend/Frontend despachado.
+
+## 2026-12-25 21:16Z - Tick CEO: demo primeiro
+- Automacao runCount=36 proximo 2026-12-25T21:30:43.120-03:00.
+- Spot-check CEO: lint 0 tsc 1 test 1 sprint 0.
+- DevOps ordenado a subir demo via WMI; Backend fix teste:41 + campo /me despachados.
+
+## 2026-12-26 00:16Z - Tick CEO (demo primeiro)
+- Automacao runCount=45 proximo 2026-12-27T20:30:43.120-03:00.
+- Spot-check CEO: lint 0 tsc 0 test 0 sprint 0.
+- DevOps reordenado a re-subir demo via WMI; F2-2 split despachado.
+
+## 2026-12-27 23:25Z - Tick CEO pos-restarts em cadeia
+- Automacao runCount=45 proximo 2026-12-27T20:30:43.120-03:00.
+- Spot-check CEO: lint 0 tsc 0 test 0 sprint 0.
+- Demo reordenada ao DevOps (WMI + smoke); F2-2 split Backend/Frontend despachado.
+
+## 2026-12-25 21:26Z - Tick CEO: demo no ar
+- Automacao runCount=45 proximo 2026-12-27T20:30:43.120-03:00.
+- Spot-check CEO: lint 0 tsc 0 test 0 sprint 0. Ops demo verde (3000/54328/health 200).

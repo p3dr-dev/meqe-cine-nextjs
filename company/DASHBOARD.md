@@ -1,15 +1,20 @@
 # Dashboard - Meqe Cine Digital
 
-Atualizado: 2026-12-24 22:23Z (tick CEO)
-Spot-check CEO: lint 0 | tsc 0 | test 0 | sprint-a 0. Automacao aut_2a8c88471001neQcAhNShCaV54: runCount=5 proximo 2026-12-24T19:30:43.120-03:00.
+Atualizado: 2026-12-25 21:26Z (tick CEO)
+Spot-check CEO: lint 0 | tsc 0 | test 0 | sprint-a 0. Automacao aut_2a8c88471001neQcAhNShCaV54: runCount=45 proximo 2026-12-27T20:30:43.120-03:00.
 
-## Validado neste tick
-- F2-1 FECHADO pela Seguranca (referrer no-referrer nas 3 paginas; ciclo 31). Fatia 2 completa+homologada.
-- Janela estendida REABERTA pela QA (anuncio 19:23, hold 30min): capturador RF-6 rearmado; UX sonda browser; Growth verifica linha FE-07.
-- Backend: outbox fake DEV entregue (E2E Fatia 2 destravado); P1-8 B1/B2/B3 ok. Frontend: correcoes em ConflictRecovery + CheckoutForm:99 em voo (dono nomeado).
+## DEMO P/ CLIENTE - NO AR
+- Ops verde agora: banco 54328 + app 3000 escutando, HTTP 200, /api/health 200 {ok}. URL local/LAN no relatorio do DevOps (a publicar a entrada formal com PIDs/comandos).
+
+## Git
+... -> 6f5134a (ultimo). Proximo apos F2-2 homologado (CTO).
+
+## Validado
+- F2-2: Backend expoe emailVerifiedAt (ciclo 21, suite 107 dele) + Frontend publica selo (20:26) - re-homologacao da Seguranca em curso.
+- P1-9 formalizada (0012 + derive + filtros + testes). QA fase A executou (e2e 215/227, ui 42/45 nomeados) - JANELA FECHADA entry pendente de publicacao.
 
 ## Fila critica
-Fixes Frontend (sintaxe/TS2769/F2-2 selo) -> suite verde -> checkpoint CTO -> fechamento janela QA (exits BUG-04 + RF-6 + capturas) -> P1-9 implementacao (Backend pos-spec Produto).
+Demo registrada (DevOps) -> F2-2 carimbado (Sec) -> checkpoint CTO -> JANELA FECHADA QA + RF-6 Dados -> filtro admin P1-9 (Frontend).
 
 ## Pendente do fundador
 Vercel; provedor e-mail D1; pagamento; GSC/GBP; canal suporte/DPO; chave criptografia; openingHours.

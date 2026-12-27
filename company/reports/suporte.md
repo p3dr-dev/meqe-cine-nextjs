@@ -1,10 +1,35 @@
 # Relatorios — Suporte ao Cliente
 
-## 2026-12-24 — FAQ pos-janela-QA atualizado (sem afirmar alem da QA)
-Feito: conferi BOARD 22:20-22:23Z + qa.md + email.ts: Fatia2 completa/homologada (F2-1 fechada), janela QA reaberta c/ rerun em curso, exits Fatia2 nao publicados ainda, D1 fake-only. Atualizei so o carimbo do FAQ ate esse limite; macro futura gated e interim intactas.
-Evidencia: BOARD 22:23Z JANELA QA REABERTA; email.ts prod503; FAQ.md stamp pos-qa; ConflictRecovery em correcao (BUG-FE-LINT qa.md).
-Bloqueio: exits do rerun + confirmacao CEO; D1 real do Pedro; M8 render gated P1-8.
-Proximo: publicados os exits, reconferir FAQ-senha/macro4-FUTURA e ativar so se D1 real existir.
+## 2026-12-27 — Reacendida: estado conferido, roteiro ja publicado; macro/FAQ gated inalterados
+Feito: reconferi enxuto em disco (HEAD 6f5134a; topo qa.md = anuncio 08:36 da invertida, sem entrada posterior de exits fase A; email fake/prod503 D1 gated). Roteiro de apresentacao ja publicado em ciclo anterior (company/suporte/ROTEIRO-APRESENTACAO-CLIENTE.md, 25l, preco do site) — nao repetido nem reeditado neste tick.
+Evidencia: git log 6f5134a; qa.md heading topo 08:36; BOARD ultima 2026-12-27 23:25Z (restarts derrubam demo/janelas, DevOps re-subindo).
+Decisao: macro recuperacao segue gated no D1 real c/ interim honesta; FAQ so afirma Fatia2 alem do ambiente QA quando exits da invertida forem publicados — condicao nao satisfeita ate aqui.
+Proximo: com exits publicados, reconferir FAQ-senha no escopo QA; com D1 real+confirmacao CEO, ativar macro futura.
+
+## 2026-12-27 — Prototipo: textos publicos revisados (D1-D8) + roteiro apresentacao home->painel
+Feito: reli ajuda/home/footer/meia/privacidade/checkout x Playbook (HEAD 6f5134a). Sem divergencia de preco/prazo/meia/cancelamento; divergencia material D1 ('ingressos' no titulo/hero vs pre-reserva+bilheteria), D7 retencao vaga, D8 Ajuda so rodape. Montei roteiro de apresentacao com guardrails (nao afirmar Pix online, e-mail Fatia2 ou canal formal).
+Evidencia: REVISAO-TEXTOS-PUBLICOS-POS-S2.md (tabela arquivo:linha); ROTEIRO-APRESENTACAO-CLIENTE.md; inbox CEO divergencias.
+Bloqueio: titulo D1 e decisao Growth/Frontend via CEO; canal formal/D1 pendem do Pedro; FAQ Fatia2 segue gated ate QA exits.
+Proximo: apresentar com o roteiro; registrar duvidas/reacoes do cliente por tema no proximo ciclo.
+
+## 2026-12-25 — Estado final pos-restart (6f5134a): macro gated D1; FAQ aguarda exits da invertida
+Registro sem repetir auditoria: HEAD 6f5134a; topo do qa.md segue o anuncio 08:36 da janela invertida (sem entrada posterior de exits fase A/JANELA FECHADA publicada); email.ts fake-only/prod503 (D1 real inexistente). INC-1 online e M1-M7 fechadas pelo Frontend conforme despachos CEO anteriores (ja verificadas localizadas em ciclos previos).
+Evidencia: git log 6f5134a; qa.md heading 08:36 topo; BOARD ultima 11:35Z (invertida em execucao).
+Decisao: macro de recuperacao segue GATED no D1 real com interim honesta; FAQ NAO atualiza fluxo Fatia2 alem do ambiente QA ate exits publicados via CEO/QA.
+Proximo: com exits publicados, reconferir FAQ-senha so no escopo QA; ativacao da macro exige D1 real + confirmacao CEO.
+
+## 2026-12-25 — Janela invertida ANUNCIADA sem exits: FAQ/macro seguem gated (bloqueio QA/D1)
+Feito: reconfirmei qa.md topo — JANELA 3102 INVERTIDA anunciada 08:36 (steps primeiro, hold pos-steps; lint exit0 apos fix ConflictRecovery), com 'Proximo: entrada de resultados da fase A (exits reais)'. Nenhuma entrada posterior de exits/JANELA FECHADA da invertida ate aqui; email.ts segue fake-only/prod503 (D1 gated).
+Evidencia: qa.md linhas 3-8; BOARD 11:34Z/11:35Z (inverter ordenada/em execucao); lib/server/email.ts APP_NOT_CONFIGURED.
+Decisao: NAO ativar macro futura nem afirmar Fatia2 ao vivo no FAQ — condicao objetiva (exits publicados) ainda nao satisfeita; interim honesta mantida.
+Proximo: quando QA publicar fase A exits + CEO confirmar ambiente, reconferir FAQ-senha so dentro do ambiente QA; ativacao da macro exige tambem D1 real.
+
+## 2026-12-25 — Reacendido ate 6f5134a: janela invertida sem exits; macro/FAQ seguem gated/honestas
+Feito: auditei disco antes de agir (HEAD 6f5134a; BOARD 11:34Z decidiu inverter janela QA steps-first apos 2 mortes no hold; qa.md sem 'invertida' e sem exits Fatia2 da janela; email.ts fake-only/prod503 D1 gated). Logo macro futura NAO ativada e FAQ pos-Fatia2 NAO afirma fluxo ao vivo — interim honesta mantida, sem retrabalho.
+Evidencia: git log 6f5134a; BOARD 2026-12-25 11:34Z; qa.md invertidaIdx=-1; lib/server/email.ts APP_NOT_CONFIGURED; MACROS futura+criterios ja entregues.
+Observacao: M8 agora renderiza em codigo (CheckoutForm importa ConflictRecovery, CONFLICT_RECOVERY occ=6; checkpoint 6f5134a 'M8 publicado') — afirmacao ao cliente segue gated ate QA publicar exits.
+Bloqueio: QA publicar exits da janela invertida via CEO/QA; D1 do Pedro; canal formal idem.
+Proximo: com exits publicados, reconferir FAQ-senha+telas no ambiente QA e so entao ativar macro (se D1 real existir).
 
 ## 2026-12-24 — Reacendido pos-restart: auditoria disco (Fatia2 em disco; QA rerun/D1 pendentes)
 Feito: conferi git HEAD e4dcc3e + status scoped (minhas 3 mods pendentes; telas/email de outras cadeiras em voo, nao toquei) e BOARD 22:20-22:21Z. Fatia2 completa em disco/homologada c/ ressalva baixa F2-1; janela QA estendida morreu no restart sem JANELA FECHADA (rerun reordenado, exits nao publicados); email.ts fake-only dev, prod 503 (D1 gated).

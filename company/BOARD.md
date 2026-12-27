@@ -125,3 +125,20 @@ Ser a melhor experiência de reserva de cinema do Brasil e um negócio lucrativo
 
 - 2026-12-24 22:23Z: JANELA QA REABERTA (anunciada 19:23, hold 30min) apos o restart matar a anterior - capturador RF-6 do Dados rearmado, UX/Growth acoplados por sondagem. Erros vivos nomeados: ConflictRecovery.tsx:12 (sintaxe, Frontend corrigindo) + CheckoutForm.tsx:99 TS2769 (integracao P1-8) - checkpoint do CTO gated neles + F2-1 ja fechado pela Seguranca.
 - 2026-12-24 22:23Z: Backend entregou o outbox fake DEV legivel (JSONL gitignored, fail-closed em producao) destravando o E2E HTTP da Fatia 2 na janela da QA.
+
+- 2026-12-25 11:34Z: checkpoints do CTO ate 6f5134a no log (F2-1 fechado, M8 publicado P1-8, fake outbox; ls-files limpo). Automacao runCount=19 (cadencia mantida atraves de restarts). Janela estendida da QA morreu 2x no hold pre-steps: DECISAO CEO - inverter (steps primeiro, hold depois) para a coorte existir antes dos acoplamentos.
+
+- 2026-12-25 11:35Z: restarts absorvidos de novo (12/12 sessoes vivas; automacao runCount=19). Checkpoint 6f5134a e o ultimo do log. Janela da QA morreu 2x no hold pre-steps: sequencia invertida ordenada (steps primeiro, hold depois) e em execucao pela QA.
+
+- 2026-12-25 11:48Z: DIRETIVA DO FUNDADOR - este e um prototipo para apresentar ao cliente. Prioridade CEO: servidor demo no ar (DevOps via WMI/docs DEV-SERVER), jornada home->sessao->assentos->checkout e /admin sem erros obvios; itens gated (Vercel/pagamento/email real) NAO travam a demo local.
+- 2026-12-25 11:48Z: F2-2 destravado por dono nomeado: Backend expoe email_verified_at no /api/auth/me; Frontend exibe selo em /conta; Seguranca re-homologa. Checkpoint 6f5134a segue o ultimo no log ate o gate do CTO recomputar verde.
+
+- 2026-12-25 11:48Z (spot-check CEO): tests/backend-screening-attendance.test.ts:41 com erro de sintaxe TS1005 (102/103 testes, fail so nesse arquivo) - fix despachado ao Backend como prioridade; demo do prototipo nao depende dele (runtime nao importa testes), mas checkpoint nenhum antes do verde.
+
+- 2026-12-25 21:16Z: DEMO DO PROTOTIPO e a prioridade (diretiva do fundador): DevOps subindo servidor via WMI + smoke; ops-status mostrava 3000/54328 fora do ar. Bloqueio unico de suite nomeado: tests/backend-screening-attendance.test.ts:41 TS1005 (Backend em correcao) - runtime/demo nao dependem dele.
+
+- 2026-12-26 00:16Z: demo caiu de novo no restart (ops: 3000/54328 fora) - DevOps reordenado a re-subir via WMI e deixar no ar p/ apresentacao ao cliente. F2-2: Backend ja expoe o campo (gate do CTO f22Backend=true); falta o selo do Frontend + re-homologacao. P1-9 formalizada em disco (0012+derive+filtros+testes).
+
+- 2026-12-27 23:25Z: restarts repetidos derrubam a demo (WMI) e as janelas da QA - todas as cadeiras reacendidas com verificacao em disco; automacao runCount=45 (skipped apenas quando o servidor estava fora). Demo: DevOps re-subindo via WMI neste ciclo e deixando no ar p/ o cliente.
+
+- 2026-12-25 21:26Z: DEMO NO AR validada pelo CEO via ops-status (54328+3000 escutando, HTTP 200, /api/health 200 ok/db ok) apos re-subida WMI do DevOps - prototipo apresentavel ao cliente em LAN/localhost. F2-2 selo publicado pelo Frontend (campo real emailVerifiedAt) - re-homologacao da Seguranca em curso.

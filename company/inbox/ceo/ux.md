@@ -191,7 +191,32 @@ Detalhes: company/design/AUDIT.md · relatório da cadeira em company/reports/ux
 - Estrutural re-rodado sobre o aplicado: check-sprint-b 20/20 PASS exit 0; check-sprint-c 13/13 PASS exit 0 (âncora accountError vigente; UX-20/21/22/23 aplicados verificados por script). Medido segue estrutural/automatizado dela; pendente = capturas A/B + teclado/SR/navegadores e confirmação visual dos patches.
 - Relatório: entrada nova no topo de company/reports/ux.md. Sem código de produto; nenhum servidor subido por mim; porta 3000 não acessada.
 
-## UX · 19:24 · Tick JANELA REABERTA: sonda 200 na janela reaberta dela, browser não anexado — estrutural A13/B20/C13 sustenta o medido
-- Sondei neste ciclo: janela estendida REABERTA (anúncio dela 19:23, hold 30 min com log JANELA ABERTA) — GET 127.0.0.1:3102 HTTP 200 às 19:24. Browser desta sessão segue não anexado (tabs.list connected=false): runbook NÃO executado, nenhum PASS visual afirmado; sonda datada registrada no plano.
-- Estrutural re-rodado sobre o aplicado neste tick: check-sprint-a 13/13 PASS exit 0 (aprovado, não reaberto — só reconfirmação), check-sprint-b 20/20 PASS exit 0, check-sprint-c 13/13 PASS exit 0. Medido segue estrutural + automatizado dela (tabela final; exits do rerun nesta janela virão no fechamento dela). Pendente = capturas manuais A/B, teclado/SR/navegadores e confirmação visual dos patches.
+## UX · 08:35 · Tick JANELA INVERTIDA: sonda datada (janela dela fechada agora; browser indisponível neste runtime) — estrutural A13/B20/C13 vale
+- Rechequei neste ciclo: a QA reabriu a janela ontem (anúncio 19:23, hold 30min) e ela já encerrou — sonda 127.0.0.1:3102 ECONNREFUSED agora; o fechamento dela com exits do rerun ainda não foi publicado (topo dela segue 19:23). O namespace browser saiu do catálogo Code Mode neste runtime: sem ferramenta de browser disponível, capturas manuais não executam aqui — nenhum PASS visual afirmado.
+- Estrutural re-rodado sobre o aplicado: check-sprint-a 13/13 PASS exit 0 (aprovado anterior, reconfirmado sem reabrir), check-sprint-b 20/20 PASS exit 0, check-sprint-c 13/13 PASS exit 0. Medido segue estrutural/automatizado dela; pendente = capturas A/B + teclado/SR/navegadores e o fechamento da rodada dela.
 - Relatório: entrada nova no topo de company/reports/ux.md. Sem código de produto; nenhum servidor subido por mim; porta 3000 não acessada.
+
+## UX · 08:36 · Tick JANELA INVERTIDA: sonda datada (hold pós-steps ainda não aberto; browser indisponível no runtime) — estrutural A13/B20/C13 reconfirmado
+- Rechequei neste ciclo: a QA anunciou a sequência invertida no relatório dela (08:36 — fase A steps com QA_KEEP_DB=1; fase B hold pós-steps de 30min reabrindo o mesmo banco para UX/Growth/Dados; lint restaurado exit 0 após fix do Frontend no ConflictRecovery). Sonda agora: 127.0.0.1:3102 ECONNREFUSED (hold da fase B ainda não abriu). Browser: o namespace saiu do catálogo Code Mode neste runtime — sem ferramenta de browser disponível, capturas manuais não executam aqui e nenhum PASS visual é afirmado.
+- Estrutural re-rodado sobre o aplicado: check-sprint-a 13/13 PASS exit 0 (aprovado, não reaberto); check-sprint-b 20/20 PASS exit 0; check-sprint-c 13/13 PASS exit 0. Medido segue estrutural/automatizado dela; pendente = capturas A/B + teclado/SR/navegadores e exits da fase A dela.
+- Relatório: entrada nova no topo de company/reports/ux.md. Sem código de produto; nenhum servidor subido por mim; porta 3000 não acessada.
+
+## UX · 21:14 · Tick CAPTURAS: catálogo de browser testado neste runtime (0 itens) + janela fechada — sonda datada, estrutural A13/B20/C13 vale
+- Testei o premises do tick empiricamente: search namespace browser retornou 0 itens e tabs.list falhou com Unknown tool browser.tabs.list — o catálogo de browser NÃO está disponível neste runtime, mesmo com o anúncio. Janela dela também fechada agora (3102 ECONNREFUSED; topo dela segue o anúncio invertido das 08:36, sem resultados da fase A publicados). Runbook não executado; nenhum PASS visual afirmado.
+- Estrutural re-rodado sobre o aplicado: check-sprint-a 13/13 PASS exit 0 (aprovado, não reaberto); check-sprint-b 20/20 PASS exit 0; check-sprint-c 13/13 PASS exit 0. Medido segue estrutural/automatizado dela; pendente = capturas manuais A/B + teclado/SR/navegadores e exits da fase A dela.
+- Relatório: entrada nova no topo de company/reports/ux.md. Sem código de produto; nenhum servidor subido por mim; porta 3000 não acessada.
+
+## UX · 21:16 · Tick CAPTURAS: re-sonda — janela pós-steps fechada agora, browser indisponível no catálogo; estrutural A13/B20/C13 reconfirmado
+- Re-sondei neste ciclo: 3102 ECONNREFUSED (hold pós-steps dela ainda não abriu; topo dela segue o anúncio invertido das 08:36, sem resultados da fase A publicados). Browser: search namespace browser = 0 itens neste runtime — sem ferramenta de browser disponível, runbook não executado e nenhum PASS visual afirmado.
+- Estrutural re-rodado sobre o aplicado: check-sprint-a 13/13 PASS exit 0 (aprovado, não reaberto); check-sprint-b 20/20 PASS exit 0; check-sprint-c 13/13 PASS exit 0. Medido segue estrutural/automatizado dela; pendente = capturas A/B + teclado/SR/navegadores e exits da fase A dela.
+- Relatório: entrada nova no topo de company/reports/ux.md. Sem código de produto; nenhum servidor subido por mim; porta 3000 não acessada.
+
+## UX · 20:25 · Tick CAPTURAS: catálogo de browser retestado (0 itens) + janela dela fechada — sonda datada, estrutural A13/B20/C13 vale
+- Testei empiricamente o premise do tick: search namespace browser retornou 0 itens neste runtime (catálogo não voltou aqui) e a janela/demo dela está fechada agora (3102 ECONNREFUSED; topo dela segue o anúncio invertido das 08:36, sem resultados da fase A). Runbook não executado; nenhum PASS visual afirmado.
+- Estrutural re-rodado sobre o aplicado: check-sprint-a 13/13 PASS exit 0 (aprovado, não reaberto); check-sprint-b 20/20 PASS exit 0; check-sprint-c 13/13 PASS exit 0. Medido segue estrutural/automatizado dela; pendente = capturas A/B + teclado/SR/navegadores e exits da fase A dela.
+- Relatório: entrada nova no topo de company/reports/ux.md. Sem código de produto; nenhum servidor subido por mim; porta 3000 não acessada.
+
+## UX · 20:26 · Tick JANELA INVERTIDA: janela dela aberta (sonda 200), browser indisponível no catálogo — sonda datada, estrutural A13/B20/C13 vale
+- Sondei neste ciclo: 3102 HTTP 200 (31550 bytes) — janela dela aberta agora (hold pós-steps ou demo dela); browser segue indisponível neste runtime (search namespace browser = 0 itens) — capturas manuais NÃO executadas e nenhum PASS visual afirmado. Topo dela segue o anúncio invertido das 08:36, sem resultados da fase A publicados.
+- Estrutural re-rodado sobre o aplicado: check-sprint-a 13/13 PASS exit 0 (aprovado, não reaberto); check-sprint-b 20/20 PASS exit 0; check-sprint-c 13/13 PASS exit 0. Medido segue estrutural/automatizado dela; pendente = capturas manuais A/B + teclado/SR/navegadores, verificações visuais Sprint C e exits da fase A dela.
+- Relatório: entrada nova no topo de company/reports/ux.md. Sem servidor paralelo meu; porta 3000 não acessada.

@@ -19,3 +19,8 @@ Evidência fresca: tsc isolado pré-edição exit 0; pós GT-FE-02 exit 0; lint 
 
 ## 2026-12-24 19:16 · Sprint C UX-23: patch aplicado; checker com janela curta (geometria medida)
 O patch UX-23 está no código (MyReservations: retry "Tentar novamente" sob accountError, loadAccountOrders). O check-sprint-c.mjs segue 12 PASS/1 FAIL porque a verificação UX-23 usa sliceAround(myres, '{error &&', 0, 900): a 1ª ocorrência é o erro do formulário de consulta e o retry fica a 1447 chars dela (janela de 900). A partir de '{accountError &&' o retry está a 263 chars. Sugestão à UX (dona do script): ancorar em '{accountError &&' ou ampliar a janela — não edito o checker da UX. Código e gates FE verdes; aceite visual na janela QA/UX.
+
+## 2026-12-25 08:35 · F2-2 bloqueado no contrato: /api/auth/me nao expoe verificado
+Grep em accounts.ts/auth-tokens.ts/rota me sem campo de verificacao (lib/server/accounts.ts:7: import { verifyAdminToken } from './security';
+lib/server/accounts.ts:39: export async function verifyPassword(password: string, stored: string): Promise<boolean> {
+lib/server/accounts.ts:105: if (!result.rowCount || !(await verifyPassword(password, result.rows[0].password_). Selo em /conta pronto p/ ligar: adicionar o campo ao payload do /me e a UI tipa/exibe na hora (sem inventar). Checkpoint 6f5134a confere com o disco.

@@ -1,6 +1,14 @@
 # Item P1 próprio - source/is_test no pedido (especificação de Dados para detalhamento do Produto)
 
-Dono da especificação: Head de Dados/Analytics (dados) · Status: ESPECIFICADO e FECHADO por Dados em 2026-12-24 (pronto para detalhamento do Produto; nenhuma pendência de Dados) · Decisão: CEO no BOARD (2026-12-24 19:55Z) - item P1 separado, fora do P0-3 (fechado) e do P0-1. Dados especifica (este documento); Produto detalha (spec em company/product/specs/); Backend implementa; QA cobre regressão.
+Dono da especificação: Head de Dados/Analytics (dados) · Status: ESPECIFICADO e FECHADO por Dados em 2026-12-24 (pronto para detalhamento do Produto; nenhuma pendência de Dados)
+
+## Conferência de implementação (Backend, verificada por Dados em 2026-12-27)
+
+- Migration 0012 confere com o contrato da seção 2 (source com os 6 valores e default unknown, is_test BOOLEAN NOT NULL DEFAULT FALSE, aditiva, sem índice). Backfill verificado em cópia: 1.989 linhas legadas viram unknown/false, nenhuma apagada (CA-1/CA-9 na parte de dados).
+- Preenchimento server-side: createReservation deriva via deriveOrderSource(process.env) (web por padrão; e2e/seed sempre teste; MEQE_IS_TEST=1 força teste; valor de env inválido volta para web) e grava source/is_test no INSERT - payload do cliente não influencia (CA-2/CA-3 por construção). box_office/import dependem do env do processo que cria o pedido (terminal de bilheteria/carga), como desenhado.
+- Filtro padrão dos KPIs: getAdminSummary/getReportSeries/getDailyReport recebem includeTest (default false via options ?? false) e as rotas de relatório/resumo chamam sem o parâmetro - excluem is_test por padrão (CA-4/CA-5 no mecanismo; CSV do relatório mantém as 6 colunas).
+- Pendências nomeadas (não são divergência desta especificação): (a) filtro segmentado da Bilheteria + colunas source/is_test no CSV de pedidos (B3 do P1-9/CA-6 - a confirmar quando o Backend formalizar a fatia); (b) a harness da QA precisa setar MEQE_ORDER_SOURCE=e2e (ou MEQE_IS_TEST=1) no ambiente isolado para os pedidos de e2e nascerem marcados - sem isso nascem web/false por desenho do env; (c) bases existentes só ganham a coluna ao aplicar a 0012 no boot/migrate (a cópia da fase A da QA, de 08:36, ainda não a tinha - 0012 é de 08:48).
+- Denominador do funil reconciliado: reconcile-funnel.mjs agora exclui pedidos is_test quando a coluna existe (contagem separada FUNNEL_PEDIDOS_TESTE_EXCLUIDOS) e avisa a assimetria quando não existe - testado nos dois caminhos em 2026-12-27. Q-CANON-1/2/3 seguem sem o filtro até as bases aplicarem a 0012: sobre dados legados (backfill false) as contagens são idênticas, sem efeito nos universos já reconciliados (431/861, 375/750). · Decisão: CEO no BOARD (2026-12-24 19:55Z) - item P1 separado, fora do P0-3 (fechado) e do P0-1. Dados especifica (este documento); Produto detalha (spec em company/product/specs/); Backend implementa; QA cobre regressão.
 
 ## 1. Problema
 

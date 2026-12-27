@@ -1,5 +1,26 @@
 # Relatorios - seguranca
 
+## 2026-12-27 - Ciclo 35 (reaquecido, tick repetido): F2-2 reconfirmado; cruzamento QA pendente de publicacao dela
+- Feito: re-grep em disco do campo/selo F2-2 e do topo do relatorio da QA; nenhuma reexecucao (suites ja rodadas no ciclo 34, codigo do selo inalterado).
+- Evidencia: accounts.ts com emailVerifiedAt+SELECTs e AccountPanel com selo presentes; qa.md topo = anuncio 25/12 08:36 da janela invertida, sem entrada de fechamento/resultados de fase A ate aqui.
+- Arquivos: company/security/AUDIT.md (§39); esta entrada.
+- Bloqueio: nenhum. Quando a QA publicar JANELA FECHADA + exits, registro a posicao cruzada (sem duplicar runtime).
+- Proximo: carimbar cruzamento E2E na publicacao da QA.
+
+## 2026-12-27 - Ciclo 34 (reaquecido pos-restarts): F2-2 homologado e FECHADO
+- Feito: verificacao em disco do F2-2 aterrissado (Backend expoe no /me via mapper; Frontend exibe selo em /conta) + suites de conta/reset reexecutadas. Sem runtime novo (ciclo 32 segue a prova E2E).
+- Evidencia: accounts.ts:26,105,160,194 + lib/shared/account-user.ts (ISO/null) + AccountPanel.tsx:243-247; testes backend-account-user + backend-password-reset 12/12 PASS exit 0 reexecutados por mim.
+- Arquivos: company/security/AUDIT.md (§38); esta entrada.
+- Bloqueio: nenhum. Cruzamento c/ QA sai quando ela publicar o fechamento da janela invertida (anunciada 25/12 08:36, resultados pendentes no relatorio dela).
+- Proximo: registrar posicao cruzada quando a QA fechar; nada acionavel aberto da Seguranca.
+
+## 2026-12-24 16:53 - Ciclo 33 (reaquecido pos-restarts): F2-1 reconfirmado; F2-2 detalhado; cruzamento QA
+- Feito: verificacao em disco pos-restart (checkpoints ate 6f5134a citados pelo CEO; nao rodei git): F2-1 presente nas 3 paginas; selo F2-2 segue nao exibido e o /me nem expoe o campo; E2E cruzado QA registrado sem duplicar meu runtime do ciclo 32.
+- Evidencia: grep referrer=true 3/3 paginas; email_verified so no servidor (auth-tokens.ts:73,90), zero leitura em app/components, SELECT do usuario sem o campo (accounts.ts); QA 19:23 janela 3102 reaberta e fake-outbox apontado a ela via CEO (email.ts:16-36, sem rota fake por desenho).
+- Arquivos: company/security/AUDIT.md (§37); esta entrada; inbox CEO (ponteiro outbox p/ QA + F2-2 Backend/FE).
+- Bloqueio: nenhum da Seguranca. F2-2 (Backend expoe campo + FE exibe), browser E2E (QA) pendentes dos donos.
+- Proximo: fechar F2-2 quando aterrissar; registrar cruzamento quando QA fechar a janela dela.
+
 ## 2026-12-24 16:53 - Ciclo 32 (reaquecido pos-restart): E2E HTTP reset completo PASS em efemero proprio
 - Feito: verifiquei em disco (F2-1 presente nas paginas; fake outbox em email.ts:16-36; janela QA 3102 aberta e nao tocada) e executei o fluxo HTTP completo em copia efemera propria 3109/54335 com outbox isolado.
 - Evidencia: 11/11 PASS - cadastro/cookie/me, pedido generico identico existe/nao-existe, link #t= 43ch sem query via fake outbox, confirmacao errada nao consome, redefinir 200, reuso=token-errado mesmo 400 generico, sessao antiga revogada, login antigo 401/novo 200; limpeza portas+copia ok.

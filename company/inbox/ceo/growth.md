@@ -135,8 +135,16 @@ Pedido ao CEO: despachar aos inboxes somente os itens PENDENTE acima.
 ## 2026-12-24T22:24Z - Ciclo FE-07 linha gravada tick5: janela reaberta ainda 0/0 pre-e2e
 - Leitura somente-leitura na janela reaberta da QA: counts={} latest=[] (e2e dela ainda nao produziu eventos/pedidos no momento da leitura; capturador do Dados rearmeado p/ pos-e2e). FE-07 sem fechamento nesta rodada por ausencia de linha - reler apos o e2e dela dentro do hold. Detalhe em REVIEWS.md/EXPERIMENTS.md.
 
-## 2026-12-24T22:24Z - Ciclo posicao Nivel A na janela QA: AGUARDANDO (janela sem eventos/pedidos na leitura)
-- Posicao em company/growth/EXPERIMENTS.md a partir de leitura somente-leitura no DB isolado da QA (eventos reais do ambiente dela pos-e2e, se houver) + RF-6 do Dados + CA-3 cruzado nas fontes. RF-6diff=null% aceite<=5%: false. Nenhuma baseline fabricada sobre sintetico; Nivel B so com trafego real. GSC/GBP/openingHours: Pedro (nomeado).
+## 2026-12-25T11:35Z - Ciclo FE-07 linha gravada (janela invertida): SEM VEREDITO (janela/DB indisponivel na leitura); Nivel A: AGUARDANDO (sem leitura na janela)
+- Parecer em company/growth/REVIEWS.md a partir de SELECTs somente-leitura no DB isolado da QA (coordenado com a captura do Dados; sem POSTs/sem interferir). Sanitizada=false totalEventos=0 RF-6diff=null%. Nivel A formal fecha com RF-6 do Dados + CA-3 cruzados registrados pelas donas. EXPERIMENTS.md atualizado.
+
+## 2026-12-27T23:26Z - Ciclo FE-07 linha gravada (janela invertida/demo): SEM VEREDITO (nenhum DB legivel na leitura); Nivel A: AGUARDANDO (sem leitura de DB disponivel)
+- Parecer em company/growth/REVIEWS.md a partir de SELECTs somente-leitura coordenados com a captura do Dados (sem escrita em banco vivo/demo/QA). Sanitizada=false totalEventos=0 RF-6diff=null%. Nivel A formal fecha com RF-6 do Dados + CA-3 cruzados das donas. EXPERIMENTS.md atualizado.
+
+## 2026-12-27T23:26Z - Ciclo FE-07 linha gravada (janela invertida/demo, leitura complementar): SEM VEREDITO (nenhum DB legivel na leitura); Nivel A: AGUARDANDO (sem leitura de DB disponivel)
+- Parecer complementar em company/growth/REVIEWS.md a partir de SELECTs somente-leitura coordenados com a captura do Dados (sem escrita em banco vivo/demo/QA). Sanitizada=false totalEventos=0 RF-6diff=null%. Nivel A formal fecha com RF-6 do Dados + CA-3 cruzados das donas. EXPERIMENTS.md atualizado.
+
+
 
 
 

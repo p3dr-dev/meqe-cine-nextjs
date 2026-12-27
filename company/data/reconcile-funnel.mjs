@@ -20,7 +20,11 @@ if (!dia || !dias) { const t = new Intl.DateTimeFormat('en-CA', { timeZone: 'Ame
 if (!/^\d{4}-\d{2}-\d{2}$/.test(dia) || !Number.isInteger(dias) || dias < 1 || dias > 366) fail('janela invalida', 2);
 const startIso = dia + 'T00:00:00-03:00';
 const hasTable = (await db.query("SELECT to_regclass('public.cinema_growth_events') AS t")).rows[0].t;
-const ordersTot = (await db.query('SELECT COUNT(*) AS n FROM cinema_orders WHERE created_at >= $1::timestamptz AND created_at < $1::timestamptz + make_interval(days => $2::int)', [startIso, dias])).rows[0].n;
+const hasOrdIsTest = (await db.query("SELECT column_name FROM information_schema.columns WHERE table_name='cinema_orders' AND column_name='is_test'")).rows.length > 0;
+const ordFilter = hasOrdIsTest ? ' AND NOT is_test' : '';
+const ordFilterAlias = hasOrdIsTest ? ' AND NOT o.is_test' : '';
+if (hasOrdIsTest) { const ex = (await db.query('SELECT COUNT(*) AS n FROM cinema_orders WHERE is_test AND created_at >= $1::timestamptz AND created_at < $1::timestamptz + make_interval(days => $2::int)', [startIso, dias])).rows[0].n; console.log('FUNNEL_PEDIDOS_TESTE_EXCLUIDOS=' + ex); } else { console.log('FUNNEL_ORDERS_SEM_COLUNA_IS_TEST pedidos contam todos (assimetria P1 ate a 0012 no banco)'); }
+const ordersTot = (await db.query('SELECT COUNT(*) AS n FROM cinema_orders WHERE created_at >= $1::timestamptz AND created_at < $1::timestamptz + make_interval(days => $2::int)' + ordFilter, [startIso, dias])).rows[0].n;
 if (!hasTable) {
   console.log('FUNNEL_AGUARDANDO_GT_BE_01 cinema_growth_events ausente nesta copia (migration 0010 nao aplicada aqui)');
   console.log('FUNNEL_ORDERS_ONLY janela=' + dia + '+' + dias + 'd SP pedidos_criados=' + ordersTot);
@@ -28,7 +32,7 @@ if (!hasTable) {
 }
 const hasIsTest = (await db.query("SELECT column_name FROM information_schema.columns WHERE table_name='cinema_growth_events' AND column_name='is_test'")).rows.length > 0;
 const evFilter = hasIsTest ? " AND NOT e.is_test" : "";
-const rows = (await db.query("SELECT to_char(d.dia AT TIME ZONE 'America/Sao_Paulo','YYYY-MM-DD') AS data, (SELECT COUNT(*) FROM cinema_growth_events e WHERE e.name='reservation_created' AND e.created_at>=d.dia AND e.created_at<d.dia+INTERVAL '1 day' " + evFilter + ") AS eventos, (SELECT COUNT(*) FROM cinema_orders o WHERE o.created_at>=d.dia AND o.created_at<d.dia+INTERVAL '1 day') AS pedidos FROM generate_series($1::timestamptz, $1::timestamptz + make_interval(days=>$2::int) - INTERVAL '1 day', INTERVAL '1 day') AS d(dia) ORDER BY d.dia", [startIso, dias])).rows;
+const rows = (await db.query("SELECT to_char(d.dia AT TIME ZONE 'America/Sao_Paulo','YYYY-MM-DD') AS data, (SELECT COUNT(*) FROM cinema_growth_events e WHERE e.name='reservation_created' AND e.created_at>=d.dia AND e.created_at<d.dia+INTERVAL '1 day' " + evFilter + ") AS eventos, (SELECT COUNT(*) FROM cinema_orders o WHERE o.created_at>=d.dia AND o.created_at<d.dia+INTERVAL '1 day'" + ordFilterAlias + ") AS pedidos FROM generate_series($1::timestamptz, $1::timestamptz + make_interval(days=>$2::int) - INTERVAL '1 day', INTERVAL '1 day') AS d(dia) ORDER BY d.dia", [startIso, dias])).rows;
 let ev = 0, ord = 0;
 rows.forEach((r) => { ev += Number(r.eventos); ord += Number(r.pedidos); console.log('FUNNEL_DIA ' + r.data + ' eventos=' + r.eventos + ' pedidos=' + r.pedidos + ' diff=' + (Number(r.eventos) - Number(r.pedidos))); });
 if (ev === 0 && ord > 0) {

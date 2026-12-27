@@ -642,3 +642,40 @@ sessao antiga revogada (me=null) -> login senha antiga 401 / nova 200.
   telas no navegador (E2E browser da QA na janela dela) e repeticao EV cruzada.
 - Fake legivel em dev conferido: outbox JSONL .local-db/fake-email-outbox.jsonl
   (email.ts:16-36) ou env MEQE_FAKE_EMAIL_OUTBOX; producao segue fail-closed.
+## 37. Ciclo 33 (2026-12-24) - Pos-restart: F2-1 reconfirmado; F2-2 detalhado; cruzamento QA registrado
+- F2-1: referrer no-referrer presente nas 3 paginas de token (grep nesta data) -
+  FECHADO mantido (Frontend tambem reconferiu em 19:24 sem reedicao).
+- F2-2 ABERTO (detalhe): o campo nem chega ao cliente - getUserFromCookieValue
+  seleciona so id,email,name,phone,role (sem email_verified_at); nenhuma tela le
+  o campo. Fechamento exige: Backend expor emailVerifiedAt no /me (ou DTO da conta)
+  + Frontend exibir selo em /conta. BAIXA, sem risco (login nao gateado - D5).
+  Linhas: 158:     `SELECT users.id, users.email, users.name, users.phone, users.role
+- Cruzamento E2E com a QA (sem duplicar runtime): meu E2E HTTP API+fake 11/11
+  PASS em efemero proprio 3109 (ciclo 32) e a prova de runtime existente. A QA
+  (janela 3102 reaberta 19:23, hold 30min) registrou "fake nao localizado"
+  procurando rota fake - nao ha rota: o token legivel esta no OUTBOX JSONL
+  (.local-db/fake-email-outbox.jsonl ou MEQE_FAKE_EMAIL_OUTBOX, email.ts:16-36)
+  do servidor dela, com resetUrl em claro so nesse canal dev. Browser E2E das
+  telas por ela na janela dela = verificacao cruzada pendente, nao duplico aqui.
+- EV-RL/Fatia1/CA-3: encerrados, nao reabertos (sem evidencia nova nesta data).
+## 38. Ciclo 34 (2026-12-27) - F2-2 FECHADO (campo no /me + selo em /conta) homologado
+- Backend: AccountUser.emailVerifiedAt (accounts.ts:26); SELECTs de conta leem
+  email_verified_at (accounts.ts:105,160,194,272); mapper lib/shared/account-user.ts
+  converte p/ ISO-8601 ou null (data invalida -> null), sem snake_case/segredos.
+- Frontend: AccountPanel.tsx:243-247 exibe "✓ E-mail verificado" sse
+  emailVerifiedAt, senao "E-mail nao verificado" (so os dados ja exibidos da propria conta).
+- Evidencia executada: tests/backend-account-user.test.ts + backend-password-reset
+  reexecutados pela Seguranca: 12/12 PASS exit 0 (incl. F2-2 /me camelCase e
+  outbox fake dev E2E Fatia 2).
+- F2-2 FECHADO. Cruzamento QA: janela INVERTIDA anunciada 25/12 08:36 (etapas
+  primeiro, hold pos-steps); fechamento/resultados ainda nao publicados no
+  relatorio dela ate esta verificacao - meu E2E ciclo 32 (11/11, efemero proprio)
+  segue a prova de runtime; sem duplicar runtime aqui.
+- EV-RL/Fatia 1/CA-3/GT-SEC-01: encerrados, nao reabertos.
+## 39. Ciclo 35 (2026-12-27) - Tick repetido: F2-2 reconfirmado fechado; QA ainda nao fechou a janela invertida
+- Re-grep em disco nesta data: emailVerifiedAt presente em accounts.ts (campo+SELECTs)
+  e selo presente em AccountPanel.tsx - F2-2 homologado no ciclo 34 permanece FECHADO.
+- Cruzamento E2E: relatorio da QA segue no anuncio 25/12 08:36 (janela invertida);
+  "JANELA FECHADA" aparece so como promessa de proxima entrada - sem resultados
+  de fase A publicados ate aqui. Meu E2E ciclo 32 (11/11 efemero proprio) vigente.
+- Fatia 1/2, EV-RL, CA-3, GT-SEC-01: encerrados, sem evidencia nova para reabrir.

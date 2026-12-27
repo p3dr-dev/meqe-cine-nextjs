@@ -106,5 +106,17 @@ Verificacao: lib/server/email.ts = fake somente fora de producao; em producao la
 ## 2026-12-24 — Reacendido: macro/FAQ NAO ativadas (QA rerun + D1 pendentes)
 Auditoria pos-restart (HEAD e4dcc3e): Fatia2 completa em disco/homologada (ressalva baixa F2-1), mas janela QA morreu no restart sem publicar exits (rerun reordenado BOARD 22:21Z) e D1 segue fake-only/fail-closed. Logo_macro futura continua GATED e FAQ pos-Fatia2 nao afirma fluxo ao vivo — so apos seus despachos de rerun/D1. Nada repetido do que ja foi entregue.
 
-## 2026-12-24 — FAQ pos-janela-QA: stamp atualizado ate o limite da evidencia
-Janela QA reaberta 22:23Z (BOARD), rerun em curso, exits Fatia2 ainda nao publicados no BOARD/qa.md nesta conferencia; Fatia2 completa/homologada em disco (F2-1 fechada), D1 fake-only dev (outbox QA, prod fail-closed). FAQ.md: carimbo atualizado so ate aqui — sem afirmar recuperacao/enivo ao vivo alem da QA; macro futura segue gated, interim honesta. Canal formal pendente do Pedro.
+## 2026-12-25 — Janela invertida ainda sem exits: macro/FAQ seguem gated (sem mudanca)
+Auditoria ate 6f5134a: BOARD 11:34Z decidiu inverter a janela QA, mas qa.md nao publica exits da invertida/Fatia2 ate aqui; D1 segue fake-only/fail-closed. Portanto nao ativei a macro futura nem afirmei Fatia2 ao vivo no FAQ — interim honesta mantida. Aviso lateral: M8 agora renderiza em codigo (ConflictRecovery importado no CheckoutForm), mas afirmacao ao cliente segue gated ate a QA publicar. Retorno so via seus despachos/relatorios.
+
+## 2026-12-25 — Janela invertida anunciada, exits pendentes: nada ativado
+Update da auditoria anterior: qa.md topo anuncia JANELA 3102 INVERTIDA (08:36) c/ lint restaurado, mas 'Proximo' explicito = resultados fase A; sem JANELA FECHADA/exits da invertida ate aqui. D1 fake-only/prod503. Macro futura segue gated (criterios ja registrados) e FAQ segue sem afirmar fluxo alem do codigo/QA-em-andamento. Bloqueio externo: publicacao de exits pela QA via CEO.
+
+## 2026-12-25 — Estado final registrado (sem repetir auditoria)
+HEAD 6f5134a; topo qa.md ainda e o anuncio 08:36 da invertida (exits fase A nao publicados ate aqui); D1 fake-only/prod503. Macro recuperacao GATED no D1 real + interim honesta; FAQ so muda c/ exits publicados, nada alem do ambiente QA. INC-1 online, M1-M7 fechadas (despachos anteriores). Detalhe no topo de company/reports/suporte.md.
+
+## 2026-12-27 — Prototipo: revisao textos publicos + roteiro de apresentacao (divergencias D1-D8)
+Arquivos: company/suporte/REVISAO-TEXTOS-PUBLICOS-POS-S2.md e ROTEIRO-APRESENTACAO-CLIENTE.md. Preco/prazo/meia/cancelamento CONSISTENTES entre ajuda/home/meia/checkout/footer (R$40/20; 15min; cota40%; cancelo held logado). Divergencias: D1 titulo/hero 'ingressos' (home:10,88,122,131) induz compra online — roteiro compensa na narracao; decisao Growth/Frontend via CEO. D7 retencao vaga (privacidade:57, pendente S3). D8 Ajuda so no rodape (header sem link). Fatia2: ajuda:54 honesta; nao demonstrar e-mail real (D1 gated, exits QA invertida nao publicados). Macro segue gated.
+
+## 2026-12-27 — Reacendida: roteiro ja publicado; macro/FAQ gated sem mudanca
+Conferencia enxuta ate 6f5134a: qa.md topo segue anuncio 08:36 (exits da invertida nao publicados), D1 fake-only/prod503. Roteiro home->compra->painel ja entregue em ciclo anterior — nao repetido. Macro segue gated c/ interim honesta; FAQ so afirma Fatia2 alem da QA com exits publicados. Bloqueio externo QA/D1 via CEO.

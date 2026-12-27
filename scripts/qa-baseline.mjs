@@ -93,12 +93,6 @@ async function main() {
     }
     if (!up) throw new Error('servidor nao subiu: ' + log.slice(-800));
     console.log('Servidor isolado no ar em ' + BASE + ' (banco ' + DB_DIR + ':' + DB_PORT + ')');
-    const holdMs = Number(process.env.QA_HOLD_MS ?? 0);
-    if (holdMs > 0) {
-      console.log('JANELA INTERATIVA 3102 ABERTA em ' + new Date().toISOString() + ' por ' + Math.round(holdMs / 60000) + ' min (capturas/runbook UX)');
-      await sleep(holdMs);
-      console.log('JANELA INTERATIVA 3102 FECHADA em ' + new Date().toISOString());
-    }
     const wanted = (process.env.QA_STEPS ?? 'e2e,ui,responsive').split(',').map((s) => s.trim().toLowerCase());
     const steps = [
       ['e2e', 'E2E', 'scripts/e2e.mjs'],
@@ -106,10 +100,18 @@ async function main() {
       ['responsive', 'RESPONSIVE', 'scripts/responsive-check.mjs'],
     ].filter(([key]) => wanted.includes(key));
     for (const [, label, script] of steps) codes.push(runStep(label, script));
+    // JANELA INVERTIDA (CEO tick): hold DEPOIS das etapas — o servidor fica no ar com os
+    // dados gerados (compras/eventos) para UX/Dados/Growth se acoplarem, e so entao fecha.
+    const holdMs = Number(process.env.QA_HOLD_MS ?? 0);
+    if (holdMs > 0) {
+      console.log('JANELA INTERATIVA 3102 ABERTA (pos-steps) em ' + new Date().toISOString() + ' por ' + Math.round(holdMs / 60000) + ' min (capturas/runbook UX)');
+      await sleep(holdMs);
+      console.log('JANELA INTERATIVA 3102 FECHADA em ' + new Date().toISOString());
+    }
   } finally {
     spawnSync('taskkill', ['/PID', String(server.pid), '/T', '/F'], { stdio: 'ignore' });
     await sleep(1000);
-    await rm(DB_DIR, { recursive: true, force: true }).catch(() => undefined);
+    if (!process.env.QA_KEEP_DB) await rm(DB_DIR, { recursive: true, force: true }).catch(() => undefined);
     await rm(WRAPPER, { force: true }).catch(() => undefined);
     // BUG-QA-05: nao deixar arvores dev/ stale (tipos gerados efemeros envenenam o tsc via include).
     // So limpa se a porta 3000 NAO estiver escutando (dev server externo protegido nunca e tocado).
